@@ -1,0 +1,104 @@
+global:
+  # How long to wait before re-sending a resolved notification
+  resolve_timeout: 5m
+
+# ── Routing tree ─────────────────────────────────────────────────────────────
+route:
+  # Default receiver for all alerts
+  receiver: telegram-critical
+
+  # Group alerts by alertname + service so one message covers a burst
+  group_by: [alertname, service, severity]
+  group_wait: 30s # wait before sending first alert in a group
+  group_interval: 5m # wait before sending new alerts added to an existing group
+  repeat_interval: 4h # re-notify if alert is still firing after this time
+
+  routes:
+    # Critical alerts: immediate, short repeat
+    - matchers:
+        - severity = critical
+      receiver: telegram-critical
+      group_wait: 10s
+      repeat_interval: 1h
+
+    # Warning alerts: slightly delayed, longer repeat
+    - matchers:
+        - severity = warning
+      receiver: telegram-warning
+      group_wait: 1m
+      repeat_interval: 6h
+
+    # Info / resolved: send to the same channel but don't repeat
+    - matchers:
+        - severity = info
+      receiver: telegram-info
+      repeat_interval: 24h
+
+# ── Inhibition rules ─────────────────────────────────────────────────────────
+inhibit_rules:
+  # If a critical alert is firing, suppress the matching warning
+  - source_matchers:
+      - severity = critical
+    target_matchers:
+      - severity = warning
+    equal: [alertname, service]
+
+# ── Receivers ────────────────────────────────────────────────────────────────
+# bot_token and chat_id are substituted at container start by envsubst
+# (see docker-compose.monitoring.yml entrypoint) from TELEGRAM_BOT_TOKEN /
+# TELEGRAM_CHAT_ID env vars. chat_id uses ${TELEGRAM_CHAT_ID} which envsubst
+# replaces with the bare integer before Alertmanager parses the file.
+receivers:
+  - name: telegram-critical
+    telegram_configs:
+      - bot_token: ${TELEGRAM_BOT_TOKEN}
+        chat_id: ${TELEGRAM_CHAT_ID}
+        parse_mode: HTML
+        send_resolved: true
+        message: |
+          {{ if eq .Status "firing" }}🔴{{ else }}✅{{ end }} <b>{{ .Status | toUpper }}</b>
+          {{- range .Alerts }}
+          ━━━━━━━━━━━━━━━━━━━━
+          <b>Alert:</b> {{ .Labels.alertname }}
+          <b>Severity:</b> {{ .Labels.severity }}
+          {{- if .Labels.service }}<b>Service:</b> {{ .Labels.service }}{{ end }}
+          <b>Summary:</b> {{ .Annotations.summary }}
+          {{- if .Annotations.description }}
+          <b>Detail:</b> {{ .Annotations.description }}{{ end }}
+          {{- if .StartsAt }}<b>Since:</b> {{ .StartsAt | since }}{{ end }}
+          {{- end }}
+          ━━━━━━━━━━━━━━━━━━━━
+          <i>SyncPro Monitoring</i>
+
+  - name: telegram-warning
+    telegram_configs:
+      - bot_token: ${TELEGRAM_BOT_TOKEN}
+        chat_id: ${TELEGRAM_CHAT_ID}
+        parse_mode: HTML
+        send_resolved: true
+        message: |
+          {{ if eq .Status "firing" }}🟡{{ else }}✅{{ end }} <b>{{ .Status | toUpper }}</b>
+          {{- range .Alerts }}
+          ━━━━━━━━━━━━━━━━━━━━
+          <b>Alert:</b> {{ .Labels.alertname }}
+          <b>Severity:</b> {{ .Labels.severity }}
+          {{- if .Labels.service }}<b>Service:</b> {{ .Labels.service }}{{ end }}
+          <b>Summary:</b> {{ .Annotations.summary }}
+          {{- if .Annotations.description }}
+          <b>Detail:</b> {{ .Annotations.description }}{{ end }}
+          {{- end }}
+          ━━━━━━━━━━━━━━━━━━━━
+          <i>SyncPro Monitoring</i>
+
+  - name: telegram-info
+    telegram_configs:
+      - bot_token: ${TELEGRAM_BOT_TOKEN}
+        chat_id: ${TELEGRAM_CHAT_ID}
+        parse_mode: HTML
+        send_resolved: true
+        message: |
+          {{ if eq .Status "firing" }}🔵{{ else }}✅{{ end }} <b>{{ .Status | toUpper }}</b>
+          {{- range .Alerts }}
+          <b>{{ .Labels.alertname }}</b>: {{ .Annotations.summary }}
+          {{- end }}
+          <i>SyncPro Monitoring</i>

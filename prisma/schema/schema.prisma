@@ -1,0 +1,23 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// System Configuration — singleton row (only one record should exist)
+model SystemSettings {
+  id                      String   @id @default(uuid())
+  appName                 String   @default("SyncPro")
+  maintenanceMode         Boolean  @default(false)
+  allowRegistration       Boolean  @default(true)
+  defaultUserRole         Role     @default(USER)
+  maxWorkspacesPerUser    Int      @default(5)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}

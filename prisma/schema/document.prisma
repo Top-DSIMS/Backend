@@ -1,0 +1,88 @@
+// * General file-storage document (versioned). All relations use morph (entityType + entityId).
+// - Where it lives: entityType + entityId (e.g. "Task", "DocumentFolder", "ChatMessage")
+// - Who created it: ownerEntityType + ownerEntityId (e.g. "User", userId)
+
+model Document {
+  id               String                 @id @default(uuid())
+  referenceId      String                 @unique
+  name             String
+  description      String?
+  securityLevel    DocumentSecurityLevel  @default(INTERNAL)
+  entityType       String                 // Morph: where attached — "Workspace" | "Project" | "Task" | "DocumentFolder" | "ChatMessage" | …
+  entityId         String
+  /** True when created as a project’s initiating document (wizard / explicit flag). */
+  isProjectInitiation Boolean             @default(false)
+  ownerEntityType  String                 // Morph: who created — e.g. "User"
+  ownerEntityId    String
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  deletedAt        DateTime?              // Soft delete: non-null = deleted
+
+  versions DocumentVersion[]
+  shares   DocumentShare[]
+
+  @@index([entityType, entityId])
+  @@index([isProjectInitiation])
+  @@index([ownerEntityType, ownerEntityId])
+  @@index([securityLevel])
+  @@index([deletedAt])
+}
+
+model DocumentVersion {
+  id                   String   @id @default(uuid())
+  documentId            String
+  document              Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  versionNumber         Int
+  fileURL               String
+  fileSize              Int?
+  storageProvider       String?
+  changedByEntityType   String   // Morph: who changed — e.g. "User"
+  changedByEntityId     String
+  changeNotes           String?  @db.Text
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([documentId, versionNumber])
+  @@index([documentId])
+  @@index([changedByEntityType, changedByEntityId])
+}
+
+
+// Tracks who a document is shared with and what they are allowed to do.
+// sharedWithType: "User" | "Group" — polymorphic target
+model DocumentShare {
+  id             String                 @id @default(uuid())
+  documentId     String
+  document       Document               @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  sharedWithType String                 // "User" | "Group"
+  sharedWithId   String
+  permission     DocumentPermissionType
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  @@unique([documentId, sharedWithType, sharedWithId])
+  @@index([documentId])
+  @@index([sharedWithType, sharedWithId])
+}
+
+// Polymorphic folder: attachable to any entity via entityType + entityId (e.g. "Workspace", "Project").
+// Documents in this folder: Document where entityType = "DocumentFolder" and entityId = this folder id.
+model DocumentFolder {
+  id                String            @id @default(uuid())
+  name              String
+  description       String?
+  entityType        String            // Morph: where folder lives — "Workspace" | "Project" | …
+  entityId          String
+  ownerEntityType   String            // Morph: who created — e.g. "User"
+  ownerEntityId     String
+  parentId          String?
+  parent            DocumentFolder?   @relation("FolderToFolder", fields: [parentId], references: [id], onDelete: SetNull)
+  children          DocumentFolder[]  @relation("FolderToFolder")
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([entityType, entityId])
+  @@index([ownerEntityType, ownerEntityId])
+  @@index([parentId])
+}
+

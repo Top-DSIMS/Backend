@@ -1,0 +1,168 @@
+services:
+  # PostgreSQL service
+  syncpro_postgres:
+    image: postgres:16
+    container_name: syncpro_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - syncpro_postgres_data:/var/lib/postgresql/data/
+    networks:
+      syncpro_network:
+      syncpro_infrastructure_network:
+        aliases:
+          - syncpro_postgres_prod
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  # Optional: Prisma Studio — run from repo root: `docker compose -f infrastructure/docker/docker-compose.local.yml up syncpro_prisma_studio`
+  syncpro_prisma_studio:
+    image: node:20-alpine
+    working_dir: /usr/src/node-app
+    volumes:
+      - ../..:/usr/src/node-app
+    command: npx prisma studio --port 5555 --browser none
+    ports:
+      - "5555:5555"
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@syncpro_postgres:5432/${DB_NAME}?schema=public
+    networks:
+      - syncpro_network
+    depends_on:
+      syncpro_postgres:
+        condition: service_healthy
+
+  # MinIO service
+  syncpro_minio:
+    image: quay.io/minio/minio:latest
+    container_name: syncpro_minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - syncpro_minio_data:/data
+    networks:
+      syncpro_network:
+      syncpro_infrastructure_network:
+        aliases:
+          - syncpro_minio_prod
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    restart: always
+    command: server /data --console-address ":9001"
+
+  # Redis service
+  syncpro_redis:
+    image: redis:7-alpine
+    container_name: syncpro_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - syncpro_redis_data:/data
+    networks:
+      syncpro_network:
+      syncpro_infrastructure_network:
+        aliases:
+          - syncpro_redis_prod
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # RabbitMQ service
+  syncpro_rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: syncpro_rabbitmq
+    ports:
+      - "5672:5672" # AMQP
+      - "15672:15672" # Management UI
+    environment:
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER}
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASS}
+    volumes:
+      - syncpro_rabbitmq_data:/var/lib/rabbitmq
+      - ../rabbitmq_config/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    networks:
+      syncpro_network:
+      syncpro_infrastructure_network:
+        aliases:
+          - syncpro_rabbitmq_prod
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 30s
+      timeout: 30s
+      retries: 3
+    restart: unless-stopped
+
+  # Elasticsearch service
+  syncpro_elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: syncpro_elasticsearch
+    ports:
+      - "9200:9200"
+    environment:
+      - node.name=syncpro_elasticsearch
+      - cluster.name=syncpro_cluster
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - xpack.security.enabled=false
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - syncpro_elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      syncpro_network:
+      syncpro_infrastructure_network:
+        aliases:
+          - syncpro_elasticsearch_prod
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\"\\|\"status\":\"yellow\"'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+
+volumes:
+  syncpro_postgres_data:
+    name: syncpro_postgres_data
+  syncpro_minio_data:
+    name: syncpro_minio_data
+  syncpro_redis_data:
+    name: syncpro_redis_data
+  syncpro_rabbitmq_data:
+    name: syncpro_rabbitmq_data
+  syncpro_elasticsearch_data:
+    name: syncpro_elasticsearch_data
+
+networks:
+  syncpro_network:
+    name: syncpro_network
+    external: true
+
+  syncpro_infrastructure_network:
+    name: syncpro_infrastructure_network
+    external: true

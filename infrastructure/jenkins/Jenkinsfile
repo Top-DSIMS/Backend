@@ -1,0 +1,106 @@
+// SyncPro backend — Jenkins Declarative Pipeline
+//
+// Multibranch / Pipeline from SCM:
+//   Script Path: infrastructure/jenkins/Jenkinsfile
+//
+// Optional Postgres for integration tests (run on the host or a sidecar before the job):
+//   docker compose -f infrastructure/docker/docker-compose.ci.yml up -d
+// Then inject DATABASE_URL and auth env vars (see infrastructure/env/ci.env.example).
+
+pipeline {
+  agent {
+    docker {
+      image 'node:20-bookworm'
+    }
+  }
+
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+    timestamps()
+    timeout(time: 45, unit: 'MINUTES')
+    skipDefaultCheckout(true)
+  }
+
+  parameters {
+    booleanParam(
+      name: 'SKIP_AUDIT',
+      defaultValue: false,
+      description: 'If true, skips pnpm audit.',
+    )
+  }
+
+  environment {
+    PNPM_VERSION = '8.15.5'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Install') {
+      steps {
+        sh '''
+          set -euxo pipefail
+          corepack enable
+          corepack prepare pnpm@${PNPM_VERSION} --activate
+          pnpm --version
+          node --version
+          pnpm install --frozen-lockfile
+        '''
+      }
+    }
+
+    stage('Audit') {
+      when {
+        expression { return !params.SKIP_AUDIT }
+      }
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          sh 'pnpm audit --audit-level=high || true'
+        }
+      }
+    }
+
+    stage('Prisma generate') {
+      steps {
+        sh 'pnpm prisma:generate'
+      }
+    }
+
+    stage('Lint') {
+      steps {
+        sh 'pnpm lint:check'
+      }
+    }
+
+    stage('Typecheck') {
+      steps {
+        sh 'pnpm exec tsc --noEmit'
+      }
+    }
+
+    stage('Unit tests') {
+      steps {
+        sh 'pnpm test'
+      }
+    }
+
+    stage('E2E tests') {
+      steps {
+        sh 'pnpm test:e2e'
+      }
+    }
+  }
+
+  post {
+    success {
+      echo 'Pipeline finished successfully.'
+    }
+    failure {
+      echo 'Pipeline failed — see stage logs.'
+    }
+  }
+}

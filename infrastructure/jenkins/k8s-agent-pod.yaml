@@ -1,0 +1,35 @@
+# ─── Example Pod template for Jenkins Kubernetes plugin ────────────────────────
+# Use as reference in a Kubernetes cloud "Pod template" or inline in a Pipeline:
+#   pipeline {
+#     agent {
+#       kubernetes {
+#         yamlFile 'infrastructure/jenkins/k8s-agent-pod.yaml'
+#       }
+#     }
+#     ...
+#   }
+#
+# Adjust namespace, service account, and resource limits for your cluster.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    jenkins: syncpro-backend-ci
+spec:
+  serviceAccountName: default
+  restartPolicy: Never
+  containers:
+    - name: node
+      image: node:20-bookworm
+      command:
+        - sleep
+      args:
+        - infinity
+      resources:
+        requests:
+          cpu: '500m'
+          memory: 1Gi
+        limits:
+          cpu: '2'
+          memory: 4Gi

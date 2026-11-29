@@ -1,0 +1,61 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { paginatedResponse } from '../../utils/paginate';
+import { PrismaService } from '../../prisma/prisma.service';
+import { resolveUserId } from '../../utils/resolve-user-id';
+import { AdminRepository } from './admin.repository';
+import { UpdateAdminDto } from './dto/update-admin.dto';
+
+@Injectable()
+export class AdminService {
+  constructor(
+    private readonly adminRepository: AdminRepository,
+    private readonly prisma: PrismaService,
+  ) {}
+
+  async findAll(opts?: {
+    search?: string;
+    limit?: number;
+    offset?: number;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  }) {
+    try {
+      const { data, total } = await this.adminRepository.findAll(opts);
+      const limit = opts?.limit ?? 20;
+      const offset = opts?.offset ?? 0;
+      return paginatedResponse(data, total, limit, offset);
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async findById(idOrRef: string) {
+    const admin = await this.adminRepository.findByIdOrReferenceId(idOrRef);
+    if (!admin) throw new NotFoundException(`Admin ${idOrRef} not found`);
+    return admin;
+  }
+
+  async findByUserId(userId: string) {
+    const admin = await this.adminRepository.findByUserId(userId);
+    if (!admin)
+      throw new NotFoundException(`Admin for user ${userId} not found`);
+    return admin;
+  }
+
+  async create(userIdOrRef: string, isSuperAdmin = false) {
+    const userId = await resolveUserId(this.prisma.client, userIdOrRef);
+    const referenceId = `VID-ADM-${randomUUID().slice(0, 8).toUpperCase()}`;
+    return this.adminRepository.create({ userId, isSuperAdmin, referenceId });
+  }
+
+  async update(idOrRef: string, dto: UpdateAdminDto) {
+    const admin = await this.findById(idOrRef);
+    return this.adminRepository.update(admin.id, dto);
+  }
+
+  async remove(idOrRef: string) {
+    const admin = await this.findById(idOrRef);
+    return this.adminRepository.delete(admin.id);
+  }
+}

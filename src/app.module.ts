@@ -1,0 +1,73 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { BetterAuthGuard } from './auth/better-auth.guard';
+import { AuthModule } from './auth/auth.module';
+import { HealthModule } from './health/health.module';
+import { LoggerModule } from './logger/logger.module';
+import { PrismaModule } from './prisma/prisma.module';
+import { AbacModule } from './permission/abac/abac.module';
+import { AdminModule } from './modules/admin/admin.module';
+import { AnnouncementModule } from './modules/announcement/announcement.module';
+import { ApprovalModule } from './modules/approval/approval.module';
+import { AuditModule } from './modules/audit/audit.module';
+import { DocumentModule } from './modules/document/document.module';
+import { GroupModule } from './modules/group/group.module';
+import { StorageModule } from './modules/storage/storage.module';
+import { NotificationModule } from './modules/notification/notification.module';
+import { PermissionModule } from './modules/permission/permission.module';
+import { SystemSettingsModule } from './modules/system-settings/system-settings.module';
+import { FinancialModule } from './modules/financial/financial.module';
+import { UserModule } from './modules/user/user.module';
+import { NotificationSenderModule } from './modules/notification-sender/notification-sender.module';
+import { AppCacheModule } from './modules/cache/cache.module';
+import { QueueModule } from './modules/queue/queue.module';
+import { MailerModule } from './modules/mailer/mailer.module';
+import { FeatureFlagModule } from './modules/feature-flag/feature-flag.module';
+import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    AppCacheModule,
+    QueueModule,
+    MailerModule,
+    FeatureFlagModule,
+    // Global Nest cap (100/min). Auth uses stricter `@Throttle` + Better Auth mount limiter — README "Rate limiting (layered)".
+    ThrottlerModule.forRoot([{ name: 'short', ttl: 60_000, limit: 100 }]),
+    PrismaModule,
+    LoggerModule,
+    HealthModule,
+    AuthModule,
+    AbacModule,
+    NotificationSenderModule,
+    UserModule,
+    StorageModule,
+    DocumentModule,
+    ApprovalModule,
+    AnnouncementModule,
+    NotificationModule,
+    AuditModule,
+    PermissionModule,
+    AdminModule,
+    GroupModule,
+    SystemSettingsModule,
+    FinancialModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: BetterAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: AuditLogInterceptor,
+    },
+  ],
+})
+export class AppModule {}

@@ -1,0 +1,50 @@
+// Webhooks and receipts
+
+
+model WebhookEvent {
+  id               String             @id @default(uuid())
+  providerSlug     String
+  eventType        String
+  externalEventId  String
+  signatureValid   Boolean            @default(false)
+  payload          Json
+  status           WebhookEventStatus @default(PENDING)
+  retryCount       Int                @default(0)
+  nextRetryAt      DateTime?
+  lastError        String?            @db.Text
+  processedAt      DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@unique([providerSlug, externalEventId])
+  @@index([status, nextRetryAt])
+  @@map("webhook_event")
+}
+
+
+model TransactionReceipt {
+  id               String                   @id @default(uuid())
+  referenceId      String                   @unique
+  walletId         String
+  userId           String
+  ledgerEntryId    String                   @unique
+  status           TransactionReceiptStatus @default(PENDING)
+  format           TransactionReceiptFormat @default(PDF)
+  fileName         String?
+  fileUrl          String?                  @db.Text
+  receiptData      Json
+  generatedAt      DateTime?
+  sentAt           DateTime?
+  retryCount       Int                      @default(0)
+  lastError        String?                  @db.Text
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+
+  wallet      Wallet            @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  user        User              @relation("UserTransactionReceipts", fields: [userId], references: [id], onDelete: Cascade)
+  ledgerEntry WalletLedgerEntry @relation(fields: [ledgerEntryId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("transaction_receipt")
+}
+

@@ -1,0 +1,282 @@
+name: CI / CD — Build & Push to ECR
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+# Cancel any in-progress run for the same branch/PR so we never queue stale builds.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Forks: replace ECR_* with your registry or map them from repository Variables in a reusable workflow.
+env:
+  AWS_REGION: us-east-1
+  ECR_REGISTRY: 551210398867.dkr.ecr.us-east-1.amazonaws.com
+  ECR_REPOSITORY: syncpro/backend
+  NODE_VERSION: '20'
+  PNPM_VERSION: '8.15.5'
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # JOB 1 — Lint, type-check & test
+  # Runs on every push and every PR. Fast feedback before we spend time building.
+  # ─────────────────────────────────────────────────────────────────────────────
+  ci:
+    name: Lint · Type-check · Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Reports CVEs; non-blocking until transitive upgrades land (see dependency upgrade track).
+      - name: Audit dependencies
+        continue-on-error: true
+        run: pnpm audit --audit-level=high
+
+      - name: Generate Prisma client
+        run: pnpm prisma:generate
+
+      - name: Format check (Prettier)
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint:check
+
+      - name: Type-check
+        run: pnpm exec tsc --noEmit
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Coverage tests
+        run: pnpm test:cov
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage
+
+      - name: Generator / script unit tests
+        run: pnpm test:scripts
+
+      - name: PermissionGuard metadata check
+        run: pnpm check:permission-metadata
+
+      - name: E2E tests
+        run: pnpm test:e2e
+
+      - name: Generate SBOM
+        continue-on-error: true
+        run: pnpm dlx @cyclonedx/cdxgen -o bom.json
+
+      - name: Upload SBOM artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: bom.json
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # JOB 2 — Build Docker image & push to ECR
+  # Only runs on pushes to main or develop (not on PRs).
+  # ─────────────────────────────────────────────────────────────────────────────
+  build-and-push:
+    name: Build & Push to ECR
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: ci
+    if: github.event_name == 'push'
+
+    # Expose the image tag as a job output so downstream deploy jobs can consume it.
+    outputs:
+      image: ${{ steps.build-push.outputs.image }}
+      image-tag: ${{ steps.meta.outputs.version }}
+
+    permissions:
+      contents: read
+      id-token: write # Required for OIDC authentication (future-proof)
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── AWS authentication ──────────────────────────────────────────────────
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # ── Log in to ECR ───────────────────────────────────────────────────────
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # ── Docker image metadata (tags + labels) ───────────────────────────────
+      # Tags produced:
+      #   main branch   → latest  +  sha-<short>  +  main-<timestamp>
+      #   develop branch → develop +  sha-<short>  +  develop-<timestamp>
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}
+          tags: |
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=develop,enable=${{ github.ref == 'refs/heads/develop' }}
+            type=sha,prefix=sha-,format=short
+            type=raw,value=${{ github.ref_name }}-{{date 'YYYYMMDDHHmmss'}}
+          labels: |
+            org.opencontainers.image.title=syncpro-backend
+            org.opencontainers.image.description=SyncPro NestJS backend
+            org.opencontainers.image.vendor=sevenFolds
+
+      # ── BuildKit + QEMU for multi-arch builds ──────────────────────────────
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # ── Build & push (linux/arm64 to match production server) ──────────────
+      - name: Build and push image to ECR
+        id: build-push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./infrastructure/docker/Dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=registry,ref=${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:cache
+          cache-to: type=registry,ref=${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:cache,mode=max
+          provenance: false
+
+      # ── Print the pushed image digest for traceability ──────────────────────
+      - name: Image digest
+        run: echo "Pushed ${{ steps.build-push.outputs.digest }}"
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # JOB 3 — Deploy (stub — wire up your own deployment step here)
+  # Examples: ECS task update, EKS rollout, SSM run-command, etc.
+  # ─────────────────────────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build-and-push
+    # Only deploy from main; develop builds are pushed to ECR but not deployed.
+    if: github.ref == 'refs/heads/main'
+    environment: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Prune unused Docker images on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          script: |
+            docker image prune -f || true
+
+      - name: Deploy on server via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          APP_ENV_FILE: ${{ secrets.APP_ENV_FILE }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          envs: AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,APP_ENV_FILE
+          script: |
+            set -eo pipefail
+
+            AWS_REGION="${{ env.AWS_REGION }}"
+            ECR_REGISTRY="${{ env.ECR_REGISTRY }}"
+            IMAGE="${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:latest"
+            APP_DIR="${{ secrets.APP_DIR }}"
+
+            echo "Running as user: $(whoami)"
+            aws --version
+
+            echo "Verifying AWS identity..."
+            aws sts get-caller-identity
+
+            echo "Logging into ECR..."
+            aws ecr get-login-password --region "$AWS_REGION" | \
+              docker login --username AWS --password-stdin "$ECR_REGISTRY"
+
+            echo "Pulling latest image: $IMAGE"
+            docker pull "$IMAGE"
+
+            mkdir -p "$APP_DIR"
+            cd "$APP_DIR"
+
+            echo "Writing .env..."
+            printf '%s' "$APP_ENV_FILE" > .env
+            chmod 600 .env
+
+            echo "Writing docker-compose.prod.yml..."
+            echo "IyDilIDilIDilIAgU3luY1BybyBCYWNrZW5kIOKAlCBQcm9kdWN0aW9uIENvbXBvc2Ug4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSACiMgQWxsIGNyZWRlbnRpYWxzIGNvbWUgZnJvbSAuZW52IOKAlCBuZXZlciBoYXJkY29kZSB2YWx1ZXMgaGVyZS4KIyBVc2FnZToKIyAgIGRvY2tlciBjb21wb3NlIC1mIGRvY2tlci1jb21wb3NlLnByb2QueW1sIHVwIC1kCgpzZXJ2aWNlczoKICAjIOKUgOKUgOKUgCBQb3N0Z3JlU1FMIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogIHBvc3RncmVzOgogICAgaW1hZ2U6IHBvc3RncmVzOjE2LWFscGluZQogICAgY29udGFpbmVyX25hbWU6IHN5bmNwcm8tcG9zdGdyZXMKICAgIHJlc3RhcnQ6IGFsd2F5cwogICAgZW52X2ZpbGU6CiAgICAgIC0gLmVudgogICAgdm9sdW1lczoKICAgICAgLSBwb3N0Z3Jlc19kYXRhOi92YXIvbGliL3Bvc3RncmVzcWwvZGF0YQogICAgaGVhbHRoY2hlY2s6CiAgICAgIHRlc3Q6IFsiQ01ELVNIRUxMIiwgInBnX2lzcmVhZHkgLVUgJCR7UE9TVEdSRVNfVVNFUjotcG9zdGdyZXN9IC1kICQke1BPU1RHUkVTX0RCOi1zeW5jcHJvfSJdCiAgICAgIGludGVydmFsOiAxMHMKICAgICAgdGltZW91dDogNXMKICAgICAgcmV0cmllczogNQoKICAjIOKUgOKUgOKUgCBQcmlzbWEgTWlncmF0aW9ucyDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKICAjIHJlc29sdmU6IG1hcmtzIHRoZSBiYXNlbGluZSBtaWdyYXRpb24gYXMgYWxyZWFkeSBhcHBsaWVkIG9uIGRhdGFiYXNlcyB0aGF0CiAgIyB3ZXJlIGNyZWF0ZWQgYnkgdGhlIG9sZCBtaWdyYXRpb25zIChwcmUtMjAyNjAzMDIgaGlzdG9yeSkuIFNhZmUgdG8gcnVuIGV2ZW4KICAjIHdoZW4gdGhlIGJhc2VsaW5lIGlzIGFscmVhZHkgcmVjb3JkZWQg4oCUIFByaXNtYSB3aWxsIHNpbXBseSBuby1vcC4KICBtaWdyYXRlOgogICAgaW1hZ2U6IDU1MTIxMDM5ODg2Ny5ka3IuZWNyLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tL3N5bmNwcm8vYmFja2VuZDpsYXRlc3QKICAgIGNvbnRhaW5lcl9uYW1lOiBzeW5jcHJvLW1pZ3JhdGUKICAgIHJlc3RhcnQ6ICJubyIKICAgIGRlcGVuZHNfb246CiAgICAgIHBvc3RncmVzOgogICAgICAgIGNvbmRpdGlvbjogc2VydmljZV9oZWFsdGh5CiAgICBlbnZfZmlsZToKICAgICAgLSAuZW52CiAgICBlbnRyeXBvaW50OiBbIi9iaW4vc2giLCAiLWMiXQogICAgY29tbWFuZDoKICAgICAgLSB8CiAgICAgICAgbm9kZSBub2RlX21vZHVsZXMvcHJpc21hL2J1aWxkL2luZGV4LmpzIG1pZ3JhdGUgcmVzb2x2ZSAtLWFwcGxpZWQgMjAyNjAzMDIxNDM3NDlfYmFzZWxpbmUgfHwgdHJ1ZQogICAgICAgIG5vZGUgbm9kZV9tb2R1bGVzL3ByaXNtYS9idWlsZC9pbmRleC5qcyBtaWdyYXRlIGRlcGxveQoKICAjIOKUgOKUgOKUgCBOZXN0SlMgQXBwIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogIGFwaToKICAgIGltYWdlOiA1NTEyMTAzOTg4NjcuZGtyLmVjci51cy1lYXN0LTEuYW1hem9uYXdzLmNvbS9zeW5jcHJvL2JhY2tlbmQ6bGF0ZXN0CiAgICBjb250YWluZXJfbmFtZTogc3luY3Byby1hcGkKICAgIHJlc3RhcnQ6IGFsd2F5cwogICAgZGVwZW5kc19vbjoKICAgICAgcG9zdGdyZXM6CiAgICAgICAgY29uZGl0aW9uOiBzZXJ2aWNlX2hlYWx0aHkKICAgICAgbWlncmF0ZToKICAgICAgICBjb25kaXRpb246IHNlcnZpY2VfY29tcGxldGVkX3N1Y2Nlc3NmdWxseQogICAgZW52X2ZpbGU6CiAgICAgIC0gLmVudgogICAgZW52aXJvbm1lbnQ6CiAgICAgIE5PREVfRU5WOiBwcm9kdWN0aW9uCiAgICBwb3J0czoKICAgICAgLSAiNDAwMDo0MDAwIgogICAgdm9sdW1lczoKICAgICAgLSB1cGxvYWRzX2RhdGE6L2FwcC91cGxvYWRzCgp2b2x1bWVzOgogIHBvc3RncmVzX2RhdGE6CiAgdXBsb2Fkc19kYXRhOgo=" | base64 -d > docker-compose.prod.yml
+
+            echo "Stopping any existing containers..."
+            docker compose -f docker-compose.prod.yml down --remove-orphans 2>/dev/null || true
+
+            echo "Starting containers..."
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+            echo "--- migrate logs ---"
+            docker logs syncpro-migrate 2>&1 || true
+
+            echo "--- api logs (last 20) ---"
+            docker logs syncpro-api --tail 20 2>&1 || true
+
+            # Fail if migrate did not exit 0
+            MIGRATE_EXIT=$(docker inspect syncpro-migrate --format='{{.State.ExitCode}}' 2>/dev/null || echo "255")
+            if [ "$MIGRATE_EXIT" != "0" ]; then
+              echo "ERROR: migrate container exited with code $MIGRATE_EXIT"
+              exit 1
+            fi
+
+            echo "Deployment complete."

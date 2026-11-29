@@ -1,0 +1,45 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "..",
+  "testMatch": ["<rootDir>/test/unit/**/*.spec.ts"],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "^@generated-client$": "<rootDir>/prisma/generated/client",
+    "^@generated-prisma-namespace$": "<rootDir>/prisma/generated/internal/prismaNamespace",
+    "^@common/(.*)$": "<rootDir>/src/common/$1",
+    "^@auth/(.*)$": "<rootDir>/src/auth/$1",
+    "^@modules/(.*)$": "<rootDir>/src/modules/$1",
+    "^@config/(.*)$": "<rootDir>/src/config/$1",
+    "^@utils/(.*)$": "<rootDir>/src/utils/$1",
+    "^@logger/(.*)$": "<rootDir>/src/logger/$1",
+    "^@prisma-client/(.*)$": "<rootDir>/prisma/generated/$1"
+  },
+  "collectCoverageFrom": [
+    "<rootDir>/src/auth/better-auth-rate-limit.service.ts",
+    "<rootDir>/src/modules/storage/storage-save.service.ts",
+    "<rootDir>/src/modules/storage/storage-utility.service.ts",
+    "<rootDir>/src/modules/storage/local-upload-url.util.ts",
+    "<rootDir>/src/modules/audit/audit-read.service.ts",
+    "<rootDir>/src/modules/financial/webhook/chapa-webhook-security.util.ts",
+    "<rootDir>/src/modules/financial/webhook/financial-webhook.service.ts",
+    "<rootDir>/src/modules/financial/webhook/webhook-event.service.ts",
+    "<rootDir>/src/modules/financial/wallet/wallet-ledger.service.ts",
+    "<rootDir>/src/modules/financial/payout/payout.service.ts",
+    "<rootDir>/src/modules/financial/settlement/settlement.service.ts",
+    "<rootDir>/src/common/guards/permission.guard.ts",
+    "<rootDir>/src/common/filters/**/*.ts",
+    "<rootDir>/src/common/interceptors/logging.interceptor.ts",
+    "<rootDir>/src/health/health.service.ts",
+    "<rootDir>/src/utils/env.ts"
+  ],
+  "coverageDirectory": "<rootDir>/coverage",
+  "coverageThreshold": {
+    "global": {
+      "lines": 65
+    }
+  },
+  "testEnvironment": "node"
+}

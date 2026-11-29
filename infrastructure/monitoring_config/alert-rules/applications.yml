@@ -1,0 +1,93 @@
+groups:
+  # ── SyncPro Backend API ─────────────────────────────────────────────────────
+  # Requires Prometheus scrape job "syncpro_backend" (see prometheus.yml — commented until app exposes /metrics).
+  - name: backend-api
+    rules:
+      - alert: BackendAPIDown
+        expr: up{job="syncpro_backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: syncpro-backend
+        annotations:
+          summary: "Backend API is down"
+          description: "Prometheus cannot reach the backend API scrape target."
+
+      - alert: BackendHighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="syncpro_backend",status=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total{job="syncpro_backend"}[5m])) * 100 > 5
+        for: 5m
+        labels:
+          severity: critical
+          service: syncpro-backend
+        annotations:
+          summary: 'Backend API high 5xx error rate ({{ printf "%.1f" $value }}%)'
+          description: "More than 5% of requests are returning 5xx errors."
+
+      - alert: BackendHighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{job="syncpro_backend"}[5m])) by (le)
+          ) > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: syncpro-backend
+        annotations:
+          summary: 'Backend API p95 latency high ({{ printf "%.2f" $value }}s)'
+          description: "95th percentile response time exceeds 2 seconds."
+
+  # ── Monitoring stack self-health ────────────────────────────────────────────
+  - name: monitoring-stack
+    rules:
+      - alert: PrometheusConfigReloadFailed
+        expr: prometheus_config_last_reload_successful == 0
+        for: 5m
+        labels:
+          severity: warning
+          service: prometheus
+        annotations:
+          summary: "Prometheus config reload failed"
+          description: "The last Prometheus configuration reload was unsuccessful."
+
+      - alert: AlertmanagerDown
+        expr: up{job="alertmanager"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: alertmanager
+        annotations:
+          summary: "Alertmanager is down"
+          description: "Alertmanager is not reachable. Alerts will not be delivered."
+
+      - alert: AlertmanagerNotificationFailed
+        expr: increase(alertmanager_notifications_failed_total[5m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+          service: alertmanager
+        annotations:
+          summary: "Alertmanager failed to send notification"
+          description: "{{ $value }} notification failure(s) in the last 5 minutes. Check Telegram bot token / chat ID."
+
+      - alert: GrafanaDown
+        expr: up{job="grafana"} == 0
+        for: 1m
+        labels:
+          severity: warning
+          service: grafana
+        annotations:
+          summary: "Grafana is down"
+          description: "Grafana is not reachable."
+
+      - alert: LokiDown
+        expr: up{job="loki"} == 0
+        for: 1m
+        labels:
+          severity: warning
+          service: loki
+        annotations:
+          summary: "Loki is down"
+          description: "Loki log aggregation is not reachable."

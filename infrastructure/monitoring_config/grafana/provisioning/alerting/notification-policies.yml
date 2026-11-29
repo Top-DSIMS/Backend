@@ -1,0 +1,7 @@
+apiVersion: 1
+
+# Notification policies – configure via Grafana UI after adding a contact point.
+# Alerting → Notification policies → Edit default policy → set Receiver to Telegram.
+# This file is intentionally left with the default receiver to avoid startup errors.
+
+policies: []

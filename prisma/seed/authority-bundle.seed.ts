@@ -1,0 +1,255 @@
+import { AuthorityBundleScope, PrismaClient, Role } from '../generated/client';
+import { RESOURCES, ACTIONS } from './permissions.seed';
+
+type BundleDef = {
+  name: string;
+  slug: string;
+  description: string;
+  scopeType: AuthorityBundleScope;
+  isSystem: boolean;
+  permissions: Array<{ resource: string; actions: string[] }>;
+};
+
+const AUTHORITY_BUNDLES: BundleDef[] = [
+  {
+    name: 'SUPER_ADMIN',
+    slug: 'super_admin',
+    description: 'Full system access; no scope restriction.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: RESOURCES.map((r) => ({
+      resource: r.slug,
+      actions: ACTIONS.map((a) => a.slug),
+    })),
+  },
+  {
+    name: 'PLATFORM_ADMIN',
+    slug: 'platform_admin',
+    description:
+      'Administrators: users, roles, announcements, documents, approvals.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'system:users',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      {
+        resource: 'system:roles',
+        actions: ['read', 'list', 'create', 'update'],
+      },
+      {
+        resource: 'system:announcements',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      { resource: 'system:settings', actions: ['read', 'update'] },
+      { resource: 'system:audit-log', actions: ['read', 'list'] },
+      {
+        resource: 'approval:requests',
+        actions: ['read', 'list', 'approve', 'reject'],
+      },
+      {
+        resource: 'document:files',
+        actions: ['create', 'read', 'update', 'list', 'upload', 'download'],
+      },
+      {
+        resource: 'document:folders',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      { resource: 'notification:inbox', actions: ['read', 'list', 'create'] },
+      { resource: 'page:admin', actions: ['read'] },
+      { resource: 'finance:settings', actions: ['read', 'update'] },
+      {
+        resource: 'finance:currency',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      {
+        resource: 'finance:fee-rules',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      { resource: 'finance:providers', actions: ['read', 'update', 'list'] },
+      { resource: 'finance:webhooks', actions: ['read', 'update', 'list'] },
+      {
+        resource: 'wallet:users',
+        actions: ['create', 'read', 'update', 'list', 'export'],
+      },
+      {
+        resource: 'wallet:platform',
+        actions: ['read', 'update', 'list', 'export'],
+      },
+      {
+        resource: 'invoice:admin',
+        actions: ['read', 'list', 'update', 'delete'],
+      },
+      { resource: 'transaction:admin', actions: ['read', 'list'] },
+      { resource: 'topup:admin', actions: ['read', 'list', 'update'] },
+      {
+        resource: 'payout:admin',
+        actions: ['read', 'list', 'approve', 'reject', 'update'],
+      },
+      {
+        resource: 'payout-bank:admin',
+        actions: ['read', 'list', 'approve', 'reject', 'update'],
+      },
+      { resource: 'receipt:admin', actions: ['read', 'list'] },
+      { resource: 'wallet-export:admin', actions: ['read', 'export'] },
+    ],
+  },
+  {
+    name: 'STAFF',
+    slug: 'staff',
+    description: 'Default bundle for standard users.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'document:files',
+        actions: [
+          'read',
+          'list',
+          'download',
+          'create',
+          'update',
+          'delete',
+          'upload',
+          'share',
+        ],
+      },
+      {
+        resource: 'document:folders',
+        actions: ['read', 'list', 'create', 'update', 'delete'],
+      },
+      {
+        resource: 'approval:requests',
+        actions: ['read', 'list', 'create', 'update'],
+      },
+      { resource: 'system:announcements', actions: ['read', 'list'] },
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'update', 'delete'],
+      },
+      {
+        resource: 'wallet:own',
+        actions: ['read', 'list', 'create', 'update', 'export'],
+      },
+      {
+        resource: 'invoice:own',
+        actions: ['read', 'list', 'create', 'update'],
+      },
+      { resource: 'transaction:own', actions: ['read', 'list', 'create'] },
+      { resource: 'topup:own', actions: ['read', 'list', 'create'] },
+      { resource: 'payout:own', actions: ['read', 'list', 'create'] },
+      {
+        resource: 'payout-bank:own',
+        actions: ['read', 'list', 'create', 'update', 'delete'],
+      },
+      {
+        resource: 'receipt:own',
+        actions: ['read', 'list', 'create', 'download'],
+      },
+      {
+        resource: 'wallet-sharing:own',
+        actions: ['read', 'list', 'create', 'update', 'share'],
+      },
+      { resource: 'wallet-export:own', actions: ['read', 'export'] },
+    ],
+  },
+  {
+    name: 'APPROVAL_OFFICER',
+    slug: 'approval_officer',
+    description: 'Can review and decide approval requests.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'approval:requests',
+        actions: ['read', 'list', 'approve', 'reject'],
+      },
+      { resource: 'document:files', actions: ['read', 'list'] },
+    ],
+  },
+];
+
+export async function seedAuthorityBundles(
+  prisma: PrismaClient,
+): Promise<Map<string, string>> {
+  const bundleIdByName = new Map<string, string>();
+
+  for (const def of AUTHORITY_BUNDLES) {
+    const bundle = await prisma.authorityBundle.upsert({
+      where: { name: def.name },
+      update: {
+        slug: def.slug,
+        description: def.description,
+        scopeType: def.scopeType,
+        isSystem: def.isSystem,
+      },
+      create: {
+        name: def.name,
+        slug: def.slug,
+        description: def.description,
+        scopeType: def.scopeType,
+        isSystem: def.isSystem,
+      },
+    });
+    bundleIdByName.set(bundle.name, bundle.id);
+
+    for (const perm of def.permissions) {
+      for (const actionSlug of perm.actions) {
+        await prisma.authorityPermission.upsert({
+          where: {
+            authorityBundleId_resourceSlug_actionSlug: {
+              authorityBundleId: bundle.id,
+              resourceSlug: perm.resource,
+              actionSlug,
+            },
+          },
+          update: {},
+          create: {
+            authorityBundleId: bundle.id,
+            resourceSlug: perm.resource,
+            actionSlug,
+          },
+        });
+      }
+    }
+    console.log(
+      `  ✔ Authority bundle "${def.name}" (${def.scopeType}) — ${def.permissions.reduce((n, p) => n + p.actions.length, 0)} permissions.`,
+    );
+  }
+
+  return bundleIdByName;
+}
+
+/** Map existing users by Role to an AuthorityBundle. Call after seedAuthorityBundles. */
+export async function mapUsersToAuthorityBundles(
+  prisma: PrismaClient,
+  bundleIdByName: Map<string, string>,
+): Promise<void> {
+  const superAdminBundleId = bundleIdByName.get('SUPER_ADMIN');
+  const platformAdminBundleId = bundleIdByName.get('PLATFORM_ADMIN');
+  const staffBundleId = bundleIdByName.get('STAFF');
+
+  if (!superAdminBundleId || !platformAdminBundleId || !staffBundleId) {
+    throw new Error(
+      'Authority bundles SUPER_ADMIN, PLATFORM_ADMIN, STAFF must exist.',
+    );
+  }
+
+  const superAdmins = await prisma.user.updateMany({
+    where: { role: Role.SUPER_ADMIN },
+    data: { authorityBundleId: superAdminBundleId },
+  });
+  const admins = await prisma.user.updateMany({
+    where: { role: Role.ADMIN },
+    data: { authorityBundleId: platformAdminBundleId },
+  });
+  const users = await prisma.user.updateMany({
+    where: { role: Role.USER, authorityBundleId: null },
+    data: { authorityBundleId: staffBundleId },
+  });
+
+  console.log(
+    `  ✔ Users mapped to bundles: SUPER_ADMIN=${superAdmins.count}, ADMIN=${admins.count}, USER(default)=${users.count}.`,
+  );
+}

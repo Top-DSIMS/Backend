@@ -1,0 +1,24 @@
+// In-app notifications (Nest: src/modules/notification).
+// This file was previously named chat.prisma; dedicated chat/messaging models are not in scope.
+
+model Notification {
+  id          String                  @id @default(uuid())
+  title       String?
+  content     String
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  readAt      DateTime?
+  recipient   User                    @relation("UserToNotificationReceived", fields: [recipientId], references: [id], onDelete: Cascade)
+  recipientId String
+  sender      User?                   @relation("UserToNotificationSent", fields: [senderId], references: [id], onDelete: SetNull)
+  senderId    String?
+  entityType  NotificationEntityType
+  entityId    String
+  channel     NotificationChannel     @default(IN_APP)
+
+  @@index([recipientId])
+  @@index([recipientId, readAt])
+  @@index([senderId])
+  @@index([entityType])
+  @@index([channel])
+}

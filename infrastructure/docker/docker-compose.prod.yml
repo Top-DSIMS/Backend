@@ -1,0 +1,55 @@
+# ─── SyncPro Backend — App-only production overlay ────────────────────────────
+# Start core infra first: docker compose -f docker/docker-compose.infra.yml up -d
+#
+# From repository root:
+#   docker compose -f infrastructure/docker/docker-compose.prod.yml up -d
+#
+# All credentials from ../../.env — never hardcode values here.
+
+services:
+  migrate:
+    image: 551210398867.dkr.ecr.us-east-1.amazonaws.com/syncpro/backend:latest
+    container_name: syncpro-migrate
+    restart: "no"
+    networks:
+      - syncpro_network
+      - syncpro_infrastructure_network
+    env_file:
+      - ../../.env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        node node_modules/prisma/build/index.js migrate resolve --applied 20260302143749_baseline || true
+        node node_modules/prisma/build/index.js migrate deploy
+
+  api:
+    image: 551210398867.dkr.ecr.us-east-1.amazonaws.com/syncpro/backend:latest
+    container_name: syncpro-api
+    restart: always
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - syncpro_network
+      - syncpro_infrastructure_network
+    env_file:
+      - ../../.env
+    environment:
+      NODE_ENV: production
+    ports:
+      - "4000:4000"
+    labels:
+      - app=syncpro-backend
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  uploads_data:
+
+networks:
+  syncpro_network:
+    name: syncpro_network
+    external: true
+  syncpro_infrastructure_network:
+    name: syncpro_infrastructure_network
+    external: true

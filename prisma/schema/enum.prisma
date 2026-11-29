@@ -1,0 +1,151 @@
+//* enum information
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum TokenType {
+  ACCESS
+  REFRESH
+  RESET_PASSWORD
+  VERIFY_EMAIL
+  OTP
+}
+
+enum PolicyEffect {
+  ALLOW
+  DENY
+}
+
+// Extension points: assign globally today; wire workspace/project tables when you add them
+enum CustomRoleScope {
+  global
+  workspace
+  project
+}
+
+// Whether a permission resource is used in API guards, frontend, or both
+enum PermissionScope {
+  api   // Only used in backend guards; not returned in frontend permissions
+  ui    // Only returned to frontend; not used in backend guards
+  both  // Used in both
+}
+
+enum AuditActionType {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  REGISTER
+  VIEW
+  COMMENT
+  UPLOAD
+  DOWNLOAD
+  PAYMENT
+  REVIEW
+  REPORT
+  REJECT
+  APPROVE
+  SUSPEND
+  TERMINATE
+  REQUEST
+  RESPONSE
+  REQUEST_UPDATE
+  RESPONSE_UPDATE
+  JOINED
+  MOVED
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  BANNED
+}
+
+enum NotificationEntityType {
+  PAYMENT
+  USER
+  DOCUMENT
+  SYSTEM
+  SECURITY
+  APPROVAL
+  ANNOUNCEMENT
+}
+
+enum NotificationChannel {
+  IN_APP
+  SMS
+  EMAIL
+  PUSH
+}
+
+enum ApprovalRequestEntityType {
+  DOCUMENT
+  GENERIC
+}
+
+enum ApprovalRequestStatus {
+  DRAFT
+  SUBMITTED
+  PENDING
+  APPROVED
+  REJECTED
+  RESUBMITTED
+}
+
+enum ApprovalRequestEventType {
+  SUBMITTED
+  RESUBMITTED
+  APPROVED
+  REJECTED
+  UPDATED       // Requester updated request before/after submission
+  COMMENT_ADDED
+}
+
+// Real-time presence (set automatically by the client/session layer)
+enum UserPresence {
+  ONLINE
+  OFFLINE
+  IN_MEETING
+  AWAY
+}
+
+// User-managed profile availability status (manually set by the user on their profile)
+enum UserAvailabilityStatus {
+  ACTIVE          // Available and working normally
+  IN_FIELD        // Out doing fieldwork
+  IN_MEETING      // Currently in a meeting
+  OUT_OF_OFFICE   // Away / out of office
+  OFFLINE         // Not available
+}
+
+enum DocumentSecurityLevel {
+  PUBLIC
+  INTERNAL
+  CONFIDENTIAL
+  RESTRICTED
+}
+
+enum DocumentPermissionType {
+  VIEW_ONLY
+  COMMENT_ONLY
+  EDIT
+  DOWNLOAD
+}
+
+enum AnnouncementCategory {
+  GENERAL
+  HR
+  POLICY
+  IT_ALERT
+}
+
+// Scope boundary for AuthorityBundle: extend WORKSPACE/PROJECT when you add those domains
+enum AuthorityBundleScope {
+  GLOBAL
+  WORKSPACE
+  PROJECT
+}

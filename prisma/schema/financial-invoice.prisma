@@ -1,0 +1,135 @@
+// Invoice: currency, FX, fee rules, invoices and line items
+
+// ─── Currency & FX ─────────────────────────────────────────────────────────
+
+model Currency {
+  code          String   @id // ISO 4217
+  name          String
+  symbol        String
+  decimalPlaces Int      @default(2)
+  isActive      Boolean  @default(true)
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  exchangeRatesFrom ExchangeRate[] @relation("ExchangeRateFrom")
+  exchangeRatesTo   ExchangeRate[] @relation("ExchangeRateTo")
+  invoices          Invoice[]
+  financialTransactions FinancialTransaction[]
+  refundRecords     RefundRecord[]
+  walletBalances    WalletBalance[]
+  walletLedgerEntries WalletLedgerEntry[]
+  walletEarnings    WalletEarnings[]
+  walletTopUpRequests WalletTopUpRequest[]
+  walletPayoutRequests WalletPayoutRequest[]
+
+  @@map("currency")
+}
+
+model ExchangeRate {
+  id         String    @id @default(uuid())
+  fromCode   String
+  toCode     String
+  rate       Decimal   @db.Decimal(20, 8)
+  source     String    @default("manual") // manual, provider, etc.
+  validFrom  DateTime  @default(now())
+  validUntil DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  fromCurrency Currency @relation("ExchangeRateFrom", fields: [fromCode], references: [code], onDelete: Restrict)
+  toCurrency   Currency @relation("ExchangeRateTo", fields: [toCode], references: [code], onDelete: Restrict)
+
+  @@unique([fromCode, toCode, validFrom])
+  @@index([fromCode, toCode])
+  @@map("exchange_rate")
+}
+
+
+
+model FeeRule {
+  id             String           @id @default(uuid())
+  referenceId    String           @unique
+  name           String
+  slug           String           @unique
+  feeType        FeeRuleType
+  appliesTo      FeeRuleAppliesTo
+  entityType     String? // optional morph filter
+  currencyCode   String? // null = all currencies
+  percentage     Decimal?         @db.Decimal(10, 6)
+  fixedAmount    Decimal?         @db.Decimal(20, 4)
+  tiers          Json? // [{ min, max, rate }]
+  stackable      Boolean          @default(true)
+  priority       Int              @default(0)
+  effectiveFrom  DateTime         @default(now())
+  effectiveUntil DateTime?
+  isActive       Boolean          @default(true)
+  metadata       Json?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  chargeItems ChargeItem[]
+
+  @@index([appliesTo, isActive, priority])
+  @@map("fee_rule")
+}
+
+// ─── Invoice & line items ─────────────────────────────────────────────────
+
+model Invoice {
+  id                String        @id @default(uuid())
+  referenceId       String        @unique
+  userId            String
+  currencyCode      String
+  status            InvoiceStatus @default(DRAFT)
+  subtotal          Decimal       @default(0) @db.Decimal(20, 4)
+  taxTotal          Decimal       @default(0) @db.Decimal(20, 4)
+  feeTotal          Decimal       @default(0) @db.Decimal(20, 4)
+  discountTotal     Decimal       @default(0) @db.Decimal(20, 4)
+  total             Decimal       @default(0) @db.Decimal(20, 4)
+  amountPaid        Decimal       @default(0) @db.Decimal(20, 4)
+  amountDue         Decimal       @default(0) @db.Decimal(20, 4)
+  amountRefunded    Decimal       @default(0) @db.Decimal(20, 4)
+  dueAt             DateTime?
+  issuedAt          DateTime?
+  paidAt            DateTime?
+  voidedAt          DateTime?
+  relatedEntityType String?
+  relatedEntityId   String?
+  metadata          Json?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  user         User                   @relation("UserInvoices", fields: [userId], references: [id], onDelete: Restrict)
+  currency     Currency               @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+  chargeItems  ChargeItem[]
+  transactions FinancialTransaction[]
+
+  @@index([userId, status])
+  @@index([relatedEntityType, relatedEntityId])
+  @@map("invoice")
+}
+
+model ChargeItem {
+  id              String         @id @default(uuid())
+  referenceId     String         @unique
+  invoiceId       String
+  description     String
+  quantity        Decimal        @default(1) @db.Decimal(20, 6)
+  unitAmount      Decimal        @db.Decimal(20, 4)
+  amount          Decimal        @db.Decimal(20, 4)
+  taxAmount       Decimal        @default(0) @db.Decimal(20, 4)
+  feeAmount       Decimal        @default(0) @db.Decimal(20, 4)
+  type            ChargeItemType @default(PRODUCT)
+  appliedFeeRuleId String?
+  metadata        Json?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  invoice        Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  appliedFeeRule FeeRule? @relation(fields: [appliedFeeRuleId], references: [id], onDelete: SetNull)
+
+  @@index([invoiceId])
+  @@map("charge_item")
+}
+

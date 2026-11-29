@@ -1,0 +1,128 @@
+services:
+  # PostgreSQL service
+  syncpro_postgres_prod:
+    image: postgres:16
+    container_name: syncpro_postgres_prod
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      # Bind to loopback only — never expose raw Postgres to 0.0.0.0 in production.
+      # Applications reach Postgres via the Docker network; this mapping is for
+      # host-side tooling (pgAdmin, migrations from CI) only.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - syncpro_postgres_data_prod:/var/lib/postgresql/data/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - syncpro_network
+      - syncpro_infrastructure_network
+
+  # Redis service
+  syncpro_redis_prod:
+    image: redis:7-alpine
+    container_name: syncpro_redis_prod
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - syncpro_redis_data_prod:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    mem_limit: 512m
+    networks:
+      - syncpro_network
+      - syncpro_infrastructure_network
+
+  # RabbitMQ service
+  # The rabbitmq_prometheus plugin is enabled via the mounted enabled_plugins file
+  # so that Prometheus can scrape metrics on port 15692.
+  syncpro_rabbitmq_prod:
+    image: rabbitmq:3.13-management-alpine
+    container_name: syncpro_rabbitmq_prod
+    environment:
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER}
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASS}
+    ports:
+      - "127.0.0.1:5672:5672"   # AMQP — internal use only
+      - "127.0.0.1:15672:15672" # Management UI — proxy through Nginx/tunnel
+      - "127.0.0.1:15692:15692" # Prometheus metrics
+    volumes:
+      - syncpro_rabbitmq_data_prod:/var/lib/rabbitmq
+      - ../rabbitmq_config/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    mem_limit: 512m
+    networks:
+      - syncpro_network
+      - syncpro_infrastructure_network
+
+  # Elasticsearch service
+  # xpack.security is disabled for simplicity in a single-node internal deployment.
+  # If you enable xpack.security.enabled=true, also set ELASTIC_PASSWORD and update
+  # the healthcheck curl command to include -u "elastic:${ELASTIC_PASSWORD}".
+  syncpro_elasticsearch_prod:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: syncpro_elasticsearch_prod
+    ports:
+      - "127.0.0.1:9200:9200"
+    environment:
+      - node.name=syncpro_elasticsearch_prod
+      - cluster.name=syncpro_cluster_prod
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - syncpro_elasticsearch_data_prod:/usr/share/elasticsearch/data
+    networks:
+      - syncpro_network
+      - syncpro_infrastructure_network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -sf http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\"\\|\"status\":\"yellow\"'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+    mem_limit: 2g
+    memswap_limit: 2g
+
+volumes:
+  syncpro_postgres_data_prod:
+  syncpro_redis_data_prod:
+  syncpro_rabbitmq_data_prod:
+  syncpro_elasticsearch_data_prod:
+
+networks:
+  syncpro_network:
+    name: syncpro_network
+    external: true
+
+  syncpro_infrastructure_network:
+    name: syncpro_infrastructure_network
+    external: true

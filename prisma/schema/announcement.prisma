@@ -1,0 +1,33 @@
+// * Model News & Announcements Module
+
+model Announcement {
+  id          String               @id @default(uuid())
+  referenceId String               @unique // e.g., VID-ANN-3459
+  title       String               @db.VarChar(255)
+  content     String               @db.Text
+  category    AnnouncementCategory @default(GENERAL)
+  publisherId String
+  publisher   User                 @relation("UserToAnnouncement", fields: [publisherId], references: [id], onDelete: Restrict)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  deletedAt   DateTime?            // Soft delete: non-null = deleted
+
+  reads AnnouncementRead[]
+
+  @@index([publisherId])
+  @@index([category])
+  @@index([deletedAt])
+}
+
+// Tracks per-user read acknowledgment for an announcement.
+model AnnouncementRead {
+  announcementId String
+  userId         String
+  announcement   Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  user           User         @relation("UserToAnnouncementRead", fields: [userId], references: [id], onDelete: Cascade)
+  readAt         DateTime     @default(now())
+
+  @@id([announcementId, userId])
+  @@index([announcementId])
+  @@index([userId])
+}

@@ -1,0 +1,28 @@
+# ─── CI / Jenkins — PostgreSQL only ───────────────────────────────────────────
+# Ephemeral database for integration or full-app tests. Not used by default
+# Jest e2e suite (mocked Prisma), but required if you add DB-backed tests.
+#
+# From repository root:
+#   docker compose -f infrastructure/docker/docker-compose.ci.yml up -d
+#   export DATABASE_URL="postgresql://syncpro_ci:syncpro_ci@127.0.0.1:5436/syncpro_ci?schema=public"
+#   pnpm prisma migrate deploy --schema=./prisma/schema
+#
+# Tear down:
+#   docker compose -f infrastructure/docker/docker-compose.ci.yml down -v
+
+services:
+  postgres-ci:
+    image: postgres:16-alpine
+    container_name: syncpro-postgres-ci
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: syncpro_ci
+      POSTGRES_PASSWORD: syncpro_ci
+      POSTGRES_DB: syncpro_ci
+    ports:
+      - '5436:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U syncpro_ci -d syncpro_ci']
+      interval: 5s
+      timeout: 5s
+      retries: 10

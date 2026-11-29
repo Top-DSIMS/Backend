@@ -1,0 +1,35 @@
+# Version control
+.git
+.gitignore
+
+# Dependencies (installed fresh in Docker)
+node_modules
+
+# Build output (rebuilt in Docker)
+dist
+
+# Environment files — never bake secrets into the image
+.env
+.env.*
+!.env.example
+
+# Prisma generated client (regenerated in Docker)
+generated
+
+# Test files
+test
+**/*.spec.ts
+**/*.e2e-spec.ts
+jest.config.*
+jest-e2e.json
+
+# Editor / OS
+.vscode
+.idea
+*.DS_Store
+Thumbs.db
+
+# CI / Docker files themselves
+.github
+Dockerfile*
+docker-compose*

@@ -1,0 +1,280 @@
+// Wallets: balances, ledger, top-up, payout, sharing
+
+// ─── Wallet ledger ──────────────────────────────────────────────────────────
+
+model Wallet {
+  id          String              @id @default(uuid())
+  referenceId String              @unique
+  ownerType   WalletOwnerType
+  ownerId     String? // USER: user id; PLATFORM: fixed "__PLATFORM__"
+  status      WalletAccountStatus @default(ACTIVE)
+  isLocked    Boolean             @default(false)
+  lockReason  String?             @db.Text
+  lockedAt    DateTime?
+  lockedByUserId String?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  // ownerId: User.id when ownerType=USER; literal "PLATFORM" when ownerType=PLATFORM (no User FK — avoids invalid FK for platform)
+  lockedByUser   User?               @relation("WalletLockedBy", fields: [lockedByUserId], references: [id], onDelete: SetNull)
+  balances       WalletBalance[]
+  ledgerEntries  WalletLedgerEntry[]
+  earnings       WalletEarnings[]
+  topUpRequests  WalletTopUpRequest[]
+  payoutRequests WalletPayoutRequest[]
+  payoutBankAccounts PayoutBankAccount[]
+  requestHistory WalletRequestHistory[]
+  sharingOwned   WalletSharing[]     @relation("WalletSharingOwner")
+  notifications WalletNotification[]
+  receipts      TransactionReceipt[]
+
+  @@unique([ownerType, ownerId])
+  @@index([ownerType])
+  @@map("wallet")
+}
+
+model WalletBalance {
+  id             String   @id @default(uuid())
+  walletId       String
+  currencyCode   String
+  available      Decimal  @default(0) @db.Decimal(20, 4)
+  locked         Decimal  @default(0) @db.Decimal(20, 4)
+  totalEarned    Decimal  @default(0) @db.Decimal(20, 4)
+  totalWithdrawn Decimal  @default(0) @db.Decimal(20, 4)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  wallet   Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  currency Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+
+  @@unique([walletId, currencyCode])
+  @@map("wallet_balance")
+}
+
+model WalletLedgerEntry {
+  id                      String                      @id @default(uuid())
+  referenceId             String                      @unique
+  walletId                String
+  currencyCode            String
+  type                    WalletLedgerTransactionType
+  sourceType              String // e.g. CONSULTATION, MANUAL_ADJUSTMENT
+  amount                  Decimal                     @db.Decimal(20, 4) // signed effect on available when posted
+  availableBefore         Decimal                     @default(0) @db.Decimal(20, 4)
+  availableAfter          Decimal                     @default(0) @db.Decimal(20, 4)
+  lockedBefore            Decimal                     @default(0) @db.Decimal(20, 4)
+  lockedAfter             Decimal                     @default(0) @db.Decimal(20, 4)
+  status                  WalletLedgerEntryStatus     @default(POSTED)
+  isLocked                Boolean                     @default(false)
+  description             String?                     @db.Text
+  relatedEntityType       String?
+  relatedEntityId         String?
+  externalTransactionId   String?
+  parentLedgerEntryId     String?
+  paymentTransactionId    String?
+  metadata                Json?
+  createdAt               DateTime                    @default(now())
+  updatedAt               DateTime                    @updatedAt
+
+  wallet               Wallet                 @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  currency             Currency               @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+  parentLedgerEntry    WalletLedgerEntry?     @relation("WalletLedgerChain", fields: [parentLedgerEntryId], references: [id], onDelete: SetNull)
+  childLedgerEntries   WalletLedgerEntry[]    @relation("WalletLedgerChain")
+  paymentTransaction   FinancialTransaction?  @relation(fields: [paymentTransactionId], references: [id], onDelete: SetNull)
+  receipt              TransactionReceipt?
+
+  @@index([walletId, createdAt])
+  @@index([paymentTransactionId])
+  @@map("wallet_ledger_entry")
+}
+
+model WalletEarnings {
+  id            String   @id @default(uuid())
+  walletId      String
+  currencyCode  String
+  sourceType    String
+  totalEarned   Decimal  @default(0) @db.Decimal(20, 4)
+  available     Decimal  @default(0) @db.Decimal(20, 4)
+  pending       Decimal  @default(0) @db.Decimal(20, 4)
+  lastEarningAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  wallet   Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  currency Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+
+  @@unique([walletId, currencyCode, sourceType])
+  @@map("wallet_earnings")
+}
+
+// ─── Top-up & payout ─────────────────────────────────────────────────────────
+
+model WalletTopUpRequest {
+  id                    String             @id @default(uuid())
+  referenceId           String             @unique
+  userId                String
+  walletId              String
+  amount                Decimal            @db.Decimal(20, 4)
+  currencyCode          String
+  status                TopUpRequestStatus @default(PENDING)
+  paymentMethod         TopUpPaymentMethod
+  providerSlug          String?
+  externalTransactionId String?
+  paymentUrl            String?            @db.Text
+  failureReason         String?            @db.Text
+  completedAt           DateTime?
+  failedAt              DateTime?
+  notes                 String?            @db.Text
+  metadata              Json?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  user     User     @relation("UserTopUpRequests", fields: [userId], references: [id], onDelete: Restrict)
+  wallet   Wallet   @relation(fields: [walletId], references: [id], onDelete: Restrict)
+  currency Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+
+  @@index([userId, status])
+  @@map("wallet_top_up_request")
+}
+
+model WalletPayoutRequest {
+  id                          String              @id @default(uuid())
+  referenceId                 String              @unique
+  userId                      String
+  walletId                    String
+  requestedAmount             Decimal             @db.Decimal(20, 4)
+  currencyCode                String
+  status                      PayoutRequestStatus @default(PENDING)
+  providerSlug                String?
+  bankCode                    String?
+  accountNumber               String?
+  accountName                 String?
+  payoutBankAccountReferenceId String?
+  providerTransferRef         String?
+  providerBatchId             String?
+  reason                      String?             @db.Text
+  adminNotes                  String?             @db.Text
+  processedAt                 DateTime?
+  processedByUserId           String?
+  failureReason               String?             @db.Text
+  failedAt                    DateTime?
+  metadata                    Json?
+  createdAt                   DateTime            @default(now())
+  updatedAt                   DateTime            @updatedAt
+
+  user            User  @relation("UserPayoutRequests", fields: [userId], references: [id], onDelete: Restrict)
+  wallet          Wallet @relation(fields: [walletId], references: [id], onDelete: Restrict)
+  currency        Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+  processedByUser User?   @relation("PayoutProcessedBy", fields: [processedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@map("wallet_payout_request")
+}
+
+model PayoutBankAccount {
+  id                 String                  @id @default(uuid())
+  referenceId        String                  @unique
+  userId             String
+  walletId           String?
+  providerBankCode   String? // Chapa bank code
+  accountNumber      String
+  accountHolderName  String
+  bankName           String?
+  status             PayoutBankAccountStatus @default(PENDING_VERIFICATION)
+  isDefault          Boolean                 @default(false)
+  verificationNotes  String?                 @db.Text
+  verifiedAt         DateTime?
+  verifiedByUserId   String?
+  lastUsedAt         DateTime?
+  usageCount         Int                     @default(0)
+  metadata           Json?
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+
+  user           User   @relation("UserPayoutBankAccounts", fields: [userId], references: [id], onDelete: Cascade)
+  wallet         Wallet? @relation(fields: [walletId], references: [id], onDelete: SetNull)
+  verifiedByUser User?  @relation("BankAccountVerifiedBy", fields: [verifiedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("payout_bank_account")
+}
+
+model WalletRequestHistory {
+  id                    String                    @id @default(uuid())
+  referenceId           String                    @unique
+  userId                String
+  walletId              String?
+  requestType           WalletRequestType
+  status                WalletRequestHistoryStatus  @default(PENDING)
+  amount                Decimal?                  @db.Decimal(20, 4)
+  requestReferenceId    String?
+  externalTransactionId String?
+  description           String?                   @db.Text
+  metadata              Json?
+  failureReason         String?                   @db.Text
+  rateLimitedAt         DateTime?
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+
+  user   User    @relation("UserWalletRequestHistory", fields: [userId], references: [id], onDelete: Cascade)
+  wallet Wallet? @relation(fields: [walletId], references: [id], onDelete: SetNull)
+
+  @@index([userId, requestType, createdAt])
+  @@map("wallet_request_history")
+}
+
+model WalletSharing {
+  id                 String                  @id @default(uuid())
+  referenceId        String                  @unique
+  walletId           String
+  ownerUserId        String
+  sharedWithUserId   String
+  permission         WalletSharingPermission
+  status             WalletSharingStatus     @default(PENDING)
+  type               WalletSharingType       @default(PERSONAL)
+  message            String?                 @db.Text
+  restrictions       Json?
+  requiresApproval   Boolean                 @default(false)
+  sendNotifications  Boolean                 @default(true)
+  activityLog        Json?
+  acceptedAt         DateTime?
+  revokedAt          DateTime?
+  expiresAt          DateTime?
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+
+  wallet       Wallet @relation("WalletSharingOwner", fields: [walletId], references: [id], onDelete: Cascade)
+  owner        User   @relation("WalletSharingOwnerUser", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  sharedWith   User   @relation("WalletSharingSharedWith", fields: [sharedWithUserId], references: [id], onDelete: Cascade)
+
+  @@index([walletId])
+  @@index([sharedWithUserId, status])
+  @@map("wallet_sharing")
+}
+
+model WalletNotification {
+  id            String                   @id @default(uuid())
+  referenceId   String                   @unique
+  walletId      String
+  userId        String
+  type          WalletNotificationType
+  priority      WalletNotificationPriority @default(NORMAL)
+  status        WalletNotificationStatus @default(UNREAD)
+  title         String
+  message       String                   @db.Text
+  metadata      Json?
+  readAt        DateTime?
+  archivedAt    DateTime?
+  emailSent     Boolean                  @default(false)
+  smsSent       Boolean                  @default(false)
+  pushSent      Boolean                  @default(false)
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+
+  wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  user   User   @relation("UserWalletNotifications", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([walletId, status])
+  @@index([userId])
+  @@map("wallet_notification")
+}
+

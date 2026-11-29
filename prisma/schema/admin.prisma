@@ -1,0 +1,13 @@
+// * Model Admin Information Module
+
+model Admin {
+  id           String  @id @default(uuid())
+  isSuperAdmin Boolean @default(false)
+  referenceId  String  @unique // e.g., VID-ADM-3459
+  userId       String  @unique
+  user         User    @relation("UserToAdmin", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+}

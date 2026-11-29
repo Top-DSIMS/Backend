@@ -1,0 +1,113 @@
+//* Approval / Access Request workflow - reusable for PERMISSION, CUSTOM_PLAN, etc.
+
+model ApprovalRequest {
+  id                       String                 @id @default(uuid())
+  referenceId              String                 @unique
+  status                   ApprovalRequestStatus  @default(DRAFT)
+  meta                     Json
+  requesterId              String
+  requester                User                   @relation("ApprovalRequestRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  accepterId               String?
+  accepter                 User?                  @relation("ApprovalRequestAccepter", fields: [accepterId], references: [id], onDelete: SetNull)
+  submittedAt              DateTime?
+  decidedAt                DateTime?
+  rejectionComment         String?                @db.Text
+  createdAt                DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
+  events                   ApprovalRequestEvent[]
+  entityType               ApprovalRequestEntityType
+  entityId                 String?
+  approvalWorkflowId       String?
+  approvalWorkflow         ApprovalWorkflow?      @relation(fields: [approvalWorkflowId], references: [id], onDelete: SetNull)
+  currentWorkflowStageOrder Int?                  // 1-based; null when not using workflow or before first stage
+  workflowStageApprovals   ApprovalRequestStageApproval[]
+
+  @@index([requesterId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([accepterId])
+  @@index([entityType, entityId])
+  @@index([approvalWorkflowId])
+}
+
+// Template for multi-stage approval (e.g. government workflow). Super admin creates.
+model ApprovalWorkflow {
+  id          String   @id @default(uuid())
+  name        String
+  description String?  @db.Text
+  scopeType   String   // GLOBAL | WORKSPACE (use AuthorityBundleScope values)
+  workspaceId String?
+  createdById String
+  createdBy   User     @relation("UserCreatedApprovalWorkflows", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  stages         ApprovalWorkflowStage[]
+  approvalRequests ApprovalRequest[]
+
+  @@index([createdById])
+  @@index([workspaceId])
+}
+
+// One stage in a workflow; designates who can approve (by bundle or specific user).
+model ApprovalWorkflowStage {
+  id                  String   @id @default(uuid())
+  approvalWorkflowId  String
+  approvalWorkflow    ApprovalWorkflow @relation(fields: [approvalWorkflowId], references: [id], onDelete: Cascade)
+  stageOrder          Int      // 1-based
+  name                String   // e.g. "Directorate Head", "Minister"
+  description         String?  @db.Text
+  authorityBundleId   String?  // Any user with this bundle can approve this stage
+  authorityBundle     AuthorityBundle? @relation(fields: [authorityBundleId], references: [id], onDelete: SetNull)
+  approverUserId      String?  // Or a single designated approver
+  approver            User?    @relation("ApprovalWorkflowStageApprover", fields: [approverUserId], references: [id], onDelete: SetNull)
+  requireAllApprovers Boolean  @default(false) // If multiple users have bundle, require all to approve
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  stageApprovals ApprovalRequestStageApproval[]
+
+  @@unique([approvalWorkflowId, stageOrder])
+  @@index([approvalWorkflowId])
+  @@index([authorityBundleId])
+  @@index([approverUserId])
+}
+
+// Records that a given stage was approved by a user (for workflow routing).
+model ApprovalRequestStageApproval {
+  id                     String   @id @default(uuid())
+  approvalRequestId      String
+  approvalRequest        ApprovalRequest   @relation(fields: [approvalRequestId], references: [id], onDelete: Cascade)
+  approvalWorkflowStageId String
+  approvalWorkflowStage  ApprovalWorkflowStage @relation(fields: [approvalWorkflowStageId], references: [id], onDelete: Cascade)
+  approvedById           String
+  approvedBy             User     @relation("UserApprovalRequestStageApprovals", fields: [approvedById], references: [id], onDelete: Restrict)
+  approvedAt             DateTime @default(now())
+  comment                String?  @db.Text
+
+  @@unique([approvalRequestId, approvalWorkflowStageId, approvedById])
+  @@index([approvalRequestId])
+  @@index([approvalWorkflowStageId])
+  @@index([approvedById])
+}
+
+// Polymorphic Approval workflow: PROJECT, TASK, DOCUMENT, REPORT (entityType + entityId).
+// Timeline: order by createdAt; each event can carry denial reason and status snapshot.
+model ApprovalRequestEvent {
+  id                String                   @id @default(uuid())
+  approvalRequestId String
+  approvalRequest   ApprovalRequest          @relation(fields: [approvalRequestId], references: [id], onDelete: Cascade)
+  eventType         ApprovalRequestEventType
+  actorId           String?
+  actor             User?                    @relation("ApprovalRequestEventActor", fields: [actorId], references: [id], onDelete: SetNull)
+  comment           String?                  @db.Text   // Generic comment (e.g. resubmission note)
+  denialReason      String?                  @db.Text   // When eventType = REJECTED: reason for this rejection
+  statusBefore      ApprovalRequestStatus?   // Status before this event (timeline clarity)
+  statusAfter       ApprovalRequestStatus?   // Status after this event
+  meta              Json?                    // Extra payload (e.g. changed fields, attachments)
+  createdAt         DateTime                 @default(now())
+
+  @@index([approvalRequestId])
+  @@index([actorId])
+  @@index([createdAt])
+}

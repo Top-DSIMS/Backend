@@ -1,0 +1,153 @@
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { paginatedResponse } from '../../utils/paginate';
+import { AuthService } from '../../auth/auth.service';
+import type { AuthSession } from '../../auth/auth.service';
+import { AuditReadService } from '../audit/audit-read.service';
+import { PermissionService } from '../permission/permission.service';
+import { UserRepository } from '../user/user.repository';
+import { AdminRepository } from './admin.repository';
+import { AdminCreateUserDto } from './dto/admin-create-user.dto';
+import { AdminUpdateUserDto } from './dto/admin-update-user.dto';
+import { SystemRole } from './dto/admin-update-role.dto';
+import { UpdateStatusDto } from '../user/dto/update-status.dto';
+
+@Injectable()
+export class AdminUserService {
+  constructor(
+    private readonly authService: AuthService,
+    private readonly userRepository: UserRepository,
+    private readonly adminRepository: AdminRepository,
+    private readonly permissionService: PermissionService,
+    private readonly auditReadService: AuditReadService,
+  ) {}
+
+  async findAll(opts?: {
+    search?: string;
+    status?: string;
+    availabilityStatus?: string;
+    role?: string;
+    isEmailVerified?: boolean;
+    limit?: number;
+    offset?: number;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  }) {
+    const { data, total } = await this.userRepository.findAll(opts);
+    const limit = opts?.limit ?? 20;
+    const offset = opts?.offset ?? 0;
+    return paginatedResponse(data, total, limit, offset);
+  }
+
+  async findById(id: string) {
+    const user = await this.userRepository.findById(id);
+    if (!user) throw new NotFoundException(`User ${id} not found`);
+    return user;
+  }
+
+  async createUser(
+    dto: AdminCreateUserDto,
+    actor: AuthSession['user'],
+  ): Promise<{ user: AuthSession['user'] }> {
+    const actorRole = (actor as unknown as { role?: string }).role ?? 'USER';
+    if (
+      dto.role === SystemRole.SUPER_ADMIN &&
+      actorRole !== SystemRole.SUPER_ADMIN
+    ) {
+      throw new ForbiddenException(
+        'Only SUPER_ADMIN can create users with SUPER_ADMIN role',
+      );
+    }
+
+    const { data } = await this.authService.signUpEmail({
+      name: dto.name,
+      email: dto.email,
+      password: dto.password,
+    });
+
+    if (dto.role && dto.role !== SystemRole.USER) {
+      await this.adminRepository.updateUserRole(data.user.id, dto.role);
+    }
+
+    if (dto.verifyEmail) {
+      await this.adminRepository.verifyUserEmail(data.user.id);
+    }
+
+    const updatedUser = await this.userRepository.findById(data.user.id);
+    return { user: updatedUser as unknown as AuthSession['user'] };
+  }
+
+  async updateUser(id: string, dto: AdminUpdateUserDto) {
+    await this.findById(id);
+    return this.userRepository.update(id, dto);
+  }
+
+  async removeUser(id: string) {
+    await this.findById(id);
+    return this.userRepository.softDelete(id);
+  }
+
+  async restoreUser(id: string) {
+    const user = await this.userRepository.findById(id);
+    if (!user) throw new NotFoundException(`User ${id} not found`);
+    if (!user.deletedAt) {
+      throw new ForbiddenException(`User ${id} is not deleted`);
+    }
+    return this.adminRepository.restoreUser(id);
+  }
+
+  async verifyUserEmail(userId: string) {
+    const user = await this.adminRepository.findUserById(userId);
+    if (!user) throw new NotFoundException(`User ${userId} not found`);
+    return this.adminRepository.verifyUserEmail(userId);
+  }
+
+  async updateStatus(id: string, dto: UpdateStatusDto) {
+    await this.findById(id);
+    return this.userRepository.updateStatus(id, dto as Record<string, unknown>);
+  }
+
+  async updateRole(id: string, role: SystemRole, actor: AuthSession['user']) {
+    await this.findById(id);
+    const actorRole = (actor as unknown as { role?: string }).role ?? 'USER';
+    if (
+      role === SystemRole.SUPER_ADMIN &&
+      actorRole !== SystemRole.SUPER_ADMIN
+    ) {
+      throw new ForbiddenException(
+        'Only SUPER_ADMIN can assign SUPER_ADMIN role',
+      );
+    }
+    return this.adminRepository.updateUserRole(id, role);
+  }
+
+  async getAuditLogs(
+    id: string,
+    filters: {
+      action?: string;
+      entityType?: string;
+      entityId?: string;
+      messageContains?: string;
+      from?: string;
+      to?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+  ) {
+    await this.findById(id);
+    return this.auditReadService.findAll({ ...filters, actorUserId: id });
+  }
+
+  async bulkAssignRoles(userId: string, customRoleIds: string[]) {
+    await this.findById(userId);
+    const results = await Promise.all(
+      customRoleIds.map((roleId) =>
+        this.permissionService.assignUserRole(roleId, { userId }),
+      ),
+    );
+    return { userId, assigned: results.length };
+  }
+}

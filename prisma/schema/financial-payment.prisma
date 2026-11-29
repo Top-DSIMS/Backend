@@ -1,0 +1,111 @@
+// Payments: settings, providers, gateway transactions
+
+// ─── Settings & providers ───────────────────────────────────────────────────
+
+model FinancialSettings {
+  id                           String   @id @default(uuid())
+  walletEnabled                Boolean  @default(true)
+  topUpEnabled                 Boolean  @default(true)
+  payoutEnabled                Boolean  @default(true)
+  invoiceNumberPrefix          String   @default("INV")
+  invoiceDefaultDueDays        Int      @default(14)
+  payoutRequiresApproval       Boolean  @default(true)
+  minAmountsByCurrency         Json? // { "ETB": "10", "USD": "1" }
+  maxAmountsByCurrency         Json?
+  defaultProviderByCurrency    Json? // { "ETB": "chapa", "USD": "stripe" }
+  walletAllowNegativeBalance   Boolean  @default(false)
+  requireBankAccountVerification Boolean @default(true)
+  maxPendingPayouts            Int      @default(3)
+  payoutCooldownHours          Int      @default(24)
+  taxInclusive                 Boolean  @default(false)
+  webhookMaxRetries            Int      @default(5)
+  rateLimitWindowMinutes       Int      @default(60)
+  rateLimitMaxRequestsPerType  Int      @default(10)
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  @@map("financial_settings")
+}
+
+model PaymentProviderConfig {
+  id                  String   @id @default(uuid())
+  slug                String   @unique // chapa, stripe
+  displayName         String
+  isActive            Boolean  @default(false)
+  supportedCurrencies String[] // ISO codes
+  capabilities        Json? // { supportsCheckout, supportsPayout, supportsRefund }
+  credentials         Json? // encrypted secrets (populate via admin / env sync)
+  config              Json? // base URLs, webhook secrets refs, etc.
+  priority            Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("payment_provider_config")
+}
+
+
+// ─── Payment transaction (gateway attempt) ─────────────────────────────────
+
+model FinancialTransaction {
+  id                 String                     @id @default(uuid())
+  referenceId        String                     @unique
+  userId             String
+  invoiceId          String?
+  currencyCode       String
+  amount             Decimal                    @db.Decimal(20, 4)
+  feeAmount          Decimal                    @default(0) @db.Decimal(20, 4)
+  netAmount          Decimal                    @default(0) @db.Decimal(20, 4)
+  paymentMethod      FinancialPaymentMethod
+  providerSlug       String?
+  externalRef        String? // Chapa tx_ref, Stripe pi_xxx
+  status             FinancialTransactionStatus @default(PENDING)
+  intent             FinancialTransactionIntent
+  parentTransactionId String?
+  idempotencyKey     String                     @unique
+  callbackUrl        String?
+  returnUrl          String?
+  paidAt             DateTime?
+  failedAt           DateTime?
+  failureReason      String?                    @db.Text
+  settlementEntityType String? // e.g. INVOICE for settlement handler
+  settlementEntityId   String?
+  metadata           Json?
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+
+  user              User                     @relation("UserFinancialTransactions", fields: [userId], references: [id], onDelete: Restrict)
+  invoice           Invoice?                 @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  currency          Currency                 @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+  parentTransaction FinancialTransaction?    @relation("FinancialTransactionChain", fields: [parentTransactionId], references: [id], onDelete: SetNull)
+  childTransactions FinancialTransaction[]   @relation("FinancialTransactionChain")
+  refunds           RefundRecord[]
+  walletTransactions WalletLedgerEntry[]
+
+  @@index([userId, status])
+  @@index([invoiceId])
+  @@index([externalRef, providerSlug])
+  @@index([settlementEntityType, settlementEntityId])
+  @@map("financial_transaction")
+}
+
+model RefundRecord {
+  id              String             @id @default(uuid())
+  referenceId     String             @unique
+  transactionId   String
+  amount          Decimal            @db.Decimal(20, 4)
+  currencyCode    String
+  status          RefundRecordStatus @default(PENDING)
+  reason          String?            @db.Text
+  externalRef     String?
+  processedAt     DateTime?
+  metadata        Json?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  transaction FinancialTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  currency    Currency             @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+
+  @@index([transactionId])
+  @@map("refund_record")
+}
+

@@ -1,0 +1,235 @@
+services:
+  # Uptime Kuma - Uptime monitoring
+  uptime_kuma:
+    image: louislam/uptime-kuma:1
+    container_name: syncpro_uptime_kuma
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+      # Provisioning script – run manually after first login to seed all monitors:
+      #   docker compose -f docker/docker-compose.monitoring.yml exec uptime_kuma \
+      #     sh /scripts/provision-uptime-kuma.sh
+      - ../scripts/provision-uptime-kuma.sh:/scripts/provision-uptime-kuma.sh:ro
+    networks:
+      - syncpro_infrastructure_network
+
+  # Alertmanager - Routes Prometheus alerts to Telegram (and other receivers)
+  # A busybox init container renders the config template into a shared volume
+  # before Alertmanager starts, so secrets never hit the filesystem unrendered.
+  alertmanager-config:
+    image: busybox:1.36
+    container_name: syncpro_alertmanager_config
+    restart: "no"
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    volumes:
+      - ../monitoring_config/alertmanager.yml:/tmpl/alertmanager.yml.tmpl:ro
+      - alertmanager_rendered:/rendered
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        awk -v bot="$$TELEGRAM_BOT_TOKEN" -v cid="$$TELEGRAM_CHAT_ID" \
+          '{gsub(/\$\{TELEGRAM_BOT_TOKEN\}/, bot); gsub(/\$\{TELEGRAM_CHAT_ID\}/, cid); print}' \
+          /tmpl/alertmanager.yml.tmpl > /rendered/alertmanager.yml
+        echo "Config rendered successfully."
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: syncpro_alertmanager
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - alertmanager_rendered:/etc/alertmanager:ro
+      - alertmanager_data:/alertmanager
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+      - "--storage.path=/alertmanager"
+      - "--web.external-url=http://localhost:9093"
+    depends_on:
+      alertmanager-config:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9093/-/healthy || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - syncpro_infrastructure_network
+
+  # Prometheus - Metrics collection
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: syncpro_prometheus
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ../monitoring_config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring_config/alert-rules:/etc/prometheus/alert-rules:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.console.libraries=/usr/share/prometheus/console_libraries"
+      - "--web.console.templates=/usr/share/prometheus/consoles"
+    depends_on:
+      alertmanager:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9090/-/healthy || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    user: root
+    networks:
+      - syncpro_infrastructure_network
+
+  # Grafana - Metrics visualization
+  grafana:
+    image: grafana/grafana:11.3.3
+    container_name: syncpro_grafana
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=http://localhost:3000
+      # Disable auto-installing bundled plugins that require internet access
+      - GF_FEATURE_TOGGLES_ENABLE=
+      - GF_PLUGINS_PREINSTALL_DISABLED=true
+      # Telegram alerting – used by provisioning/alerting/contact-points.yml
+      - GF_TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - GF_TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ../monitoring_config/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      loki:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    user: root
+    networks:
+      - syncpro_infrastructure_network
+
+  # Loki - Log aggregation
+  loki:
+    image: grafana/loki:3.6.0
+    container_name: syncpro_loki
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - ../monitoring_config/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    user: root
+    command: -config.file=/etc/loki/local-config.yaml
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3100/ready || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - syncpro_infrastructure_network
+
+  # Promtail - Log shipper for Loki
+  promtail:
+    image: grafana/promtail:3.6.0
+    container_name: syncpro_promtail
+    restart: unless-stopped
+    user: root
+    volumes:
+      - ../monitoring_config/promtail-config.yml:/etc/promtail/config.yml
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/log:/var/log:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      loki:
+        condition: service_healthy
+    networks:
+      - syncpro_infrastructure_network
+
+  # Node Exporter - System metrics
+  node_exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: syncpro_node_exporter
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9100:9100"
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    networks:
+      - syncpro_infrastructure_network
+
+  # Redis Exporter - Redis metrics
+  redis_exporter:
+    image: oliver006/redis_exporter:v1.66.0
+    container_name: syncpro_redis_exporter
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9121:9121"
+    environment:
+      - REDIS_ADDR=syncpro_redis_prod:6379
+    networks:
+      - syncpro_infrastructure_network
+
+  # PostgreSQL Exporter - PostgreSQL metrics
+  postgres_exporter:
+    image: prometheuscommunity/postgres-exporter:v0.16.0
+    container_name: syncpro_postgres_exporter
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9187:9187"
+    environment:
+      - DATA_SOURCE_NAME=postgresql://${DB_USER}:${DB_PASSWORD}@syncpro_postgres_prod:5432/${DB_NAME}?sslmode=disable
+    networks:
+      - syncpro_infrastructure_network
+
+  # Elasticsearch Exporter - Elasticsearch metrics
+  elasticsearch_exporter:
+    image: prometheuscommunity/elasticsearch-exporter:v1.8.0
+    container_name: syncpro_elasticsearch_exporter
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9114:9114"
+    command:
+      - "--es.uri=http://syncpro_elasticsearch_prod:9200"
+    networks:
+      - syncpro_infrastructure_network
+
+volumes:
+  uptime_kuma_data:
+  prometheus_data:
+  grafana_data:
+  loki_data:
+  alertmanager_data:
+  alertmanager_rendered:
+
+networks:
+  syncpro_infrastructure_network:
+    name: syncpro_infrastructure_network
+    external: true

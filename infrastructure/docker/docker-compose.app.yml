@@ -1,0 +1,60 @@
+# ─── SyncPro Backend — App-only development overlay ───────────────────────────
+# Expects core infra already running, e.g.:
+#   docker network create syncpro_infrastructure_network
+#   docker compose -f docker/docker-compose.dev.yml up -d
+#
+# From repository root:
+#   docker compose -f infrastructure/docker/docker-compose.app.yml up --build
+#
+# Postgres: syncpro_postgres_dev (see infrastructure/docker/docker-compose.dev.yml). Override DATABASE_URL in ../../.env if needed.
+
+services:
+  migrate:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+      target: builder
+    container_name: syncpro-migrate
+    restart: "no"
+    networks:
+      - syncpro_infrastructure_network
+    env_file:
+      - ../../.env
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@syncpro_postgres_dev:5432/${DB_NAME:-syncpro}?schema=public
+    command: pnpm prisma migrate deploy --schema=./prisma/schema
+
+  app:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+      target: builder
+    container_name: syncpro-app
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - syncpro_infrastructure_network
+    env_file:
+      - ../../.env
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@syncpro_postgres_dev:5432/${DB_NAME:-syncpro}?schema=public
+    ports:
+      - "${PORT:-4000}:${PORT:-4000}"
+    labels:
+      - app=syncpro-backend
+    volumes:
+      - ../..:/app
+      - /app/node_modules
+      - uploads_data:/app/uploads
+    command: pnpm start:dev
+
+volumes:
+  uploads_data:
+
+networks:
+  syncpro_infrastructure_network:
+    name: syncpro_infrastructure_network
+    external: true

@@ -1,0 +1,137 @@
+//* Model Permission Management Module
+
+model Policy {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  effect      PolicyEffect
+  priority    Int
+  target      Json // PolicyTarget
+  conditions  Json // Condition tree
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  versions    PolicyVersion[]
+
+  @@index([isActive])
+  @@index([priority])
+  @@index([name])
+}
+
+model PolicyVersion {
+  id        String   @id @default(uuid())
+  policyId  String
+  policy    Policy   @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  version   Int
+  content   Json // Full policy snapshot
+  createdAt DateTime @default(now())
+
+  @@unique([policyId, version])
+  @@index([policyId])
+}
+
+model PermissionResource {
+  id          String           @id @default(uuid())
+  slug        String           @unique // e.g., "user", "page:dashboard"
+  name        String
+  description String?
+  category    String           // "system" | "page" | "component" | "feature"
+  scope       PermissionScope  @default(both) // api | ui | both
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+
+  @@index([category])
+  @@index([slug])
+  @@index([scope])
+}
+
+model PermissionAction {
+  id          String           @id @default(uuid())
+  slug        String           @unique // e.g., "read", "create", "update"
+  name        String
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+
+  @@index([slug])
+}
+
+model CustomRole {
+  id                    String                  @id @default(uuid())
+  slug                  String                  @unique // e.g. "custom:contractor"; use "custom:" prefix
+  name                  String
+  description           String?
+  isSystem              Boolean                 @default(false)
+  scopeType             CustomRoleScope?        // global | workspace | project; null = any scope
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  users                 UserCustomRole[]
+  permissions           RolePermission[]
+
+  @@index([slug])
+  @@index([scopeType])
+}
+
+// Explicit mapping of which actions a custom role can perform on which resources.
+model RolePermission {
+  id                   String             @id @default(uuid())
+  customRoleId         String
+  customRole           CustomRole         @relation(fields: [customRoleId], references: [id], onDelete: Cascade)
+  permissionResourceId String
+  permissionResource   PermissionResource @relation(fields: [permissionResourceId], references: [id], onDelete: Cascade)
+  permissionActionId   String
+  permissionAction     PermissionAction   @relation(fields: [permissionActionId], references: [id], onDelete: Cascade)
+  createdAt            DateTime           @default(now())
+
+  @@unique([customRoleId, permissionResourceId, permissionActionId])
+  @@index([customRoleId])
+  @@index([permissionResourceId])
+  @@index([permissionActionId])
+}
+
+model UserCustomRole {
+  userId       String
+  customRoleId String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customRole   CustomRole @relation(fields: [customRoleId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@id([userId, customRoleId])
+  @@index([userId])
+  @@index([customRoleId])
+}
+
+// Authority bundle: single capability set per user (government-structured authz)
+model AuthorityBundle {
+  id          String               @id @default(uuid())
+  name        String               @unique // e.g. SUPER_ADMIN, WORKSPACE_HEAD, STAFF
+  slug        String?              @unique // e.g. super_admin, workspace_head (programmatic id; used for authz)
+  description String?
+  scopeType   AuthorityBundleScope @default(WORKSPACE)
+  isSystem    Boolean              @default(false)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  users            User[]
+  authorityPermissions AuthorityPermission[]
+  approvalWorkflowStages ApprovalWorkflowStage[]
+
+  @@index([scopeType])
+}
+
+// Flat capability matrix: (bundle, resource, action)
+model AuthorityPermission {
+  id                String          @id @default(uuid())
+  authorityBundleId String
+  resourceSlug      String          // e.g. workspace:projects, system:users
+  actionSlug        String          // e.g. read, create, update
+  createdAt         DateTime        @default(now())
+
+  authorityBundle AuthorityBundle @relation(fields: [authorityBundleId], references: [id], onDelete: Cascade)
+
+  @@unique([authorityBundleId, resourceSlug, actionSlug])
+  @@index([authorityBundleId])
+  @@index([resourceSlug])
+}

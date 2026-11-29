@@ -1,0 +1,108 @@
+services:
+  # ── PostgreSQL scheduled dump ─────────────────────────────────────────────
+  # Runs pg_dump on a cron schedule and writes compressed SQL files to the
+  # postgres_dump volume. Duplicati then backs up that volume.
+  # Manual run:  docker compose -f docker/docker-compose.backup.yml exec postgres-backup pg-backup.sh now
+  postgres-backup:
+    image: ghcr.io/aptible/supercronic:latest
+    container_name: syncpro_postgres_backup
+    restart: unless-stopped
+    entrypoint: []
+    # Build a tiny image inline: install pg_dump + supercronic, copy the script
+    build:
+      context: ..
+      dockerfile_inline: |
+        FROM alpine:3.19
+        RUN apk add --no-cache postgresql16-client bash curl \
+         && curl -fsSL -o /usr/local/bin/supercronic \
+              https://github.com/aptible/supercronic/releases/download/v0.2.29/supercronic-linux-amd64 \
+         && chmod +x /usr/local/bin/supercronic
+        COPY scripts/pg-backup.sh /usr/local/bin/pg-backup.sh
+        RUN chmod +x /usr/local/bin/pg-backup.sh
+        CMD ["/usr/local/bin/pg-backup.sh"]
+    environment:
+      - POSTGRES_HOST=${DB_HOST:-syncpro_postgres_prod}
+      - POSTGRES_PORT=${DB_PORT:-5432}
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME:-syncpro}
+      # Cron schedule (default: 02:00 UTC daily). Override in .env.
+      - BACKUP_SCHEDULE=${PG_BACKUP_SCHEDULE:-0 2 * * *}
+      # Keep dumps for this many days before pruning (default: 14)
+      - BACKUP_RETAIN_DAYS=${PG_BACKUP_RETAIN_DAYS:-14}
+    volumes:
+      - postgres_dump:/backups/postgres
+    networks:
+      - syncpro_infrastructure_network
+      - syncpro_network
+
+  # ── Duplicati – backup all volumes to remote/local destination ────────────
+  # Web UI: http://<host>:8200
+  # Configure a backup job pointing to /source/* and your remote storage
+  # (S3, B2, SFTP, Google Drive, etc.) or /backups for local.
+  duplicati:
+    image: lscr.io/linuxserver/duplicati:latest
+    container_name: syncpro_duplicati
+    restart: unless-stopped
+    ports:
+      # Bind to loopback — proxy through Nginx or an SSH tunnel for remote access
+      - "127.0.0.1:8200:8200"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ:-UTC}
+      - SETTINGS_ENCRYPTION_KEY=${DUPLICATI_ENCRYPTION_KEY:-}
+      - DUPLICATI__WEBSERVICE_PASSWORD=${DUPLICATI_PASSWORD:-}
+      - CLI_ARGS=--webservice-interface=0.0.0.0
+    volumes:
+      - duplicati_config:/config
+      - duplicati_backups:/backups
+
+      # ── Application data volumes ────────────────────────────────────────
+      # PostgreSQL: pg_dump SQL files (safe to back up while Postgres is running)
+      - postgres_dump:/source/postgres_dump:ro
+      # Raw Postgres data dir (for point-in-time reference; pg_dump is preferred)
+      - syncpro_postgres_data_prod:/source/postgres_data:ro
+
+      # ── Infrastructure data volumes ─────────────────────────────────────
+      - syncpro_redis_data_prod:/source/redis_data:ro
+      - syncpro_rabbitmq_data_prod:/source/rabbitmq_data:ro
+      - syncpro_elasticsearch_data_prod:/source/elasticsearch_data:ro
+
+      # ── Monitoring data volumes ─────────────────────────────────────────
+      - uptime_kuma_data:/source/uptime_kuma_data:ro
+      - grafana_data:/source/grafana_data:ro
+      - prometheus_data:/source/prometheus_data:ro
+      - loki_data:/source/loki_data:ro
+
+      # App uploads (SyncPro backend)
+      - uploads_data:/source/uploads_data:ro
+
+    networks:
+      - syncpro_infrastructure_network
+
+volumes:
+  duplicati_config:
+  duplicati_backups:
+  # Postgres dump output (written by postgres-backup, read by Duplicati)
+  postgres_dump:
+  # All other volumes are declared by their respective compose stacks.
+  # Referencing them here without "external: true" lets Docker create them
+  # if missing, but in production they will already exist from the other stacks.
+  syncpro_postgres_data_prod:
+  syncpro_redis_data_prod:
+  syncpro_rabbitmq_data_prod:
+  syncpro_elasticsearch_data_prod:
+  uptime_kuma_data:
+  grafana_data:
+  prometheus_data:
+  loki_data:
+  uploads_data:
+
+networks:
+  syncpro_infrastructure_network:
+    name: syncpro_infrastructure_network
+    external: true
+  syncpro_network:
+    name: syncpro_network
+    external: true

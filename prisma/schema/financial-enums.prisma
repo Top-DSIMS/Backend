@@ -1,0 +1,220 @@
+// Financial module: wallets, invoices, payments, fees, providers (Chapa / Stripe)
+
+// ─── Enums ─────────────────────────────────────────────────────────────────
+
+enum WalletOwnerType {
+  USER
+  PLATFORM
+}
+
+enum WalletAccountStatus {
+  ACTIVE
+  LOCKED
+  FROZEN
+  CLOSED
+}
+
+enum WalletLedgerTransactionType {
+  EARNING
+  WITHDRAWAL
+  PURCHASE
+  TOPUP
+  PAYOUT
+  ADJUSTMENT
+  TRANSFER_IN
+  TRANSFER_OUT
+  REFUND
+  FEE
+  VAT
+  REVERSAL
+  LOCK
+  UNLOCK
+}
+
+enum WalletLedgerEntryStatus {
+  PENDING
+  POSTED
+  REVERSED
+  FAILED
+}
+
+enum FeeRuleType {
+  PERCENTAGE
+  FIXED
+  TIERED
+  VAT
+}
+
+enum FeeRuleAppliesTo {
+  TRANSACTION
+  TOPUP
+  PAYOUT
+  PURCHASE
+  WITHDRAWAL
+  INVOICE_ITEM
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  PAID
+  PARTIALLY_PAID
+  VOID
+  UNCOLLECTIBLE
+  REFUNDED
+}
+
+enum ChargeItemType {
+  PRODUCT
+  SERVICE
+  SUBSCRIPTION
+  FEE
+  TAX
+  DISCOUNT
+  ADJUSTMENT
+}
+
+enum FinancialPaymentMethod {
+  WALLET
+  CHAPA
+  STRIPE
+  FREE
+  MANUAL
+  BANK_TRANSFER
+  MOBILE_MONEY
+  CARD
+}
+
+enum FinancialTransactionStatus {
+  PENDING
+  PROCESSING
+  SUCCESS
+  FAILED
+  CANCELLED
+  REFUNDED
+  PARTIALLY_REFUNDED
+  REVERSED
+}
+
+enum FinancialTransactionIntent {
+  PAY_INVOICE
+  TOP_UP
+  PAYOUT
+  REFUND
+  ADJUSTMENT
+  TRANSFER
+}
+
+enum RefundRecordStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum TopUpRequestStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum TopUpPaymentMethod {
+  CHAPA
+  STRIPE
+  BANK_TRANSFER
+  MOBILE_MONEY
+  CARD
+}
+
+enum PayoutRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum PayoutBankAccountStatus {
+  ACTIVE
+  INACTIVE
+  VERIFIED
+  PENDING_VERIFICATION
+}
+
+enum WebhookEventStatus {
+  PENDING
+  PROCESSING
+  SUCCESS
+  FAILED
+}
+
+enum WalletRequestType {
+  TOPUP
+  PAYOUT
+  EXPORT
+  SHARE
+  OTHER
+}
+
+enum WalletRequestHistoryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  RATE_LIMITED
+}
+
+enum WalletSharingPermission {
+  VIEW
+  VIEW_AND_EXPORT
+  FULL
+}
+
+enum WalletSharingStatus {
+  PENDING
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum WalletSharingType {
+  PERSONAL
+  BUSINESS
+}
+
+enum WalletNotificationType {
+  TRANSACTION
+  PAYOUT
+  TOPUP
+  SECURITY
+  SYSTEM
+}
+
+enum WalletNotificationPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum WalletNotificationStatus {
+  UNREAD
+  READ
+  ARCHIVED
+}
+
+enum TransactionReceiptStatus {
+  PENDING
+  GENERATED
+  SENT
+  FAILED
+}
+
+enum TransactionReceiptFormat {
+  PDF
+  HTML
+  JSON
+}
+
