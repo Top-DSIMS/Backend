@@ -1,0 +1,58 @@
+//* TOP DSIMS — telematics trip logs and geofences (§9.7, §17.2 Plus)
+
+model TripLog {
+  id           String   @id @default(uuid())
+  referenceId  String   @unique
+  vehicleId    String
+  sessionId    String?
+  routeJson    Json?
+  distanceKm   Decimal? @db.Decimal(12, 2)
+  durationMin  Int?
+  idleMin      Int?
+  startedAt    DateTime
+  endedAt      DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  vehicle Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  session TrainingSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([vehicleId, startedAt])
+  @@index([sessionId])
+  @@map("trip_logs")
+}
+
+model Geofence {
+  id          String   @id @default(uuid())
+  referenceId String   @unique
+  branchId    String?
+  yardId      String?
+  name        String
+  polygonJson Json // GeoJSON polygon
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  branch  Branch?          @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  yard    Yard?            @relation(fields: [yardId], references: [id], onDelete: SetNull)
+  breaches GeofenceBreach[]
+
+  @@index([branchId, isActive])
+  @@map("geofences")
+}
+
+model GeofenceBreach {
+  id          String   @id @default(uuid())
+  geofenceId  String
+  vehicleId   String?
+  sessionId   String?
+  latitude    Decimal? @db.Decimal(10, 7)
+  longitude   Decimal? @db.Decimal(10, 7)
+  breachedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  geofence Geofence @relation(fields: [geofenceId], references: [id], onDelete: Cascade)
+
+  @@index([geofenceId, breachedAt])
+  @@map("geofence_breaches")
+}

@@ -1,0 +1,154 @@
+//* TOP DSIMS — asset custody, HR, payroll (§13, §17.1–17.2)
+
+model AssetDriverAssignment {
+  id                String        @id @default(uuid())
+  referenceId       String        @unique
+  vehicleId         String
+  trainerProfileId  String
+  assignedDate      DateTime      @default(now())
+  shiftPattern      String?
+  handoverOdo       Decimal?      @db.Decimal(12, 2)
+  handoverPhotosJson Json?
+  driverDocumentsJson Json?
+  custodyStatus     CustodyStatus @default(ASSIGNED)
+  returnedAt        DateTime?
+  signedByTrainer   Boolean       @default(false)
+  signedByManager   Boolean       @default(false)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  vehicle        Vehicle        @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  trainerProfile TrainerProfile @relation(fields: [trainerProfileId], references: [id], onDelete: Restrict)
+
+  @@index([vehicleId, custodyStatus])
+  @@index([trainerProfileId, custodyStatus])
+  @@map("asset_driver_assignments")
+}
+
+model FixedAsset {
+  id           String    @id @default(uuid())
+  referenceId  String    @unique
+  name         String
+  category     String // tablet, first_aid, extinguisher, l_plate, yard_equipment
+  serialNumber String?
+  assignedToUserId String?
+  inspectionDueAt DateTime?
+  expiryAt     DateTime?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  assignedTo User? @relation("FixedAssetAssignee", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+
+  @@index([category, isActive])
+  @@map("fixed_assets")
+}
+
+model EmploymentContract {
+  id                String    @id @default(uuid())
+  referenceId       String    @unique
+  employeeProfileId String
+  startDate         DateTime
+  endDate           DateTime?
+  salaryOrRate      Decimal?  @db.Decimal(20, 4)
+  currencyCode      String    @default("ETB")
+  probationUntil    DateTime?
+  terms             String?   @db.Text
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  employeeProfile EmployeeProfile @relation(fields: [employeeProfileId], references: [id], onDelete: Cascade)
+
+  @@index([employeeProfileId, startDate])
+  @@map("employment_contracts")
+}
+
+model LeaveRequest {
+  id                String             @id @default(uuid())
+  referenceId       String             @unique
+  employeeProfileId String
+  startDate         DateTime
+  endDate           DateTime
+  reason            String?            @db.Text
+  status            LeaveRequestStatus @default(PENDING)
+  reviewedById      String?
+  reviewedAt        DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  employeeProfile EmployeeProfile @relation(fields: [employeeProfileId], references: [id], onDelete: Cascade)
+  reviewedBy      User?           @relation("LeaveRequestReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([employeeProfileId, status])
+  @@index([startDate, endDate])
+  @@map("leave_requests")
+}
+
+model StaffCredential {
+  id                String    @id @default(uuid())
+  referenceId       String    @unique
+  employeeProfileId String
+  credentialType    String // permit, first_aid, refresher, license
+  number            String?
+  issuedAt          DateTime?
+  expiresAt         DateTime?
+  fileUrl           String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  employeeProfile EmployeeProfile @relation(fields: [employeeProfileId], references: [id], onDelete: Cascade)
+
+  @@index([employeeProfileId, expiresAt])
+  @@map("staff_credentials")
+}
+
+model StaffAttendanceLog {
+  id                String   @id @default(uuid())
+  employeeProfileId String
+  clockInAt         DateTime @default(now())
+  clockOutAt        DateTime?
+  gpsLat            Decimal? @db.Decimal(10, 7)
+  gpsLng            Decimal? @db.Decimal(10, 7)
+  createdAt         DateTime @default(now())
+
+  employeeProfile EmployeeProfile @relation(fields: [employeeProfileId], references: [id], onDelete: Cascade)
+
+  @@index([employeeProfileId, clockInAt])
+  @@map("staff_attendance_logs")
+}
+
+model PayrollRun {
+  id          String           @id @default(uuid())
+  referenceId String           @unique
+  branchId    String?
+  month       DateTime // first day of month
+  status      PayrollRunStatus @default(DRAFT)
+  createdById String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  branch    Branch?   @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdBy User?     @relation("PayrollRunCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  payslips  Payslip[]
+
+  @@index([month, status])
+  @@map("payroll_runs")
+}
+
+model Payslip {
+  id                String   @id @default(uuid())
+  referenceId       String   @unique
+  payrollRunId      String
+  employeeProfileId String
+  gross             Decimal  @db.Decimal(20, 4)
+  net               Decimal  @db.Decimal(20, 4)
+  componentsJson    Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  payrollRun      PayrollRun      @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
+  employeeProfile EmployeeProfile @relation(fields: [employeeProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([payrollRunId, employeeProfileId])
+  @@map("payslips")
+}
