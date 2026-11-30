@@ -1,0 +1,167 @@
+//* TOP DSIMS — LMS courses, exams, progress (§7, §17.2)
+
+model Course {
+  id           String               @id @default(uuid())
+  referenceId  String               @unique
+  title        String
+  licenseClass LicenseClass
+  language     String               @default("en")
+  version      Int                  @default(1)
+  status       ContentPublishStatus @default(DRAFT)
+  description  String?              @db.Text
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  deletedAt    DateTime?
+
+  modules   Module[]
+  exams     Exam[]
+  feedback  FeedbackRating[]
+  certificates Certificate[]
+
+  @@index([licenseClass, status])
+  @@map("courses")
+}
+
+model Module {
+  id          String               @id @default(uuid())
+  referenceId String               @unique
+  courseId    String
+  title       String
+  sortOrder   Int                  @default(0)
+  status      ContentPublishStatus @default(DRAFT)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+
+  @@index([courseId, sortOrder])
+  @@map("modules")
+}
+
+model Lesson {
+  id          String               @id @default(uuid())
+  referenceId String               @unique
+  moduleId    String
+  title       String
+  contentType String? // video, text, pdf, quiz
+  contentUrl  String?
+  body        String?              @db.Text
+  language    String               @default("en")
+  version     Int                  @default(1)
+  sortOrder   Int                  @default(0)
+  status      ContentPublishStatus @default(DRAFT)
+  durationMin Int?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  module   Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress LessonProgress[]
+
+  @@index([moduleId, sortOrder])
+  @@map("lessons")
+}
+
+model LessonProgress {
+  id               String    @id @default(uuid())
+  lessonId         String
+  traineeProfileId String
+  completed        Boolean   @default(false)
+  progressPct      Int       @default(0)
+  lastAccessedAt   DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  lesson         Lesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  traineeProfile TraineeProfile @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, traineeProfileId])
+  @@index([traineeProfileId])
+  @@map("lesson_progress")
+}
+
+model ResourceLibraryItem {
+  id            String               @id @default(uuid())
+  referenceId   String               @unique
+  title         String
+  topic         String?
+  licenseClass  LicenseClass?
+  language      String               @default("en")
+  fileUrl       String?
+  documentId    String?
+  effectiveDate DateTime?
+  status        ContentPublishStatus @default(PUBLISHED)
+  supersededById String?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  supersededBy ResourceLibraryItem?  @relation("ResourceSupersede", fields: [supersededById], references: [id], onDelete: SetNull)
+  supersedes   ResourceLibraryItem[] @relation("ResourceSupersede")
+
+  @@index([licenseClass, language, status])
+  @@map("resource_library_items")
+}
+
+model Question {
+  id           String             @id @default(uuid())
+  referenceId  String             @unique
+  topic        String
+  difficulty   QuestionDifficulty @default(MEDIUM)
+  licenseClass LicenseClass?
+  language     String             @default("en")
+  prompt       String             @db.Text
+  explanation  String?            @db.Text
+  imageUrl     String?
+  choicesJson  Json // [{ key, text, isCorrect }]
+  isActive     Boolean            @default(true)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([topic, difficulty, licenseClass])
+  @@map("question_bank")
+}
+
+model Exam {
+  id              String               @id @default(uuid())
+  referenceId     String               @unique
+  courseId        String?
+  title           String
+  licenseClass    LicenseClass?
+  language        String               @default("en")
+  passThreshold   Int                  @default(70)
+  durationMin     Int?
+  questionCount   Int?
+  status          ContentPublishStatus @default(DRAFT)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  course   Course?       @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  attempts ExamAttempt[]
+
+  @@index([licenseClass, status])
+  @@map("exams")
+}
+
+model ExamAttempt {
+  id               String            @id @default(uuid())
+  referenceId      String            @unique
+  examId           String
+  traineeProfileId String
+  status           ExamAttemptStatus @default(IN_PROGRESS)
+  score            Decimal?          @db.Decimal(5, 2)
+  topicBreakdown   Json?
+  focusLossCount  Int               @default(0)
+  startedAt        DateTime          @default(now())
+  submittedAt      DateTime?
+  answersJson      Json?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  exam           Exam           @relation(fields: [examId], references: [id], onDelete: Restrict)
+  traineeProfile TraineeProfile @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+
+  @@index([traineeProfileId, examId])
+  @@index([status, startedAt])
+  @@map("exam_attempts")
+}

@@ -1,0 +1,40 @@
+//* TOP DSIMS — verifiable certificates (§7.6, §17.2)
+
+model Certificate {
+  id               String            @id @default(uuid())
+  referenceId      String            @unique
+  number           String            @unique
+  traineeProfileId String
+  courseId         String?
+  status           CertificateStatus @default(ISSUED)
+  qrPayload        String?
+  issuedAt         DateTime          @default(now())
+  revokedAt        DateTime?
+  revokeReason     String?           @db.Text
+  issuedById       String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  traineeProfile TraineeProfile @relation(fields: [traineeProfileId], references: [id], onDelete: Restrict)
+  course         Course?        @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  issuedBy       User?          @relation("CertificateIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  verifications  CertificateVerificationLog[]
+
+  @@index([traineeProfileId])
+  @@index([status, issuedAt])
+  @@map("certificates")
+}
+
+model CertificateVerificationLog {
+  id            String   @id @default(uuid())
+  certificateId String
+  verifiedAt    DateTime @default(now())
+  ip            String?
+  userAgent     String?
+  result        String // valid, revoked, not_found
+
+  certificate Certificate @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+
+  @@index([certificateId, verifiedAt])
+  @@map("certificate_verification_logs")
+}

@@ -1,0 +1,81 @@
+//* TOP DSIMS — skills checklist and road tests (§7.4–7.5, §17.2)
+
+model Skill {
+  id           String       @id @default(uuid())
+  referenceId  String       @unique
+  licenseClass LicenseClass
+  skillGroup   String // vehicle control, maneuvers, road behavior, hazard, conditions
+  name         String
+  description  String?      @db.Text
+  sortOrder    Int          @default(0)
+  isActive     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  scores SkillScore[]
+
+  @@unique([licenseClass, skillGroup, name])
+  @@index([licenseClass, isActive])
+  @@map("skills")
+}
+
+model SkillScore {
+  id               String                @id @default(uuid())
+  referenceId      String                @unique
+  sessionId        String
+  traineeProfileId String
+  skillId          String
+  level            SkillProficiencyLevel
+  comment          String?               @db.Text
+  scoredById       String
+  scoredAt         DateTime              @default(now())
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  session        TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  traineeProfile TraineeProfile  @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  skill          Skill           @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  scoredBy       User            @relation("SkillScoreScorer", fields: [scoredById], references: [id], onDelete: Restrict)
+
+  @@index([traineeProfileId, skillId, scoredAt])
+  @@index([sessionId])
+  @@map("skill_scores")
+}
+
+model RoadTest {
+  id               String         @id @default(uuid())
+  referenceId      String         @unique
+  traineeProfileId String
+  examinerUserId   String
+  result           RoadTestResult?
+  minorFaults      Int            @default(0)
+  seriousFaults    Int            @default(0)
+  notes            String?        @db.Text
+  conductedAt      DateTime       @default(now())
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  traineeProfile TraineeProfile  @relation("TraineeRoadTests", fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  examiner       User            @relation("RoadTestExaminer", fields: [examinerUserId], references: [id], onDelete: Restrict)
+  items          RoadTestItem[]
+
+  @@index([traineeProfileId, conductedAt])
+  @@map("road_tests")
+}
+
+model RoadTestItem {
+  id         String             @id @default(uuid())
+  roadTestId String
+  itemKey    String
+  label      String
+  result     RoadTestItemResult
+  isCritical Boolean            @default(false)
+  note       String?
+  photoUrl   String?
+  createdAt  DateTime           @default(now())
+
+  roadTest RoadTest @relation(fields: [roadTestId], references: [id], onDelete: Cascade)
+
+  @@index([roadTestId])
+  @@map("road_test_items")
+}
