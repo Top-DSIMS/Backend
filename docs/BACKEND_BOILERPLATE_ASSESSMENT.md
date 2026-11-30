@@ -39,7 +39,7 @@ This **dual registration** is valid NestJS practice but splits “what is global
 
 1. **Raw Fastify route for Better Auth** — Bypasses Nest’s normal pipeline for that subtree; custom rate limiting is applied in `main.ts`.
 2. **`FinancialModule` as a large aggregate** — One module registers **many** controllers and providers (`financial.module.ts`). Clear folder structure inside `financial/`, but the Nest **module boundary** is heavy.
-3. **Global `PrismaModule`** — Reduces boilerplate imports; trades explicitness for convenience.
+3. **Global `PrismaModule`** — Reduces repetitive imports; trades explicitness for convenience.
 
 ```mermaid
 flowchart LR
@@ -104,7 +104,7 @@ flowchart LR
 
 **Exception:** `HealthController.check` uses `@Res({ passthrough: false })` and `reply.send(health)` — **intentionally** skips the success wrapper to control HTTP status (200 vs 503). Clients and OpenAPI consumers must treat `/health` as a special case vs `/health/live`.
 
-### 2.4 Authorization boilerplate
+### 2.4 Authorization platform layer
 
 **Permission model (`PermissionGuard`)**
 
@@ -132,7 +132,7 @@ flowchart LR
 
 **Weaker areas**
 
-- **`AuthController`** uses **inline `@Body()` types** and `@ApiBody` schemas instead of `class-validator` DTOs — **does not benefit** from the global `ValidationPipe` the same way as DTO-based routes. Service-layer validation may exist, but the **boilerplate story is inconsistent** here.
+- **`AuthController`** uses **inline `@Body()` types** and `@ApiBody` schemas instead of `class-validator` DTOs — **does not benefit** from the global `ValidationPipe` the same way as DTO-based routes. Service-layer validation may exist, but the \*\*API validation story is inconsistent\*\* here.
 - Some list endpoints use many loose `@Query()` parameters instead of a single query DTO (e.g. audit patterns noted in exploration) — harder to evolve and document.
 
 ### 2.6 OpenAPI / Swagger
@@ -235,4 +235,4 @@ flowchart LR
 
 ## 7. Conclusion
 
-This backend is **above typical Nest boilerplate**: Fastify-first bootstrap, deliberate security headers, strict validation defaults, global auth, structured logging, Prisma error handling, and strong operational scripts/README/CI/CD. The main gaps are **API-layer consistency** (auth DTOs, some query modeling, Swagger response typing), **authorization foot-guns** (`PermissionGuard` without metadata), **CI vs local quality gate parity** (format), and **modular weight** of the financial domain. **Overall weighted rating: ~7.4/10** with a clear path to **8+** via the quick wins and permission hardening.
+This backend is **a solid NestJS platform foundation**: Fastify-first bootstrap, deliberate security headers, strict validation defaults, global auth, structured logging, Prisma error handling, and strong operational scripts/README/CI/CD. The main gaps are **API-layer consistency** (auth DTOs, some query modeling, Swagger response typing), **authorization foot-guns** (`PermissionGuard` without metadata), **CI vs local quality gate parity** (format), and **modular weight** of the financial domain. **Overall weighted rating: ~7.4/10** with a clear path to **8+** via the quick wins and permission hardening.

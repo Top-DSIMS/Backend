@@ -1,5 +1,5 @@
 /**
- * Generates postman/SyncPro.postman_collection.json (v2.1).
+ * Generates docs/postman/TOP-DS-IMS.postman_collection.json (v2.1).
  * Run: node scripts/generate-postman-collection.mjs
  */
 import fs from 'fs';
@@ -7,7 +7,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outPath = path.join(__dirname, '..', 'postman', 'SyncPro.postman_collection.json');
+const outPath = path.join(
+  __dirname,
+  '..',
+  'docs',
+  'postman',
+  'TOP-DS-IMS.postman_collection.json',
+);
 
 /** @typedef {{ name: string, method: string, path: string, auth?: 'bearer'|'none', body?: object, query?: {key:string, value:string}[] }} Req */
 
@@ -501,8 +507,9 @@ function flattenFolder(f) {
 
 const collection = {
   info: {
-    name: 'SyncPro API',
-    description: 'REST API for SyncPro backend (global prefix /api/v1). Import and set baseUrl + accessToken.',
+    name: 'TOP-DS-IMS API',
+    description:
+      'REST API for TOP-DS-IMS backend (global prefix /api/v1). Import and set baseUrl + accessToken.',
     schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
   },
   variable: [

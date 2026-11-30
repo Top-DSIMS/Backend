@@ -13,7 +13,7 @@ datasource db {
 // System Configuration — singleton row (only one record should exist)
 model SystemSettings {
   id                      String   @id @default(uuid())
-  appName                 String   @default("SyncPro")
+  appName                 String   @default("TOP-DS-IMS")
   maintenanceMode         Boolean  @default(false)
   allowRegistration       Boolean  @default(true)
   defaultUserRole         Role     @default(USER)
