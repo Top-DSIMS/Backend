@@ -42,6 +42,14 @@ export const EnrollmentStatus = {
 export type EnrollmentStatus =
   (typeof EnrollmentStatus)[keyof typeof EnrollmentStatus];
 
+export const RegistrationChannel = {
+  ONLINE: 'ONLINE',
+  WALK_IN: 'WALK_IN',
+} as const;
+
+export type RegistrationChannel =
+  (typeof RegistrationChannel)[keyof typeof RegistrationChannel];
+
 export const DocumentVerificationStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',

@@ -1267,6 +1267,21 @@ export type EnumPackageTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPackageTypeFilter<$PrismaModel>;
 };
 
+export type EnumRegistrationChannelFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.RegistrationChannel
+    | Prisma.EnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.RegistrationChannel[]
+    | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.RegistrationChannel[]
+    | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumRegistrationChannelFilter<$PrismaModel>
+    | $Enums.RegistrationChannel;
+};
+
 export type EnumEnrollmentStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.EnrollmentStatus
@@ -1296,6 +1311,25 @@ export type EnumDocumentVerificationStatusFilter<$PrismaModel = never> = {
     | Prisma.NestedEnumDocumentVerificationStatusFilter<$PrismaModel>
     | $Enums.DocumentVerificationStatus;
 };
+
+export type EnumRegistrationChannelWithAggregatesFilter<$PrismaModel = never> =
+  {
+    equals?:
+      | $Enums.RegistrationChannel
+      | Prisma.EnumRegistrationChannelFieldRefInput<$PrismaModel>;
+    in?:
+      | $Enums.RegistrationChannel[]
+      | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+    notIn?:
+      | $Enums.RegistrationChannel[]
+      | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+    not?:
+      | Prisma.NestedEnumRegistrationChannelWithAggregatesFilter<$PrismaModel>
+      | $Enums.RegistrationChannel;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumRegistrationChannelFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumRegistrationChannelFilter<$PrismaModel>;
+  };
 
 export type EnumEnrollmentStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?:
@@ -4911,6 +4945,21 @@ export type NestedEnumPackageTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPackageTypeFilter<$PrismaModel>;
 };
 
+export type NestedEnumRegistrationChannelFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.RegistrationChannel
+    | Prisma.EnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.RegistrationChannel[]
+    | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.RegistrationChannel[]
+    | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumRegistrationChannelFilter<$PrismaModel>
+    | $Enums.RegistrationChannel;
+};
+
 export type NestedEnumEnrollmentStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.EnrollmentStatus
@@ -4939,6 +4988,26 @@ export type NestedEnumDocumentVerificationStatusFilter<$PrismaModel = never> = {
   not?:
     | Prisma.NestedEnumDocumentVerificationStatusFilter<$PrismaModel>
     | $Enums.DocumentVerificationStatus;
+};
+
+export type NestedEnumRegistrationChannelWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.RegistrationChannel
+    | Prisma.EnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.RegistrationChannel[]
+    | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.RegistrationChannel[]
+    | Prisma.ListEnumRegistrationChannelFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumRegistrationChannelWithAggregatesFilter<$PrismaModel>
+    | $Enums.RegistrationChannel;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumRegistrationChannelFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumRegistrationChannelFilter<$PrismaModel>;
 };
 
 export type NestedEnumEnrollmentStatusWithAggregatesFilter<

@@ -10956,7 +10956,9 @@ export const EnrollmentScalarFieldEnum = {
   referenceId: 'referenceId',
   traineeProfileId: 'traineeProfileId',
   packageId: 'packageId',
+  branchId: 'branchId',
   licenseClass: 'licenseClass',
+  registrationChannel: 'registrationChannel',
   status: 'status',
   documentsStatus: 'documentsStatus',
   activatedAt: 'activatedAt',
@@ -12923,6 +12925,18 @@ export type ListEnumPackageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
   'PackageType[]'
 >;
+
+/**
+ * Reference to a field of type 'RegistrationChannel'
+ */
+export type EnumRegistrationChannelFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'RegistrationChannel'>;
+
+/**
+ * Reference to a field of type 'RegistrationChannel[]'
+ */
+export type ListEnumRegistrationChannelFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'RegistrationChannel[]'>;
 
 /**
  * Reference to a field of type 'EnrollmentStatus'
