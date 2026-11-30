@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
 
-const projectName = process.argv[2] ?? 'byfluence-backend';
+const projectName = process.argv[2] ?? 'top-ds-ims-backend';
 
 spawnSync('node', ['scripts/template-rebrand.mjs', projectName], {
   stdio: 'inherit',

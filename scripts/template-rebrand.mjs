@@ -16,6 +16,7 @@ for (const rel of targets) {
       .replace(/syncpro-backend/g, newName)
       .replace(/syncpro_/g, 'top_ds_ims_')
       .replace(/Byfluence/g, 'TOP-DS-IMS')
+      .replace(/byfluence-backend/g, newName)
       .replace(/byfluence_/g, 'top_ds_ims_');
     await fs.writeFile(abs, replaced, 'utf8');
     // eslint-disable-next-line no-console

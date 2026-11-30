@@ -438,7 +438,7 @@ CREATE TABLE "AuthorityPermission" (
 -- CreateTable
 CREATE TABLE "SystemSettings" (
     "id" TEXT NOT NULL,
-    "appName" TEXT NOT NULL DEFAULT 'SyncPro',
+    "appName" TEXT NOT NULL DEFAULT 'TOP-DS-IMS',
     "maintenanceMode" BOOLEAN NOT NULL DEFAULT false,
     "allowRegistration" BOOLEAN NOT NULL DEFAULT true,
     "defaultUserRole" "Role" NOT NULL DEFAULT 'USER',
