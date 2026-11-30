@@ -19,7 +19,7 @@ export class CreateUserDto {
 
   @ApiProperty({
     description: 'Unique email address',
-    example: 'kalab@syncpro.io',
+    example: 'admin@top-ds-ims.local',
   })
   @IsEmail()
   email: string;

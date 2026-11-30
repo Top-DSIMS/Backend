@@ -1,6 +1,6 @@
 # User Management & Permission Workflow
 
-This document describes the complete admin workflow for creating users, assigning system roles, and granting fine-grained permissions in SyncPro. It reflects the current state of the codebase as of the latest implementation.
+This document describes the complete admin workflow for creating users, assigning system roles, and granting fine-grained permissions in TOP-DS-IMS. It reflects the current state of the codebase as of the latest implementation.
 
 **Scoped permissions (Option B):** Custom roles can be assigned per workspace and per project. The same role (e.g. "Workspace Manager", "Project Team Lead") is defined once and assigned in multiple workspaces or projects. Permissions are merged: global + workspace + project when resolving access.
 
@@ -28,7 +28,7 @@ For workspace hierarchy (org chart, types, tree, path, and project sharing), see
 
 ## 1. Permission System Architecture
 
-SyncPro uses a **three-layer permission model**. All three layers are now fully active and enforced on API routes.
+TOP-DS-IMS uses a **three-layer permission model**. All three layers are now fully active and enforced on API routes.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -195,11 +195,11 @@ The following are created automatically at startup by `prisma/seed/permissions.s
 
 | Email | System Role | Custom Role |
 |---|---|---|
-| `admin@syncpro.io` | `ADMIN` | `custom:admin` |
-| `pm@syncpro.io` | `USER` | `custom:project-manager` |
-| `dev1@syncpro.io` | `USER` | `custom:team-member` |
-| `dev2@syncpro.io` | `USER` | `custom:team-member` |
-| `viewer@syncpro.io` | `USER` | `custom:viewer` |
+| `admin@top-ds-ims.local` | `ADMIN` | `custom:admin` |
+| `pm@top-ds-ims.local` | `USER` | `custom:project-manager` |
+| `dev1@top-ds-ims.local` | `USER` | `custom:team-member` |
+| `dev2@top-ds-ims.local` | `USER` | `custom:team-member` |
+| `viewer@top-ds-ims.local` | `USER` | `custom:viewer` |
 
 ---
 

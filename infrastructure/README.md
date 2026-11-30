@@ -1,6 +1,6 @@
-# SyncPro infrastructure
+# TOP-DS-IMS infrastructure
 
-Core infrastructure for the SyncPro backend: PostgreSQL, Redis, RabbitMQ, Elasticsearch, MinIO, monitoring (Prometheus, Grafana, Loki, Promtail, Alertmanager, Uptime Kuma), devtools, backups, and optional Nginx Proxy Manager.
+Core infrastructure for the TOP-DS-IMS backend: PostgreSQL, Redis, RabbitMQ, Elasticsearch, MinIO, monitoring (Prometheus, Grafana, Loki, Promtail, Alertmanager, Uptime Kuma), devtools, backups, and optional Nginx Proxy Manager.
 
 ## Quick start
 
@@ -15,8 +15,8 @@ cp .env.example .env
 ### 2. Docker networks
 
 ```bash
-docker network create syncpro_network
-docker network create syncpro_infrastructure_network
+docker network create TOP-DS-IMS_network
+docker network create top_ds_ims_infrastructure_network
 ```
 
 ### 3. Run stacks
@@ -67,19 +67,19 @@ docker compose -f nginx_setup/docker-compose.npm.yml up -d
 
 From the **repository root** (after infra is up):
 
-**Development** (expects `infrastructure/docker/docker-compose.dev.yml` Postgres `syncpro_postgres_dev`):
+**Development** (expects `infrastructure/docker/docker-compose.dev.yml` Postgres `TOP-DS-IMS_postgres_dev`):
 
 ```bash
 docker compose -f infrastructure/docker/docker-compose.app.yml up --build
 ```
 
-**Production** (expects `infrastructure/docker/docker-compose.infra.yml` Postgres `syncpro_postgres_prod`):
+**Production** (expects `infrastructure/docker/docker-compose.infra.yml` Postgres `TOP-DS-IMS_postgres_prod`):
 
 ```bash
 docker compose -f infrastructure/docker/docker-compose.prod.yml up -d
 ```
 
-The app compose attaches to `syncpro_infrastructure_network` and labels the API container `app=syncpro-backend` for Loki/Promtail.
+The app compose attaches to `top_ds_ims_infrastructure_network` and labels the API container `app=top-ds-ims-backend` for Loki/Promtail.
 
 ## Service URLs (defaults)
 
@@ -95,11 +95,11 @@ The app compose attaches to `syncpro_infrastructure_network` and labels the API 
 
 ## Prometheus metrics (optional)
 
-The API does not expose `/metrics` by default. After you add `prom-client` (or similar) on port **9091**, uncomment the `syncpro_backend` job in [`monitoring_config/prometheus.yml`](monitoring_config/prometheus.yml) and expose that port from `syncpro-api`.
+The API does not expose `/metrics` by default. After you add `prom-client` (or similar) on port **9091**, uncomment the `TOP-DS-IMS_backend` job in [`monitoring_config/prometheus.yml`](monitoring_config/prometheus.yml) and expose that port from `TOP-DS-IMS-api`.
 
 ## Logs (Loki)
 
-- **Promtail**: scrapes all Docker container logs on the host; use label `app=syncpro-backend` (set on the app compose service).
+- **Promtail**: scrapes all Docker container logs on the host; use label `app=top-ds-ims-backend` (set on the app compose service).
 - **Winston → Loki** (optional): in the app `.env`, set `LOKI_HOST=http://loki:3100` when the API container shares the Docker network with the monitoring stack (see [`src/logger/winston.config.ts`](../src/logger/winston.config.ts)).
 
 ## Related docs

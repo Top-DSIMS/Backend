@@ -1,8 +1,8 @@
-# Backend — Architecture & Boilerplate Assessment
+# TOP-DS-IMS Backend — Architecture Assessment
 
-**Repository / package:** `kalab-nestjsboilerplate` (NestJS + Fastify + Prisma + Better Auth); logical name configurable via **`APP_NAME`**.  
+**Repository / package:** `top-ds-ims-backend` (NestJS + Fastify + Prisma + Better Auth); logical name configurable via **`APP_NAME`**.  
 **Assessment date:** 2026-04-22  
-**Scope:** Architectural foundation, cross-cutting boilerplate, API consistency, security/auth, observability, developer experience, testing/CI.
+**Scope:** Architectural foundation, cross-cutting platform layer, API consistency, security/auth, observability, developer experience, testing/CI.
 
 ---
 

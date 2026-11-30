@@ -8,7 +8,7 @@ import {
 } from 'class-validator';
 
 export class LoginAuthDto {
-  @ApiProperty({ format: 'email', example: 'kalab@syncpro.io' })
+  @ApiProperty({ format: 'email', example: 'admin@top-ds-ims.local' })
   @IsEmail()
   email: string;
 

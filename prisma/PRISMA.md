@@ -43,7 +43,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
 Example (from your existing DB\_\* vars):
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5434/syncpro?schema=public"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5434/top_ds_ims?schema=public"
 ```
 
 ## Manual steps

@@ -20,7 +20,7 @@ export class AdminUpdateUserDto {
   @IsString()
   lastName?: string;
 
-  @ApiPropertyOptional({ example: 'https://cdn.syncpro.io/avatars/uuid.png' })
+  @ApiPropertyOptional({ example: 'https://cdn.top-ds-ims.local/avatars/uuid.png' })
   @IsOptional()
   @IsUrl()
   avatar?: string;

@@ -22,7 +22,7 @@ export class UpdateUserDto {
 
   @ApiPropertyOptional({
     description: 'URL of the user avatar image',
-    example: 'https://storage.example.com/avatars/kalab.jpg',
+    example: 'https://cdn.top-ds-ims.local/avatars/user.jpg',
   })
   @IsOptional()
   @IsString()

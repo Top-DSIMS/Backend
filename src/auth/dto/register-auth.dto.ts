@@ -8,7 +8,7 @@ export class RegisterAuthDto {
   @MaxLength(200)
   name: string;
 
-  @ApiProperty({ format: 'email', example: 'kalab@syncpro.io' })
+  @ApiProperty({ format: 'email', example: 'admin@top-ds-ims.local' })
   @IsEmail()
   email: string;
 

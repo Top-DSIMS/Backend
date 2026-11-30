@@ -1,6 +1,6 @@
 # Infrastructure Services Guide
 
-Complete guide to all services in the syncpro infrastructure.
+Complete guide to all services in the TOP-DS-IMS infrastructure.
 
 ---
 
@@ -22,7 +22,7 @@ Complete guide to all services in the syncpro infrastructure.
 **Purpose**: Primary relational database  
 **Image**: `postgres:16`  
 **Ports**: 5432 (local/prod), 55432 (dev)  
-**Volume**: `syncpro_postgres_data_*`
+**Volume**: `TOP-DS-IMS_postgres_data_*`
 
 **Environment Variables**:
 
@@ -35,7 +35,7 @@ Complete guide to all services in the syncpro infrastructure.
 **Purpose**: Caching and session storage  
 **Image**: `redis:7-alpine`  
 **Ports**: 6379 (local/prod), 16379 (dev)  
-**Volume**: `syncpro_redis_data_*`
+**Volume**: `TOP-DS-IMS_redis_data_*`
 
 ### RabbitMQ
 
@@ -45,7 +45,7 @@ Complete guide to all services in the syncpro infrastructure.
 
 - AMQP: 5672 (local/prod), 15673 (dev)
 - Management UI: 15672 (local/prod), 25672 (dev)  
-  **Volume**: `syncpro_rabbitmq_data_*`
+  **Volume**: `TOP-DS-IMS_rabbitmq_data_*`
 
 **Environment Variables**:
 
@@ -59,7 +59,7 @@ Complete guide to all services in the syncpro infrastructure.
 **Purpose**: Robust search engine  
 **Image**: `docker.elastic.co/elasticsearch/elasticsearch:8.13.4`  
 **Ports**: 9200 (local/prod), 9201 (dev)  
-**Volume**: `syncpro_elasticsearch_data_*`
+**Volume**: `TOP-DS-IMS_elasticsearch_data_*`
 
 **Environment Variables**:
 
@@ -73,7 +73,7 @@ Complete guide to all services in the syncpro infrastructure.
 
 - API: 9000 (local), 19000 (dev)
 - Console: 9001 (local), 19001 (dev)  
-  **Volume**: `syncpro_minio_data_*`
+  **Volume**: `TOP-DS-IMS_minio_data_*`
 
 **Environment Variables**:
 
@@ -261,8 +261,8 @@ No authentication required
 **Connect to PostgreSQL**:
 
 1. Add New Server
-2. Name: `syncpro Production`
-3. Host: `syncpro_postgres_prod`
+2. Name: `TOP-DS-IMS Production`
+3. Host: `TOP-DS-IMS_postgres_prod`
 4. Port: `5432`
 5. Username/Password: From your `.env`
 
@@ -278,9 +278,9 @@ No authentication required
 **Connect to Redis**:
 
 1. Add Database
-2. Host: `syncpro_redis_prod`
+2. Host: `TOP-DS-IMS_redis_prod`
 3. Port: `6379`
-4. Name: `syncpro Production`
+4. Name: `TOP-DS-IMS Production`
 
 **Features**:
 
@@ -357,8 +357,8 @@ nano .env
 ### 2. Create Network
 
 ```bash
-docker network create syncpro_infrastructure_network
-docker network create syncpro_network  # for prod/local
+docker network create top_ds_ims_infrastructure_network
+docker network create TOP-DS-IMS_network  # for prod/local
 ```
 
 ### 3. Start Core Infrastructure
@@ -475,7 +475,7 @@ docker compose \
 docker compose -f docker/docker-compose.infra.yml logs -f
 
 # Specific service
-docker compose -f docker/docker-compose.infra.yml logs -f syncpro_postgres_prod
+docker compose -f docker/docker-compose.infra.yml logs -f TOP-DS-IMS_postgres_prod
 
 # Monitoring stack
 docker compose -f docker/docker-compose.monitoring.yml logs -f grafana
@@ -484,7 +484,7 @@ docker compose -f docker/docker-compose.monitoring.yml logs -f grafana
 ### Restart Service
 
 ```bash
-docker compose -f docker/docker-compose.infra.yml restart syncpro_postgres_prod
+docker compose -f docker/docker-compose.infra.yml restart TOP-DS-IMS_postgres_prod
 ```
 
 ### Update Images
@@ -503,7 +503,7 @@ Always backup volumes before major updates:
 
 ```bash
 docker run --rm \
-  -v syncpro_postgres_data_prod:/source:ro \
+  -v TOP-DS-IMS_postgres_data_prod:/source:ro \
   -v $(pwd)/backups:/backup \
   alpine tar czf /backup/postgres-$(date +%Y%m%d).tar.gz -C /source .
 ```
@@ -539,11 +539,11 @@ docker inspect <container_name> | grep -A 10 Health
 
 ```bash
 # Verify network exists
-docker network ls | grep syncpro
+docker network ls | grep TOP-DS-IMS
 
 # Recreate network
-docker network rm syncpro_infrastructure_network
-docker network create syncpro_infrastructure_network
+docker network rm top_ds_ims_infrastructure_network
+docker network create top_ds_ims_infrastructure_network
 ```
 
 ### Volume Issues
@@ -563,10 +563,10 @@ docker run --rm -v <volume_name>:/data alpine ls -la /data
 
 ```bash
 # Stop and remove container + volume
-docker compose -f docker/docker-compose.infra.yml down -v syncpro_postgres_prod
+docker compose -f docker/docker-compose.infra.yml down -v TOP-DS-IMS_postgres_prod
 
 # Restart fresh
-docker compose -f docker/docker-compose.infra.yml up -d syncpro_postgres_prod
+docker compose -f docker/docker-compose.infra.yml up -d TOP-DS-IMS_postgres_prod
 ```
 
 ---

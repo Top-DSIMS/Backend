@@ -1,27 +1,27 @@
 groups:
-  # ── SyncPro Backend API ─────────────────────────────────────────────────────
-  # Requires Prometheus scrape job "syncpro_backend" (see prometheus.yml — commented until app exposes /metrics).
+  # ── TOP-DS-IMS Backend API ─────────────────────────────────────────────────────
+  # Requires Prometheus scrape job "TOP-DS-IMS_backend" (see prometheus.yml — commented until app exposes /metrics).
   - name: backend-api
     rules:
       - alert: BackendAPIDown
-        expr: up{job="syncpro_backend"} == 0
+        expr: up{job="TOP-DS-IMS_backend"} == 0
         for: 1m
         labels:
           severity: critical
-          service: syncpro-backend
+          service: TOP-DS-IMS-backend
         annotations:
           summary: "Backend API is down"
           description: "Prometheus cannot reach the backend API scrape target."
 
       - alert: BackendHighErrorRate
         expr: |
-          sum(rate(http_requests_total{job="syncpro_backend",status=~"5.."}[5m]))
+          sum(rate(http_requests_total{job="TOP-DS-IMS_backend",status=~"5.."}[5m]))
           /
-          sum(rate(http_requests_total{job="syncpro_backend"}[5m])) * 100 > 5
+          sum(rate(http_requests_total{job="TOP-DS-IMS_backend"}[5m])) * 100 > 5
         for: 5m
         labels:
           severity: critical
-          service: syncpro-backend
+          service: TOP-DS-IMS-backend
         annotations:
           summary: 'Backend API high 5xx error rate ({{ printf "%.1f" $value }}%)'
           description: "More than 5% of requests are returning 5xx errors."
@@ -29,12 +29,12 @@ groups:
       - alert: BackendHighLatency
         expr: |
           histogram_quantile(0.95,
-            sum(rate(http_request_duration_seconds_bucket{job="syncpro_backend"}[5m])) by (le)
+            sum(rate(http_request_duration_seconds_bucket{job="TOP-DS-IMS_backend"}[5m])) by (le)
           ) > 2
         for: 5m
         labels:
           severity: warning
-          service: syncpro-backend
+          service: TOP-DS-IMS-backend
         annotations:
           summary: 'Backend API p95 latency high ({{ printf "%.2f" $value }}s)'
           description: "95th percentile response time exceeds 2 seconds."

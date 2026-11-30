@@ -47,6 +47,6 @@ describe('Health (e2e)', () => {
     expect(res.statusCode).toBe(200);
     const body = JSON.parse(res.payload as string);
     expect(body).toHaveProperty('status', 'ok');
-    expect(body).toHaveProperty('service', 'kalab-nestjsboilerplate');
+    expect(body).toHaveProperty('service', 'top-ds-ims');
   });
 });

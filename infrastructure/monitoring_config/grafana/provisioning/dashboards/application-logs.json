@@ -22,7 +22,7 @@
       },
       "id": 1,
       "options": {
-        "content": "## SyncPro Application Logs\n\nFilter by **Application** (app label) or **Container** (Docker container name). Backend: **syncpro-backend** or **syncpro-app**.\n\n**No data?** Ensure Promtail runs on the **same host** as the app containers; set time range to **Last 24 hours**; see MONITORING.md.",
+        "content": "## TOP-DS-IMS Application Logs\n\nFilter by **Application** (app label) or **Container** (Docker container name). Backend: **TOP-DS-IMS-backend** or **TOP-DS-IMS-app**.\n\n**No data?** Ensure Promtail runs on the **same host** as the app containers; set time range to **Last 24 hours**; see MONITORING.md.",
         "mode": "markdown"
       },
       "pluginVersion": "11.0.0",
@@ -70,7 +70,7 @@
   "refresh": "10s",
   "schemaVersion": 39,
   "style": "dark",
-  "tags": ["syncpro", "logs", "loki", "applications"],
+  "tags": ["TOP-DS-IMS", "logs", "loki", "applications"],
   "templating": {
     "list": [
       {
@@ -149,8 +149,8 @@
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "SyncPro Application Logs",
-  "uid": "syncpro-application-logs",
+  "title": "TOP-DS-IMS Application Logs",
+  "uid": "TOP-DS-IMS-application-logs",
   "version": 1,
   "weekStart": ""
 }

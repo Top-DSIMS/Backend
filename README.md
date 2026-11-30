@@ -1,8 +1,8 @@
-# Backend Boilerplate (NestJS + Prisma + Better Auth)
+# TOP-DS-IMS Backend (NestJS + Prisma + Better Auth)
 
-**Package name:** `kalab-nestjsboilerplate` (`package.json`) — aligns with the default **`APP_NAME`** used in health payloads, logs, and OpenTelemetry (override with `APP_NAME` in `.env`). Your clone path (for example `byfluence/automation/backend`) is only workspace layout; ops and monitoring should key off `APP_NAME` / `LOKI_LABELS`, not the folder name.
+**Package name:** `top-ds-ims-backend` (`package.json`) — aligns with the default **`APP_NAME=top-ds-ims`** used in health payloads, logs, and OpenTelemetry (override with `APP_NAME` in `.env`). Ops and monitoring should key off `APP_NAME` / `LOKI_LABELS`, not the folder name.
 
-Reusable API scaffold for new products: **users**, **permissions (ABAC + authority bundles)**, **notifications**, **announcements**, **approval workflows**, and **documents** — plus **audit**, **groups**, **system settings**, **storage**, **health**, and **structured logging**.
+TOP Driving School Information Management System API: **users**, **permissions (ABAC + authority bundles)**, **notifications**, **announcements**, **approval workflows**, and **documents** — plus **audit**, **groups**, **system settings**, **storage**, **health**, **financial**, and **structured logging**. Domain modules (enrollment, fleet, fuel, scheduling, safety) are implemented against the TIVER DS IMS v3.0 specification.
 
 [![Node](https://img.shields.io/badge/node-%3E%3D20.19.0-brightgreen)](https://nodejs.org)
 [![pnpm](https://img.shields.io/badge/pnpm-8.15.5-orange)](https://pnpm.io)

@@ -175,7 +175,7 @@ export class AdminUserController {
       example: {
         user: {
           id: 'uuid',
-          email: 'kalab@syncpro.io',
+          email: 'admin@top-ds-ims.local',
           name: 'Kalab Amssalu',
           referenceId: 'SYN-USR-00001',
           role: 'USER',
@@ -286,7 +286,7 @@ export class AdminUserController {
     schema: {
       example: {
         id: 'uuid',
-        email: 'kalab@syncpro.io',
+        email: 'admin@top-ds-ims.local',
         name: 'Kalab Amssalu',
         isEmailVerified: true,
         updatedAt: '2026-03-02T15:00:00.000Z',
@@ -349,7 +349,7 @@ export class AdminUserController {
     schema: {
       example: {
         id: 'uuid',
-        email: 'kalab@syncpro.io',
+        email: 'admin@top-ds-ims.local',
         name: 'Kalab Amssalu',
         role: 'ADMIN',
         updatedAt: '2026-03-02T15:00:00.000Z',

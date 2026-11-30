@@ -19,7 +19,7 @@ interface DemoUserDef {
 
 const DEMO_USERS: DemoUserDef[] = [
   {
-    email: 'admin@syncpro.io',
+    email: 'admin@top-ds-ims.local',
     firstName: 'Alex',
     lastName: 'Admin',
     role: Role.ADMIN,
@@ -27,28 +27,28 @@ const DEMO_USERS: DemoUserDef[] = [
     customRoleSlug: 'custom:admin',
   },
   {
-    email: 'pm@syncpro.io',
+    email: 'pm@top-ds-ims.local',
     firstName: 'Patricia',
     lastName: 'Manager',
     role: Role.USER,
     customRoleSlug: 'custom:project-manager',
   },
   {
-    email: 'dev1@syncpro.io',
+    email: 'dev1@top-ds-ims.local',
     firstName: 'David',
     lastName: 'Developer',
     role: Role.USER,
     customRoleSlug: 'custom:team-member',
   },
   {
-    email: 'dev2@syncpro.io',
+    email: 'dev2@top-ds-ims.local',
     firstName: 'Sara',
     lastName: 'Engineer',
     role: Role.USER,
     customRoleSlug: 'custom:team-member',
   },
   {
-    email: 'viewer@syncpro.io',
+    email: 'viewer@top-ds-ims.local',
     firstName: 'Victor',
     lastName: 'Viewer',
     role: Role.USER,

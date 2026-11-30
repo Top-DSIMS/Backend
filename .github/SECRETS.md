@@ -1,7 +1,7 @@
 # GitHub Actions — Required Secrets
 
 Add these secrets at **Settings → Secrets and variables → Actions → New repository secret**
-for both the `Jobtennis21` and `KalabAmssalu` collaborators' forks, or at the org level.
+for this repository (or at the org level).
 
 | Secret name              | Description                                              |
 |--------------------------|----------------------------------------------------------|
@@ -47,7 +47,7 @@ Attach the following inline policy to the IAM user whose keys are stored above:
         "ecr:DescribeRepositories",
         "ecr:CreateRepository"
       ],
-      "Resource": "arn:aws:ecr:us-east-1:*:repository/syncpro-backend"
+      "Resource": "arn:aws:ecr:us-east-1:*:repository/TOP-DS-IMS-backend"
     }
   ]
 }
@@ -55,11 +55,11 @@ Attach the following inline policy to the IAM user whose keys are stored above:
 
 ## ECR repository
 
-Make sure the ECR repository `syncpro-backend` exists in `us-east-1` before the first run:
+Make sure the ECR repository `TOP-DS-IMS-backend` exists in `us-east-1` before the first run:
 
 ```bash
 aws ecr create-repository \
-  --repository-name syncpro-backend \
+  --repository-name TOP-DS-IMS-backend \
   --region us-east-1 \
   --image-scanning-configuration scanOnPush=true \
   --encryption-configuration encryptionType=AES256

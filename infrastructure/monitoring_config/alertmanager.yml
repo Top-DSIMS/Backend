@@ -68,7 +68,7 @@ receivers:
           {{- if .StartsAt }}<b>Since:</b> {{ .StartsAt | since }}{{ end }}
           {{- end }}
           ━━━━━━━━━━━━━━━━━━━━
-          <i>SyncPro Monitoring</i>
+          <i>TOP-DS-IMS Monitoring</i>
 
   - name: telegram-warning
     telegram_configs:
@@ -88,7 +88,7 @@ receivers:
           <b>Detail:</b> {{ .Annotations.description }}{{ end }}
           {{- end }}
           ━━━━━━━━━━━━━━━━━━━━
-          <i>SyncPro Monitoring</i>
+          <i>TOP-DS-IMS Monitoring</i>
 
   - name: telegram-info
     telegram_configs:
@@ -101,4 +101,4 @@ receivers:
           {{- range .Alerts }}
           <b>{{ .Labels.alertname }}</b>: {{ .Annotations.summary }}
           {{- end }}
-          <i>SyncPro Monitoring</i>
+          <i>TOP-DS-IMS Monitoring</i>

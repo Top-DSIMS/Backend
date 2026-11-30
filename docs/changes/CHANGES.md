@@ -1,4 +1,4 @@
-# SyncPro API — Changelog
+# TOP-DS-IMS API — Changelog
 
 This document summarizes recent API changes: **standard list query parameters** across GET listing endpoints and the **dashboard** module.
 

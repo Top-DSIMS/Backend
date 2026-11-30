@@ -20,7 +20,7 @@ concurrency:
 env:
   AWS_REGION: us-east-1
   ECR_REGISTRY: 551210398867.dkr.ecr.us-east-1.amazonaws.com
-  ECR_REPOSITORY: syncpro/backend
+  ECR_REPOSITORY: top-ds-ims/backend
   NODE_VERSION: '20'
   PNPM_VERSION: '8.15.5'
 
@@ -153,8 +153,8 @@ jobs:
             type=sha,prefix=sha-,format=short
             type=raw,value=${{ github.ref_name }}-{{date 'YYYYMMDDHHmmss'}}
           labels: |
-            org.opencontainers.image.title=syncpro-backend
-            org.opencontainers.image.description=SyncPro NestJS backend
+            org.opencontainers.image.title=TOP-DS-IMS-backend
+            org.opencontainers.image.description=TOP-DS-IMS NestJS backend
             org.opencontainers.image.vendor=sevenFolds
 
       # ── BuildKit + QEMU for multi-arch builds ──────────────────────────────
@@ -267,13 +267,13 @@ jobs:
             docker compose -f docker-compose.prod.yml up -d --remove-orphans
 
             echo "--- migrate logs ---"
-            docker logs syncpro-migrate 2>&1 || true
+            docker logs TOP-DS-IMS-migrate 2>&1 || true
 
             echo "--- api logs (last 20) ---"
-            docker logs syncpro-api --tail 20 2>&1 || true
+            docker logs TOP-DS-IMS-api --tail 20 2>&1 || true
 
             # Fail if migrate did not exit 0
-            MIGRATE_EXIT=$(docker inspect syncpro-migrate --format='{{.State.ExitCode}}' 2>/dev/null || echo "255")
+            MIGRATE_EXIT=$(docker inspect TOP-DS-IMS-migrate --format='{{.State.ExitCode}}' 2>/dev/null || echo "255")
             if [ "$MIGRATE_EXIT" != "0" ]; then
               echo "ERROR: migrate container exited with code $MIGRATE_EXIT"
               exit 1

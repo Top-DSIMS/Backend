@@ -55,17 +55,17 @@ scrape_configs:
   # RabbitMQ - built-in Prometheus endpoint
   - job_name: "rabbitmq"
     static_configs:
-      - targets: ["syncpro_rabbitmq_prod:15692"]
+      - targets: ["TOP-DS-IMS_rabbitmq_prod:15692"]
 
   # Elasticsearch Exporter
   - job_name: "elasticsearch"
     static_configs:
       - targets: ["elasticsearch_exporter:9114"]
 
-  # SyncPro NestJS backend — enable after adding prom-client /metrics on port 9091
+  # TOP-DS-IMS NestJS backend — enable after adding prom-client /metrics on port 9091
   # (see infrastructure/README.md "Prometheus metrics")
-  # - job_name: "syncpro_backend"
+  # - job_name: "TOP-DS-IMS_backend"
   #   static_configs:
-  #     - targets: ["syncpro-api:9091"]
+  #     - targets: ["TOP-DS-IMS-api:9091"]
   #   metrics_path: /metrics
   #   scrape_interval: 15s

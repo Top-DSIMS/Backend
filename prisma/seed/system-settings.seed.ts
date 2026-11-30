@@ -9,7 +9,7 @@ export async function seedSystemSettings(prisma: PrismaClient): Promise<void> {
 
   await prisma.systemSettings.create({
     data: {
-      appName: 'SyncPro',
+      appName: 'TOP-DS-IMS',
       maintenanceMode: false,
       allowRegistration: true,
       defaultUserRole: Role.USER,

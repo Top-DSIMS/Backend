@@ -25,7 +25,7 @@ const toFloat01 = (fallback = 0) =>
   });
 
 /** Default service / package identifier when `APP_NAME` is unset. */
-export const DEFAULT_APP_NAME = 'kalab-nestjsboilerplate';
+export const DEFAULT_APP_NAME = 'top-ds-ims';
 
 export const envSchema = z.object({
   NODE_ENV: z
@@ -221,13 +221,13 @@ export function parseEnv(input: NodeJS.ProcessEnv): EnvConfig {
     ),
     afroSmsToken: parsed.AFRO_SMS_TOKEN?.trim() ?? '',
     afroSmsIdentifier: parsed.AFRO_SMS_IDENTIFIER?.trim() ?? '',
-    afroSmsSenderName: parsed.AFRO_SMS_SENDER_NAME?.trim() ?? 'SyncPro',
+    afroSmsSenderName: parsed.AFRO_SMS_SENDER_NAME?.trim() ?? 'TOP-DS-IMS',
     brevoSmtpUsername: parsed.BREVO_SMTP_USERNAME?.trim() ?? '',
     brevoSmtpPassword: parsed.BREVO_SMTP_PASSWORD?.trim() ?? '',
     brevoSmtpHost: parsed.BREVO_SMTP_HOST?.trim() ?? 'smtp-relay.brevo.com',
     brevoSmtpPort: toInt(587, 1).parse(parsed.BREVO_SMTP_PORT),
     brevoSmtpSenderEmail: parsed.BREVO_SMTP_SENDER_EMAIL?.trim() ?? '',
-    brevoSmtpSenderName: parsed.BREVO_SMTP_SENDER_NAME?.trim() ?? 'SyncPro',
+    brevoSmtpSenderName: parsed.BREVO_SMTP_SENDER_NAME?.trim() ?? 'TOP-DS-IMS',
     firebaseServiceAccountJson:
       parsed.FIREBASE_SERVICE_ACCOUNT_JSON?.trim() ?? '',
     chapaSecretKey: parsed.CHAPA_SECRET_KEY?.trim() ?? '',

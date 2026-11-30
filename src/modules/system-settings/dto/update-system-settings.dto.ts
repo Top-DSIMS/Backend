@@ -9,7 +9,7 @@ import {
 } from 'class-validator';
 
 export class UpdateSystemSettingsDto {
-  @ApiPropertyOptional({ example: 'SyncPro' })
+  @ApiPropertyOptional({ example: 'TOP-DS-IMS' })
   @IsOptional()
   @IsString()
   appName?: string;

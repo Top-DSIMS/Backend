@@ -130,8 +130,8 @@ Here's a complete example of migrating a PostgreSQL volume:
 
 ### Scenario
 
-- **Source volume**: `syncpro-infrastructure_syncpro_postgres_data`
-- **Destination volume**: `syncpro_postgres_data`
+- **Source volume**: `TOP-DS-IMS-infrastructure_TOP-DS-IMS_postgres_data`
+- **Destination volume**: `TOP-DS-IMS_postgres_data`
 - **Compose file**: `infrastructure/docker/docker-compose.local.yml`
 
 ### Step-by-Step Commands
@@ -141,15 +141,15 @@ Here's a complete example of migrating a PostgreSQL volume:
 docker compose -f docker/docker-compose.local.yml down
 
 # Step 2: Remove destination volume if it exists
-docker volume rm syncpro_postgres_data
+docker volume rm TOP-DS-IMS_postgres_data
 
 # Step 3: Create new empty volume
-docker volume create syncpro_postgres_data
+docker volume create TOP-DS-IMS_postgres_data
 
 # Step 4: Copy all data
 docker run --rm \
-  -v syncpro-infrastructure_syncpro_postgres_data:/source:ro \
-  -v syncpro_postgres_data:/destination \
+  -v TOP-DS-IMS-infrastructure_TOP-DS-IMS_postgres_data:/source:ro \
+  -v TOP-DS-IMS_postgres_data:/destination \
   -u root \
   alpine sh -c "cp -a /source/. /destination/ && chown -R 999:999 /destination"
 
@@ -160,7 +160,7 @@ docker run --rm \
 docker compose -f docker/docker-compose.local.yml up -d
 
 # Step 7: Verify databases
-docker exec -it syncpro_postgres psql -U syncpro_admin -d postgres -c "\l"
+docker exec -it TOP-DS-IMS_postgres psql -U TOP-DS-IMS_admin -d postgres -c "\l"
 ```
 
 ---

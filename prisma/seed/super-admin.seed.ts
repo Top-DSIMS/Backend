@@ -9,7 +9,7 @@ import { generateReferenceId } from '../../src/utils/reference-id';
 import { auth } from '../../src/auth/auth.config';
 
 export async function seedSuperAdmin(prisma: PrismaClient): Promise<void> {
-  const email = process.env.SUPER_ADMIN_EMAIL ?? 'superadmin@syncpro.io';
+  const email = process.env.SUPER_ADMIN_EMAIL ?? 'superadmin@top-ds-ims.local';
   const password = process.env.SUPER_ADMIN_PASSWORD ?? 'SuperAdmin@123';
 
   const existing = await prisma.user.findUnique({ where: { email } });

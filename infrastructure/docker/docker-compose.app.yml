@@ -1,12 +1,12 @@
-# ─── SyncPro Backend — App-only development overlay ───────────────────────────
+# ─── TOP-DS-IMS Backend — App-only development overlay ───────────────────────────
 # Expects core infra already running, e.g.:
-#   docker network create syncpro_infrastructure_network
+#   docker network create top_ds_ims_infrastructure_network
 #   docker compose -f docker/docker-compose.dev.yml up -d
 #
 # From repository root:
 #   docker compose -f infrastructure/docker/docker-compose.app.yml up --build
 #
-# Postgres: syncpro_postgres_dev (see infrastructure/docker/docker-compose.dev.yml). Override DATABASE_URL in ../../.env if needed.
+# Postgres: TOP-DS-IMS_postgres_dev (see infrastructure/docker/docker-compose.dev.yml). Override DATABASE_URL in ../../.env if needed.
 
 services:
   migrate:
@@ -14,14 +14,14 @@ services:
       context: ../..
       dockerfile: infrastructure/docker/Dockerfile
       target: builder
-    container_name: syncpro-migrate
+    container_name: TOP-DS-IMS-migrate
     restart: "no"
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
     env_file:
       - ../../.env
     environment:
-      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@syncpro_postgres_dev:5432/${DB_NAME:-syncpro}?schema=public
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@TOP-DS-IMS_postgres_dev:5432/${DB_NAME:-TOP-DS-IMS}?schema=public
     command: pnpm prisma migrate deploy --schema=./prisma/schema
 
   app:
@@ -29,22 +29,22 @@ services:
       context: ../..
       dockerfile: infrastructure/docker/Dockerfile
       target: builder
-    container_name: syncpro-app
+    container_name: TOP-DS-IMS-app
     restart: unless-stopped
     depends_on:
       migrate:
         condition: service_completed_successfully
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
     env_file:
       - ../../.env
     environment:
       NODE_ENV: development
-      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@syncpro_postgres_dev:5432/${DB_NAME:-syncpro}?schema=public
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@TOP-DS-IMS_postgres_dev:5432/${DB_NAME:-TOP-DS-IMS}?schema=public
     ports:
       - "${PORT:-4000}:${PORT:-4000}"
     labels:
-      - app=syncpro-backend
+      - app=top-ds-ims-backend
     volumes:
       - ../..:/app
       - /app/node_modules
@@ -55,6 +55,6 @@ volumes:
   uploads_data:
 
 networks:
-  syncpro_infrastructure_network:
-    name: syncpro_infrastructure_network
+  top_ds_ims_infrastructure_network:
+    name: top_ds_ims_infrastructure_network
     external: true

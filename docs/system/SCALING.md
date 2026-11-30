@@ -1,4 +1,4 @@
-# Scaling the SyncPro backend
+# Scaling the TOP-DS-IMS backend
 
 This document summarizes how to scale horizontally, tune PostgreSQL connections, and evolve rate limiting beyond a single Node process.
 

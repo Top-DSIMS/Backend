@@ -154,9 +154,9 @@ export class AuthService {
     this.notificationDispatcher
       .dispatch({
         recipientId: user.id,
-        title: 'Welcome to SyncPro!',
+        title: 'Welcome to TOP-DS-IMS!',
         content: `Hi ${user.name ?? user.email}, welcome aboard! Your account is ready.`,
-        html: `<p>Hi <strong>${user.name ?? user.email}</strong>,</p><p>Welcome to <strong>SyncPro</strong>! Your account has been created successfully.</p><p>Start collaborating with your team today.</p>`,
+        html: `<p>Hi <strong>${user.name ?? user.email}</strong>,</p><p>Welcome to <strong>TOP-DS-IMS</strong>! Your account has been created successfully.</p><p>Start collaborating with your team today.</p>`,
         entityType: 'USER',
         entityId: user.id,
         channels: [

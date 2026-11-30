@@ -2,7 +2,7 @@ services:
   # Uptime Kuma - Uptime monitoring
   uptime_kuma:
     image: louislam/uptime-kuma:1
-    container_name: syncpro_uptime_kuma
+    container_name: TOP-DS-IMS_uptime_kuma
     restart: unless-stopped
     ports:
       - "127.0.0.1:3001:3001"
@@ -13,14 +13,14 @@ services:
       #     sh /scripts/provision-uptime-kuma.sh
       - ../scripts/provision-uptime-kuma.sh:/scripts/provision-uptime-kuma.sh:ro
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Alertmanager - Routes Prometheus alerts to Telegram (and other receivers)
   # A busybox init container renders the config template into a shared volume
   # before Alertmanager starts, so secrets never hit the filesystem unrendered.
   alertmanager-config:
     image: busybox:1.36
-    container_name: syncpro_alertmanager_config
+    container_name: TOP-DS-IMS_alertmanager_config
     restart: "no"
     environment:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
@@ -39,7 +39,7 @@ services:
 
   alertmanager:
     image: prom/alertmanager:v0.27.0
-    container_name: syncpro_alertmanager
+    container_name: TOP-DS-IMS_alertmanager
     restart: unless-stopped
     ports:
       - "127.0.0.1:9093:9093"
@@ -60,12 +60,12 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Prometheus - Metrics collection
   prometheus:
     image: prom/prometheus:v3.2.1
-    container_name: syncpro_prometheus
+    container_name: TOP-DS-IMS_prometheus
     restart: unless-stopped
     ports:
       - "127.0.0.1:9090:9090"
@@ -90,12 +90,12 @@ services:
       start_period: 15s
     user: root
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Grafana - Metrics visualization
   grafana:
     image: grafana/grafana:11.3.3
-    container_name: syncpro_grafana
+    container_name: TOP-DS-IMS_grafana
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
@@ -126,12 +126,12 @@ services:
       start_period: 20s
     user: root
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Loki - Log aggregation
   loki:
     image: grafana/loki:3.6.0
-    container_name: syncpro_loki
+    container_name: TOP-DS-IMS_loki
     restart: unless-stopped
     ports:
       - "127.0.0.1:3100:3100"
@@ -147,12 +147,12 @@ services:
       retries: 3
       start_period: 20s
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Promtail - Log shipper for Loki
   promtail:
     image: grafana/promtail:3.6.0
-    container_name: syncpro_promtail
+    container_name: TOP-DS-IMS_promtail
     restart: unless-stopped
     user: root
     volumes:
@@ -165,12 +165,12 @@ services:
       loki:
         condition: service_healthy
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Node Exporter - System metrics
   node_exporter:
     image: prom/node-exporter:v1.8.2
-    container_name: syncpro_node_exporter
+    container_name: TOP-DS-IMS_node_exporter
     restart: unless-stopped
     ports:
       - "127.0.0.1:9100:9100"
@@ -183,43 +183,43 @@ services:
       - /sys:/host/sys:ro
       - /:/rootfs:ro
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Redis Exporter - Redis metrics
   redis_exporter:
     image: oliver006/redis_exporter:v1.66.0
-    container_name: syncpro_redis_exporter
+    container_name: TOP-DS-IMS_redis_exporter
     restart: unless-stopped
     ports:
       - "127.0.0.1:9121:9121"
     environment:
-      - REDIS_ADDR=syncpro_redis_prod:6379
+      - REDIS_ADDR=TOP-DS-IMS_redis_prod:6379
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # PostgreSQL Exporter - PostgreSQL metrics
   postgres_exporter:
     image: prometheuscommunity/postgres-exporter:v0.16.0
-    container_name: syncpro_postgres_exporter
+    container_name: TOP-DS-IMS_postgres_exporter
     restart: unless-stopped
     ports:
       - "127.0.0.1:9187:9187"
     environment:
-      - DATA_SOURCE_NAME=postgresql://${DB_USER}:${DB_PASSWORD}@syncpro_postgres_prod:5432/${DB_NAME}?sslmode=disable
+      - DATA_SOURCE_NAME=postgresql://${DB_USER}:${DB_PASSWORD}@TOP-DS-IMS_postgres_prod:5432/${DB_NAME}?sslmode=disable
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
   # Elasticsearch Exporter - Elasticsearch metrics
   elasticsearch_exporter:
     image: prometheuscommunity/elasticsearch-exporter:v1.8.0
-    container_name: syncpro_elasticsearch_exporter
+    container_name: TOP-DS-IMS_elasticsearch_exporter
     restart: unless-stopped
     ports:
       - "127.0.0.1:9114:9114"
     command:
-      - "--es.uri=http://syncpro_elasticsearch_prod:9200"
+      - "--es.uri=http://TOP-DS-IMS_elasticsearch_prod:9200"
     networks:
-      - syncpro_infrastructure_network
+      - top_ds_ims_infrastructure_network
 
 volumes:
   uptime_kuma_data:
@@ -230,6 +230,6 @@ volumes:
   alertmanager_rendered:
 
 networks:
-  syncpro_infrastructure_network:
-    name: syncpro_infrastructure_network
+  top_ds_ims_infrastructure_network:
+    name: top_ds_ims_infrastructure_network
     external: true

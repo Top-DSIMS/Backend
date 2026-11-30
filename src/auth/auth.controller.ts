@@ -139,7 +139,7 @@ export class AuthController {
       example: {
         user: {
           id: 'uuid',
-          email: 'kalab@syncpro.io',
+          email: 'admin@top-ds-ims.local',
           name: 'Kalab Amssalu',
           referenceId: 'SYN-USR-00001',
         },

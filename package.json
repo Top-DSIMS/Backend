@@ -1,7 +1,7 @@
 {
-  "name": "kalab-nestjsboilerplate",
+  "name": "top-ds-ims-backend",
   "version": "0.0.1",
-  "description": "NestJS + Fastify + Prisma + Better Auth API boilerplate. Default logical name: APP_NAME=kalab-nestjsboilerplate (see README).",
+  "description": "TOP-DS-IMS NestJS + Fastify + Prisma + Better Auth API. Default logical name: APP_NAME=top-ds-ims (see README).",
   "author": "",
   "private": true,
   "license": "UNLICENSED",

@@ -1,8 +1,8 @@
 services:
   # PostgreSQL service
-  syncpro_postgres:
+  TOP-DS-IMS_postgres:
     image: postgres:16
-    container_name: syncpro_postgres
+    container_name: TOP-DS-IMS_postgres
     ports:
       - "5432:5432"
     environment:
@@ -10,12 +10,12 @@ services:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
     volumes:
-      - syncpro_postgres_data:/var/lib/postgresql/data/
+      - TOP-DS-IMS_postgres_data:/var/lib/postgresql/data/
     networks:
-      syncpro_network:
-      syncpro_infrastructure_network:
+      TOP-DS-IMS_network:
+      top_ds_ims_infrastructure_network:
         aliases:
-          - syncpro_postgres_prod
+          - TOP-DS-IMS_postgres_prod
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 10s
@@ -23,8 +23,8 @@ services:
       retries: 5
     restart: always
 
-  # Optional: Prisma Studio — run from repo root: `docker compose -f infrastructure/docker/docker-compose.local.yml up syncpro_prisma_studio`
-  syncpro_prisma_studio:
+  # Optional: Prisma Studio — run from repo root: `docker compose -f infrastructure/docker/docker-compose.local.yml up TOP-DS-IMS_prisma_studio`
+  TOP-DS-IMS_prisma_studio:
     image: node:20-alpine
     working_dir: /usr/src/node-app
     volumes:
@@ -33,17 +33,17 @@ services:
     ports:
       - "5555:5555"
     environment:
-      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@syncpro_postgres:5432/${DB_NAME}?schema=public
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@TOP-DS-IMS_postgres:5432/${DB_NAME}?schema=public
     networks:
-      - syncpro_network
+      - TOP-DS-IMS_network
     depends_on:
-      syncpro_postgres:
+      TOP-DS-IMS_postgres:
         condition: service_healthy
 
   # MinIO service
-  syncpro_minio:
+  TOP-DS-IMS_minio:
     image: quay.io/minio/minio:latest
-    container_name: syncpro_minio
+    container_name: TOP-DS-IMS_minio
     ports:
       - "9000:9000"
       - "9001:9001"
@@ -51,12 +51,12 @@ services:
       - MINIO_ROOT_USER=${MINIO_ROOT_USER}
       - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
     volumes:
-      - syncpro_minio_data:/data
+      - TOP-DS-IMS_minio_data:/data
     networks:
-      syncpro_network:
-      syncpro_infrastructure_network:
+      TOP-DS-IMS_network:
+      top_ds_ims_infrastructure_network:
         aliases:
-          - syncpro_minio_prod
+          - TOP-DS-IMS_minio_prod
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 30s
@@ -66,18 +66,18 @@ services:
     command: server /data --console-address ":9001"
 
   # Redis service
-  syncpro_redis:
+  TOP-DS-IMS_redis:
     image: redis:7-alpine
-    container_name: syncpro_redis
+    container_name: TOP-DS-IMS_redis
     ports:
       - "6379:6379"
     volumes:
-      - syncpro_redis_data:/data
+      - TOP-DS-IMS_redis_data:/data
     networks:
-      syncpro_network:
-      syncpro_infrastructure_network:
+      TOP-DS-IMS_network:
+      top_ds_ims_infrastructure_network:
         aliases:
-          - syncpro_redis_prod
+          - TOP-DS-IMS_redis_prod
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -86,9 +86,9 @@ services:
     restart: unless-stopped
 
   # RabbitMQ service
-  syncpro_rabbitmq:
+  TOP-DS-IMS_rabbitmq:
     image: rabbitmq:3.13-management-alpine
-    container_name: syncpro_rabbitmq
+    container_name: TOP-DS-IMS_rabbitmq
     ports:
       - "5672:5672" # AMQP
       - "15672:15672" # Management UI
@@ -96,13 +96,13 @@ services:
       - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER}
       - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASS}
     volumes:
-      - syncpro_rabbitmq_data:/var/lib/rabbitmq
+      - TOP-DS-IMS_rabbitmq_data:/var/lib/rabbitmq
       - ../rabbitmq_config/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
     networks:
-      syncpro_network:
-      syncpro_infrastructure_network:
+      TOP-DS-IMS_network:
+      top_ds_ims_infrastructure_network:
         aliases:
-          - syncpro_rabbitmq_prod
+          - TOP-DS-IMS_rabbitmq_prod
     healthcheck:
       test: rabbitmq-diagnostics -q ping
       interval: 30s
@@ -111,14 +111,14 @@ services:
     restart: unless-stopped
 
   # Elasticsearch service
-  syncpro_elasticsearch:
+  TOP-DS-IMS_elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
-    container_name: syncpro_elasticsearch
+    container_name: TOP-DS-IMS_elasticsearch
     ports:
       - "9200:9200"
     environment:
-      - node.name=syncpro_elasticsearch
-      - cluster.name=syncpro_cluster
+      - node.name=TOP-DS-IMS_elasticsearch
+      - cluster.name=TOP-DS-IMS_cluster
       - discovery.type=single-node
       - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
       - xpack.security.enabled=false
@@ -129,12 +129,12 @@ services:
         soft: -1
         hard: -1
     volumes:
-      - syncpro_elasticsearch_data:/usr/share/elasticsearch/data
+      - TOP-DS-IMS_elasticsearch_data:/usr/share/elasticsearch/data
     networks:
-      syncpro_network:
-      syncpro_infrastructure_network:
+      TOP-DS-IMS_network:
+      top_ds_ims_infrastructure_network:
         aliases:
-          - syncpro_elasticsearch_prod
+          - TOP-DS-IMS_elasticsearch_prod
     healthcheck:
       test:
         [
@@ -147,22 +147,22 @@ services:
     restart: always
 
 volumes:
-  syncpro_postgres_data:
-    name: syncpro_postgres_data
-  syncpro_minio_data:
-    name: syncpro_minio_data
-  syncpro_redis_data:
-    name: syncpro_redis_data
-  syncpro_rabbitmq_data:
-    name: syncpro_rabbitmq_data
-  syncpro_elasticsearch_data:
-    name: syncpro_elasticsearch_data
+  TOP-DS-IMS_postgres_data:
+    name: TOP-DS-IMS_postgres_data
+  TOP-DS-IMS_minio_data:
+    name: TOP-DS-IMS_minio_data
+  TOP-DS-IMS_redis_data:
+    name: TOP-DS-IMS_redis_data
+  TOP-DS-IMS_rabbitmq_data:
+    name: TOP-DS-IMS_rabbitmq_data
+  TOP-DS-IMS_elasticsearch_data:
+    name: TOP-DS-IMS_elasticsearch_data
 
 networks:
-  syncpro_network:
-    name: syncpro_network
+  TOP-DS-IMS_network:
+    name: TOP-DS-IMS_network
     external: true
 
-  syncpro_infrastructure_network:
-    name: syncpro_infrastructure_network
+  top_ds_ims_infrastructure_network:
+    name: top_ds_ims_infrastructure_network
     external: true

@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "SyncPro API",
-    "description": "REST API for SyncPro backend (global prefix /api/v1). Import and set baseUrl + accessToken.",
+    "name": "TOP-DS-IMS API",
+    "description": "REST API for TOP-DS-IMS backend (global prefix /api/v1). Import and set baseUrl + accessToken.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

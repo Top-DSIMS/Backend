@@ -87,9 +87,9 @@ describe('Env', () => {
   });
 
   describe('appName', () => {
-    it('defaults to kalab-nestjsboilerplate when APP_NAME unset', () => {
+    it('defaults to top-ds-ims when APP_NAME unset', () => {
       setEnv('APP_NAME', undefined);
-      expect(Env.appName).toBe('kalab-nestjsboilerplate');
+      expect(Env.appName).toBe('top-ds-ims');
     });
 
     it('uses trimmed APP_NAME when set', () => {

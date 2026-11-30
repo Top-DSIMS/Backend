@@ -34,7 +34,7 @@ Logging behavior is driven by `NODE_ENV` and optional env vars:
 
 ## Environment variables (`.env`)
 
-Define these in `syncpro-backend/.env`:
+Define these in `TOP-DS-IMS-backend/.env`:
 
 | Variable      | Description                                                        | Example                              |
 | ------------- | ------------------------------------------------------------------ | ------------------------------------ |
@@ -42,7 +42,7 @@ Define these in `syncpro-backend/.env`:
 | `LOG_LEVEL`   | Minimum level: `error`, `warn`, `info`, `http`, `verbose`, `debug` | `debug`                              |
 | `LOG_DIR`     | Directory for rotated log files (staging/prod)                     | `./logs`                             |
 | `LOKI_HOST`   | Loki push URL (production only); empty = no Loki                   | `http://loki:3100`                   |
-| `LOKI_LABELS` | Comma-separated labels for Loki (e.g. `app=syncpro-backend`)       | `app=syncpro-backend,env=production` |
+| `LOKI_LABELS` | Comma-separated labels for Loki (e.g. `app=top-ds-ims-backend`)       | `app=top-ds-ims-backend,env=production` |
 
 - If `LOG_LEVEL` is unset, default is `debug` in development and `info` in staging/production.
 - `LOKI_HOST` is only read when `NODE_ENV=production`; leave it empty to disable Loki.
@@ -127,7 +127,7 @@ All logs automatically include **correlationId** when the code runs during an HT
    `curl -i http://localhost:3001/api/v1/health/live`
 4. You should see:
    - Console: Nest bootstrap messages, request log lines from `LoggingInterceptor`, and `X-Correlation-ID` on the response.
-5. To test file + JSON (no Loki): set `NODE_ENV=staging`, restart, hit the app; check `./logs/syncpro-YYYY-MM-DD.log` for JSON lines with `correlationId`.
+5. To test file + JSON (no Loki): set `NODE_ENV=staging`, restart, hit the app; check `./logs/TOP-DS-IMS-YYYY-MM-DD.log` for JSON lines with `correlationId`.
 
 ---
 

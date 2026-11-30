@@ -4,7 +4,7 @@
 #
 # From repository root:
 #   docker compose -f infrastructure/docker/docker-compose.ci.yml up -d
-#   export DATABASE_URL="postgresql://syncpro_ci:syncpro_ci@127.0.0.1:5436/syncpro_ci?schema=public"
+#   export DATABASE_URL="postgresql://TOP-DS-IMS_ci:TOP-DS-IMS_ci@127.0.0.1:5436/TOP-DS-IMS_ci?schema=public"
 #   pnpm prisma migrate deploy --schema=./prisma/schema
 #
 # Tear down:
@@ -13,16 +13,16 @@
 services:
   postgres-ci:
     image: postgres:16-alpine
-    container_name: syncpro-postgres-ci
+    container_name: TOP-DS-IMS-postgres-ci
     restart: unless-stopped
     environment:
-      POSTGRES_USER: syncpro_ci
-      POSTGRES_PASSWORD: syncpro_ci
-      POSTGRES_DB: syncpro_ci
+      POSTGRES_USER: TOP-DS-IMS_ci
+      POSTGRES_PASSWORD: TOP-DS-IMS_ci
+      POSTGRES_DB: TOP-DS-IMS_ci
     ports:
       - '5436:5432'
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U syncpro_ci -d syncpro_ci']
+      test: ['CMD-SHELL', 'pg_isready -U TOP-DS-IMS_ci -d TOP-DS-IMS_ci']
       interval: 5s
       timeout: 5s
       retries: 10
