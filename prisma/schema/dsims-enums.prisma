@@ -1,0 +1,285 @@
+//* TOP DSIMS domain enums (Specification v4.0 §17)
+
+enum DsimsOperationalRole {
+  MANAGEMENT
+  REGISTRAR
+  TRAINER
+  TRAINEE
+  ACCOUNTANT
+  MECHANIC
+  GUARDIAN
+}
+
+enum LicenseClass {
+  A
+  B
+  C
+  D
+  E
+}
+
+enum EnrollmentStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  COMPLETED
+  CANCELLED
+}
+
+enum DocumentVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum EnrollmentDocumentType {
+  EYE_MEDICAL
+  NATIONAL_ID
+  PASSPORT
+  PRIOR_LICENSE
+  GUARDIAN_CONSENT
+  OTHER
+}
+
+enum PackageType {
+  THEORY
+  PRACTICAL
+  FULL
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  CONSUMED
+  NO_SHOW
+  EXPIRED
+}
+
+enum WaitlistOfferStatus {
+  WAITING
+  OFFERED
+  ACCEPTED
+  EXPIRED
+  CANCELLED
+}
+
+enum InstallmentPlanStatus {
+  ACTIVE
+  COMPLETED
+  DEFAULTED
+  CANCELLED
+}
+
+enum InstallmentDueStatus {
+  UPCOMING
+  DUE
+  PAID
+  OVERDUE
+  WAIVED
+}
+
+enum PromoDiscountType {
+  PERCENT
+  FIXED
+}
+
+enum SessionStatus {
+  SCHEDULED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  WEATHER_CANCELLED
+  SUBSTITUTED
+}
+
+enum VehicleStatus {
+  ACTIVE
+  OUT_OF_SERVICE
+  RETIRED
+}
+
+enum VehicleSubstatus {
+  AVAILABLE
+  NEEDS_INSPECTION
+  SERVICE_OVERDUE
+  IN_WORKSHOP
+  ACCIDENT_HOLD
+  DOCS_EXPIRED
+}
+
+enum FuelType {
+  PETROL
+  DIESEL
+  HYBRID
+  ELECTRIC
+  OTHER
+}
+
+enum TransmissionType {
+  MANUAL
+  AUTOMATIC
+}
+
+enum OdometerReviewStatus {
+  ACCEPTED
+  PENDING_REVIEW
+  REJECTED
+  SUPERSEDED
+}
+
+enum VehicleHealthNote {
+  OPERATIONAL
+  MINOR_WEAR
+  WARNING_LIGHT
+  NEEDS_INSPECTION
+}
+
+enum FuelRequestStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  RECEIPT_SUBMITTED
+  CLOSED
+  HELD
+  REJECTED
+}
+
+enum MaintenanceType {
+  SCHEDULED
+  CORRECTIVE
+  ACCIDENT_REPAIR
+  STATUTORY
+  TYRE
+}
+
+enum WorkOrderStatus {
+  OPENED
+  DIAGNOSED
+  APPROVED
+  IN_PROGRESS
+  COMPLETED
+  CLEARED
+  CANCELLED
+}
+
+enum AccidentSeverity {
+  LEVEL_1
+  LEVEL_2
+  LEVEL_3
+}
+
+enum AccidentReportStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  CONFIRMED
+  DISMISSED
+  CLOSED
+}
+
+enum FaultParty {
+  TRAINER
+  SHARED
+  THIRD_PARTY
+  UNAVOIDABLE_MECHANICAL
+}
+
+enum SafetyReviewOutcome {
+  CLEARED
+  CLEARED_WITH_CONDITIONS
+  REFRESHER_REQUIRED
+  SUSPENDED
+}
+
+enum SkillProficiencyLevel {
+  NOT_YET // 1
+  DEVELOPING // 2
+  COMPETENT // 3
+  INDEPENDENT // 4
+}
+
+enum RoadTestItemResult {
+  PASS
+  MINOR
+  SERIOUS
+}
+
+enum RoadTestResult {
+  PASS
+  FAIL
+}
+
+enum ContentPublishStatus {
+  DRAFT
+  APPROVED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ExamAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  ABANDONED
+  SCORED
+}
+
+enum QuestionDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum InspectionResult {
+  PASS
+  FAIL
+}
+
+enum CustodyStatus {
+  ASSIGNED
+  IN_HANDOVER
+  RETURNED
+  LOST
+}
+
+enum LeaveRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  OVERDUE
+  RESOLVED
+  CLOSED
+}
+
+enum SupportTicketCategory {
+  GENERAL
+  BILLING
+  SCHEDULING
+  TECHNICAL
+  SAFETY
+  OTHER
+}
+
+enum VehicleDocumentType {
+  INSURANCE
+  REGISTRATION
+  ROADWORTHINESS
+  OTHER
+}
+
+enum PayrollRunStatus {
+  DRAFT
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+enum CertificateStatus {
+  ISSUED
+  REVOKED
+}

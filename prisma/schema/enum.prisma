@@ -73,6 +73,15 @@ enum NotificationEntityType {
   SECURITY
   APPROVAL
   ANNOUNCEMENT
+  ENROLLMENT
+  SESSION
+  VEHICLE
+  FUEL_REQUEST
+  ACCIDENT
+  WORK_ORDER
+  CERTIFICATE
+  BOOKING
+  MAINTENANCE
 }
 
 enum NotificationChannel {
@@ -85,6 +94,13 @@ enum NotificationChannel {
 enum ApprovalRequestEntityType {
   DOCUMENT
   GENERIC
+  ENROLLMENT
+  FUEL_REQUEST
+  REFUND
+  ACCIDENT
+  WORK_ORDER
+  LEAVE_REQUEST
+  SAFETY_REVIEW
 }
 
 enum ApprovalRequestStatus {

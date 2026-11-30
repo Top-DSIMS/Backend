@@ -1,0 +1,76 @@
+//* TOP DSIMS — multi-branch / multi-yard organization (§1.3, §8.1)
+
+model Branch {
+  id          String    @id @default(uuid())
+  referenceId String    @unique
+  name        String
+  code        String    @unique
+  address     String?
+  phone       String?
+  email       String?
+  isActive    Boolean   @default(true)
+  createdById String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  createdBy   User?               @relation("BranchCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  yards       Yard[]
+  memberships BranchMembership[]
+  packages    TrainingPackage[]
+  slots       Slot[]
+  vehicles    Vehicle[]
+  employees   EmployeeProfile[]
+  geofences   Geofence[]
+  tickets     SupportTicket[]
+  pricingRules PricingRule[]
+  payrollRuns PayrollRun[]
+
+  @@index([isActive])
+  @@index([deletedAt])
+  @@map("branches")
+}
+
+model Yard {
+  id          String    @id @default(uuid())
+  referenceId String    @unique
+  branchId    String
+  name        String
+  address     String?
+  capacity    Int?
+  latitude    Decimal?  @db.Decimal(10, 7)
+  longitude   Decimal?  @db.Decimal(10, 7)
+  geofenceRadiusM Int   @default(150)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  branch   Branch            @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  sessions TrainingSession[]
+  slots    Slot[]
+  geofences Geofence[]
+
+  @@index([branchId])
+  @@index([isActive])
+  @@map("yards")
+}
+
+model BranchMembership {
+  id          String               @id @default(uuid())
+  branchId    String
+  userId      String
+  role        DsimsOperationalRole
+  isPrimary   Boolean              @default(false)
+  isActive    Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  branch Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  user   User   @relation("UserBranchMemberships", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([branchId, userId, role])
+  @@index([userId])
+  @@index([branchId, role])
+  @@map("branch_memberships")
+}

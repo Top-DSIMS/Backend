@@ -1,0 +1,105 @@
+//* TOP DSIMS — person profiles extending User (§5, §17.1)
+
+model TraineeProfile {
+  id                    String    @id @default(uuid())
+  referenceId           String    @unique
+  userId                String    @unique
+  dateOfBirth           DateTime?
+  nationalId            String?
+  passportNumber        String?
+  preferredLanguage     String    @default("en")
+  photoUrl              String?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  deletedAt             DateTime?
+
+  user           User             @relation("UserTraineeProfile", fields: [userId], references: [id], onDelete: Cascade)
+  enrollments    Enrollment[]
+  certificates   Certificate[]
+  lessonProgress LessonProgress[]
+  examAttempts   ExamAttempt[]
+  skillScores    SkillScore[]
+  roadTests      RoadTest[]       @relation("TraineeRoadTests")
+  feedbackGiven  FeedbackRating[] @relation("TraineeFeedback")
+
+  @@index([nationalId])
+  @@index([deletedAt])
+  @@map("trainee_profiles")
+}
+
+model TrainerProfile {
+  id                 String       @id @default(uuid())
+  referenceId        String       @unique
+  userId             String       @unique
+  licenseClass       LicenseClass?
+  instructorPermitNo String?
+  permitExpiresAt    DateTime?
+  isSafetyFlagged    Boolean      @default(false)
+  accidentCount      Int          @default(0) // derived from confirmed accident_reports; app-maintained
+  safetyFlagReason   String?      @db.Text
+  flaggedAt          DateTime?
+  preferredLanguage  String       @default("en")
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  deletedAt          DateTime?
+
+  user              User                     @relation("UserTrainerProfile", fields: [userId], references: [id], onDelete: Cascade)
+  assignments       AssetDriverAssignment[]
+  safetyReviews     SafetyReview[]           @relation("TrainerSafetyReviews")
+  availability      TrainerAvailability[]
+  vehicleStatusLogs TrainerVehicleStatusLog[]
+  nearMissReports   NearMissReport[]
+
+  @@index([isSafetyFlagged])
+  @@index([deletedAt])
+  @@map("trainer_profiles")
+}
+
+model EmployeeProfile {
+  id             String    @id @default(uuid())
+  referenceId    String    @unique
+  userId         String    @unique
+  branchId       String?
+  employeeNumber String?   @unique
+  jobTitle       String?
+  employmentType String?
+  hireDate       DateTime?
+  photoUrl       String?
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+
+  user               User                 @relation("UserEmployeeProfile", fields: [userId], references: [id], onDelete: Cascade)
+  branch             Branch?              @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  contracts          EmploymentContract[]
+  leaveRequests      LeaveRequest[]
+  credentials        StaffCredential[]
+  attendanceLogs     StaffAttendanceLog[]
+  payslips           Payslip[]
+  workOrdersAsMechanic WorkOrder[]        @relation("WorkOrderMechanic")
+
+  @@index([branchId])
+  @@index([isActive])
+  @@map("employee_profiles")
+}
+
+model GuardianLink {
+  id             String    @id @default(uuid())
+  guardianUserId String
+  traineeUserId  String
+  relationship   String?
+  consentAccepted Boolean  @default(false)
+  consentAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  guardian User @relation("GuardianUserLinks", fields: [guardianUserId], references: [id], onDelete: Cascade)
+  trainee  User @relation("TraineeGuardianLinks", fields: [traineeUserId], references: [id], onDelete: Cascade)
+
+  @@unique([guardianUserId, traineeUserId])
+  @@index([traineeUserId])
+  @@map("guardian_links")
+}
