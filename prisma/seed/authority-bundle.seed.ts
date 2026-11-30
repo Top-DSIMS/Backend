@@ -93,6 +93,34 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       { resource: 'receipt:admin', actions: ['read', 'list'] },
       { resource: 'wallet-export:admin', actions: ['read', 'export'] },
+      {
+        resource: 'enrollment:enrollments',
+        actions: ['create', 'read', 'list', 'update', 'approve'],
+      },
+      {
+        resource: 'enrollment:documents',
+        actions: [
+          'create',
+          'read',
+          'list',
+          'update',
+          'approve',
+          'reject',
+          'upload',
+        ],
+      },
+      {
+        resource: 'enrollment:packages',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:walk-in',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'enrollment:profile',
+        actions: ['read', 'list', 'create', 'update'],
+      },
     ],
   },
   {
@@ -166,6 +194,100 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         actions: ['read', 'list', 'approve', 'reject'],
       },
       { resource: 'document:files', actions: ['read', 'list'] },
+    ],
+  },
+  {
+    name: 'TRAINEE',
+    slug: 'trainee',
+    description: 'Self-service trainee: profile, enrollments, documents.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'enrollment:profile',
+        actions: ['read', 'update', 'create'],
+      },
+      {
+        resource: 'enrollment:enrollments',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'enrollment:documents',
+        actions: ['create', 'read', 'list', 'upload'],
+      },
+      {
+        resource: 'enrollment:packages',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'invoice:own',
+        actions: ['read', 'list', 'create'],
+      },
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'update'],
+      },
+      {
+        resource: 'document:files',
+        actions: ['create', 'read', 'list', 'upload', 'download'],
+      },
+    ],
+  },
+  {
+    name: 'REGISTRAR',
+    slug: 'registrar',
+    description: 'Front-desk registrar: walk-in, document review, activation.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'enrollment:walk-in',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'enrollment:enrollments',
+        actions: ['create', 'read', 'list', 'update', 'approve'],
+      },
+      {
+        resource: 'enrollment:documents',
+        actions: [
+          'create',
+          'read',
+          'list',
+          'update',
+          'approve',
+          'reject',
+          'upload',
+        ],
+      },
+      {
+        resource: 'enrollment:packages',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:profile',
+        actions: ['read', 'list', 'create', 'update'],
+      },
+      {
+        resource: 'invoice:own',
+        actions: ['create', 'read', 'list', 'update'],
+      },
+      {
+        resource: 'invoice:admin',
+        actions: ['create', 'read', 'list', 'update'],
+      },
+      {
+        resource: 'document:files',
+        actions: ['create', 'read', 'list', 'upload', 'download'],
+      },
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'create'],
+      },
+      {
+        resource: 'system:users',
+        actions: ['create', 'read', 'list'],
+      },
     ],
   },
 ];

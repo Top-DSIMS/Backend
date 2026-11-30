@@ -11,6 +11,7 @@ import {
 } from './authority-bundle.seed';
 import { seedDemoUsers } from './demo-users.seed';
 import { seedFinancial } from './financial.seed';
+import { seedDsimsCatalog } from './dsims-catalog.seed';
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL ?? '',
@@ -35,6 +36,9 @@ async function main(): Promise<void> {
 
   console.log('\n💳  Financial');
   await seedFinancial(prisma);
+
+  console.log('\n🏫  DSIMS Catalog (branch, packages)');
+  await seedDsimsCatalog(prisma);
 
   if (process.env.NODE_ENV !== 'production') {
     console.log('\n👥  Demo Users (non-production only)');
