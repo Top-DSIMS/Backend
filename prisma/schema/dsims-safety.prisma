@@ -1,0 +1,105 @@
+//* TOP DSIMS — accidents, near-miss, safety reviews (§12, §17.1–17.2)
+
+model AccidentReport {
+  id                 String               @id @default(uuid())
+  referenceId        String               @unique
+  vehicleId          String
+  trainerUserId      String
+  traineeUserId      String?
+  sessionId          String?
+  gpsLat             Decimal              @db.Decimal(10, 7)
+  gpsLng             Decimal              @db.Decimal(10, 7)
+  severity           AccidentSeverity
+  status             AccidentReportStatus @default(SUBMITTED)
+  faultParty         FaultParty?
+  description        String               @db.Text
+  injury             Boolean              @default(false)
+  policeRef          String?
+  insuranceClaimRef  String?
+  countsTowardFlag   Boolean              @default(false)
+  confirmedById      String?
+  confirmedAt        DateTime?
+  occurredAt         DateTime
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  vehicle   Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  trainer   User             @relation("AccidentTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  trainee   User?            @relation("AccidentTrainee", fields: [traineeUserId], references: [id], onDelete: SetNull)
+  session   TrainingSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  confirmedBy User?          @relation("AccidentConfirmer", fields: [confirmedById], references: [id], onDelete: SetNull)
+  photos    AccidentPhoto[]
+
+  @@index([vehicleId, occurredAt])
+  @@index([trainerUserId, status])
+  @@index([status, countsTowardFlag])
+  @@map("accident_reports")
+}
+
+model AccidentPhoto {
+  id               String   @id @default(uuid())
+  accidentReportId String
+  fileUrl          String
+  contentHash      String?
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  accidentReport AccidentReport @relation(fields: [accidentReportId], references: [id], onDelete: Cascade)
+
+  @@index([accidentReportId])
+  @@map("accident_photos")
+}
+
+model NearMissReport {
+  id               String   @id @default(uuid())
+  referenceId      String   @unique
+  trainerProfileId String
+  latitude         Decimal? @db.Decimal(10, 7)
+  longitude        Decimal? @db.Decimal(10, 7)
+  description      String   @db.Text
+  occurredAt       DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  trainerProfile TrainerProfile @relation(fields: [trainerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([trainerProfileId, occurredAt])
+  @@map("near_miss_reports")
+}
+
+model SafetyReview {
+  id               String              @id @default(uuid())
+  referenceId      String              @unique
+  trainerProfileId String
+  outcome          SafetyReviewOutcome
+  conditions       String?             @db.Text
+  reviewerUserId   String
+  decidedAt        DateTime            @default(now())
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  trainerProfile TrainerProfile @relation("TrainerSafetyReviews", fields: [trainerProfileId], references: [id], onDelete: Cascade)
+  reviewer       User           @relation("SafetyReviewReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict)
+  appeals        SafetyAppeal[]
+
+  @@index([trainerProfileId, decidedAt])
+  @@map("safety_reviews")
+}
+
+model SafetyAppeal {
+  id              String   @id @default(uuid())
+  referenceId     String   @unique
+  safetyReviewId  String
+  appealText      String   @db.Text
+  secondReviewerId String?
+  decidedAt       DateTime?
+  outcome         SafetyReviewOutcome?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  safetyReview   SafetyReview @relation(fields: [safetyReviewId], references: [id], onDelete: Cascade)
+  secondReviewer User?        @relation("SafetyAppealReviewer", fields: [secondReviewerId], references: [id], onDelete: SetNull)
+
+  @@index([safetyReviewId])
+  @@map("safety_appeals")
+}

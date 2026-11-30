@@ -1,0 +1,109 @@
+//* TOP DSIMS — maintenance, work orders, parts, tyres (§11, §17.1–17.2)
+
+model WorkOrder {
+  id             String          @id @default(uuid())
+  referenceId    String          @unique
+  vehicleId      String
+  type           MaintenanceType
+  status         WorkOrderStatus @default(OPENED)
+  estimate       Decimal?        @db.Decimal(20, 4)
+  actualCost     Decimal?        @db.Decimal(20, 4)
+  mechanicId     String?
+  description    String?         @db.Text
+  openedAt       DateTime        @default(now())
+  completedAt    DateTime?
+  clearedAt      DateTime?
+  createdById    String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  vehicle    Vehicle              @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  mechanic   EmployeeProfile?     @relation("WorkOrderMechanic", fields: [mechanicId], references: [id], onDelete: SetNull)
+  createdBy  User?                @relation("WorkOrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  records    MaintenanceRecord[]
+  partUsages WorkOrderPartUsage[]
+
+  @@index([vehicleId, status])
+  @@index([mechanicId])
+  @@map("work_orders")
+}
+
+model MaintenanceRecord {
+  id                String          @id @default(uuid())
+  referenceId       String          @unique
+  vehicleId         String
+  workOrderId       String?
+  type              MaintenanceType @default(SCHEDULED)
+  serviceDate       DateTime
+  nextDueDate       DateTime?
+  nextDueOdo        Decimal?        @db.Decimal(12, 2)
+  odometerAtService Decimal?        @db.Decimal(12, 2)
+  serviceNotes      String?         @db.Text
+  cost              Decimal?        @db.Decimal(20, 4)
+  partsJson         Json?
+  laborHours        Decimal?        @db.Decimal(8, 2)
+  warrantyUntil     DateTime?
+  clearedById       String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  vehicle   Vehicle    @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  workOrder WorkOrder? @relation(fields: [workOrderId], references: [id], onDelete: SetNull)
+  clearedBy User?      @relation("MaintenanceClearedBy", fields: [clearedById], references: [id], onDelete: SetNull)
+
+  @@index([vehicleId, serviceDate])
+  @@index([nextDueDate])
+  @@map("maintenance_records")
+}
+
+model PartsInventory {
+  id           String   @id @default(uuid())
+  referenceId  String   @unique
+  sku          String   @unique
+  name         String
+  quantity     Int      @default(0)
+  reorderLevel Int      @default(0)
+  unitCost     Decimal? @db.Decimal(20, 4)
+  supplier     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  usages WorkOrderPartUsage[]
+
+  @@index([quantity, reorderLevel])
+  @@map("parts_inventory")
+}
+
+model WorkOrderPartUsage {
+  id               String   @id @default(uuid())
+  workOrderId      String
+  partsInventoryId String
+  quantity         Int
+  unitCost         Decimal? @db.Decimal(20, 4)
+  createdAt        DateTime @default(now())
+
+  workOrder      WorkOrder      @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  partsInventory PartsInventory @relation(fields: [partsInventoryId], references: [id], onDelete: Restrict)
+
+  @@index([workOrderId])
+  @@map("work_order_part_usages")
+}
+
+model TyreRegistry {
+  id          String   @id @default(uuid())
+  referenceId String   @unique
+  vehicleId   String
+  serial      String   @unique
+  position    String // FL, FR, RL, RR, SPARE
+  installedKm Decimal? @db.Decimal(12, 2)
+  currentKm   Decimal? @db.Decimal(12, 2)
+  installedAt DateTime @default(now())
+  removedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, position])
+  @@map("tyre_registry")
+}
