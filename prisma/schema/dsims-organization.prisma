@@ -17,14 +17,15 @@ model Branch {
   createdBy   User?               @relation("BranchCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   yards       Yard[]
   memberships BranchMembership[]
-  packages    TrainingPackage[]
-  slots       Slot[]
-  vehicles    Vehicle[]
-  employees   EmployeeProfile[]
-  geofences   Geofence[]
-  tickets     SupportTicket[]
+  packages     TrainingPackage[]
+  enrollments  Enrollment[]
+  slots        Slot[]
+  vehicles     Vehicle[]
+  employees    EmployeeProfile[]
+  geofences    Geofence[]
+  tickets      SupportTicket[]
   pricingRules PricingRule[]
-  payrollRuns PayrollRun[]
+  payrollRuns  PayrollRun[]
 
   @@index([isActive])
   @@index([deletedAt])

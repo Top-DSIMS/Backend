@@ -26,6 +26,11 @@ enum EnrollmentStatus {
   CANCELLED
 }
 
+enum RegistrationChannel {
+  ONLINE
+  WALK_IN
+}
+
 enum DocumentVerificationStatus {
   PENDING
   APPROVED

@@ -26,31 +26,36 @@ model TrainingPackage {
 }
 
 model Enrollment {
-  id               String                      @id @default(uuid())
-  referenceId      String                      @unique
-  traineeProfileId String
-  packageId        String
-  licenseClass     LicenseClass
-  status           EnrollmentStatus            @default(PENDING)
-  documentsStatus  DocumentVerificationStatus  @default(PENDING)
-  activatedAt      DateTime?
-  createdById      String?
-  createdAt        DateTime                    @default(now())
-  updatedAt        DateTime                    @updatedAt
-  deletedAt        DateTime?
+  id                   String                      @id @default(uuid())
+  referenceId          String                      @unique
+  traineeProfileId     String
+  packageId            String
+  branchId             String?
+  licenseClass         LicenseClass
+  registrationChannel  RegistrationChannel         @default(ONLINE)
+  status               EnrollmentStatus            @default(PENDING)
+  documentsStatus      DocumentVerificationStatus  @default(PENDING)
+  activatedAt          DateTime?
+  createdById          String?
+  createdAt            DateTime                    @default(now())
+  updatedAt            DateTime                    @updatedAt
+  deletedAt            DateTime?
 
-  traineeProfile TraineeProfile       @relation(fields: [traineeProfileId], references: [id], onDelete: Restrict)
-  package        TrainingPackage      @relation(fields: [packageId], references: [id], onDelete: Restrict)
-  createdBy      User?                @relation("EnrollmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
-  documents      EnrollmentDocument[]
+  traineeProfile   TraineeProfile       @relation(fields: [traineeProfileId], references: [id], onDelete: Restrict)
+  package          TrainingPackage      @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  branch           Branch?              @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdBy        User?                @relation("EnrollmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  documents        EnrollmentDocument[]
   installmentPlans InstallmentPlan[]
-  bookings       Booking[]
-  waitlistEntries WaitlistEntry[]
+  bookings         Booking[]
+  waitlistEntries  WaitlistEntry[]
   promoRedemptions PromoRedemption[]
 
   @@index([traineeProfileId, status])
   @@index([packageId])
+  @@index([branchId])
   @@index([status])
+  @@index([registrationChannel])
   @@map("enrollments")
 }
 
