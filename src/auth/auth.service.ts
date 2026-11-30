@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   HttpException,
   Inject,
   Injectable,
@@ -7,8 +8,10 @@ import {
   UnauthorizedException,
   UnprocessableEntityException,
 } from '@nestjs/common';
+import { DsimsOperationalRole } from '../../prisma/generated/client';
 import { LoggerService } from '../logger/logger.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { generateReferenceId } from '../utils/reference-id';
 import { AUTH_INSTANCE, type AuthInstance } from './auth.config';
 import { AuthUserLoaderService } from './auth-user.loader';
 import {
@@ -77,6 +80,8 @@ export interface AuthSession {
     image: string | null;
     referenceId: string | null;
     role: string;
+    onboardingCompleted: boolean;
+    hasTraineeProfile: boolean;
     authorityBundle: {
       id: string;
       name: string;
@@ -183,6 +188,106 @@ export class AuthService {
         },
       },
       headers: result.headers,
+    };
+  }
+
+  /**
+   * Public trainee signup: Better Auth account + TraineeProfile + optional
+   * branch membership + trainee authority bundle.
+   */
+  async signUpTrainee(body: {
+    email: string;
+    password: string;
+    name: string;
+    phoneNumber?: string;
+    branchId?: string;
+  }): Promise<{
+    data: { user: AuthSession['user']; tokens: TokenPair };
+    headers: Headers;
+  }> {
+    const settings = await this.prisma.client.systemSettings.findFirst();
+    if (settings && settings.allowRegistration === false) {
+      throw new ForbiddenException('Public registration is currently disabled');
+    }
+
+    if (body.branchId) {
+      const branch = await this.prisma.client.branch.findFirst({
+        where: { id: body.branchId, deletedAt: null, isActive: true },
+      });
+      if (!branch) {
+        throw new BadRequestException('Invalid or inactive branch');
+      }
+    }
+
+    const { data, headers } = await this.signUpEmail({
+      email: body.email,
+      password: body.password,
+      name: body.name,
+    });
+
+    const traineeBundle = await this.prisma.client.authorityBundle.findFirst({
+      where: { slug: 'trainee' },
+    });
+
+    await this.prisma.client.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: data.user.id },
+        data: {
+          phoneNumber: body.phoneNumber,
+          onboardingCompleted: false,
+          ...(traineeBundle ? { authorityBundleId: traineeBundle.id } : {}),
+        },
+      });
+
+      const existingProfile = await tx.traineeProfile.findUnique({
+        where: { userId: data.user.id },
+      });
+      if (!existingProfile) {
+        const referenceId = await generateReferenceId(
+          tx as never,
+          'traineeProfile',
+          'TRN',
+        );
+        await tx.traineeProfile.create({
+          data: {
+            referenceId,
+            userId: data.user.id,
+          },
+        });
+      }
+
+      if (body.branchId) {
+        await tx.branchMembership.upsert({
+          where: {
+            branchId_userId_role: {
+              branchId: body.branchId,
+              userId: data.user.id,
+              role: DsimsOperationalRole.TRAINEE,
+            },
+          },
+          update: { isActive: true, isPrimary: true },
+          create: {
+            branchId: body.branchId,
+            userId: data.user.id,
+            role: DsimsOperationalRole.TRAINEE,
+            isPrimary: true,
+            isActive: true,
+          },
+        });
+      }
+    });
+
+    const fullUser = await this.authUserLoader.getAuthUserById(data.user.id);
+    if (!fullUser) {
+      throw new Error('User not found after trainee sign-up');
+    }
+
+    return {
+      data: {
+        user: fullUser,
+        tokens: data.tokens,
+      },
+      headers,
     };
   }
 
@@ -301,6 +406,8 @@ export class AuthService {
       image: user.image ?? null,
       referenceId,
       role: dbRole ?? user.role ?? 'USER',
+      onboardingCompleted: false,
+      hasTraineeProfile: false,
       authorityBundle: null,
       permissions: {},
       createdAt: user.createdAt,

@@ -17,12 +17,14 @@ export class AuthUserLoaderService {
         avatar: true,
         referenceId: true,
         role: true,
+        onboardingCompleted: true,
         createdAt: true,
         updatedAt: true,
         authorityBundleId: true,
         authorityBundle: {
           select: { id: true, name: true, slug: true, scopeType: true },
         },
+        traineeProfile: { select: { id: true } },
       },
     });
     if (!user) return null;
@@ -40,6 +42,8 @@ export class AuthUserLoaderService {
       image: user.avatar ?? null,
       referenceId: user.referenceId ?? null,
       role: user.role,
+      onboardingCompleted: user.onboardingCompleted,
+      hasTraineeProfile: Boolean(user.traineeProfile),
       authorityBundle: user.authorityBundle
         ? {
             id: user.authorityBundle.id,

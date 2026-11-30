@@ -23,6 +23,7 @@ import {
 import { LoginAuthDto } from './dto/login-auth.dto';
 import { RefreshAuthDto } from './dto/refresh-auth.dto';
 import { RegisterAuthDto } from './dto/register-auth.dto';
+import { RegisterTraineeAuthDto } from './dto/register-trainee-auth.dto';
 import { Throttle } from '@nestjs/throttler';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { Audit } from '../common/interceptors/audit-log.interceptor';
@@ -76,6 +77,28 @@ export class AuthController {
     @Res({ passthrough: true }) res: FastifyReply,
   ) {
     const { data, headers } = await this.authService.signUpEmail(body);
+    applyAuthHeadersToResponse(headers, res);
+    return data;
+  }
+
+  @Post('register/trainee')
+  @Audit('REGISTER')
+  @ApiOperation({
+    summary: 'Register a trainee account (Better Auth + TraineeProfile)',
+  })
+  @ApiBody({ type: RegisterTraineeAuthDto })
+  @ApiBadRequestResponse({
+    description: 'Validation failed, registration disabled, or email taken',
+  })
+  @ApiOkEnvelope(
+    AuthRegisterLoginResponseDto,
+    'Trainee registration successful — returns user and tokens',
+  )
+  async registerTrainee(
+    @Body() body: RegisterTraineeAuthDto,
+    @Res({ passthrough: true }) res: FastifyReply,
+  ) {
+    const { data, headers } = await this.authService.signUpTrainee(body);
     applyAuthHeadersToResponse(headers, res);
     return data;
   }
