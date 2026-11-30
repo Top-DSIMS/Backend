@@ -1,0 +1,215 @@
+//* TOP DSIMS — enrollment, packages, installments, waitlist, support (§6, §17.2)
+
+model TrainingPackage {
+  id              String      @id @default(uuid())
+  referenceId     String      @unique
+  branchId        String?
+  name            String
+  licenseClass    LicenseClass
+  packageType     PackageType @default(FULL)
+  theoryLessonCount    Int    @default(0)
+  practicalLessonCount Int    @default(0)
+  basePrice       Decimal     @db.Decimal(20, 4)
+  currencyCode    String      @default("ETB")
+  description     String?     @db.Text
+  isActive        Boolean     @default(true)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  deletedAt       DateTime?
+
+  branch      Branch?      @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  enrollments Enrollment[]
+
+  @@index([licenseClass, isActive])
+  @@index([branchId])
+  @@map("training_packages")
+}
+
+model Enrollment {
+  id               String                      @id @default(uuid())
+  referenceId      String                      @unique
+  traineeProfileId String
+  packageId        String
+  licenseClass     LicenseClass
+  status           EnrollmentStatus            @default(PENDING)
+  documentsStatus  DocumentVerificationStatus  @default(PENDING)
+  activatedAt      DateTime?
+  createdById      String?
+  createdAt        DateTime                    @default(now())
+  updatedAt        DateTime                    @updatedAt
+  deletedAt        DateTime?
+
+  traineeProfile TraineeProfile       @relation(fields: [traineeProfileId], references: [id], onDelete: Restrict)
+  package        TrainingPackage      @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  createdBy      User?                @relation("EnrollmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  documents      EnrollmentDocument[]
+  installmentPlans InstallmentPlan[]
+  bookings       Booking[]
+  waitlistEntries WaitlistEntry[]
+  promoRedemptions PromoRedemption[]
+
+  @@index([traineeProfileId, status])
+  @@index([packageId])
+  @@index([status])
+  @@map("enrollments")
+}
+
+model EnrollmentDocument {
+  id             String                     @id @default(uuid())
+  referenceId    String                     @unique
+  enrollmentId   String
+  documentType   EnrollmentDocumentType
+  documentId     String? // morph link to platform Document.id
+  fileUrl        String?
+  status         DocumentVerificationStatus @default(PENDING)
+  rejectReason   String?                    @db.Text
+  reviewedById   String?
+  reviewedAt     DateTime?
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  reviewedBy User?      @relation("EnrollmentDocumentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([enrollmentId, status])
+  @@map("enrollment_documents")
+}
+
+model InstallmentPlan {
+  id           String                @id @default(uuid())
+  referenceId  String                @unique
+  enrollmentId String
+  status       InstallmentPlanStatus @default(ACTIVE)
+  scheduleJson Json? // original template snapshot
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  enrollment Enrollment      @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  dues       InstallmentDue[]
+
+  @@index([enrollmentId, status])
+  @@map("installment_plans")
+}
+
+model InstallmentDue {
+  id               String              @id @default(uuid())
+  installmentPlanId String
+  sequence         Int
+  dueDate          DateTime
+  amount           Decimal             @db.Decimal(20, 4)
+  status           InstallmentDueStatus @default(UPCOMING)
+  paidAt           DateTime?
+  invoiceId        String? // platform Invoice.id
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  installmentPlan InstallmentPlan @relation(fields: [installmentPlanId], references: [id], onDelete: Cascade)
+
+  @@unique([installmentPlanId, sequence])
+  @@index([dueDate, status])
+  @@map("installment_dues")
+}
+
+model WaitlistEntry {
+  id          String              @id @default(uuid())
+  referenceId String              @unique
+  slotId      String
+  enrollmentId String?
+  traineeUserId String
+  status      WaitlistOfferStatus @default(WAITING)
+  offeredAt   DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  slot       Slot         @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  enrollment Enrollment?  @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
+  trainee    User         @relation("WaitlistTrainee", fields: [traineeUserId], references: [id], onDelete: Cascade)
+
+  @@index([slotId, status])
+  @@index([traineeUserId])
+  @@map("waitlist_entries")
+}
+
+model PromoCode {
+  id              String            @id @default(uuid())
+  referenceId     String            @unique
+  code            String            @unique
+  discountType    PromoDiscountType
+  discountValue   Decimal           @db.Decimal(20, 4)
+  maxUses         Int?
+  usedCount       Int               @default(0)
+  validFrom       DateTime          @default(now())
+  validUntil      DateTime?
+  eligibleClasses LicenseClass[]
+  isActive        Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  redemptions PromoRedemption[]
+
+  @@index([isActive, validFrom, validUntil])
+  @@map("promo_codes")
+}
+
+model PromoRedemption {
+  id           String   @id @default(uuid())
+  promoCodeId  String
+  enrollmentId String
+  userId       String
+  redeemedAt   DateTime @default(now())
+
+  promoCode  PromoCode  @relation(fields: [promoCodeId], references: [id], onDelete: Restrict)
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  user       User       @relation("PromoRedemptionUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([promoCodeId, enrollmentId])
+  @@index([userId])
+  @@map("promo_redemptions")
+}
+
+model SupportTicket {
+  id          String               @id @default(uuid())
+  referenceId String               @unique
+  branchId    String?
+  requesterId String
+  assigneeId  String?
+  category    SupportTicketCategory @default(GENERAL)
+  status      SupportTicketStatus  @default(OPEN)
+  subject     String
+  body        String               @db.Text
+  slaDueAt    DateTime?
+  resolvedAt  DateTime?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  branch    Branch? @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  requester User    @relation("SupportTicketRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  assignee  User?   @relation("SupportTicketAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([status, slaDueAt])
+  @@index([requesterId])
+  @@map("support_tickets")
+}
+
+model FeedbackRating {
+  id               String   @id @default(uuid())
+  referenceId      String   @unique
+  traineeProfileId String
+  trainerUserId    String?
+  courseId         String?
+  sessionId        String?
+  rating           Int // 1-5
+  comment          String?  @db.Text
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  traineeProfile TraineeProfile   @relation("TraineeFeedback", fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  trainer        User?            @relation("FeedbackTrainer", fields: [trainerUserId], references: [id], onDelete: SetNull)
+  course         Course?          @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  session        TrainingSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([traineeProfileId])
+  @@index([trainerUserId])
+  @@map("feedback_ratings")
+}

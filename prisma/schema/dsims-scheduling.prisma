@@ -1,0 +1,171 @@
+//* TOP DSIMS — pricing, slots, bookings, training sessions (§6, §8, §17.2)
+
+model PricingRule {
+  id            String   @id @default(uuid())
+  referenceId   String   @unique
+  branchId      String?
+  version       Int
+  name          String
+  formulaJson   Json
+  effectiveFrom DateTime
+  effectiveUntil DateTime?
+  isActive      Boolean  @default(true)
+  createdById   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  branch    Branch? @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  createdBy User?   @relation("PricingRuleCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  slots     Slot[]
+
+  @@unique([branchId, version])
+  @@index([effectiveFrom, isActive])
+  @@map("pricing_rules")
+}
+
+model Slot {
+  id           String       @id @default(uuid())
+  referenceId  String       @unique
+  branchId     String
+  yardId       String?
+  pricingRuleId String?
+  licenseClass LicenseClass
+  startAt      DateTime
+  endAt        DateTime
+  capacity     Int          @default(1)
+  baseRate     Decimal      @db.Decimal(20, 4)
+  timeFactor   Decimal      @default(1) @db.Decimal(10, 4)
+  dayFactor    Decimal      @default(1) @db.Decimal(10, 4)
+  bookedCount  Int          @default(0)
+  isOpen       Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  branch      Branch          @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  yard        Yard?           @relation(fields: [yardId], references: [id], onDelete: SetNull)
+  pricingRule PricingRule?    @relation(fields: [pricingRuleId], references: [id], onDelete: SetNull)
+  bookings    Booking[]
+  waitlist    WaitlistEntry[]
+
+  @@index([branchId, startAt, licenseClass])
+  @@index([yardId, startAt])
+  @@map("slots")
+}
+
+model Booking {
+  id           String        @id @default(uuid())
+  referenceId  String        @unique
+  enrollmentId String
+  slotId       String
+  traineeUserId String
+  lockedPrice  Decimal       @db.Decimal(20, 4)
+  status       BookingStatus @default(CONFIRMED)
+  sessionId    String?       @unique
+  cancelledAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  enrollment Enrollment      @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+  slot       Slot            @relation(fields: [slotId], references: [id], onDelete: Restrict)
+  trainee    User            @relation("BookingTrainee", fields: [traineeUserId], references: [id], onDelete: Restrict)
+  session    TrainingSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@unique([slotId, traineeUserId])
+  @@index([enrollmentId, status])
+  @@map("bookings")
+}
+
+model TrainingSession {
+  id            String        @id @default(uuid())
+  referenceId   String        @unique
+  trainerUserId String
+  traineeUserId String
+  vehicleId     String
+  yardId        String
+  startAt       DateTime
+  endAt         DateTime
+  status        SessionStatus @default(SCHEDULED)
+  overrideReason String?      @db.Text
+  createdById   String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  trainer   User    @relation("SessionTrainerUser", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  trainee   User    @relation("SessionTraineeUser", fields: [traineeUserId], references: [id], onDelete: Restrict)
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  yard      Yard    @relation(fields: [yardId], references: [id], onDelete: Restrict)
+  createdBy User?   @relation("SessionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  booking            Booking?
+  attendanceLogs     QrAttendanceLog[]
+  odometerLogs       OdometerStatusLog[]
+  skillScores        SkillScore[]
+  preTripInspections PreTripInspection[]
+  postTripInspections PostTripInspection[]
+  accidentReports    AccidentReport[]
+  overrideLogs       SessionOverrideLog[]
+  substitutionsFrom  SessionSubstitution[] @relation("SubstitutionOriginal")
+  substitutionsTo    SessionSubstitution[] @relation("SubstitutionReplacement")
+  feedbackRatings    FeedbackRating[]
+  tripLogs           TripLog[]
+
+  @@index([trainerUserId, startAt])
+  @@index([traineeUserId, startAt])
+  @@index([vehicleId, startAt])
+  @@index([yardId, startAt])
+  @@index([status, startAt])
+  @@map("training_sessions")
+}
+
+model SessionOverrideLog {
+  id          String   @id @default(uuid())
+  sessionId   String
+  actorUserId String
+  reason      String   @db.Text
+  createdAt   DateTime @default(now())
+
+  session TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  actor   User            @relation("SessionOverrideActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([sessionId])
+  @@map("session_override_logs")
+}
+
+model SessionSubstitution {
+  id                   String   @id @default(uuid())
+  referenceId          String   @unique
+  originalSessionId    String
+  replacementSessionId String?
+  originalVehicleId    String
+  replacementVehicleId String?
+  reason               String?  @db.Text
+  performedById        String
+  createdAt            DateTime @default(now())
+
+  originalSession    TrainingSession  @relation("SubstitutionOriginal", fields: [originalSessionId], references: [id], onDelete: Cascade)
+  replacementSession TrainingSession? @relation("SubstitutionReplacement", fields: [replacementSessionId], references: [id], onDelete: SetNull)
+  originalVehicle    Vehicle          @relation("SubstitutionOriginalVehicle", fields: [originalVehicleId], references: [id], onDelete: Restrict)
+  replacementVehicle Vehicle?         @relation("SubstitutionReplacementVehicle", fields: [replacementVehicleId], references: [id], onDelete: SetNull)
+  performedBy        User             @relation("SessionSubstitutionActor", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([originalSessionId])
+  @@map("session_substitutions")
+}
+
+model TrainerAvailability {
+  id               String   @id @default(uuid())
+  trainerProfileId String
+  dayOfWeek        Int // 0=Sunday .. 6=Saturday
+  startTime        String // HH:mm
+  endTime          String
+  isAvailable      Boolean  @default(true)
+  effectiveFrom    DateTime @default(now())
+  effectiveUntil   DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  trainerProfile TrainerProfile @relation(fields: [trainerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([trainerProfileId, dayOfWeek])
+  @@map("trainer_availability")
+}

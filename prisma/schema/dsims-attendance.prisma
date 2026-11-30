@@ -1,0 +1,93 @@
+//* TOP DSIMS — QR attendance and pre/post trip inspections (§8, §17.1)
+
+model QrAttendanceLog {
+  id              String    @id @default(uuid())
+  referenceId     String    @unique
+  sessionId       String
+  traineeUserId   String
+  trainerUserId   String
+  qrToken         String
+  gpsLat          Decimal?  @db.Decimal(10, 7)
+  gpsLng          Decimal?  @db.Decimal(10, 7)
+  gpsAccuracyM    Decimal?  @db.Decimal(10, 2)
+  withinGeofence  Boolean?
+  deviceId        String?
+  isManual        Boolean   @default(false)
+  scannedAt       DateTime  @default(now())
+  checkoutAt      DateTime?
+  checkoutLat     Decimal?  @db.Decimal(10, 7)
+  checkoutLng     Decimal?  @db.Decimal(10, 7)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  session TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  trainee User            @relation("AttendanceTrainee", fields: [traineeUserId], references: [id], onDelete: Restrict)
+  trainer User            @relation("AttendanceTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+
+  @@index([sessionId, scannedAt])
+  @@index([traineeUserId, scannedAt])
+  @@map("qr_attendance_logs")
+}
+
+model PreTripInspection {
+  id            String            @id @default(uuid())
+  referenceId   String            @unique
+  sessionId     String
+  vehicleId     String
+  inspectorId   String
+  overallResult InspectionResult
+  notes         String?           @db.Text
+  inspectedAt   DateTime          @default(now())
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  session   TrainingSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  vehicle   Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  inspector User             @relation("PreTripInspector", fields: [inspectorId], references: [id], onDelete: Restrict)
+  items     InspectionItem[] @relation("PreTripItems")
+
+  @@index([sessionId])
+  @@index([vehicleId, inspectedAt])
+  @@map("pre_trip_inspections")
+}
+
+model PostTripInspection {
+  id            String            @id @default(uuid())
+  referenceId   String            @unique
+  sessionId     String
+  vehicleId     String
+  inspectorId   String
+  overallResult InspectionResult
+  notes         String?           @db.Text
+  inspectedAt   DateTime          @default(now())
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  session   TrainingSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  vehicle   Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  inspector User             @relation("PostTripInspector", fields: [inspectorId], references: [id], onDelete: Restrict)
+  items     InspectionItem[] @relation("PostTripItems")
+
+  @@index([sessionId])
+  @@index([vehicleId, inspectedAt])
+  @@map("post_trip_inspections")
+}
+
+model InspectionItem {
+  id                   String            @id @default(uuid())
+  preTripInspectionId  String?
+  postTripInspectionId String?
+  itemKey              String
+  label                String
+  result               InspectionResult
+  isCritical           Boolean           @default(false)
+  notes                String?
+  createdAt            DateTime          @default(now())
+
+  preTrip  PreTripInspection?  @relation("PreTripItems", fields: [preTripInspectionId], references: [id], onDelete: Cascade)
+  postTrip PostTripInspection? @relation("PostTripItems", fields: [postTripInspectionId], references: [id], onDelete: Cascade)
+
+  @@index([preTripInspectionId])
+  @@index([postTripInspectionId])
+  @@map("inspection_items")
+}
