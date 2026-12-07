@@ -3,7 +3,7 @@
   "rootDir": "..",
   "testMatch": ["<rootDir>/test/unit/**/*.spec.ts"],
   "transform": {
-    "^.+\\.(t|j)s$": "ts-jest"
+    "^.+\\.(t|j)s$": ["ts-jest", { "isolatedModules": true }]
   },
   "moduleNameMapper": {
     "^@/(.*)$": "<rootDir>/src/$1",
