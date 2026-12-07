@@ -70,10 +70,7 @@ jobs:
       - name: Type-check
         run: pnpm exec tsc --noEmit
 
-      - name: Unit tests
-        run: pnpm test
-
-      - name: Coverage tests
+      - name: Unit tests & coverage
         run: pnpm test:cov
 
       - name: Upload coverage artifact
