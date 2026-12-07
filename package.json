@@ -166,7 +166,12 @@
       "<rootDir>/test/unit/**/*.spec.ts"
     ],
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.(t|j)s$": [
+        "ts-jest",
+        {
+          "isolatedModules": true
+        }
+      ]
     },
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
@@ -204,6 +209,7 @@
         "lines": 65
       }
     },
+    "workerIdleMemoryLimit": "512MB",
     "testEnvironment": "node"
   }
 }

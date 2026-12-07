@@ -20,6 +20,7 @@ import { PermissionModule } from './modules/permission/permission.module';
 import { SystemSettingsModule } from './modules/system-settings/system-settings.module';
 import { FinancialModule } from './modules/financial/financial.module';
 import { EnrollmentModule } from './modules/enrollment/enrollment.module';
+import { LearningModule } from './modules/learning/learning.module';
 import { UserModule } from './modules/user/user.module';
 import { NotificationSenderModule } from './modules/notification-sender/notification-sender.module';
 import { AppCacheModule } from './modules/cache/cache.module';
@@ -56,6 +57,7 @@ import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor
     SystemSettingsModule,
     FinancialModule,
     EnrollmentModule,
+    LearningModule,
   ],
   providers: [
     {

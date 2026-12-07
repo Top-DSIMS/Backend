@@ -23,6 +23,7 @@ env:
   ECR_REPOSITORY: top-ds-ims/backend
   NODE_VERSION: '20'
   PNPM_VERSION: '8.15.5'
+  NODE_OPTIONS: --max-old-space-size=4096
 
 jobs:
   # ─────────────────────────────────────────────────────────────────────────────
@@ -32,7 +33,7 @@ jobs:
   ci:
     name: Lint · Type-check · Test
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -69,10 +70,7 @@ jobs:
       - name: Type-check
         run: pnpm exec tsc --noEmit
 
-      - name: Unit tests
-        run: pnpm test
-
-      - name: Coverage tests
+      - name: Unit tests & coverage
         run: pnpm test:cov
 
       - name: Upload coverage artifact
