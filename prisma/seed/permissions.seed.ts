@@ -111,6 +111,27 @@ export const RESOURCES: Array<{
     scope: PermissionScope.both,
   },
   {
+    slug: 'learning:courses',
+    name: 'Learning Courses',
+    category: 'learning',
+    description: 'LMS courses, publication status, and course catalog',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'learning:content',
+    name: 'Learning Content',
+    category: 'learning',
+    description: 'LMS modules and lessons under a course',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'learning:progress',
+    name: 'Learning Progress',
+    category: 'learning',
+    description: 'Trainee lesson progress and course completion',
+    scope: PermissionScope.both,
+  },
+  {
     slug: 'page:admin',
     name: 'Admin Panel',
     category: 'page',
@@ -436,6 +457,8 @@ const CUSTOM_ROLES: Array<{
         actions: ['read', 'list', 'create', 'update', 'share'],
       },
       { resource: 'wallet-export:own', actions: ['read', 'export'] },
+      { resource: 'learning:courses', actions: ['read', 'list'] },
+      { resource: 'learning:content', actions: ['read', 'list'] },
     ],
   },
   {
@@ -478,6 +501,8 @@ const CUSTOM_ROLES: Array<{
       { resource: 'document:files', actions: ['read', 'list'] },
       { resource: 'system:announcements', actions: ['read', 'list'] },
       { resource: 'notification:inbox', actions: ['read', 'list'] },
+      { resource: 'learning:courses', actions: ['read', 'list'] },
+      { resource: 'learning:content', actions: ['read', 'list'] },
     ],
   },
 ];

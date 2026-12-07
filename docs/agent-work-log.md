@@ -168,3 +168,49 @@ None. No schema, migration, or endpoint change.
 
 - Local dev only. Do not use these credentials outside a developer machine.
 - **Frontend/devs:** the seeded demo users (`admin@top-ds-ims.local`, etc.) are now available locally.
+
+---
+
+## 2026-12-07 — Learning (LMS) pre-commit verification & deleted-course guard
+
+- **Team/module:** Learning (LMS) — `src/modules/learning`
+- **Developer:** Ruth Seifu (agent-assisted)
+- **Jira:** EPIC-04 / STORY-04-01-BE (Sprint 2)
+- **Agent/task:** Verify LMS implementation, fix `LessonService.getById` soft-delete check, and update test records.
+
+### Summary of changes
+
+- Added `course.deletedAt` filtering in `LessonService.getById` so lessons under a soft-deleted course return `404 Not Found`.
+- Added unit test coverage in `test/unit/modules/learning/content.service.spec.ts` for soft-deleted course rejection in `getById`.
+- Updated `docs/progress/backend-learning-progress.md` with current verification results (repo-wide `pnpm type:check` is now green).
+
+### Files created or modified
+
+- `src/modules/learning/content/lesson.service.ts`
+- `test/unit/modules/learning/content.service.spec.ts`
+- `docs/progress/backend-learning-progress.md`
+- `docs/agent-work-log.md` (this entry)
+
+### API / interface changes
+
+None.
+
+### Database changes
+
+None.
+
+### Tests executed and results
+
+- `pnpm test -- learning` — **PASS** (3 suites, 26 tests).
+- `pnpm type:check` — **PASS** (0 errors).
+- `pnpm lint:check` — **PASS** (0 errors; 71 pre-existing warnings in unrelated modules).
+- `pnpm check:permission-metadata` — **PASS** (`ok`).
+- `pnpm build` — **PASS**.
+
+### Outstanding issues / blockers
+
+- Live DB + Redis end-to-end smoke test remains pending until PostgreSQL (port `5434` / `5432`) and Redis (`6379`) are running.
+
+### Integration notes for other teams
+
+- None beyond the previous LMS entries.

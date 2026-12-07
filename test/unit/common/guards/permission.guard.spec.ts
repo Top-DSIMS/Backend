@@ -43,6 +43,8 @@ describe('PermissionGuard', () => {
     image: null,
     referenceId: null,
     role: 'READER',
+    onboardingCompleted: true,
+    hasTraineeProfile: false,
     authorityBundle: null,
     permissions: {},
     createdAt: new Date(),

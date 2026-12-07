@@ -121,6 +121,15 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'enrollment:profile',
         actions: ['read', 'list', 'create', 'update'],
       },
+      {
+        resource: 'learning:courses',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      {
+        resource: 'learning:content',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      { resource: 'learning:progress', actions: ['read', 'list'] },
     ],
   },
   {
@@ -230,6 +239,18 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       {
         resource: 'document:files',
         actions: ['create', 'read', 'list', 'upload', 'download'],
+      },
+      {
+        resource: 'learning:courses',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:content',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:progress',
+        actions: ['create', 'read', 'update', 'list'],
       },
     ],
   },

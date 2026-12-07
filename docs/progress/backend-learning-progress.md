@@ -209,27 +209,22 @@ idempotent seed — run `pnpm prisma:seed`.
 
 ## Tests executed
 
-`pnpm` is not on PATH in this environment, so the scripts were run through the equivalent local binaries
-(`npx tsc --noEmit`, `npx jest --config …`). Exit codes were captured through a pipe to confirm the real status.
-
-| Command                                            | Result                                                                                                                                                                                                                                                  |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npx tsc --noEmit`                                 | **FAIL (exit 2)** — 1 error, pre-existing and outside this module: `test/unit/common/guards/permission.guard.spec.ts:38` session fixture is missing `onboardingCompleted` and `hasTraineeProfile`. The learning module and its tests typecheck cleanly. |
-| `npx jest --config ./test/jest-unit.json learning` | **PASS** — 3 suites, 25 tests passed.                                                                                                                                                                                                                   |
-| `npx jest --config ./test/jest-e2e.json learning`  | **PASS** — 1 suite, 8 tests passed.                                                                                                                                                                                                                     |
-| `node scripts/check-permission-guard-metadata.mjs` | **PASS** — `check-permission-guard-metadata: ok`.                                                                                                                                                                                                       |
-| `npx prettier --check` on the new files            | Initially **FAIL** (11 files); fixed with `prettier --write`; both test suites rerun green afterwards.                                                                                                                                                  |
+| Command                                 | Result                                                                                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm type:check`                       | **PASS** — 0 errors (`permission.guard.spec.ts` fixture updated).                                                                                       |
+| `pnpm lint:check`                       | **PASS** — 0 errors (71 pre-existing `@typescript-eslint/no-explicit-any` warnings in unrelated modules; 0 in `learning`).                              |
+| `pnpm format:check`                     | **FAIL (exit 1)** — 2 unrelated files (`admin-update-user.dto.ts`, `scripts/jest.config.cjs`); all `learning` source and test files pass.               |
+| `pnpm test -- learning`                 | **PASS** — 3 suites, 26 tests passed.                                                                                                                   |
+| `pnpm test:e2e -- learning`             | **PASS** — 1 suite, 8 tests passed (HTTP routing, `PermissionGuard`, `ValidationPipe`, `ParseUuidPipe` with mocked services).                           |
+| `pnpm check:permission-metadata`        | **PASS** — `check-permission-guard-metadata: ok`.                                                                                                       |
+| `pnpm build`                            | **PASS** — `nest build` compiled cleanly to `dist/`.                                                                                                    |
+| `node dist/src/main` (boot smoke check) | **Booted** — listening on port 3000 (`GET /api/docs-json` returned `200`; `GET /api/v1/health` returned `503` while Redis/local `.pgdata` are stopped). |
 
 Fixes made while verifying:
 
-- `test/unit/modules/learning/progress.service.spec.ts`: the fake Prisma object was passed directly to `ProgressService`,
-  which reads `this.prisma.client`, so 9 tests failed with `Cannot read properties of undefined (reading 'traineeProfile')`.
-  The fake is now wrapped as `{ client }`, and `$transaction` has an explicit `Promise<unknown>` return type to stop
-  circular inference (`TS7022`/`TS7024`).
+- `test/unit/modules/learning/progress.service.spec.ts`: wrapped the fake Prisma object as `{ client }` and annotated `$transaction` return type (`Promise<unknown>`).
+- `src/modules/learning/content/lesson.service.ts`: added `course.deletedAt` guard to `LessonService.getById` (plus unit test in `content.service.spec.ts`).
 - Prettier formatting applied to the new learning source and test files.
-
-Remaining typecheck failure (`permission.guard.spec.ts`) is **not** caused by this story and was left untouched; it
-should be fixed by the auth/guards owner (add the two missing session fields to the fixture).
 
 Test coverage written:
 
@@ -245,11 +240,7 @@ Test coverage written:
 
 ## Blockers and unresolved decisions
 
-- **Typecheck is red repo-wide** because of the stale session fixture in `test/unit/common/guards/permission.guard.spec.ts`
-  (missing `onboardingCompleted` / `hasTraineeProfile`); unrelated to this module, see "Tests executed".
-- **No live PostgreSQL** was available in the implementation environment, so the full stack was not exercised
-  against a real database; service tests use a deterministic in-memory fake and HTTP tests stub services.
-  Run `pnpm prisma:migrate && pnpm prisma:seed` against a dev database to verify end-to-end.
+- **Live DB smoke test pending:** service tests use an in-memory fake and HTTP tests stub services; local `.pgdata` (port `5434`) and Redis (`6379`) were stopped during the boot check. Start them and run `pnpm prisma:seed && pnpm start:dev` to exercise the full stack against PostgreSQL.
 - **Seed must be re-run** before staff/trainees receive the new `learning:*` permissions in a deployed environment.
 - **Publish cascade:** publishing a course does not automatically publish its modules/lessons. Staff must set
   module/lesson `status` to `PUBLISHED` (lessons inherit the module status on creation). Decide whether a later

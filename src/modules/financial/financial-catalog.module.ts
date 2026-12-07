@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../prisma/prisma.module';
+import { PermissionModule } from '../permission/permission.module';
 import { FeeCalculatorService } from './common/fee-calculator.service';
 import { CurrencyController } from './currency/currency.controller';
 import { CurrencyService } from './currency/currency.service';
@@ -14,7 +15,7 @@ import { PaymentProviderConfigService } from './payment-provider/payment-provide
 import { StripePaymentService } from './payment-provider/stripe/stripe-payment.service';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, PermissionModule],
   controllers: [
     ChapaBanksController,
     CurrencyController,

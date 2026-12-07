@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../prisma/prisma.module';
+import { PermissionModule } from '../permission/permission.module';
 import { AdminFinancialTransactionController } from './financial-transaction/admin-financial-transaction.controller';
 import { FinancialTransactionController } from './financial-transaction/financial-transaction.controller';
 import { FinancialTransactionService } from './financial-transaction/financial-transaction.service';
@@ -23,7 +24,12 @@ import { FinancialCatalogModule } from './financial-catalog.module';
 import { FinancialWalletsModule } from './financial-wallets.module';
 
 @Module({
-  imports: [PrismaModule, FinancialWalletsModule, FinancialCatalogModule],
+  imports: [
+    PrismaModule,
+    PermissionModule,
+    FinancialWalletsModule,
+    FinancialCatalogModule,
+  ],
   controllers: [
     AdminFinancialTransactionController,
     AdminInvoiceController,

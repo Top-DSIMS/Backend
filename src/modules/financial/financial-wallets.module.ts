@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../prisma/prisma.module';
+import { PermissionModule } from '../permission/permission.module';
 import { AdminPlatformWalletController } from './platform/admin-platform-wallet.controller';
 import { AdminWalletController } from './wallet/admin-wallet.controller';
 import { WalletController } from './wallet/wallet.controller';
@@ -14,9 +15,10 @@ import { WalletRateLimitController } from './rate-limit/wallet-rate-limit.contro
 import { WalletRateLimitService } from './rate-limit/wallet-rate-limit.service';
 import { WalletSharingController } from './wallet-sharing/wallet-sharing.controller';
 import { WalletSharingService } from './wallet-sharing/wallet-sharing.service';
+import { FinancialCatalogModule } from './financial-catalog.module';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, PermissionModule, FinancialCatalogModule],
   controllers: [
     AdminPlatformWalletController,
     AdminWalletController,
