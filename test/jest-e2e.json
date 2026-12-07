@@ -14,5 +14,6 @@
     "^@utils/(.*)$": "<rootDir>/../src/utils/$1",
     "^@logger/(.*)$": "<rootDir>/../src/logger/$1",
     "^@prisma-client/(.*)$": "<rootDir>/../prisma/generated/$1"
-  }
+  },
+  "workerIdleMemoryLimit": "512MB"
 }

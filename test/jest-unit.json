@@ -41,5 +41,6 @@
       "lines": 65
     }
   },
+  "workerIdleMemoryLimit": "512MB",
   "testEnvironment": "node"
 }

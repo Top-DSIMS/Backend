@@ -23,6 +23,7 @@ env:
   ECR_REPOSITORY: top-ds-ims/backend
   NODE_VERSION: '20'
   PNPM_VERSION: '8.15.5'
+  NODE_OPTIONS: --max-old-space-size=4096
 
 jobs:
   # ─────────────────────────────────────────────────────────────────────────────
