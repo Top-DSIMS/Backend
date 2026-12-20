@@ -307,6 +307,7 @@ export type LessonWhereInput = {
     Prisma.ModuleWhereInput
   >;
   progress?: Prisma.LessonProgressListRelationFilter;
+  questions?: Prisma.QuestionListRelationFilter;
 };
 
 export type LessonOrderByWithRelationInput = {
@@ -326,6 +327,7 @@ export type LessonOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder;
   module?: Prisma.ModuleOrderByWithRelationInput;
   progress?: Prisma.LessonProgressOrderByRelationAggregateInput;
+  questions?: Prisma.QuestionOrderByRelationAggregateInput;
 };
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<
@@ -354,6 +356,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<
       Prisma.ModuleWhereInput
     >;
     progress?: Prisma.LessonProgressListRelationFilter;
+    questions?: Prisma.QuestionListRelationFilter;
   },
   'id' | 'referenceId'
 >;
@@ -431,6 +434,7 @@ export type LessonCreateInput = {
   updatedAt?: Date | string;
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
+  questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
 };
 
 export type LessonUncheckedCreateInput = {
@@ -449,6 +453,7 @@ export type LessonUncheckedCreateInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput;
 };
 
 export type LessonUpdateInput = {
@@ -469,6 +474,7 @@ export type LessonUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
+  questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
 };
 
 export type LessonUncheckedUpdateInput = {
@@ -489,6 +495,7 @@ export type LessonUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput;
 };
 
 export type LessonCreateManyInput = {
@@ -623,6 +630,11 @@ export type LessonScalarRelationFilter = {
   isNot?: Prisma.LessonWhereInput;
 };
 
+export type LessonNullableScalarRelationFilter = {
+  is?: Prisma.LessonWhereInput | null;
+  isNot?: Prisma.LessonWhereInput | null;
+};
+
 export type LessonCreateNestedManyWithoutModuleInput = {
   create?:
     | Prisma.XOR<
@@ -735,6 +747,34 @@ export type LessonUpdateOneRequiredWithoutProgressNestedInput = {
   >;
 };
 
+export type LessonCreateNestedOneWithoutQuestionsInput = {
+  create?: Prisma.XOR<
+    Prisma.LessonCreateWithoutQuestionsInput,
+    Prisma.LessonUncheckedCreateWithoutQuestionsInput
+  >;
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutQuestionsInput;
+  connect?: Prisma.LessonWhereUniqueInput;
+};
+
+export type LessonUpdateOneWithoutQuestionsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.LessonCreateWithoutQuestionsInput,
+    Prisma.LessonUncheckedCreateWithoutQuestionsInput
+  >;
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutQuestionsInput;
+  upsert?: Prisma.LessonUpsertWithoutQuestionsInput;
+  disconnect?: Prisma.LessonWhereInput | boolean;
+  delete?: Prisma.LessonWhereInput | boolean;
+  connect?: Prisma.LessonWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.LessonUpdateToOneWithWhereWithoutQuestionsInput,
+      Prisma.LessonUpdateWithoutQuestionsInput
+    >,
+    Prisma.LessonUncheckedUpdateWithoutQuestionsInput
+  >;
+};
+
 export type LessonCreateWithoutModuleInput = {
   id?: string;
   referenceId: string;
@@ -750,6 +790,7 @@ export type LessonCreateWithoutModuleInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
+  questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
 };
 
 export type LessonUncheckedCreateWithoutModuleInput = {
@@ -767,6 +808,7 @@ export type LessonUncheckedCreateWithoutModuleInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput;
 };
 
 export type LessonCreateOrConnectWithoutModuleInput = {
@@ -849,6 +891,7 @@ export type LessonCreateWithoutProgressInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
+  questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
 };
 
 export type LessonUncheckedCreateWithoutProgressInput = {
@@ -866,6 +909,7 @@ export type LessonUncheckedCreateWithoutProgressInput = {
   durationMin?: number | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput;
 };
 
 export type LessonCreateOrConnectWithoutProgressInput = {
@@ -913,6 +957,7 @@ export type LessonUpdateWithoutProgressInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
+  questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
 };
 
 export type LessonUncheckedUpdateWithoutProgressInput = {
@@ -932,6 +977,111 @@ export type LessonUncheckedUpdateWithoutProgressInput = {
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput;
+};
+
+export type LessonCreateWithoutQuestionsInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  contentType?: string | null;
+  contentUrl?: string | null;
+  body?: string | null;
+  language?: string;
+  version?: number;
+  sortOrder?: number;
+  status?: $Enums.ContentPublishStatus;
+  durationMin?: number | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
+  progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
+};
+
+export type LessonUncheckedCreateWithoutQuestionsInput = {
+  id?: string;
+  referenceId: string;
+  moduleId: string;
+  title: string;
+  contentType?: string | null;
+  contentUrl?: string | null;
+  body?: string | null;
+  language?: string;
+  version?: number;
+  sortOrder?: number;
+  status?: $Enums.ContentPublishStatus;
+  durationMin?: number | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
+};
+
+export type LessonCreateOrConnectWithoutQuestionsInput = {
+  where: Prisma.LessonWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.LessonCreateWithoutQuestionsInput,
+    Prisma.LessonUncheckedCreateWithoutQuestionsInput
+  >;
+};
+
+export type LessonUpsertWithoutQuestionsInput = {
+  update: Prisma.XOR<
+    Prisma.LessonUpdateWithoutQuestionsInput,
+    Prisma.LessonUncheckedUpdateWithoutQuestionsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.LessonCreateWithoutQuestionsInput,
+    Prisma.LessonUncheckedCreateWithoutQuestionsInput
+  >;
+  where?: Prisma.LessonWhereInput;
+};
+
+export type LessonUpdateToOneWithWhereWithoutQuestionsInput = {
+  where?: Prisma.LessonWhereInput;
+  data: Prisma.XOR<
+    Prisma.LessonUpdateWithoutQuestionsInput,
+    Prisma.LessonUncheckedUpdateWithoutQuestionsInput
+  >;
+};
+
+export type LessonUpdateWithoutQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
+  progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
+};
+
+export type LessonUncheckedUpdateWithoutQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  moduleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
 };
 
 export type LessonCreateManyModuleInput = {
@@ -967,6 +1117,7 @@ export type LessonUpdateWithoutModuleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
+  questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
 };
 
 export type LessonUncheckedUpdateWithoutModuleInput = {
@@ -986,6 +1137,7 @@ export type LessonUncheckedUpdateWithoutModuleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput;
 };
 
 export type LessonUncheckedUpdateManyWithoutModuleInput = {
@@ -1012,6 +1164,7 @@ export type LessonUncheckedUpdateManyWithoutModuleInput = {
 
 export type LessonCountOutputType = {
   progress: number;
+  questions: number;
 };
 
 export type LessonCountOutputTypeSelect<
@@ -1019,6 +1172,7 @@ export type LessonCountOutputTypeSelect<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   progress?: boolean | LessonCountOutputTypeCountProgressArgs;
+  questions?: boolean | LessonCountOutputTypeCountQuestionsArgs;
 };
 
 /**
@@ -1044,6 +1198,16 @@ export type LessonCountOutputTypeCountProgressArgs<
   where?: Prisma.LessonProgressWhereInput;
 };
 
+/**
+ * LessonCountOutputType without action
+ */
+export type LessonCountOutputTypeCountQuestionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.QuestionWhereInput;
+};
+
 export type LessonSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -1065,6 +1229,7 @@ export type LessonSelect<
     updatedAt?: boolean;
     module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
     progress?: boolean | Prisma.Lesson$progressArgs<ExtArgs>;
+    questions?: boolean | Prisma.Lesson$questionsArgs<ExtArgs>;
     _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['lesson']
@@ -1161,6 +1326,7 @@ export type LessonInclude<
 > = {
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
   progress?: boolean | Prisma.Lesson$progressArgs<ExtArgs>;
+  questions?: boolean | Prisma.Lesson$questionsArgs<ExtArgs>;
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type LessonIncludeCreateManyAndReturn<
@@ -1184,6 +1350,7 @@ export type $LessonPayload<
   objects: {
     module: Prisma.$ModulePayload<ExtArgs>;
     progress: Prisma.$LessonProgressPayload<ExtArgs>[];
+    questions: Prisma.$QuestionPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -1776,6 +1943,17 @@ export interface Prisma__LessonClient<
       >
     | Null
   >;
+  questions<T extends Prisma.Lesson$questionsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Lesson$questionsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$QuestionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2315,6 +2493,35 @@ export type Lesson$progressArgs<
   distinct?:
     | Prisma.LessonProgressScalarFieldEnum
     | Prisma.LessonProgressScalarFieldEnum[];
+};
+
+/**
+ * Lesson.questions
+ */
+export type Lesson$questionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Question
+   */
+  select?: Prisma.QuestionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Question
+   */
+  omit?: Prisma.QuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  where?: Prisma.QuestionWhereInput;
+  orderBy?:
+    | Prisma.QuestionOrderByWithRelationInput
+    | Prisma.QuestionOrderByWithRelationInput[];
+  cursor?: Prisma.QuestionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[];
 };
 
 /**

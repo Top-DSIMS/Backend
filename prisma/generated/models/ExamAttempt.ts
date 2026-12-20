@@ -27,12 +27,22 @@ export type AggregateExamAttempt = {
 };
 
 export type ExamAttemptAvgAggregateOutputType = {
+  totalQuestions: number | null;
+  correctCount: number | null;
+  incorrectCount: number | null;
+  unansweredCount: number | null;
   score: runtime.Decimal | null;
+  passThreshold: number | null;
   focusLossCount: number | null;
 };
 
 export type ExamAttemptSumAggregateOutputType = {
+  totalQuestions: number | null;
+  correctCount: number | null;
+  incorrectCount: number | null;
+  unansweredCount: number | null;
   score: runtime.Decimal | null;
+  passThreshold: number | null;
   focusLossCount: number | null;
 };
 
@@ -42,10 +52,17 @@ export type ExamAttemptMinAggregateOutputType = {
   examId: string | null;
   traineeProfileId: string | null;
   status: $Enums.ExamAttemptStatus | null;
+  totalQuestions: number | null;
+  correctCount: number | null;
+  incorrectCount: number | null;
+  unansweredCount: number | null;
   score: runtime.Decimal | null;
+  passThreshold: number | null;
+  passed: boolean | null;
   focusLossCount: number | null;
   startedAt: Date | null;
   submittedAt: Date | null;
+  scoredAt: Date | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -56,10 +73,17 @@ export type ExamAttemptMaxAggregateOutputType = {
   examId: string | null;
   traineeProfileId: string | null;
   status: $Enums.ExamAttemptStatus | null;
+  totalQuestions: number | null;
+  correctCount: number | null;
+  incorrectCount: number | null;
+  unansweredCount: number | null;
   score: runtime.Decimal | null;
+  passThreshold: number | null;
+  passed: boolean | null;
   focusLossCount: number | null;
   startedAt: Date | null;
   submittedAt: Date | null;
+  scoredAt: Date | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -70,11 +94,18 @@ export type ExamAttemptCountAggregateOutputType = {
   examId: number;
   traineeProfileId: number;
   status: number;
+  totalQuestions: number;
+  correctCount: number;
+  incorrectCount: number;
+  unansweredCount: number;
   score: number;
+  passThreshold: number;
+  passed: number;
   topicBreakdown: number;
   focusLossCount: number;
   startedAt: number;
   submittedAt: number;
+  scoredAt: number;
   answersJson: number;
   createdAt: number;
   updatedAt: number;
@@ -82,12 +113,22 @@ export type ExamAttemptCountAggregateOutputType = {
 };
 
 export type ExamAttemptAvgAggregateInputType = {
+  totalQuestions?: true;
+  correctCount?: true;
+  incorrectCount?: true;
+  unansweredCount?: true;
   score?: true;
+  passThreshold?: true;
   focusLossCount?: true;
 };
 
 export type ExamAttemptSumAggregateInputType = {
+  totalQuestions?: true;
+  correctCount?: true;
+  incorrectCount?: true;
+  unansweredCount?: true;
   score?: true;
+  passThreshold?: true;
   focusLossCount?: true;
 };
 
@@ -97,10 +138,17 @@ export type ExamAttemptMinAggregateInputType = {
   examId?: true;
   traineeProfileId?: true;
   status?: true;
+  totalQuestions?: true;
+  correctCount?: true;
+  incorrectCount?: true;
+  unansweredCount?: true;
   score?: true;
+  passThreshold?: true;
+  passed?: true;
   focusLossCount?: true;
   startedAt?: true;
   submittedAt?: true;
+  scoredAt?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -111,10 +159,17 @@ export type ExamAttemptMaxAggregateInputType = {
   examId?: true;
   traineeProfileId?: true;
   status?: true;
+  totalQuestions?: true;
+  correctCount?: true;
+  incorrectCount?: true;
+  unansweredCount?: true;
   score?: true;
+  passThreshold?: true;
+  passed?: true;
   focusLossCount?: true;
   startedAt?: true;
   submittedAt?: true;
+  scoredAt?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -125,11 +180,18 @@ export type ExamAttemptCountAggregateInputType = {
   examId?: true;
   traineeProfileId?: true;
   status?: true;
+  totalQuestions?: true;
+  correctCount?: true;
+  incorrectCount?: true;
+  unansweredCount?: true;
   score?: true;
+  passThreshold?: true;
+  passed?: true;
   topicBreakdown?: true;
   focusLossCount?: true;
   startedAt?: true;
   submittedAt?: true;
+  scoredAt?: true;
   answersJson?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -235,11 +297,18 @@ export type ExamAttemptGroupByOutputType = {
   examId: string;
   traineeProfileId: string;
   status: $Enums.ExamAttemptStatus;
+  totalQuestions: number;
+  correctCount: number | null;
+  incorrectCount: number | null;
+  unansweredCount: number | null;
   score: runtime.Decimal | null;
+  passThreshold: number | null;
+  passed: boolean | null;
   topicBreakdown: runtime.JsonValue | null;
   focusLossCount: number;
   startedAt: Date;
   submittedAt: Date | null;
+  scoredAt: Date | null;
   answersJson: runtime.JsonValue | null;
   createdAt: Date;
   updatedAt: Date;
@@ -274,6 +343,10 @@ export type ExamAttemptWhereInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFilter<'ExamAttempt'>
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFilter<'ExamAttempt'> | number;
+  correctCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+  incorrectCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+  unansweredCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
   score?:
     | Prisma.DecimalNullableFilter<'ExamAttempt'>
     | runtime.Decimal
@@ -281,10 +354,17 @@ export type ExamAttemptWhereInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+  passed?: Prisma.BoolNullableFilter<'ExamAttempt'> | boolean | null;
   topicBreakdown?: Prisma.JsonNullableFilter<'ExamAttempt'>;
   focusLossCount?: Prisma.IntFilter<'ExamAttempt'> | number;
   startedAt?: Prisma.DateTimeFilter<'ExamAttempt'> | Date | string;
   submittedAt?:
+    | Prisma.DateTimeNullableFilter<'ExamAttempt'>
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.DateTimeNullableFilter<'ExamAttempt'>
     | Date
     | string
@@ -297,6 +377,8 @@ export type ExamAttemptWhereInput = {
     Prisma.TraineeProfileScalarRelationFilter,
     Prisma.TraineeProfileWhereInput
   >;
+  attemptQuestions?: Prisma.ExamAttemptQuestionListRelationFilter;
+  answers?: Prisma.ExamAttemptAnswerListRelationFilter;
 };
 
 export type ExamAttemptOrderByWithRelationInput = {
@@ -305,16 +387,25 @@ export type ExamAttemptOrderByWithRelationInput = {
   examId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrderInput | Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrderInput | Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrderInput | Prisma.SortOrder;
   score?: Prisma.SortOrderInput | Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrderInput | Prisma.SortOrder;
+  passed?: Prisma.SortOrderInput | Prisma.SortOrder;
   topicBreakdown?: Prisma.SortOrderInput | Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  scoredAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   answersJson?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   exam?: Prisma.ExamOrderByWithRelationInput;
   traineeProfile?: Prisma.TraineeProfileOrderByWithRelationInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionOrderByRelationAggregateInput;
+  answers?: Prisma.ExamAttemptAnswerOrderByRelationAggregateInput;
 };
 
 export type ExamAttemptWhereUniqueInput = Prisma.AtLeast<
@@ -329,6 +420,10 @@ export type ExamAttemptWhereUniqueInput = Prisma.AtLeast<
     status?:
       | Prisma.EnumExamAttemptStatusFilter<'ExamAttempt'>
       | $Enums.ExamAttemptStatus;
+    totalQuestions?: Prisma.IntFilter<'ExamAttempt'> | number;
+    correctCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+    incorrectCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+    unansweredCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
     score?:
       | Prisma.DecimalNullableFilter<'ExamAttempt'>
       | runtime.Decimal
@@ -336,10 +431,17 @@ export type ExamAttemptWhereUniqueInput = Prisma.AtLeast<
       | number
       | string
       | null;
+    passThreshold?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+    passed?: Prisma.BoolNullableFilter<'ExamAttempt'> | boolean | null;
     topicBreakdown?: Prisma.JsonNullableFilter<'ExamAttempt'>;
     focusLossCount?: Prisma.IntFilter<'ExamAttempt'> | number;
     startedAt?: Prisma.DateTimeFilter<'ExamAttempt'> | Date | string;
     submittedAt?:
+      | Prisma.DateTimeNullableFilter<'ExamAttempt'>
+      | Date
+      | string
+      | null;
+    scoredAt?:
       | Prisma.DateTimeNullableFilter<'ExamAttempt'>
       | Date
       | string
@@ -352,6 +454,8 @@ export type ExamAttemptWhereUniqueInput = Prisma.AtLeast<
       Prisma.TraineeProfileScalarRelationFilter,
       Prisma.TraineeProfileWhereInput
     >;
+    attemptQuestions?: Prisma.ExamAttemptQuestionListRelationFilter;
+    answers?: Prisma.ExamAttemptAnswerListRelationFilter;
   },
   'id' | 'referenceId'
 >;
@@ -362,11 +466,18 @@ export type ExamAttemptOrderByWithAggregationInput = {
   examId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrderInput | Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrderInput | Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrderInput | Prisma.SortOrder;
   score?: Prisma.SortOrderInput | Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrderInput | Prisma.SortOrder;
+  passed?: Prisma.SortOrderInput | Prisma.SortOrder;
   topicBreakdown?: Prisma.SortOrderInput | Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  scoredAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   answersJson?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -392,12 +503,33 @@ export type ExamAttemptScalarWhereWithAggregatesInput = {
   status?:
     | Prisma.EnumExamAttemptStatusWithAggregatesFilter<'ExamAttempt'>
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntWithAggregatesFilter<'ExamAttempt'> | number;
+  correctCount?:
+    | Prisma.IntNullableWithAggregatesFilter<'ExamAttempt'>
+    | number
+    | null;
+  incorrectCount?:
+    | Prisma.IntNullableWithAggregatesFilter<'ExamAttempt'>
+    | number
+    | null;
+  unansweredCount?:
+    | Prisma.IntNullableWithAggregatesFilter<'ExamAttempt'>
+    | number
+    | null;
   score?:
     | Prisma.DecimalNullableWithAggregatesFilter<'ExamAttempt'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
     | string
+    | null;
+  passThreshold?:
+    | Prisma.IntNullableWithAggregatesFilter<'ExamAttempt'>
+    | number
+    | null;
+  passed?:
+    | Prisma.BoolNullableWithAggregatesFilter<'ExamAttempt'>
+    | boolean
     | null;
   topicBreakdown?: Prisma.JsonNullableWithAggregatesFilter<'ExamAttempt'>;
   focusLossCount?: Prisma.IntWithAggregatesFilter<'ExamAttempt'> | number;
@@ -406,6 +538,11 @@ export type ExamAttemptScalarWhereWithAggregatesInput = {
     | Date
     | string;
   submittedAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'ExamAttempt'>
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.DateTimeNullableWithAggregatesFilter<'ExamAttempt'>
     | Date
     | string
@@ -425,16 +562,25 @@ export type ExamAttemptCreateInput = {
   id?: string;
   referenceId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutExamAttemptsInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutAttemptInput;
+  answers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutAttemptInput;
 };
 
 export type ExamAttemptUncheckedCreateInput = {
@@ -443,14 +589,23 @@ export type ExamAttemptUncheckedCreateInput = {
   examId: string;
   traineeProfileId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput;
+  answers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutAttemptInput;
 };
 
 export type ExamAttemptUpdateInput = {
@@ -459,6 +614,13 @@ export type ExamAttemptUpdateInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -466,10 +628,17 @@ export type ExamAttemptUpdateInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
@@ -479,6 +648,8 @@ export type ExamAttemptUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutExamAttemptsNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutAttemptNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUpdateManyWithoutAttemptNestedInput;
 };
 
 export type ExamAttemptUncheckedUpdateInput = {
@@ -489,6 +660,13 @@ export type ExamAttemptUncheckedUpdateInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -496,6 +674,8 @@ export type ExamAttemptUncheckedUpdateInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -504,9 +684,16 @@ export type ExamAttemptUncheckedUpdateInput = {
     | Date
     | string
     | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutAttemptNestedInput;
 };
 
 export type ExamAttemptCreateManyInput = {
@@ -515,11 +702,18 @@ export type ExamAttemptCreateManyInput = {
   examId: string;
   traineeProfileId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -531,6 +725,13 @@ export type ExamAttemptUpdateManyMutationInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -538,10 +739,17 @@ export type ExamAttemptUpdateManyMutationInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
@@ -559,6 +767,13 @@ export type ExamAttemptUncheckedUpdateManyInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -566,10 +781,17 @@ export type ExamAttemptUncheckedUpdateManyInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
@@ -595,18 +817,30 @@ export type ExamAttemptCountOrderByAggregateInput = {
   examId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrder;
   score?: Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrder;
+  passed?: Prisma.SortOrder;
   topicBreakdown?: Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   submittedAt?: Prisma.SortOrder;
+  scoredAt?: Prisma.SortOrder;
   answersJson?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
 
 export type ExamAttemptAvgOrderByAggregateInput = {
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrder;
   score?: Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
 };
 
@@ -616,10 +850,17 @@ export type ExamAttemptMaxOrderByAggregateInput = {
   examId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrder;
   score?: Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrder;
+  passed?: Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   submittedAt?: Prisma.SortOrder;
+  scoredAt?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -630,17 +871,34 @@ export type ExamAttemptMinOrderByAggregateInput = {
   examId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrder;
   score?: Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrder;
+  passed?: Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   submittedAt?: Prisma.SortOrder;
+  scoredAt?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
 
 export type ExamAttemptSumOrderByAggregateInput = {
+  totalQuestions?: Prisma.SortOrder;
+  correctCount?: Prisma.SortOrder;
+  incorrectCount?: Prisma.SortOrder;
+  unansweredCount?: Prisma.SortOrder;
   score?: Prisma.SortOrder;
+  passThreshold?: Prisma.SortOrder;
   focusLossCount?: Prisma.SortOrder;
+};
+
+export type ExamAttemptScalarRelationFilter = {
+  is?: Prisma.ExamAttemptWhereInput;
+  isNot?: Prisma.ExamAttemptWhereInput;
 };
 
 export type ExamAttemptCreateNestedManyWithoutExamInput = {
@@ -757,6 +1015,58 @@ export type EnumExamAttemptStatusFieldUpdateOperationsInput = {
   set?: $Enums.ExamAttemptStatus;
 };
 
+export type ExamAttemptCreateNestedOneWithoutAttemptQuestionsInput = {
+  create?: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAttemptQuestionsInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+  connectOrCreate?: Prisma.ExamAttemptCreateOrConnectWithoutAttemptQuestionsInput;
+  connect?: Prisma.ExamAttemptWhereUniqueInput;
+};
+
+export type ExamAttemptUpdateOneRequiredWithoutAttemptQuestionsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAttemptQuestionsInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+  connectOrCreate?: Prisma.ExamAttemptCreateOrConnectWithoutAttemptQuestionsInput;
+  upsert?: Prisma.ExamAttemptUpsertWithoutAttemptQuestionsInput;
+  connect?: Prisma.ExamAttemptWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.ExamAttemptUpdateToOneWithWhereWithoutAttemptQuestionsInput,
+      Prisma.ExamAttemptUpdateWithoutAttemptQuestionsInput
+    >,
+    Prisma.ExamAttemptUncheckedUpdateWithoutAttemptQuestionsInput
+  >;
+};
+
+export type ExamAttemptCreateNestedOneWithoutAnswersInput = {
+  create?: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAnswersInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAnswersInput
+  >;
+  connectOrCreate?: Prisma.ExamAttemptCreateOrConnectWithoutAnswersInput;
+  connect?: Prisma.ExamAttemptWhereUniqueInput;
+};
+
+export type ExamAttemptUpdateOneRequiredWithoutAnswersNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAnswersInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAnswersInput
+  >;
+  connectOrCreate?: Prisma.ExamAttemptCreateOrConnectWithoutAnswersInput;
+  upsert?: Prisma.ExamAttemptUpsertWithoutAnswersInput;
+  connect?: Prisma.ExamAttemptWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.ExamAttemptUpdateToOneWithWhereWithoutAnswersInput,
+      Prisma.ExamAttemptUpdateWithoutAnswersInput
+    >,
+    Prisma.ExamAttemptUncheckedUpdateWithoutAnswersInput
+  >;
+};
+
 export type ExamAttemptCreateNestedManyWithoutTraineeProfileInput = {
   create?:
     | Prisma.XOR<
@@ -871,15 +1181,24 @@ export type ExamAttemptCreateWithoutExamInput = {
   id?: string;
   referenceId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutExamAttemptsInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutAttemptInput;
+  answers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutAttemptInput;
 };
 
 export type ExamAttemptUncheckedCreateWithoutExamInput = {
@@ -887,14 +1206,23 @@ export type ExamAttemptUncheckedCreateWithoutExamInput = {
   referenceId: string;
   traineeProfileId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput;
+  answers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutAttemptInput;
 };
 
 export type ExamAttemptCreateOrConnectWithoutExamInput = {
@@ -955,6 +1283,10 @@ export type ExamAttemptScalarWhereInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFilter<'ExamAttempt'>
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFilter<'ExamAttempt'> | number;
+  correctCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+  incorrectCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+  unansweredCount?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
   score?:
     | Prisma.DecimalNullableFilter<'ExamAttempt'>
     | runtime.Decimal
@@ -962,10 +1294,17 @@ export type ExamAttemptScalarWhereInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.IntNullableFilter<'ExamAttempt'> | number | null;
+  passed?: Prisma.BoolNullableFilter<'ExamAttempt'> | boolean | null;
   topicBreakdown?: Prisma.JsonNullableFilter<'ExamAttempt'>;
   focusLossCount?: Prisma.IntFilter<'ExamAttempt'> | number;
   startedAt?: Prisma.DateTimeFilter<'ExamAttempt'> | Date | string;
   submittedAt?:
+    | Prisma.DateTimeNullableFilter<'ExamAttempt'>
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.DateTimeNullableFilter<'ExamAttempt'>
     | Date
     | string
@@ -975,19 +1314,352 @@ export type ExamAttemptScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<'ExamAttempt'> | Date | string;
 };
 
-export type ExamAttemptCreateWithoutTraineeProfileInput = {
+export type ExamAttemptCreateWithoutAttemptQuestionsInput = {
   id?: string;
   referenceId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutExamAttemptsInput;
+  answers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutAttemptInput;
+};
+
+export type ExamAttemptUncheckedCreateWithoutAttemptQuestionsInput = {
+  id?: string;
+  referenceId: string;
+  examId: string;
+  traineeProfileId: string;
+  status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
+  score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: number;
+  startedAt?: Date | string;
+  submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  answers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutAttemptInput;
+};
+
+export type ExamAttemptCreateOrConnectWithoutAttemptQuestionsInput = {
+  where: Prisma.ExamAttemptWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAttemptQuestionsInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+};
+
+export type ExamAttemptUpsertWithoutAttemptQuestionsInput = {
+  update: Prisma.XOR<
+    Prisma.ExamAttemptUpdateWithoutAttemptQuestionsInput,
+    Prisma.ExamAttemptUncheckedUpdateWithoutAttemptQuestionsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAttemptQuestionsInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+  where?: Prisma.ExamAttemptWhereInput;
+};
+
+export type ExamAttemptUpdateToOneWithWhereWithoutAttemptQuestionsInput = {
+  where?: Prisma.ExamAttemptWhereInput;
+  data: Prisma.XOR<
+    Prisma.ExamAttemptUpdateWithoutAttemptQuestionsInput,
+    Prisma.ExamAttemptUncheckedUpdateWithoutAttemptQuestionsInput
+  >;
+};
+
+export type ExamAttemptUpdateWithoutAttemptQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
+    | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  score?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutExamAttemptsNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUpdateManyWithoutAttemptNestedInput;
+};
+
+export type ExamAttemptUncheckedUpdateWithoutAttemptQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  examId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
+    | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  score?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  answers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutAttemptNestedInput;
+};
+
+export type ExamAttemptCreateWithoutAnswersInput = {
+  id?: string;
+  referenceId: string;
+  status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
+  score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: number;
+  startedAt?: Date | string;
+  submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutExamAttemptsInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutAttemptInput;
+};
+
+export type ExamAttemptUncheckedCreateWithoutAnswersInput = {
+  id?: string;
+  referenceId: string;
+  examId: string;
+  traineeProfileId: string;
+  status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
+  score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: number;
+  startedAt?: Date | string;
+  submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput;
+};
+
+export type ExamAttemptCreateOrConnectWithoutAnswersInput = {
+  where: Prisma.ExamAttemptWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAnswersInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAnswersInput
+  >;
+};
+
+export type ExamAttemptUpsertWithoutAnswersInput = {
+  update: Prisma.XOR<
+    Prisma.ExamAttemptUpdateWithoutAnswersInput,
+    Prisma.ExamAttemptUncheckedUpdateWithoutAnswersInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ExamAttemptCreateWithoutAnswersInput,
+    Prisma.ExamAttemptUncheckedCreateWithoutAnswersInput
+  >;
+  where?: Prisma.ExamAttemptWhereInput;
+};
+
+export type ExamAttemptUpdateToOneWithWhereWithoutAnswersInput = {
+  where?: Prisma.ExamAttemptWhereInput;
+  data: Prisma.XOR<
+    Prisma.ExamAttemptUpdateWithoutAnswersInput,
+    Prisma.ExamAttemptUncheckedUpdateWithoutAnswersInput
+  >;
+};
+
+export type ExamAttemptUpdateWithoutAnswersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
+    | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  score?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutExamAttemptsNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutAttemptNestedInput;
+};
+
+export type ExamAttemptUncheckedUpdateWithoutAnswersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  examId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
+    | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  score?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput;
+};
+
+export type ExamAttemptCreateWithoutTraineeProfileInput = {
+  id?: string;
+  referenceId: string;
+  status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
+  score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
+  topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  focusLossCount?: number;
+  startedAt?: Date | string;
+  submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
+  answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutAttemptInput;
+  answers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutAttemptInput;
 };
 
 export type ExamAttemptUncheckedCreateWithoutTraineeProfileInput = {
@@ -995,14 +1667,23 @@ export type ExamAttemptUncheckedCreateWithoutTraineeProfileInput = {
   referenceId: string;
   examId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutAttemptInput;
+  answers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutAttemptInput;
 };
 
 export type ExamAttemptCreateOrConnectWithoutTraineeProfileInput = {
@@ -1053,11 +1734,18 @@ export type ExamAttemptCreateManyExamInput = {
   referenceId: string;
   traineeProfileId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1069,6 +1757,13 @@ export type ExamAttemptUpdateWithoutExamInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1076,6 +1771,8 @@ export type ExamAttemptUpdateWithoutExamInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1084,10 +1781,17 @@ export type ExamAttemptUpdateWithoutExamInput = {
     | Date
     | string
     | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutExamAttemptsNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutAttemptNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUpdateManyWithoutAttemptNestedInput;
 };
 
 export type ExamAttemptUncheckedUpdateWithoutExamInput = {
@@ -1097,6 +1801,13 @@ export type ExamAttemptUncheckedUpdateWithoutExamInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1104,6 +1815,8 @@ export type ExamAttemptUncheckedUpdateWithoutExamInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1112,9 +1825,16 @@ export type ExamAttemptUncheckedUpdateWithoutExamInput = {
     | Date
     | string
     | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutAttemptNestedInput;
 };
 
 export type ExamAttemptUncheckedUpdateManyWithoutExamInput = {
@@ -1124,6 +1844,13 @@ export type ExamAttemptUncheckedUpdateManyWithoutExamInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1131,10 +1858,17 @@ export type ExamAttemptUncheckedUpdateManyWithoutExamInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   submittedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  scoredAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
@@ -1149,11 +1883,18 @@ export type ExamAttemptCreateManyTraineeProfileInput = {
   referenceId: string;
   examId: string;
   status?: $Enums.ExamAttemptStatus;
+  totalQuestions?: number;
+  correctCount?: number | null;
+  incorrectCount?: number | null;
+  unansweredCount?: number | null;
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  passThreshold?: number | null;
+  passed?: boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: number;
   startedAt?: Date | string;
   submittedAt?: Date | string | null;
+  scoredAt?: Date | string | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1165,6 +1906,13 @@ export type ExamAttemptUpdateWithoutTraineeProfileInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1172,6 +1920,8 @@ export type ExamAttemptUpdateWithoutTraineeProfileInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1180,10 +1930,17 @@ export type ExamAttemptUpdateWithoutTraineeProfileInput = {
     | Date
     | string
     | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutAttemptNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUpdateManyWithoutAttemptNestedInput;
 };
 
 export type ExamAttemptUncheckedUpdateWithoutTraineeProfileInput = {
@@ -1193,6 +1950,13 @@ export type ExamAttemptUncheckedUpdateWithoutTraineeProfileInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1200,6 +1964,8 @@ export type ExamAttemptUncheckedUpdateWithoutTraineeProfileInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1208,9 +1974,16 @@ export type ExamAttemptUncheckedUpdateWithoutTraineeProfileInput = {
     | Date
     | string
     | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutAttemptNestedInput;
+  answers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutAttemptNestedInput;
 };
 
 export type ExamAttemptUncheckedUpdateManyWithoutTraineeProfileInput = {
@@ -1220,6 +1993,13 @@ export type ExamAttemptUncheckedUpdateManyWithoutTraineeProfileInput = {
   status?:
     | Prisma.EnumExamAttemptStatusFieldUpdateOperationsInput
     | $Enums.ExamAttemptStatus;
+  totalQuestions?: Prisma.IntFieldUpdateOperationsInput | number;
+  correctCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  incorrectCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  unansweredCount?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
   score?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1227,6 +2007,8 @@ export type ExamAttemptUncheckedUpdateManyWithoutTraineeProfileInput = {
     | number
     | string
     | null;
+  passThreshold?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
   topicBreakdown?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   focusLossCount?: Prisma.IntFieldUpdateOperationsInput | number;
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1235,9 +2017,66 @@ export type ExamAttemptUncheckedUpdateManyWithoutTraineeProfileInput = {
     | Date
     | string
     | null;
+  scoredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   answersJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+/**
+ * Count Type ExamAttemptCountOutputType
+ */
+
+export type ExamAttemptCountOutputType = {
+  attemptQuestions: number;
+  answers: number;
+};
+
+export type ExamAttemptCountOutputTypeSelect<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  attemptQuestions?:
+    | boolean
+    | ExamAttemptCountOutputTypeCountAttemptQuestionsArgs;
+  answers?: boolean | ExamAttemptCountOutputTypeCountAnswersArgs;
+};
+
+/**
+ * ExamAttemptCountOutputType without action
+ */
+export type ExamAttemptCountOutputTypeDefaultArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ExamAttemptCountOutputType
+   */
+  select?: Prisma.ExamAttemptCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * ExamAttemptCountOutputType without action
+ */
+export type ExamAttemptCountOutputTypeCountAttemptQuestionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ExamAttemptQuestionWhereInput;
+};
+
+/**
+ * ExamAttemptCountOutputType without action
+ */
+export type ExamAttemptCountOutputTypeCountAnswersArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ExamAttemptAnswerWhereInput;
 };
 
 export type ExamAttemptSelect<
@@ -1250,16 +2089,28 @@ export type ExamAttemptSelect<
     examId?: boolean;
     traineeProfileId?: boolean;
     status?: boolean;
+    totalQuestions?: boolean;
+    correctCount?: boolean;
+    incorrectCount?: boolean;
+    unansweredCount?: boolean;
     score?: boolean;
+    passThreshold?: boolean;
+    passed?: boolean;
     topicBreakdown?: boolean;
     focusLossCount?: boolean;
     startedAt?: boolean;
     submittedAt?: boolean;
+    scoredAt?: boolean;
     answersJson?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+    attemptQuestions?:
+      | boolean
+      | Prisma.ExamAttempt$attemptQuestionsArgs<ExtArgs>;
+    answers?: boolean | Prisma.ExamAttempt$answersArgs<ExtArgs>;
+    _count?: boolean | Prisma.ExamAttemptCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['examAttempt']
 >;
@@ -1274,11 +2125,18 @@ export type ExamAttemptSelectCreateManyAndReturn<
     examId?: boolean;
     traineeProfileId?: boolean;
     status?: boolean;
+    totalQuestions?: boolean;
+    correctCount?: boolean;
+    incorrectCount?: boolean;
+    unansweredCount?: boolean;
     score?: boolean;
+    passThreshold?: boolean;
+    passed?: boolean;
     topicBreakdown?: boolean;
     focusLossCount?: boolean;
     startedAt?: boolean;
     submittedAt?: boolean;
+    scoredAt?: boolean;
     answersJson?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1298,11 +2156,18 @@ export type ExamAttemptSelectUpdateManyAndReturn<
     examId?: boolean;
     traineeProfileId?: boolean;
     status?: boolean;
+    totalQuestions?: boolean;
+    correctCount?: boolean;
+    incorrectCount?: boolean;
+    unansweredCount?: boolean;
     score?: boolean;
+    passThreshold?: boolean;
+    passed?: boolean;
     topicBreakdown?: boolean;
     focusLossCount?: boolean;
     startedAt?: boolean;
     submittedAt?: boolean;
+    scoredAt?: boolean;
     answersJson?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1318,11 +2183,18 @@ export type ExamAttemptSelectScalar = {
   examId?: boolean;
   traineeProfileId?: boolean;
   status?: boolean;
+  totalQuestions?: boolean;
+  correctCount?: boolean;
+  incorrectCount?: boolean;
+  unansweredCount?: boolean;
   score?: boolean;
+  passThreshold?: boolean;
+  passed?: boolean;
   topicBreakdown?: boolean;
   focusLossCount?: boolean;
   startedAt?: boolean;
   submittedAt?: boolean;
+  scoredAt?: boolean;
   answersJson?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
@@ -1337,11 +2209,18 @@ export type ExamAttemptOmit<
   | 'examId'
   | 'traineeProfileId'
   | 'status'
+  | 'totalQuestions'
+  | 'correctCount'
+  | 'incorrectCount'
+  | 'unansweredCount'
   | 'score'
+  | 'passThreshold'
+  | 'passed'
   | 'topicBreakdown'
   | 'focusLossCount'
   | 'startedAt'
   | 'submittedAt'
+  | 'scoredAt'
   | 'answersJson'
   | 'createdAt'
   | 'updatedAt',
@@ -1353,6 +2232,9 @@ export type ExamAttemptInclude<
 > = {
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>;
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+  attemptQuestions?: boolean | Prisma.ExamAttempt$attemptQuestionsArgs<ExtArgs>;
+  answers?: boolean | Prisma.ExamAttempt$answersArgs<ExtArgs>;
+  _count?: boolean | Prisma.ExamAttemptCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type ExamAttemptIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -1377,6 +2259,8 @@ export type $ExamAttemptPayload<
   objects: {
     exam: Prisma.$ExamPayload<ExtArgs>;
     traineeProfile: Prisma.$TraineeProfilePayload<ExtArgs>;
+    attemptQuestions: Prisma.$ExamAttemptQuestionPayload<ExtArgs>[];
+    answers: Prisma.$ExamAttemptAnswerPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -1385,11 +2269,18 @@ export type $ExamAttemptPayload<
       examId: string;
       traineeProfileId: string;
       status: $Enums.ExamAttemptStatus;
+      totalQuestions: number;
+      correctCount: number | null;
+      incorrectCount: number | null;
+      unansweredCount: number | null;
       score: runtime.Decimal | null;
+      passThreshold: number | null;
+      passed: boolean | null;
       topicBreakdown: runtime.JsonValue | null;
       focusLossCount: number;
       startedAt: Date;
       submittedAt: Date | null;
+      scoredAt: Date | null;
       answersJson: runtime.JsonValue | null;
       createdAt: Date;
       updatedAt: Date;
@@ -1974,6 +2865,30 @@ export interface Prisma__ExamAttemptClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  attemptQuestions<
+    T extends Prisma.ExamAttempt$attemptQuestionsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.ExamAttempt$attemptQuestionsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ExamAttemptQuestionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  answers<T extends Prisma.ExamAttempt$answersArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.ExamAttempt$answersArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ExamAttemptAnswerPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2021,11 +2936,18 @@ export interface ExamAttemptFieldRefs {
   readonly examId: Prisma.FieldRef<'ExamAttempt', 'String'>;
   readonly traineeProfileId: Prisma.FieldRef<'ExamAttempt', 'String'>;
   readonly status: Prisma.FieldRef<'ExamAttempt', 'ExamAttemptStatus'>;
+  readonly totalQuestions: Prisma.FieldRef<'ExamAttempt', 'Int'>;
+  readonly correctCount: Prisma.FieldRef<'ExamAttempt', 'Int'>;
+  readonly incorrectCount: Prisma.FieldRef<'ExamAttempt', 'Int'>;
+  readonly unansweredCount: Prisma.FieldRef<'ExamAttempt', 'Int'>;
   readonly score: Prisma.FieldRef<'ExamAttempt', 'Decimal'>;
+  readonly passThreshold: Prisma.FieldRef<'ExamAttempt', 'Int'>;
+  readonly passed: Prisma.FieldRef<'ExamAttempt', 'Boolean'>;
   readonly topicBreakdown: Prisma.FieldRef<'ExamAttempt', 'Json'>;
   readonly focusLossCount: Prisma.FieldRef<'ExamAttempt', 'Int'>;
   readonly startedAt: Prisma.FieldRef<'ExamAttempt', 'DateTime'>;
   readonly submittedAt: Prisma.FieldRef<'ExamAttempt', 'DateTime'>;
+  readonly scoredAt: Prisma.FieldRef<'ExamAttempt', 'DateTime'>;
   readonly answersJson: Prisma.FieldRef<'ExamAttempt', 'Json'>;
   readonly createdAt: Prisma.FieldRef<'ExamAttempt', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'ExamAttempt', 'DateTime'>;
@@ -2493,6 +3415,68 @@ export type ExamAttemptDeleteManyArgs<
    * Limit how many ExamAttempts to delete.
    */
   limit?: number;
+};
+
+/**
+ * ExamAttempt.attemptQuestions
+ */
+export type ExamAttempt$attemptQuestionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ExamAttemptQuestion
+   */
+  select?: Prisma.ExamAttemptQuestionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ExamAttemptQuestion
+   */
+  omit?: Prisma.ExamAttemptQuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamAttemptQuestionInclude<ExtArgs> | null;
+  where?: Prisma.ExamAttemptQuestionWhereInput;
+  orderBy?:
+    | Prisma.ExamAttemptQuestionOrderByWithRelationInput
+    | Prisma.ExamAttemptQuestionOrderByWithRelationInput[];
+  cursor?: Prisma.ExamAttemptQuestionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ExamAttemptQuestionScalarFieldEnum
+    | Prisma.ExamAttemptQuestionScalarFieldEnum[];
+};
+
+/**
+ * ExamAttempt.answers
+ */
+export type ExamAttempt$answersArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ExamAttemptAnswer
+   */
+  select?: Prisma.ExamAttemptAnswerSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ExamAttemptAnswer
+   */
+  omit?: Prisma.ExamAttemptAnswerOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamAttemptAnswerInclude<ExtArgs> | null;
+  where?: Prisma.ExamAttemptAnswerWhereInput;
+  orderBy?:
+    | Prisma.ExamAttemptAnswerOrderByWithRelationInput
+    | Prisma.ExamAttemptAnswerOrderByWithRelationInput[];
+  cursor?: Prisma.ExamAttemptAnswerWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ExamAttemptAnswerScalarFieldEnum
+    | Prisma.ExamAttemptAnswerScalarFieldEnum[];
 };
 
 /**

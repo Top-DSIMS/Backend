@@ -27,6 +27,9 @@ export type AggregateQuestion = {
 export type QuestionMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  courseId: string | null;
+  moduleId: string | null;
+  lessonId: string | null;
   topic: string | null;
   difficulty: $Enums.QuestionDifficulty | null;
   licenseClass: $Enums.LicenseClass | null;
@@ -42,6 +45,9 @@ export type QuestionMinAggregateOutputType = {
 export type QuestionMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  courseId: string | null;
+  moduleId: string | null;
+  lessonId: string | null;
   topic: string | null;
   difficulty: $Enums.QuestionDifficulty | null;
   licenseClass: $Enums.LicenseClass | null;
@@ -57,6 +63,9 @@ export type QuestionMaxAggregateOutputType = {
 export type QuestionCountAggregateOutputType = {
   id: number;
   referenceId: number;
+  courseId: number;
+  moduleId: number;
+  lessonId: number;
   topic: number;
   difficulty: number;
   licenseClass: number;
@@ -74,6 +83,9 @@ export type QuestionCountAggregateOutputType = {
 export type QuestionMinAggregateInputType = {
   id?: true;
   referenceId?: true;
+  courseId?: true;
+  moduleId?: true;
+  lessonId?: true;
   topic?: true;
   difficulty?: true;
   licenseClass?: true;
@@ -89,6 +101,9 @@ export type QuestionMinAggregateInputType = {
 export type QuestionMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
+  courseId?: true;
+  moduleId?: true;
+  lessonId?: true;
   topic?: true;
   difficulty?: true;
   licenseClass?: true;
@@ -104,6 +119,9 @@ export type QuestionMaxAggregateInputType = {
 export type QuestionCountAggregateInputType = {
   id?: true;
   referenceId?: true;
+  courseId?: true;
+  moduleId?: true;
+  lessonId?: true;
   topic?: true;
   difficulty?: true;
   licenseClass?: true;
@@ -200,6 +218,9 @@ export type QuestionGroupByArgs<
 export type QuestionGroupByOutputType = {
   id: string;
   referenceId: string;
+  courseId: string | null;
+  moduleId: string | null;
+  lessonId: string | null;
   topic: string;
   difficulty: $Enums.QuestionDifficulty;
   licenseClass: $Enums.LicenseClass | null;
@@ -207,7 +228,7 @@ export type QuestionGroupByOutputType = {
   prompt: string;
   explanation: string | null;
   imageUrl: string | null;
-  choicesJson: runtime.JsonValue;
+  choicesJson: runtime.JsonValue | null;
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -235,6 +256,9 @@ export type QuestionWhereInput = {
   NOT?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[];
   id?: Prisma.StringFilter<'Question'> | string;
   referenceId?: Prisma.StringFilter<'Question'> | string;
+  courseId?: Prisma.StringNullableFilter<'Question'> | string | null;
+  moduleId?: Prisma.StringNullableFilter<'Question'> | string | null;
+  lessonId?: Prisma.StringNullableFilter<'Question'> | string | null;
   topic?: Prisma.StringFilter<'Question'> | string;
   difficulty?:
     | Prisma.EnumQuestionDifficultyFilter<'Question'>
@@ -247,15 +271,33 @@ export type QuestionWhereInput = {
   prompt?: Prisma.StringFilter<'Question'> | string;
   explanation?: Prisma.StringNullableFilter<'Question'> | string | null;
   imageUrl?: Prisma.StringNullableFilter<'Question'> | string | null;
-  choicesJson?: Prisma.JsonFilter<'Question'>;
+  choicesJson?: Prisma.JsonNullableFilter<'Question'>;
   isActive?: Prisma.BoolFilter<'Question'> | boolean;
   createdAt?: Prisma.DateTimeFilter<'Question'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Question'> | Date | string;
+  course?: Prisma.XOR<
+    Prisma.CourseNullableScalarRelationFilter,
+    Prisma.CourseWhereInput
+  > | null;
+  module?: Prisma.XOR<
+    Prisma.ModuleNullableScalarRelationFilter,
+    Prisma.ModuleWhereInput
+  > | null;
+  lesson?: Prisma.XOR<
+    Prisma.LessonNullableScalarRelationFilter,
+    Prisma.LessonWhereInput
+  > | null;
+  options?: Prisma.QuestionOptionListRelationFilter;
+  attemptQuestions?: Prisma.ExamAttemptQuestionListRelationFilter;
+  attemptAnswers?: Prisma.ExamAttemptAnswerListRelationFilter;
 };
 
 export type QuestionOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  courseId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  moduleId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  lessonId?: Prisma.SortOrderInput | Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   difficulty?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -263,10 +305,16 @@ export type QuestionOrderByWithRelationInput = {
   prompt?: Prisma.SortOrder;
   explanation?: Prisma.SortOrderInput | Prisma.SortOrder;
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
-  choicesJson?: Prisma.SortOrder;
+  choicesJson?: Prisma.SortOrderInput | Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  course?: Prisma.CourseOrderByWithRelationInput;
+  module?: Prisma.ModuleOrderByWithRelationInput;
+  lesson?: Prisma.LessonOrderByWithRelationInput;
+  options?: Prisma.QuestionOptionOrderByRelationAggregateInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionOrderByRelationAggregateInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerOrderByRelationAggregateInput;
 };
 
 export type QuestionWhereUniqueInput = Prisma.AtLeast<
@@ -276,6 +324,9 @@ export type QuestionWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[];
     OR?: Prisma.QuestionWhereInput[];
     NOT?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[];
+    courseId?: Prisma.StringNullableFilter<'Question'> | string | null;
+    moduleId?: Prisma.StringNullableFilter<'Question'> | string | null;
+    lessonId?: Prisma.StringNullableFilter<'Question'> | string | null;
     topic?: Prisma.StringFilter<'Question'> | string;
     difficulty?:
       | Prisma.EnumQuestionDifficultyFilter<'Question'>
@@ -288,10 +339,25 @@ export type QuestionWhereUniqueInput = Prisma.AtLeast<
     prompt?: Prisma.StringFilter<'Question'> | string;
     explanation?: Prisma.StringNullableFilter<'Question'> | string | null;
     imageUrl?: Prisma.StringNullableFilter<'Question'> | string | null;
-    choicesJson?: Prisma.JsonFilter<'Question'>;
+    choicesJson?: Prisma.JsonNullableFilter<'Question'>;
     isActive?: Prisma.BoolFilter<'Question'> | boolean;
     createdAt?: Prisma.DateTimeFilter<'Question'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Question'> | Date | string;
+    course?: Prisma.XOR<
+      Prisma.CourseNullableScalarRelationFilter,
+      Prisma.CourseWhereInput
+    > | null;
+    module?: Prisma.XOR<
+      Prisma.ModuleNullableScalarRelationFilter,
+      Prisma.ModuleWhereInput
+    > | null;
+    lesson?: Prisma.XOR<
+      Prisma.LessonNullableScalarRelationFilter,
+      Prisma.LessonWhereInput
+    > | null;
+    options?: Prisma.QuestionOptionListRelationFilter;
+    attemptQuestions?: Prisma.ExamAttemptQuestionListRelationFilter;
+    attemptAnswers?: Prisma.ExamAttemptAnswerListRelationFilter;
   },
   'id' | 'referenceId'
 >;
@@ -299,6 +365,9 @@ export type QuestionWhereUniqueInput = Prisma.AtLeast<
 export type QuestionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  courseId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  moduleId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  lessonId?: Prisma.SortOrderInput | Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   difficulty?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -306,7 +375,7 @@ export type QuestionOrderByWithAggregationInput = {
   prompt?: Prisma.SortOrder;
   explanation?: Prisma.SortOrderInput | Prisma.SortOrder;
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
-  choicesJson?: Prisma.SortOrder;
+  choicesJson?: Prisma.SortOrderInput | Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -325,6 +394,18 @@ export type QuestionScalarWhereWithAggregatesInput = {
     | Prisma.QuestionScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Question'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'Question'> | string;
+  courseId?:
+    | Prisma.StringNullableWithAggregatesFilter<'Question'>
+    | string
+    | null;
+  moduleId?:
+    | Prisma.StringNullableWithAggregatesFilter<'Question'>
+    | string
+    | null;
+  lessonId?:
+    | Prisma.StringNullableWithAggregatesFilter<'Question'>
+    | string
+    | null;
   topic?: Prisma.StringWithAggregatesFilter<'Question'> | string;
   difficulty?:
     | Prisma.EnumQuestionDifficultyWithAggregatesFilter<'Question'>
@@ -343,7 +424,7 @@ export type QuestionScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'Question'>
     | string
     | null;
-  choicesJson?: Prisma.JsonWithAggregatesFilter<'Question'>;
+  choicesJson?: Prisma.JsonNullableWithAggregatesFilter<'Question'>;
   isActive?: Prisma.BoolWithAggregatesFilter<'Question'> | boolean;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'Question'> | Date | string;
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<'Question'> | Date | string;
@@ -359,15 +440,24 @@ export type QuestionCreateInput = {
   prompt: string;
   explanation?: string | null;
   imageUrl?: string | null;
-  choicesJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  course?: Prisma.CourseCreateNestedOneWithoutQuestionsInput;
+  module?: Prisma.ModuleCreateNestedOneWithoutQuestionsInput;
+  lesson?: Prisma.LessonCreateNestedOneWithoutQuestionsInput;
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutQuestionInput;
 };
 
 export type QuestionUncheckedCreateInput = {
   id?: string;
   referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  lessonId?: string | null;
   topic: string;
   difficulty?: $Enums.QuestionDifficulty;
   licenseClass?: $Enums.LicenseClass | null;
@@ -375,10 +465,13 @@ export type QuestionUncheckedCreateInput = {
   prompt: string;
   explanation?: string | null;
   imageUrl?: string | null;
-  choicesJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput;
 };
 
 export type QuestionUpdateInput = {
@@ -396,15 +489,24 @@ export type QuestionUpdateInput = {
   prompt?: Prisma.StringFieldUpdateOperationsInput | string;
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  choicesJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  course?: Prisma.CourseUpdateOneWithoutQuestionsNestedInput;
+  module?: Prisma.ModuleUpdateOneWithoutQuestionsNestedInput;
+  lesson?: Prisma.LessonUpdateOneWithoutQuestionsNestedInput;
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUpdateManyWithoutQuestionNestedInput;
 };
 
 export type QuestionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   topic?: Prisma.StringFieldUpdateOperationsInput | string;
   difficulty?:
     | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
@@ -417,15 +519,21 @@ export type QuestionUncheckedUpdateInput = {
   prompt?: Prisma.StringFieldUpdateOperationsInput | string;
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  choicesJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput;
 };
 
 export type QuestionCreateManyInput = {
   id?: string;
   referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  lessonId?: string | null;
   topic: string;
   difficulty?: $Enums.QuestionDifficulty;
   licenseClass?: $Enums.LicenseClass | null;
@@ -433,7 +541,7 @@ export type QuestionCreateManyInput = {
   prompt: string;
   explanation?: string | null;
   imageUrl?: string | null;
-  choicesJson: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -454,7 +562,7 @@ export type QuestionUpdateManyMutationInput = {
   prompt?: Prisma.StringFieldUpdateOperationsInput | string;
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  choicesJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -463,6 +571,9 @@ export type QuestionUpdateManyMutationInput = {
 export type QuestionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   topic?: Prisma.StringFieldUpdateOperationsInput | string;
   difficulty?:
     | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
@@ -475,15 +586,28 @@ export type QuestionUncheckedUpdateManyInput = {
   prompt?: Prisma.StringFieldUpdateOperationsInput | string;
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  choicesJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
+export type QuestionListRelationFilter = {
+  every?: Prisma.QuestionWhereInput;
+  some?: Prisma.QuestionWhereInput;
+  none?: Prisma.QuestionWhereInput;
+};
+
+export type QuestionOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder;
+};
+
 export type QuestionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  courseId?: Prisma.SortOrder;
+  moduleId?: Prisma.SortOrder;
+  lessonId?: Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   difficulty?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -500,6 +624,9 @@ export type QuestionCountOrderByAggregateInput = {
 export type QuestionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  courseId?: Prisma.SortOrder;
+  moduleId?: Prisma.SortOrder;
+  lessonId?: Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   difficulty?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -515,6 +642,9 @@ export type QuestionMaxOrderByAggregateInput = {
 export type QuestionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  courseId?: Prisma.SortOrder;
+  moduleId?: Prisma.SortOrder;
+  lessonId?: Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   difficulty?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -527,8 +657,1362 @@ export type QuestionMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder;
 };
 
+export type QuestionScalarRelationFilter = {
+  is?: Prisma.QuestionWhereInput;
+  isNot?: Prisma.QuestionWhereInput;
+};
+
+export type QuestionCreateNestedManyWithoutCourseInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutCourseInput,
+        Prisma.QuestionUncheckedCreateWithoutCourseInput
+      >
+    | Prisma.QuestionCreateWithoutCourseInput[]
+    | Prisma.QuestionUncheckedCreateWithoutCourseInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput[];
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope;
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+};
+
+export type QuestionUncheckedCreateNestedManyWithoutCourseInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutCourseInput,
+        Prisma.QuestionUncheckedCreateWithoutCourseInput
+      >
+    | Prisma.QuestionCreateWithoutCourseInput[]
+    | Prisma.QuestionUncheckedCreateWithoutCourseInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput[];
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope;
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+};
+
+export type QuestionUpdateManyWithoutCourseNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutCourseInput,
+        Prisma.QuestionUncheckedCreateWithoutCourseInput
+      >
+    | Prisma.QuestionCreateWithoutCourseInput[]
+    | Prisma.QuestionUncheckedCreateWithoutCourseInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput[];
+  upsert?:
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput[];
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope;
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.QuestionWhereUniqueInput
+    | Prisma.QuestionWhereUniqueInput[];
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  update?:
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput[];
+  updateMany?:
+    | Prisma.QuestionUpdateManyWithWhereWithoutCourseInput
+    | Prisma.QuestionUpdateManyWithWhereWithoutCourseInput[];
+  deleteMany?:
+    | Prisma.QuestionScalarWhereInput
+    | Prisma.QuestionScalarWhereInput[];
+};
+
+export type QuestionUncheckedUpdateManyWithoutCourseNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutCourseInput,
+        Prisma.QuestionUncheckedCreateWithoutCourseInput
+      >
+    | Prisma.QuestionCreateWithoutCourseInput[]
+    | Prisma.QuestionUncheckedCreateWithoutCourseInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput
+    | Prisma.QuestionCreateOrConnectWithoutCourseInput[];
+  upsert?:
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput[];
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope;
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.QuestionWhereUniqueInput
+    | Prisma.QuestionWhereUniqueInput[];
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  update?:
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput[];
+  updateMany?:
+    | Prisma.QuestionUpdateManyWithWhereWithoutCourseInput
+    | Prisma.QuestionUpdateManyWithWhereWithoutCourseInput[];
+  deleteMany?:
+    | Prisma.QuestionScalarWhereInput
+    | Prisma.QuestionScalarWhereInput[];
+};
+
+export type QuestionCreateNestedManyWithoutModuleInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutModuleInput,
+        Prisma.QuestionUncheckedCreateWithoutModuleInput
+      >
+    | Prisma.QuestionCreateWithoutModuleInput[]
+    | Prisma.QuestionUncheckedCreateWithoutModuleInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput[];
+  createMany?: Prisma.QuestionCreateManyModuleInputEnvelope;
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+};
+
+export type QuestionUncheckedCreateNestedManyWithoutModuleInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutModuleInput,
+        Prisma.QuestionUncheckedCreateWithoutModuleInput
+      >
+    | Prisma.QuestionCreateWithoutModuleInput[]
+    | Prisma.QuestionUncheckedCreateWithoutModuleInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput[];
+  createMany?: Prisma.QuestionCreateManyModuleInputEnvelope;
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+};
+
+export type QuestionUpdateManyWithoutModuleNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutModuleInput,
+        Prisma.QuestionUncheckedCreateWithoutModuleInput
+      >
+    | Prisma.QuestionCreateWithoutModuleInput[]
+    | Prisma.QuestionUncheckedCreateWithoutModuleInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput[];
+  upsert?:
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutModuleInput
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutModuleInput[];
+  createMany?: Prisma.QuestionCreateManyModuleInputEnvelope;
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.QuestionWhereUniqueInput
+    | Prisma.QuestionWhereUniqueInput[];
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  update?:
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutModuleInput
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutModuleInput[];
+  updateMany?:
+    | Prisma.QuestionUpdateManyWithWhereWithoutModuleInput
+    | Prisma.QuestionUpdateManyWithWhereWithoutModuleInput[];
+  deleteMany?:
+    | Prisma.QuestionScalarWhereInput
+    | Prisma.QuestionScalarWhereInput[];
+};
+
+export type QuestionUncheckedUpdateManyWithoutModuleNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutModuleInput,
+        Prisma.QuestionUncheckedCreateWithoutModuleInput
+      >
+    | Prisma.QuestionCreateWithoutModuleInput[]
+    | Prisma.QuestionUncheckedCreateWithoutModuleInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput
+    | Prisma.QuestionCreateOrConnectWithoutModuleInput[];
+  upsert?:
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutModuleInput
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutModuleInput[];
+  createMany?: Prisma.QuestionCreateManyModuleInputEnvelope;
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.QuestionWhereUniqueInput
+    | Prisma.QuestionWhereUniqueInput[];
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  update?:
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutModuleInput
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutModuleInput[];
+  updateMany?:
+    | Prisma.QuestionUpdateManyWithWhereWithoutModuleInput
+    | Prisma.QuestionUpdateManyWithWhereWithoutModuleInput[];
+  deleteMany?:
+    | Prisma.QuestionScalarWhereInput
+    | Prisma.QuestionScalarWhereInput[];
+};
+
+export type QuestionCreateNestedManyWithoutLessonInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutLessonInput,
+        Prisma.QuestionUncheckedCreateWithoutLessonInput
+      >
+    | Prisma.QuestionCreateWithoutLessonInput[]
+    | Prisma.QuestionUncheckedCreateWithoutLessonInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput[];
+  createMany?: Prisma.QuestionCreateManyLessonInputEnvelope;
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+};
+
+export type QuestionUncheckedCreateNestedManyWithoutLessonInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutLessonInput,
+        Prisma.QuestionUncheckedCreateWithoutLessonInput
+      >
+    | Prisma.QuestionCreateWithoutLessonInput[]
+    | Prisma.QuestionUncheckedCreateWithoutLessonInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput[];
+  createMany?: Prisma.QuestionCreateManyLessonInputEnvelope;
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+};
+
+export type QuestionUpdateManyWithoutLessonNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutLessonInput,
+        Prisma.QuestionUncheckedCreateWithoutLessonInput
+      >
+    | Prisma.QuestionCreateWithoutLessonInput[]
+    | Prisma.QuestionUncheckedCreateWithoutLessonInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput[];
+  upsert?:
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutLessonInput
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutLessonInput[];
+  createMany?: Prisma.QuestionCreateManyLessonInputEnvelope;
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.QuestionWhereUniqueInput
+    | Prisma.QuestionWhereUniqueInput[];
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  update?:
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutLessonInput
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutLessonInput[];
+  updateMany?:
+    | Prisma.QuestionUpdateManyWithWhereWithoutLessonInput
+    | Prisma.QuestionUpdateManyWithWhereWithoutLessonInput[];
+  deleteMany?:
+    | Prisma.QuestionScalarWhereInput
+    | Prisma.QuestionScalarWhereInput[];
+};
+
+export type QuestionUncheckedUpdateManyWithoutLessonNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.QuestionCreateWithoutLessonInput,
+        Prisma.QuestionUncheckedCreateWithoutLessonInput
+      >
+    | Prisma.QuestionCreateWithoutLessonInput[]
+    | Prisma.QuestionUncheckedCreateWithoutLessonInput[];
+  connectOrCreate?:
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput
+    | Prisma.QuestionCreateOrConnectWithoutLessonInput[];
+  upsert?:
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutLessonInput
+    | Prisma.QuestionUpsertWithWhereUniqueWithoutLessonInput[];
+  createMany?: Prisma.QuestionCreateManyLessonInputEnvelope;
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.QuestionWhereUniqueInput
+    | Prisma.QuestionWhereUniqueInput[];
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[];
+  update?:
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutLessonInput
+    | Prisma.QuestionUpdateWithWhereUniqueWithoutLessonInput[];
+  updateMany?:
+    | Prisma.QuestionUpdateManyWithWhereWithoutLessonInput
+    | Prisma.QuestionUpdateManyWithWhereWithoutLessonInput[];
+  deleteMany?:
+    | Prisma.QuestionScalarWhereInput
+    | Prisma.QuestionScalarWhereInput[];
+};
+
 export type EnumQuestionDifficultyFieldUpdateOperationsInput = {
   set?: $Enums.QuestionDifficulty;
+};
+
+export type QuestionCreateNestedOneWithoutOptionsInput = {
+  create?: Prisma.XOR<
+    Prisma.QuestionCreateWithoutOptionsInput,
+    Prisma.QuestionUncheckedCreateWithoutOptionsInput
+  >;
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutOptionsInput;
+  connect?: Prisma.QuestionWhereUniqueInput;
+};
+
+export type QuestionUpdateOneRequiredWithoutOptionsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.QuestionCreateWithoutOptionsInput,
+    Prisma.QuestionUncheckedCreateWithoutOptionsInput
+  >;
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutOptionsInput;
+  upsert?: Prisma.QuestionUpsertWithoutOptionsInput;
+  connect?: Prisma.QuestionWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.QuestionUpdateToOneWithWhereWithoutOptionsInput,
+      Prisma.QuestionUpdateWithoutOptionsInput
+    >,
+    Prisma.QuestionUncheckedUpdateWithoutOptionsInput
+  >;
+};
+
+export type QuestionCreateNestedOneWithoutAttemptQuestionsInput = {
+  create?: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptQuestionsInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutAttemptQuestionsInput;
+  connect?: Prisma.QuestionWhereUniqueInput;
+};
+
+export type QuestionUpdateOneRequiredWithoutAttemptQuestionsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptQuestionsInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutAttemptQuestionsInput;
+  upsert?: Prisma.QuestionUpsertWithoutAttemptQuestionsInput;
+  connect?: Prisma.QuestionWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.QuestionUpdateToOneWithWhereWithoutAttemptQuestionsInput,
+      Prisma.QuestionUpdateWithoutAttemptQuestionsInput
+    >,
+    Prisma.QuestionUncheckedUpdateWithoutAttemptQuestionsInput
+  >;
+};
+
+export type QuestionCreateNestedOneWithoutAttemptAnswersInput = {
+  create?: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptAnswersInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptAnswersInput
+  >;
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutAttemptAnswersInput;
+  connect?: Prisma.QuestionWhereUniqueInput;
+};
+
+export type QuestionUpdateOneRequiredWithoutAttemptAnswersNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptAnswersInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptAnswersInput
+  >;
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutAttemptAnswersInput;
+  upsert?: Prisma.QuestionUpsertWithoutAttemptAnswersInput;
+  connect?: Prisma.QuestionWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.QuestionUpdateToOneWithWhereWithoutAttemptAnswersInput,
+      Prisma.QuestionUpdateWithoutAttemptAnswersInput
+    >,
+    Prisma.QuestionUncheckedUpdateWithoutAttemptAnswersInput
+  >;
+};
+
+export type QuestionCreateWithoutCourseInput = {
+  id?: string;
+  referenceId: string;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  module?: Prisma.ModuleCreateNestedOneWithoutQuestionsInput;
+  lesson?: Prisma.LessonCreateNestedOneWithoutQuestionsInput;
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionUncheckedCreateWithoutCourseInput = {
+  id?: string;
+  referenceId: string;
+  moduleId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionCreateOrConnectWithoutCourseInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutCourseInput,
+    Prisma.QuestionUncheckedCreateWithoutCourseInput
+  >;
+};
+
+export type QuestionCreateManyCourseInputEnvelope = {
+  data:
+    | Prisma.QuestionCreateManyCourseInput
+    | Prisma.QuestionCreateManyCourseInput[];
+  skipDuplicates?: boolean;
+};
+
+export type QuestionUpsertWithWhereUniqueWithoutCourseInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutCourseInput,
+    Prisma.QuestionUncheckedUpdateWithoutCourseInput
+  >;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutCourseInput,
+    Prisma.QuestionUncheckedCreateWithoutCourseInput
+  >;
+};
+
+export type QuestionUpdateWithWhereUniqueWithoutCourseInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutCourseInput,
+    Prisma.QuestionUncheckedUpdateWithoutCourseInput
+  >;
+};
+
+export type QuestionUpdateManyWithWhereWithoutCourseInput = {
+  where: Prisma.QuestionScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateManyMutationInput,
+    Prisma.QuestionUncheckedUpdateManyWithoutCourseInput
+  >;
+};
+
+export type QuestionScalarWhereInput = {
+  AND?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[];
+  OR?: Prisma.QuestionScalarWhereInput[];
+  NOT?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[];
+  id?: Prisma.StringFilter<'Question'> | string;
+  referenceId?: Prisma.StringFilter<'Question'> | string;
+  courseId?: Prisma.StringNullableFilter<'Question'> | string | null;
+  moduleId?: Prisma.StringNullableFilter<'Question'> | string | null;
+  lessonId?: Prisma.StringNullableFilter<'Question'> | string | null;
+  topic?: Prisma.StringFilter<'Question'> | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFilter<'Question'>
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'Question'>
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFilter<'Question'> | string;
+  prompt?: Prisma.StringFilter<'Question'> | string;
+  explanation?: Prisma.StringNullableFilter<'Question'> | string | null;
+  imageUrl?: Prisma.StringNullableFilter<'Question'> | string | null;
+  choicesJson?: Prisma.JsonNullableFilter<'Question'>;
+  isActive?: Prisma.BoolFilter<'Question'> | boolean;
+  createdAt?: Prisma.DateTimeFilter<'Question'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'Question'> | Date | string;
+};
+
+export type QuestionCreateWithoutModuleInput = {
+  id?: string;
+  referenceId: string;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  course?: Prisma.CourseCreateNestedOneWithoutQuestionsInput;
+  lesson?: Prisma.LessonCreateNestedOneWithoutQuestionsInput;
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionUncheckedCreateWithoutModuleInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionCreateOrConnectWithoutModuleInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutModuleInput,
+    Prisma.QuestionUncheckedCreateWithoutModuleInput
+  >;
+};
+
+export type QuestionCreateManyModuleInputEnvelope = {
+  data:
+    | Prisma.QuestionCreateManyModuleInput
+    | Prisma.QuestionCreateManyModuleInput[];
+  skipDuplicates?: boolean;
+};
+
+export type QuestionUpsertWithWhereUniqueWithoutModuleInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutModuleInput,
+    Prisma.QuestionUncheckedUpdateWithoutModuleInput
+  >;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutModuleInput,
+    Prisma.QuestionUncheckedCreateWithoutModuleInput
+  >;
+};
+
+export type QuestionUpdateWithWhereUniqueWithoutModuleInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutModuleInput,
+    Prisma.QuestionUncheckedUpdateWithoutModuleInput
+  >;
+};
+
+export type QuestionUpdateManyWithWhereWithoutModuleInput = {
+  where: Prisma.QuestionScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateManyMutationInput,
+    Prisma.QuestionUncheckedUpdateManyWithoutModuleInput
+  >;
+};
+
+export type QuestionCreateWithoutLessonInput = {
+  id?: string;
+  referenceId: string;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  course?: Prisma.CourseCreateNestedOneWithoutQuestionsInput;
+  module?: Prisma.ModuleCreateNestedOneWithoutQuestionsInput;
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionUncheckedCreateWithoutLessonInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionCreateOrConnectWithoutLessonInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutLessonInput,
+    Prisma.QuestionUncheckedCreateWithoutLessonInput
+  >;
+};
+
+export type QuestionCreateManyLessonInputEnvelope = {
+  data:
+    | Prisma.QuestionCreateManyLessonInput
+    | Prisma.QuestionCreateManyLessonInput[];
+  skipDuplicates?: boolean;
+};
+
+export type QuestionUpsertWithWhereUniqueWithoutLessonInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutLessonInput,
+    Prisma.QuestionUncheckedUpdateWithoutLessonInput
+  >;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutLessonInput,
+    Prisma.QuestionUncheckedCreateWithoutLessonInput
+  >;
+};
+
+export type QuestionUpdateWithWhereUniqueWithoutLessonInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutLessonInput,
+    Prisma.QuestionUncheckedUpdateWithoutLessonInput
+  >;
+};
+
+export type QuestionUpdateManyWithWhereWithoutLessonInput = {
+  where: Prisma.QuestionScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateManyMutationInput,
+    Prisma.QuestionUncheckedUpdateManyWithoutLessonInput
+  >;
+};
+
+export type QuestionCreateWithoutOptionsInput = {
+  id?: string;
+  referenceId: string;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  course?: Prisma.CourseCreateNestedOneWithoutQuestionsInput;
+  module?: Prisma.ModuleCreateNestedOneWithoutQuestionsInput;
+  lesson?: Prisma.LessonCreateNestedOneWithoutQuestionsInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionUncheckedCreateWithoutOptionsInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionCreateOrConnectWithoutOptionsInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutOptionsInput,
+    Prisma.QuestionUncheckedCreateWithoutOptionsInput
+  >;
+};
+
+export type QuestionUpsertWithoutOptionsInput = {
+  update: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutOptionsInput,
+    Prisma.QuestionUncheckedUpdateWithoutOptionsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutOptionsInput,
+    Prisma.QuestionUncheckedCreateWithoutOptionsInput
+  >;
+  where?: Prisma.QuestionWhereInput;
+};
+
+export type QuestionUpdateToOneWithWhereWithoutOptionsInput = {
+  where?: Prisma.QuestionWhereInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutOptionsInput,
+    Prisma.QuestionUncheckedUpdateWithoutOptionsInput
+  >;
+};
+
+export type QuestionUpdateWithoutOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  course?: Prisma.CourseUpdateOneWithoutQuestionsNestedInput;
+  module?: Prisma.ModuleUpdateOneWithoutQuestionsNestedInput;
+  lesson?: Prisma.LessonUpdateOneWithoutQuestionsNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateWithoutOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionCreateWithoutAttemptQuestionsInput = {
+  id?: string;
+  referenceId: string;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  course?: Prisma.CourseCreateNestedOneWithoutQuestionsInput;
+  module?: Prisma.ModuleCreateNestedOneWithoutQuestionsInput;
+  lesson?: Prisma.LessonCreateNestedOneWithoutQuestionsInput;
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionUncheckedCreateWithoutAttemptQuestionsInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionCreateOrConnectWithoutAttemptQuestionsInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptQuestionsInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+};
+
+export type QuestionUpsertWithoutAttemptQuestionsInput = {
+  update: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutAttemptQuestionsInput,
+    Prisma.QuestionUncheckedUpdateWithoutAttemptQuestionsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptQuestionsInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptQuestionsInput
+  >;
+  where?: Prisma.QuestionWhereInput;
+};
+
+export type QuestionUpdateToOneWithWhereWithoutAttemptQuestionsInput = {
+  where?: Prisma.QuestionWhereInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutAttemptQuestionsInput,
+    Prisma.QuestionUncheckedUpdateWithoutAttemptQuestionsInput
+  >;
+};
+
+export type QuestionUpdateWithoutAttemptQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  course?: Prisma.CourseUpdateOneWithoutQuestionsNestedInput;
+  module?: Prisma.ModuleUpdateOneWithoutQuestionsNestedInput;
+  lesson?: Prisma.LessonUpdateOneWithoutQuestionsNestedInput;
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateWithoutAttemptQuestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionCreateWithoutAttemptAnswersInput = {
+  id?: string;
+  referenceId: string;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  course?: Prisma.CourseCreateNestedOneWithoutQuestionsInput;
+  module?: Prisma.ModuleCreateNestedOneWithoutQuestionsInput;
+  lesson?: Prisma.LessonCreateNestedOneWithoutQuestionsInput;
+  options?: Prisma.QuestionOptionCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionUncheckedCreateWithoutAttemptAnswersInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  options?: Prisma.QuestionOptionUncheckedCreateNestedManyWithoutQuestionInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedCreateNestedManyWithoutQuestionInput;
+};
+
+export type QuestionCreateOrConnectWithoutAttemptAnswersInput = {
+  where: Prisma.QuestionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptAnswersInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptAnswersInput
+  >;
+};
+
+export type QuestionUpsertWithoutAttemptAnswersInput = {
+  update: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutAttemptAnswersInput,
+    Prisma.QuestionUncheckedUpdateWithoutAttemptAnswersInput
+  >;
+  create: Prisma.XOR<
+    Prisma.QuestionCreateWithoutAttemptAnswersInput,
+    Prisma.QuestionUncheckedCreateWithoutAttemptAnswersInput
+  >;
+  where?: Prisma.QuestionWhereInput;
+};
+
+export type QuestionUpdateToOneWithWhereWithoutAttemptAnswersInput = {
+  where?: Prisma.QuestionWhereInput;
+  data: Prisma.XOR<
+    Prisma.QuestionUpdateWithoutAttemptAnswersInput,
+    Prisma.QuestionUncheckedUpdateWithoutAttemptAnswersInput
+  >;
+};
+
+export type QuestionUpdateWithoutAttemptAnswersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  course?: Prisma.CourseUpdateOneWithoutQuestionsNestedInput;
+  module?: Prisma.ModuleUpdateOneWithoutQuestionsNestedInput;
+  lesson?: Prisma.LessonUpdateOneWithoutQuestionsNestedInput;
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateWithoutAttemptAnswersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionCreateManyCourseInput = {
+  id?: string;
+  referenceId: string;
+  moduleId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type QuestionUpdateWithoutCourseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  module?: Prisma.ModuleUpdateOneWithoutQuestionsNestedInput;
+  lesson?: Prisma.LessonUpdateOneWithoutQuestionsNestedInput;
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateWithoutCourseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateManyWithoutCourseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type QuestionCreateManyModuleInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  lessonId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type QuestionUpdateWithoutModuleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  course?: Prisma.CourseUpdateOneWithoutQuestionsNestedInput;
+  lesson?: Prisma.LessonUpdateOneWithoutQuestionsNestedInput;
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateWithoutModuleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateManyWithoutModuleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lessonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type QuestionCreateManyLessonInput = {
+  id?: string;
+  referenceId: string;
+  courseId?: string | null;
+  moduleId?: string | null;
+  topic: string;
+  difficulty?: $Enums.QuestionDifficulty;
+  licenseClass?: $Enums.LicenseClass | null;
+  language?: string;
+  prompt: string;
+  explanation?: string | null;
+  imageUrl?: string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type QuestionUpdateWithoutLessonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  course?: Prisma.CourseUpdateOneWithoutQuestionsNestedInput;
+  module?: Prisma.ModuleUpdateOneWithoutQuestionsNestedInput;
+  options?: Prisma.QuestionOptionUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateWithoutLessonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  options?: Prisma.QuestionOptionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptQuestions?: Prisma.ExamAttemptQuestionUncheckedUpdateManyWithoutQuestionNestedInput;
+  attemptAnswers?: Prisma.ExamAttemptAnswerUncheckedUpdateManyWithoutQuestionNestedInput;
+};
+
+export type QuestionUncheckedUpdateManyWithoutLessonInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  topic?: Prisma.StringFieldUpdateOperationsInput | string;
+  difficulty?:
+    | Prisma.EnumQuestionDifficultyFieldUpdateOperationsInput
+    | $Enums.QuestionDifficulty;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  prompt?: Prisma.StringFieldUpdateOperationsInput | string;
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  choicesJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+/**
+ * Count Type QuestionCountOutputType
+ */
+
+export type QuestionCountOutputType = {
+  options: number;
+  attemptQuestions: number;
+  attemptAnswers: number;
+};
+
+export type QuestionCountOutputTypeSelect<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  options?: boolean | QuestionCountOutputTypeCountOptionsArgs;
+  attemptQuestions?: boolean | QuestionCountOutputTypeCountAttemptQuestionsArgs;
+  attemptAnswers?: boolean | QuestionCountOutputTypeCountAttemptAnswersArgs;
+};
+
+/**
+ * QuestionCountOutputType without action
+ */
+export type QuestionCountOutputTypeDefaultArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the QuestionCountOutputType
+   */
+  select?: Prisma.QuestionCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * QuestionCountOutputType without action
+ */
+export type QuestionCountOutputTypeCountOptionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.QuestionOptionWhereInput;
+};
+
+/**
+ * QuestionCountOutputType without action
+ */
+export type QuestionCountOutputTypeCountAttemptQuestionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ExamAttemptQuestionWhereInput;
+};
+
+/**
+ * QuestionCountOutputType without action
+ */
+export type QuestionCountOutputTypeCountAttemptAnswersArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ExamAttemptAnswerWhereInput;
 };
 
 export type QuestionSelect<
@@ -538,6 +2022,9 @@ export type QuestionSelect<
   {
     id?: boolean;
     referenceId?: boolean;
+    courseId?: boolean;
+    moduleId?: boolean;
+    lessonId?: boolean;
     topic?: boolean;
     difficulty?: boolean;
     licenseClass?: boolean;
@@ -549,6 +2036,13 @@ export type QuestionSelect<
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    course?: boolean | Prisma.Question$courseArgs<ExtArgs>;
+    module?: boolean | Prisma.Question$moduleArgs<ExtArgs>;
+    lesson?: boolean | Prisma.Question$lessonArgs<ExtArgs>;
+    options?: boolean | Prisma.Question$optionsArgs<ExtArgs>;
+    attemptQuestions?: boolean | Prisma.Question$attemptQuestionsArgs<ExtArgs>;
+    attemptAnswers?: boolean | Prisma.Question$attemptAnswersArgs<ExtArgs>;
+    _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['question']
 >;
@@ -560,6 +2054,9 @@ export type QuestionSelectCreateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    courseId?: boolean;
+    moduleId?: boolean;
+    lessonId?: boolean;
     topic?: boolean;
     difficulty?: boolean;
     licenseClass?: boolean;
@@ -571,6 +2068,9 @@ export type QuestionSelectCreateManyAndReturn<
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    course?: boolean | Prisma.Question$courseArgs<ExtArgs>;
+    module?: boolean | Prisma.Question$moduleArgs<ExtArgs>;
+    lesson?: boolean | Prisma.Question$lessonArgs<ExtArgs>;
   },
   ExtArgs['result']['question']
 >;
@@ -582,6 +2082,9 @@ export type QuestionSelectUpdateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    courseId?: boolean;
+    moduleId?: boolean;
+    lessonId?: boolean;
     topic?: boolean;
     difficulty?: boolean;
     licenseClass?: boolean;
@@ -593,6 +2096,9 @@ export type QuestionSelectUpdateManyAndReturn<
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    course?: boolean | Prisma.Question$courseArgs<ExtArgs>;
+    module?: boolean | Prisma.Question$moduleArgs<ExtArgs>;
+    lesson?: boolean | Prisma.Question$lessonArgs<ExtArgs>;
   },
   ExtArgs['result']['question']
 >;
@@ -600,6 +2106,9 @@ export type QuestionSelectUpdateManyAndReturn<
 export type QuestionSelectScalar = {
   id?: boolean;
   referenceId?: boolean;
+  courseId?: boolean;
+  moduleId?: boolean;
+  lessonId?: boolean;
   topic?: boolean;
   difficulty?: boolean;
   licenseClass?: boolean;
@@ -619,6 +2128,9 @@ export type QuestionOmit<
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
   | 'referenceId'
+  | 'courseId'
+  | 'moduleId'
+  | 'lessonId'
   | 'topic'
   | 'difficulty'
   | 'licenseClass'
@@ -632,17 +2144,55 @@ export type QuestionOmit<
   | 'updatedAt',
   ExtArgs['result']['question']
 >;
+export type QuestionInclude<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  course?: boolean | Prisma.Question$courseArgs<ExtArgs>;
+  module?: boolean | Prisma.Question$moduleArgs<ExtArgs>;
+  lesson?: boolean | Prisma.Question$lessonArgs<ExtArgs>;
+  options?: boolean | Prisma.Question$optionsArgs<ExtArgs>;
+  attemptQuestions?: boolean | Prisma.Question$attemptQuestionsArgs<ExtArgs>;
+  attemptAnswers?: boolean | Prisma.Question$attemptAnswersArgs<ExtArgs>;
+  _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>;
+};
+export type QuestionIncludeCreateManyAndReturn<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  course?: boolean | Prisma.Question$courseArgs<ExtArgs>;
+  module?: boolean | Prisma.Question$moduleArgs<ExtArgs>;
+  lesson?: boolean | Prisma.Question$lessonArgs<ExtArgs>;
+};
+export type QuestionIncludeUpdateManyAndReturn<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  course?: boolean | Prisma.Question$courseArgs<ExtArgs>;
+  module?: boolean | Prisma.Question$moduleArgs<ExtArgs>;
+  lesson?: boolean | Prisma.Question$lessonArgs<ExtArgs>;
+};
 
 export type $QuestionPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
   name: 'Question';
-  objects: {};
+  objects: {
+    course: Prisma.$CoursePayload<ExtArgs> | null;
+    module: Prisma.$ModulePayload<ExtArgs> | null;
+    lesson: Prisma.$LessonPayload<ExtArgs> | null;
+    options: Prisma.$QuestionOptionPayload<ExtArgs>[];
+    attemptQuestions: Prisma.$ExamAttemptQuestionPayload<ExtArgs>[];
+    attemptAnswers: Prisma.$ExamAttemptAnswerPayload<ExtArgs>[];
+  };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
       referenceId: string;
+      courseId: string | null;
+      moduleId: string | null;
+      lessonId: string | null;
       topic: string;
       difficulty: $Enums.QuestionDifficulty;
       licenseClass: $Enums.LicenseClass | null;
@@ -650,7 +2200,7 @@ export type $QuestionPayload<
       prompt: string;
       explanation: string | null;
       imageUrl: string | null;
-      choicesJson: runtime.JsonValue;
+      choicesJson: runtime.JsonValue | null;
       isActive: boolean;
       createdAt: Date;
       updatedAt: Date;
@@ -1204,6 +2754,80 @@ export interface Prisma__QuestionClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  course<T extends Prisma.Question$courseArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Question$courseArgs<ExtArgs>>,
+  ): Prisma.Prisma__CourseClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$CoursePayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  module<T extends Prisma.Question$moduleArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Question$moduleArgs<ExtArgs>>,
+  ): Prisma.Prisma__ModuleClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$ModulePayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  lesson<T extends Prisma.Question$lessonArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Question$lessonArgs<ExtArgs>>,
+  ): Prisma.Prisma__LessonClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$LessonPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  options<T extends Prisma.Question$optionsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Question$optionsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$QuestionOptionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  attemptQuestions<
+    T extends Prisma.Question$attemptQuestionsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.Question$attemptQuestionsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ExamAttemptQuestionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  attemptAnswers<T extends Prisma.Question$attemptAnswersArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Question$attemptAnswersArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ExamAttemptAnswerPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1248,6 +2872,9 @@ export interface Prisma__QuestionClient<
 export interface QuestionFieldRefs {
   readonly id: Prisma.FieldRef<'Question', 'String'>;
   readonly referenceId: Prisma.FieldRef<'Question', 'String'>;
+  readonly courseId: Prisma.FieldRef<'Question', 'String'>;
+  readonly moduleId: Prisma.FieldRef<'Question', 'String'>;
+  readonly lessonId: Prisma.FieldRef<'Question', 'String'>;
   readonly topic: Prisma.FieldRef<'Question', 'String'>;
   readonly difficulty: Prisma.FieldRef<'Question', 'QuestionDifficulty'>;
   readonly licenseClass: Prisma.FieldRef<'Question', 'LicenseClass'>;
@@ -1278,6 +2905,10 @@ export type QuestionFindUniqueArgs<
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  /**
    * Filter, which Question to fetch.
    */
   where: Prisma.QuestionWhereUniqueInput;
@@ -1299,6 +2930,10 @@ export type QuestionFindUniqueOrThrowArgs<
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  /**
    * Filter, which Question to fetch.
    */
   where: Prisma.QuestionWhereUniqueInput;
@@ -1319,6 +2954,10 @@ export type QuestionFindFirstArgs<
    * Omit specific fields from the Question
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
   /**
    * Filter, which Question to fetch.
    */
@@ -1373,6 +3012,10 @@ export type QuestionFindFirstOrThrowArgs<
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  /**
    * Filter, which Question to fetch.
    */
   where?: Prisma.QuestionWhereInput;
@@ -1426,6 +3069,10 @@ export type QuestionFindManyArgs<
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  /**
    * Filter, which Questions to fetch.
    */
   where?: Prisma.QuestionWhereInput;
@@ -1474,6 +3121,10 @@ export type QuestionCreateArgs<
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  /**
    * The data needed to create a Question.
    */
   data: Prisma.XOR<
@@ -1516,6 +3167,10 @@ export type QuestionCreateManyAndReturnArgs<
    */
   data: Prisma.QuestionCreateManyInput | Prisma.QuestionCreateManyInput[];
   skipDuplicates?: boolean;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -1533,6 +3188,10 @@ export type QuestionUpdateArgs<
    * Omit specific fields from the Question
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
   /**
    * The data needed to update a Question.
    */
@@ -1600,6 +3259,10 @@ export type QuestionUpdateManyAndReturnArgs<
    * Limit how many Questions to update.
    */
   limit?: number;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -1617,6 +3280,10 @@ export type QuestionUpsertArgs<
    * Omit specific fields from the Question
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
   /**
    * The filter to search for the Question to update in case it exists.
    */
@@ -1653,6 +3320,10 @@ export type QuestionDeleteArgs<
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  /**
    * Filter which Question to delete.
    */
   where: Prisma.QuestionWhereUniqueInput;
@@ -1676,6 +3347,165 @@ export type QuestionDeleteManyArgs<
 };
 
 /**
+ * Question.course
+ */
+export type Question$courseArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Course
+   */
+  select?: Prisma.CourseSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Course
+   */
+  omit?: Prisma.CourseOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseInclude<ExtArgs> | null;
+  where?: Prisma.CourseWhereInput;
+};
+
+/**
+ * Question.module
+ */
+export type Question$moduleArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Module
+   */
+  select?: Prisma.ModuleSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Module
+   */
+  omit?: Prisma.ModuleOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModuleInclude<ExtArgs> | null;
+  where?: Prisma.ModuleWhereInput;
+};
+
+/**
+ * Question.lesson
+ */
+export type Question$lessonArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null;
+  where?: Prisma.LessonWhereInput;
+};
+
+/**
+ * Question.options
+ */
+export type Question$optionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the QuestionOption
+   */
+  select?: Prisma.QuestionOptionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the QuestionOption
+   */
+  omit?: Prisma.QuestionOptionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionOptionInclude<ExtArgs> | null;
+  where?: Prisma.QuestionOptionWhereInput;
+  orderBy?:
+    | Prisma.QuestionOptionOrderByWithRelationInput
+    | Prisma.QuestionOptionOrderByWithRelationInput[];
+  cursor?: Prisma.QuestionOptionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.QuestionOptionScalarFieldEnum
+    | Prisma.QuestionOptionScalarFieldEnum[];
+};
+
+/**
+ * Question.attemptQuestions
+ */
+export type Question$attemptQuestionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ExamAttemptQuestion
+   */
+  select?: Prisma.ExamAttemptQuestionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ExamAttemptQuestion
+   */
+  omit?: Prisma.ExamAttemptQuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamAttemptQuestionInclude<ExtArgs> | null;
+  where?: Prisma.ExamAttemptQuestionWhereInput;
+  orderBy?:
+    | Prisma.ExamAttemptQuestionOrderByWithRelationInput
+    | Prisma.ExamAttemptQuestionOrderByWithRelationInput[];
+  cursor?: Prisma.ExamAttemptQuestionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ExamAttemptQuestionScalarFieldEnum
+    | Prisma.ExamAttemptQuestionScalarFieldEnum[];
+};
+
+/**
+ * Question.attemptAnswers
+ */
+export type Question$attemptAnswersArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ExamAttemptAnswer
+   */
+  select?: Prisma.ExamAttemptAnswerSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ExamAttemptAnswer
+   */
+  omit?: Prisma.ExamAttemptAnswerOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamAttemptAnswerInclude<ExtArgs> | null;
+  where?: Prisma.ExamAttemptAnswerWhereInput;
+  orderBy?:
+    | Prisma.ExamAttemptAnswerOrderByWithRelationInput
+    | Prisma.ExamAttemptAnswerOrderByWithRelationInput[];
+  cursor?: Prisma.ExamAttemptAnswerWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ExamAttemptAnswerScalarFieldEnum
+    | Prisma.ExamAttemptAnswerScalarFieldEnum[];
+};
+
+/**
  * Question without action
  */
 export type QuestionDefaultArgs<
@@ -1690,4 +3520,8 @@ export type QuestionDefaultArgs<
    * Omit specific fields from the Question
    */
   omit?: Prisma.QuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
 };

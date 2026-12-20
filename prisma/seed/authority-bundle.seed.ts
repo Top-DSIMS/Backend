@@ -130,6 +130,15 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         actions: ['create', 'read', 'update', 'delete', 'list'],
       },
       { resource: 'learning:progress', actions: ['read', 'list'] },
+      {
+        resource: 'learning:questions',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      {
+        resource: 'learning:exams',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      { resource: 'learning:exam-attempts', actions: ['read', 'list'] },
     ],
   },
   {
@@ -250,6 +259,18 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'learning:progress',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:questions',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:exams',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:exam-attempts',
         actions: ['create', 'read', 'update', 'list'],
       },
     ],
