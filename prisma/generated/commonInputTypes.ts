@@ -1061,6 +1061,25 @@ export type EnumInspectionResultWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumInspectionResultFilter<$PrismaModel>;
 };
 
+export type EnumLicenseClassNullableFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.LicenseClass
+    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.LicenseClass[]
+    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.LicenseClass[]
+    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>
+    | $Enums.LicenseClass
+    | null;
+};
+
 export type EnumCertificateStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.CertificateStatus
@@ -1075,6 +1094,29 @@ export type EnumCertificateStatusFilter<$PrismaModel = never> = {
     | Prisma.NestedEnumCertificateStatusFilter<$PrismaModel>
     | $Enums.CertificateStatus;
 };
+
+export type EnumLicenseClassNullableWithAggregatesFilter<$PrismaModel = never> =
+  {
+    equals?:
+      | $Enums.LicenseClass
+      | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
+      | null;
+    in?:
+      | $Enums.LicenseClass[]
+      | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+      | null;
+    notIn?:
+      | $Enums.LicenseClass[]
+      | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+      | null;
+    not?:
+      | Prisma.NestedEnumLicenseClassNullableWithAggregatesFilter<$PrismaModel>
+      | $Enums.LicenseClass
+      | null;
+    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
+  };
 
 export type EnumCertificateStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?:
@@ -2096,48 +2138,6 @@ export type EnumContentPublishStatusWithAggregatesFilter<$PrismaModel = never> =
     _count?: Prisma.NestedIntFilter<$PrismaModel>;
     _min?: Prisma.NestedEnumContentPublishStatusFilter<$PrismaModel>;
     _max?: Prisma.NestedEnumContentPublishStatusFilter<$PrismaModel>;
-  };
-
-export type EnumLicenseClassNullableFilter<$PrismaModel = never> = {
-  equals?:
-    | $Enums.LicenseClass
-    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  in?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  notIn?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  not?:
-    | Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>
-    | $Enums.LicenseClass
-    | null;
-};
-
-export type EnumLicenseClassNullableWithAggregatesFilter<$PrismaModel = never> =
-  {
-    equals?:
-      | $Enums.LicenseClass
-      | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
-      | null;
-    in?:
-      | $Enums.LicenseClass[]
-      | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-      | null;
-    notIn?:
-      | $Enums.LicenseClass[]
-      | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-      | null;
-    not?:
-      | Prisma.NestedEnumLicenseClassNullableWithAggregatesFilter<$PrismaModel>
-      | $Enums.LicenseClass
-      | null;
-    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
-    _min?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
-    _max?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
   };
 
 export type EnumQuestionDifficultyFilter<$PrismaModel = never> = {
@@ -4805,6 +4805,25 @@ export type NestedEnumInspectionResultWithAggregatesFilter<
   _max?: Prisma.NestedEnumInspectionResultFilter<$PrismaModel>;
 };
 
+export type NestedEnumLicenseClassNullableFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.LicenseClass
+    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.LicenseClass[]
+    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.LicenseClass[]
+    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>
+    | $Enums.LicenseClass
+    | null;
+};
+
 export type NestedEnumCertificateStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.CertificateStatus
@@ -4818,6 +4837,30 @@ export type NestedEnumCertificateStatusFilter<$PrismaModel = never> = {
   not?:
     | Prisma.NestedEnumCertificateStatusFilter<$PrismaModel>
     | $Enums.CertificateStatus;
+};
+
+export type NestedEnumLicenseClassNullableWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.LicenseClass
+    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.LicenseClass[]
+    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.LicenseClass[]
+    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumLicenseClassNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.LicenseClass
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
 };
 
 export type NestedEnumCertificateStatusWithAggregatesFilter<
@@ -5855,49 +5898,6 @@ export type NestedEnumContentPublishStatusWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumContentPublishStatusFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumContentPublishStatusFilter<$PrismaModel>;
-};
-
-export type NestedEnumLicenseClassNullableFilter<$PrismaModel = never> = {
-  equals?:
-    | $Enums.LicenseClass
-    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  in?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  notIn?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  not?:
-    | Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>
-    | $Enums.LicenseClass
-    | null;
-};
-
-export type NestedEnumLicenseClassNullableWithAggregatesFilter<
-  $PrismaModel = never,
-> = {
-  equals?:
-    | $Enums.LicenseClass
-    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  in?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  notIn?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
-    | null;
-  not?:
-    | Prisma.NestedEnumLicenseClassNullableWithAggregatesFilter<$PrismaModel>
-    | $Enums.LicenseClass
-    | null;
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
-  _min?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
-  _max?: Prisma.NestedEnumLicenseClassNullableFilter<$PrismaModel>;
 };
 
 export type NestedEnumQuestionDifficultyFilter<$PrismaModel = never> = {

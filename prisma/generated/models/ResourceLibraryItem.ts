@@ -686,10 +686,6 @@ export type ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput
       | Prisma.ResourceLibraryItemWhereUniqueInput[];
   };
 
-export type NullableEnumLicenseClassFieldUpdateOperationsInput = {
-  set?: $Enums.LicenseClass | null;
-};
-
 export type ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput = {
   create?: Prisma.XOR<
     Prisma.ResourceLibraryItemCreateWithoutSupersedesInput,

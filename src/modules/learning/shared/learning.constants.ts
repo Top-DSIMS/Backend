@@ -11,6 +11,7 @@ export const CHECKLIST_REFERENCE_PREFIX = 'CHK';
 export const SKILL_REFERENCE_PREFIX = 'SKL';
 export const PRACTICAL_ASSESSMENT_REFERENCE_PREFIX = 'PRA';
 export const SKILL_SCORE_REFERENCE_PREFIX = 'SKC';
+export const CERTIFICATE_REFERENCE_PREFIX = 'CRT';
 
 /** Default number of questions sampled when an exam does not set questionCount. */
 export const DEFAULT_MOCK_EXAM_QUESTION_COUNT = 20;
@@ -28,6 +29,7 @@ export const LEARNING_PERMISSIONS = {
   examAttempts: 'learning:exam-attempts',
   checklists: 'learning:checklists',
   practicalAssessments: 'learning:practical-assessments',
+  certificates: 'learning:certificates',
 } as const;
 
 /** True when the actor may manage (create/update/publish) course content. */
@@ -75,4 +77,25 @@ export function canAdministerPracticalAssessments(
       'delete',
     ),
   );
+}
+
+/** True when the actor is authorized to manage/issue/revoke certificates. */
+export function canManageCertificates(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  return Boolean(
+    user?.role === 'SUPER_ADMIN' ||
+    user?.role === 'ADMIN' ||
+    user?.permissions?.[LEARNING_PERMISSIONS.certificates]?.includes(
+      'create',
+    ) ||
+    user?.permissions?.[LEARNING_PERMISSIONS.certificates]?.includes('update'),
+  );
+}
+
+/** True when the actor has global (all-school) certificate administration rights. */
+export function isGlobalCertificateAdmin(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  return user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN';
 }

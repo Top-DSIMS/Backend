@@ -384,3 +384,84 @@ Additive only; no existing endpoint changed. New endpoints under `/api/v1/learni
 
 - **Frontend:** Fetch active criteria for a trainee's license class via `GET /learning/checklists/by-license-class/:licenseClass?traineeProfileId=<uuid>`. On `POST /learning/practical-assessments/:id/submit`, send only `{ evaluations: [{ skillId, level?, score?, isNotApplicable?, comment? }], trainerFeedback? }`; client-supplied score totals are rejected with `400`.
 - **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` to apply `20261220163000_practical_assessments` and seed the `TRAINER` bundle and new `learning:*` permissions.
+
+---
+
+## 2026-12-20 — Digital Certificate Issuance & Public Verification (LMS)
+
+- **Team/module:** Learning (LMS) — `src/modules/learning`
+- **Developer:** Antigravity (agent)
+- **Jira:** EPIC-04 / STORY-04-05-BE (Feature F09)
+- **Agent/task:** Implement eligible digital certificate issuance, QR code generation, unauthenticated public verification, revocation, and trainee/school history.
+
+### Summary of changes
+
+- Extended the existing `Certificate` model (`prisma/schema/dsims-certificate.prisma`) and `CertificateStatus` enum (`ISSUED`, `REVOKED`, `EXPIRED`) rather than creating duplicate tables, adding `verificationToken` (`@unique`), `verificationUrl`, `branchId`, `licenseClass`, `expiresAt`, and `revokedById`.
+- Added migration `20261220170000_digital_certificates` with foreign keys, indexes, and partial unique index `certificates_active_trainee_course_idx` preventing duplicate active `ISSUED` certificates for the same `(traineeProfileId, courseId)`.
+- Added `learning:certificates` permission resource and seeded grants for `PLATFORM_ADMIN`, `TRAINEE`, `Manager`, and `Viewer` (`SUPER_ADMIN` inherits all resources).
+- Installed `qrcode` (`1.5.4`) and `@types/qrcode` (`1.5.6`) for generating PNG data URLs and SVG QR codes encoding the public verification URL.
+- Implemented `CertificateService`, `CertificateController`, and `PublicCertificateController` (`@Public()`) supporting eligibility validation (reusing `LessonProgress`, `ExamAttempt`, `PracticalAssessment`, and `Enrollment.package.packageType`), branch-scoped admin authorization via `BranchMembership`, unpredictable `CERT-YYYY-<HEX>` numbers and 192-bit `base64url` verification tokens, `CertificateVerificationLog` recording, non-destructive revocation, and trainee/school history.
+
+### Files created or modified
+
+- Modified `package.json`, `pnpm-lock.yaml`
+- Modified `prisma/schema/dsims-enums.prisma`
+- Modified `prisma/schema/dsims-certificate.prisma`
+- Modified `prisma/schema/dsims-organization.prisma`
+- Modified `prisma/schema/user.prisma`
+- Created `prisma/schema/migrations/20261220170000_digital_certificates/migration.sql`
+- Modified `prisma/seed/permissions.seed.ts`
+- Modified `prisma/seed/authority-bundle.seed.ts`
+- Modified `src/modules/learning/shared/learning.constants.ts`
+- Modified `src/modules/learning/learning.module.ts`
+- Created `src/modules/learning/certificates/certificate.service.ts`
+- Created `src/modules/learning/certificates/certificate.controller.ts`
+- Created `src/modules/learning/certificates/public-certificate.controller.ts`
+- Created `src/modules/learning/certificates/dto/issue-certificate.dto.ts`
+- Created `src/modules/learning/certificates/dto/revoke-certificate.dto.ts`
+- Created `src/modules/learning/certificates/dto/list-certificates-query.dto.ts`
+- Created `test/unit/modules/learning/certificate.service.spec.ts`
+- Created `test/e2e/learning-certificates.e2e-spec.ts`
+- Modified `docs/agent-work-log.md` (this entry)
+
+### API / interface changes
+
+Additive only; no existing endpoint changed. New endpoints under `/api/v1/learning`:
+
+- `POST /learning/certificates` (issue certificate)
+- `GET /learning/certificates/me` (trainee's own certificates)
+- `GET /learning/certificates/history` (school admin history)
+- `GET /learning/certificates/:id` (certificate details)
+- `GET /learning/certificates/:id/qr?format=dataUrl|svg` (QR code)
+- `POST /learning/certificates/:id/revoke` (revoke with reason)
+- `GET /learning/trainees/:traineeProfileId/certificates`
+- `GET /learning/schools/:branchId/certificates`
+- `GET /learning/certificates/verify/:token` (`@Public()` — unauthenticated verification)
+
+### Database changes
+
+- Added `EXPIRED` to `CertificateStatus`.
+- Extended `certificates` with `verificationToken`, `verificationUrl`, `branchId`, `licenseClass`, `expiresAt`, and `revokedById`, plus `certificates_active_trainee_course_idx`.
+- Added `learning:certificates` permission resource and seed grants.
+- Migration was NOT applied to a live PostgreSQL instance in this environment (no local DB running).
+
+### Tests executed and results
+
+- `pnpm prisma:generate` — **PASS**
+- `npx prisma validate --schema=./prisma/schema` — **PASS**
+- `pnpm check:permission-metadata` — **PASS** (`ok`)
+- `pnpm test -- learning` — **PASS** (9 suites, 79 tests)
+- `npx jest --config ./test/jest-e2e.json learning --runInBand` — **PASS** (4 suites, 28 tests)
+- `node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit --skipLibCheck --incremental false` — **PASS** (0 errors)
+- `pnpm lint:check` — **PASS** (0 errors; 71 pre-existing warnings in unrelated modules)
+- `node --max-old-space-size=4096 ./node_modules/@nestjs/cli/bin/nest.js build` — **PASS**
+- Not executed: `prisma migrate deploy` and `pnpm prisma:seed` against a live PostgreSQL instance.
+
+### Outstanding issues / blockers
+
+- Live PostgreSQL migration (`20261220170000_digital_certificates`), seed execution, and live DB smoke test remain pending in an environment with PostgreSQL running (`docs/local-database.md`).
+
+### Integration notes for other teams
+
+- **Frontend:** Public QR verification calls `GET /api/v1/learning/certificates/verify/:token` without auth and receives `{ valid, verificationResult, certificate: { number, status, licenseClass, issuedAt, expiresAt, revokedAt, traineeName, issuingSchool, course } }`. Fetch QR images via `GET /api/v1/learning/certificates/:id/qr?format=dataUrl|svg`.
+- **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` to apply `20261220170000_digital_certificates` and seed `learning:certificates`.

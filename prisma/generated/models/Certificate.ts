@@ -28,12 +28,18 @@ export type CertificateMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
   number: string | null;
+  verificationToken: string | null;
+  verificationUrl: string | null;
   traineeProfileId: string | null;
+  branchId: string | null;
   courseId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   status: $Enums.CertificateStatus | null;
   qrPayload: string | null;
   issuedAt: Date | null;
+  expiresAt: Date | null;
   revokedAt: Date | null;
+  revokedById: string | null;
   revokeReason: string | null;
   issuedById: string | null;
   createdAt: Date | null;
@@ -44,12 +50,18 @@ export type CertificateMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
   number: string | null;
+  verificationToken: string | null;
+  verificationUrl: string | null;
   traineeProfileId: string | null;
+  branchId: string | null;
   courseId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   status: $Enums.CertificateStatus | null;
   qrPayload: string | null;
   issuedAt: Date | null;
+  expiresAt: Date | null;
   revokedAt: Date | null;
+  revokedById: string | null;
   revokeReason: string | null;
   issuedById: string | null;
   createdAt: Date | null;
@@ -60,12 +72,18 @@ export type CertificateCountAggregateOutputType = {
   id: number;
   referenceId: number;
   number: number;
+  verificationToken: number;
+  verificationUrl: number;
   traineeProfileId: number;
+  branchId: number;
   courseId: number;
+  licenseClass: number;
   status: number;
   qrPayload: number;
   issuedAt: number;
+  expiresAt: number;
   revokedAt: number;
+  revokedById: number;
   revokeReason: number;
   issuedById: number;
   createdAt: number;
@@ -77,12 +95,18 @@ export type CertificateMinAggregateInputType = {
   id?: true;
   referenceId?: true;
   number?: true;
+  verificationToken?: true;
+  verificationUrl?: true;
   traineeProfileId?: true;
+  branchId?: true;
   courseId?: true;
+  licenseClass?: true;
   status?: true;
   qrPayload?: true;
   issuedAt?: true;
+  expiresAt?: true;
   revokedAt?: true;
+  revokedById?: true;
   revokeReason?: true;
   issuedById?: true;
   createdAt?: true;
@@ -93,12 +117,18 @@ export type CertificateMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
   number?: true;
+  verificationToken?: true;
+  verificationUrl?: true;
   traineeProfileId?: true;
+  branchId?: true;
   courseId?: true;
+  licenseClass?: true;
   status?: true;
   qrPayload?: true;
   issuedAt?: true;
+  expiresAt?: true;
   revokedAt?: true;
+  revokedById?: true;
   revokeReason?: true;
   issuedById?: true;
   createdAt?: true;
@@ -109,12 +139,18 @@ export type CertificateCountAggregateInputType = {
   id?: true;
   referenceId?: true;
   number?: true;
+  verificationToken?: true;
+  verificationUrl?: true;
   traineeProfileId?: true;
+  branchId?: true;
   courseId?: true;
+  licenseClass?: true;
   status?: true;
   qrPayload?: true;
   issuedAt?: true;
+  expiresAt?: true;
   revokedAt?: true;
+  revokedById?: true;
   revokeReason?: true;
   issuedById?: true;
   createdAt?: true;
@@ -205,12 +241,18 @@ export type CertificateGroupByOutputType = {
   id: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl: string | null;
   traineeProfileId: string;
+  branchId: string | null;
   courseId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   status: $Enums.CertificateStatus;
   qrPayload: string | null;
   issuedAt: Date;
+  expiresAt: Date | null;
   revokedAt: Date | null;
+  revokedById: string | null;
   revokeReason: string | null;
   issuedById: string | null;
   createdAt: Date;
@@ -240,18 +282,31 @@ export type CertificateWhereInput = {
   id?: Prisma.StringFilter<'Certificate'> | string;
   referenceId?: Prisma.StringFilter<'Certificate'> | string;
   number?: Prisma.StringFilter<'Certificate'> | string;
+  verificationToken?: Prisma.StringFilter<'Certificate'> | string;
+  verificationUrl?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   traineeProfileId?: Prisma.StringFilter<'Certificate'> | string;
+  branchId?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   courseId?: Prisma.StringNullableFilter<'Certificate'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'Certificate'>
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFilter<'Certificate'>
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   issuedAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
+  expiresAt?:
+    | Prisma.DateTimeNullableFilter<'Certificate'>
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.DateTimeNullableFilter<'Certificate'>
     | Date
     | string
     | null;
+  revokedById?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   revokeReason?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   issuedById?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
@@ -260,11 +315,19 @@ export type CertificateWhereInput = {
     Prisma.TraineeProfileScalarRelationFilter,
     Prisma.TraineeProfileWhereInput
   >;
+  branch?: Prisma.XOR<
+    Prisma.BranchNullableScalarRelationFilter,
+    Prisma.BranchWhereInput
+  > | null;
   course?: Prisma.XOR<
     Prisma.CourseNullableScalarRelationFilter,
     Prisma.CourseWhereInput
   > | null;
   issuedBy?: Prisma.XOR<
+    Prisma.UserNullableScalarRelationFilter,
+    Prisma.UserWhereInput
+  > | null;
+  revokedBy?: Prisma.XOR<
     Prisma.UserNullableScalarRelationFilter,
     Prisma.UserWhereInput
   > | null;
@@ -275,19 +338,27 @@ export type CertificateOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   number?: Prisma.SortOrder;
+  verificationToken?: Prisma.SortOrder;
+  verificationUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   qrPayload?: Prisma.SortOrderInput | Prisma.SortOrder;
   issuedAt?: Prisma.SortOrder;
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  revokedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   revokeReason?: Prisma.SortOrderInput | Prisma.SortOrder;
   issuedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   traineeProfile?: Prisma.TraineeProfileOrderByWithRelationInput;
+  branch?: Prisma.BranchOrderByWithRelationInput;
   course?: Prisma.CourseOrderByWithRelationInput;
   issuedBy?: Prisma.UserOrderByWithRelationInput;
+  revokedBy?: Prisma.UserOrderByWithRelationInput;
   verifications?: Prisma.CertificateVerificationLogOrderByRelationAggregateInput;
 };
 
@@ -296,21 +367,37 @@ export type CertificateWhereUniqueInput = Prisma.AtLeast<
     id?: string;
     referenceId?: string;
     number?: string;
+    verificationToken?: string;
     AND?: Prisma.CertificateWhereInput | Prisma.CertificateWhereInput[];
     OR?: Prisma.CertificateWhereInput[];
     NOT?: Prisma.CertificateWhereInput | Prisma.CertificateWhereInput[];
+    verificationUrl?:
+      | Prisma.StringNullableFilter<'Certificate'>
+      | string
+      | null;
     traineeProfileId?: Prisma.StringFilter<'Certificate'> | string;
+    branchId?: Prisma.StringNullableFilter<'Certificate'> | string | null;
     courseId?: Prisma.StringNullableFilter<'Certificate'> | string | null;
+    licenseClass?:
+      | Prisma.EnumLicenseClassNullableFilter<'Certificate'>
+      | $Enums.LicenseClass
+      | null;
     status?:
       | Prisma.EnumCertificateStatusFilter<'Certificate'>
       | $Enums.CertificateStatus;
     qrPayload?: Prisma.StringNullableFilter<'Certificate'> | string | null;
     issuedAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
+    expiresAt?:
+      | Prisma.DateTimeNullableFilter<'Certificate'>
+      | Date
+      | string
+      | null;
     revokedAt?:
       | Prisma.DateTimeNullableFilter<'Certificate'>
       | Date
       | string
       | null;
+    revokedById?: Prisma.StringNullableFilter<'Certificate'> | string | null;
     revokeReason?: Prisma.StringNullableFilter<'Certificate'> | string | null;
     issuedById?: Prisma.StringNullableFilter<'Certificate'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
@@ -319,6 +406,10 @@ export type CertificateWhereUniqueInput = Prisma.AtLeast<
       Prisma.TraineeProfileScalarRelationFilter,
       Prisma.TraineeProfileWhereInput
     >;
+    branch?: Prisma.XOR<
+      Prisma.BranchNullableScalarRelationFilter,
+      Prisma.BranchWhereInput
+    > | null;
     course?: Prisma.XOR<
       Prisma.CourseNullableScalarRelationFilter,
       Prisma.CourseWhereInput
@@ -327,21 +418,31 @@ export type CertificateWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserNullableScalarRelationFilter,
       Prisma.UserWhereInput
     > | null;
+    revokedBy?: Prisma.XOR<
+      Prisma.UserNullableScalarRelationFilter,
+      Prisma.UserWhereInput
+    > | null;
     verifications?: Prisma.CertificateVerificationLogListRelationFilter;
   },
-  'id' | 'referenceId' | 'number'
+  'id' | 'referenceId' | 'number' | 'verificationToken'
 >;
 
 export type CertificateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   number?: Prisma.SortOrder;
+  verificationToken?: Prisma.SortOrder;
+  verificationUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   qrPayload?: Prisma.SortOrderInput | Prisma.SortOrder;
   issuedAt?: Prisma.SortOrder;
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  revokedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   revokeReason?: Prisma.SortOrderInput | Prisma.SortOrder;
   issuedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -362,10 +463,23 @@ export type CertificateScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<'Certificate'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'Certificate'> | string;
   number?: Prisma.StringWithAggregatesFilter<'Certificate'> | string;
+  verificationToken?: Prisma.StringWithAggregatesFilter<'Certificate'> | string;
+  verificationUrl?:
+    | Prisma.StringNullableWithAggregatesFilter<'Certificate'>
+    | string
+    | null;
   traineeProfileId?: Prisma.StringWithAggregatesFilter<'Certificate'> | string;
+  branchId?:
+    | Prisma.StringNullableWithAggregatesFilter<'Certificate'>
+    | string
+    | null;
   courseId?:
     | Prisma.StringNullableWithAggregatesFilter<'Certificate'>
     | string
+    | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableWithAggregatesFilter<'Certificate'>
+    | $Enums.LicenseClass
     | null;
   status?:
     | Prisma.EnumCertificateStatusWithAggregatesFilter<'Certificate'>
@@ -375,9 +489,18 @@ export type CertificateScalarWhereWithAggregatesInput = {
     | string
     | null;
   issuedAt?: Prisma.DateTimeWithAggregatesFilter<'Certificate'> | Date | string;
+  expiresAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'Certificate'>
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.DateTimeNullableWithAggregatesFilter<'Certificate'>
     | Date
+    | string
+    | null;
+  revokedById?:
+    | Prisma.StringNullableWithAggregatesFilter<'Certificate'>
     | string
     | null;
   revokeReason?:
@@ -402,16 +525,22 @@ export type CertificateCreateInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
   revokeReason?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutCertificatesInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutCertificatesInput;
   course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput;
   issuedBy?: Prisma.UserCreateNestedOneWithoutCertificatesIssuedInput;
+  revokedBy?: Prisma.UserCreateNestedOneWithoutCertificatesRevokedInput;
   verifications?: Prisma.CertificateVerificationLogCreateNestedManyWithoutCertificateInput;
 };
 
@@ -419,12 +548,18 @@ export type CertificateUncheckedCreateInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -436,11 +571,25 @@ export type CertificateUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -453,8 +602,10 @@ export type CertificateUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutCertificatesNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutCertificatesNestedInput;
   course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput;
   issuedBy?: Prisma.UserUpdateOneWithoutCertificatesIssuedNestedInput;
+  revokedBy?: Prisma.UserUpdateOneWithoutCertificatesRevokedNestedInput;
   verifications?: Prisma.CertificateVerificationLogUpdateManyWithoutCertificateNestedInput;
 };
 
@@ -462,18 +613,34 @@ export type CertificateUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -488,12 +655,18 @@ export type CertificateCreateManyInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -504,11 +677,25 @@ export type CertificateUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -526,18 +713,34 @@ export type CertificateUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -551,12 +754,18 @@ export type CertificateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   number?: Prisma.SortOrder;
+  verificationToken?: Prisma.SortOrder;
+  verificationUrl?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
   courseId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   qrPayload?: Prisma.SortOrder;
   issuedAt?: Prisma.SortOrder;
+  expiresAt?: Prisma.SortOrder;
   revokedAt?: Prisma.SortOrder;
+  revokedById?: Prisma.SortOrder;
   revokeReason?: Prisma.SortOrder;
   issuedById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -567,12 +776,18 @@ export type CertificateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   number?: Prisma.SortOrder;
+  verificationToken?: Prisma.SortOrder;
+  verificationUrl?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
   courseId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   qrPayload?: Prisma.SortOrder;
   issuedAt?: Prisma.SortOrder;
+  expiresAt?: Prisma.SortOrder;
   revokedAt?: Prisma.SortOrder;
+  revokedById?: Prisma.SortOrder;
   revokeReason?: Prisma.SortOrder;
   issuedById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -583,12 +798,18 @@ export type CertificateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   number?: Prisma.SortOrder;
+  verificationToken?: Prisma.SortOrder;
+  verificationUrl?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
   courseId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   qrPayload?: Prisma.SortOrder;
   issuedAt?: Prisma.SortOrder;
+  expiresAt?: Prisma.SortOrder;
   revokedAt?: Prisma.SortOrder;
+  revokedById?: Prisma.SortOrder;
   revokeReason?: Prisma.SortOrder;
   issuedById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -608,6 +829,10 @@ export type CertificateListRelationFilter = {
 
 export type CertificateOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
+};
+
+export type NullableEnumLicenseClassFieldUpdateOperationsInput = {
+  set?: $Enums.LicenseClass | null;
 };
 
 export type EnumCertificateStatusFieldUpdateOperationsInput = {
@@ -750,6 +975,116 @@ export type CertificateUncheckedUpdateManyWithoutCourseNestedInput = {
     | Prisma.CertificateScalarWhereInput[];
 };
 
+export type CertificateCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutBranchInput,
+        Prisma.CertificateUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.CertificateCreateWithoutBranchInput[]
+    | Prisma.CertificateUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.CertificateCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+};
+
+export type CertificateUncheckedCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutBranchInput,
+        Prisma.CertificateUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.CertificateCreateWithoutBranchInput[]
+    | Prisma.CertificateUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.CertificateCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+};
+
+export type CertificateUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutBranchInput,
+        Prisma.CertificateUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.CertificateCreateWithoutBranchInput[]
+    | Prisma.CertificateUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.CertificateCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  disconnect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  delete?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  update?:
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.CertificateUpdateManyWithWhereWithoutBranchInput
+    | Prisma.CertificateUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.CertificateScalarWhereInput
+    | Prisma.CertificateScalarWhereInput[];
+};
+
+export type CertificateUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutBranchInput,
+        Prisma.CertificateUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.CertificateCreateWithoutBranchInput[]
+    | Prisma.CertificateUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput
+    | Prisma.CertificateCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.CertificateCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  disconnect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  delete?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  update?:
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.CertificateUpdateManyWithWhereWithoutBranchInput
+    | Prisma.CertificateUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.CertificateScalarWhereInput
+    | Prisma.CertificateScalarWhereInput[];
+};
+
 export type CertificateCreateNestedManyWithoutTraineeProfileInput = {
   create?:
     | Prisma.XOR<
@@ -877,6 +1212,23 @@ export type CertificateCreateNestedManyWithoutIssuedByInput = {
     | Prisma.CertificateWhereUniqueInput[];
 };
 
+export type CertificateCreateNestedManyWithoutRevokedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutRevokedByInput,
+        Prisma.CertificateUncheckedCreateWithoutRevokedByInput
+      >
+    | Prisma.CertificateCreateWithoutRevokedByInput[]
+    | Prisma.CertificateUncheckedCreateWithoutRevokedByInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput[];
+  createMany?: Prisma.CertificateCreateManyRevokedByInputEnvelope;
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+};
+
 export type CertificateUncheckedCreateNestedManyWithoutIssuedByInput = {
   create?:
     | Prisma.XOR<
@@ -889,6 +1241,23 @@ export type CertificateUncheckedCreateNestedManyWithoutIssuedByInput = {
     | Prisma.CertificateCreateOrConnectWithoutIssuedByInput
     | Prisma.CertificateCreateOrConnectWithoutIssuedByInput[];
   createMany?: Prisma.CertificateCreateManyIssuedByInputEnvelope;
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+};
+
+export type CertificateUncheckedCreateNestedManyWithoutRevokedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutRevokedByInput,
+        Prisma.CertificateUncheckedCreateWithoutRevokedByInput
+      >
+    | Prisma.CertificateCreateWithoutRevokedByInput[]
+    | Prisma.CertificateUncheckedCreateWithoutRevokedByInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput[];
+  createMany?: Prisma.CertificateCreateManyRevokedByInputEnvelope;
   connect?:
     | Prisma.CertificateWhereUniqueInput
     | Prisma.CertificateWhereUniqueInput[];
@@ -932,6 +1301,44 @@ export type CertificateUpdateManyWithoutIssuedByNestedInput = {
     | Prisma.CertificateScalarWhereInput[];
 };
 
+export type CertificateUpdateManyWithoutRevokedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutRevokedByInput,
+        Prisma.CertificateUncheckedCreateWithoutRevokedByInput
+      >
+    | Prisma.CertificateCreateWithoutRevokedByInput[]
+    | Prisma.CertificateUncheckedCreateWithoutRevokedByInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput[];
+  upsert?:
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutRevokedByInput
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutRevokedByInput[];
+  createMany?: Prisma.CertificateCreateManyRevokedByInputEnvelope;
+  set?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  disconnect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  delete?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  update?:
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutRevokedByInput
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutRevokedByInput[];
+  updateMany?:
+    | Prisma.CertificateUpdateManyWithWhereWithoutRevokedByInput
+    | Prisma.CertificateUpdateManyWithWhereWithoutRevokedByInput[];
+  deleteMany?:
+    | Prisma.CertificateScalarWhereInput
+    | Prisma.CertificateScalarWhereInput[];
+};
+
 export type CertificateUncheckedUpdateManyWithoutIssuedByNestedInput = {
   create?:
     | Prisma.XOR<
@@ -970,32 +1377,82 @@ export type CertificateUncheckedUpdateManyWithoutIssuedByNestedInput = {
     | Prisma.CertificateScalarWhereInput[];
 };
 
+export type CertificateUncheckedUpdateManyWithoutRevokedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CertificateCreateWithoutRevokedByInput,
+        Prisma.CertificateUncheckedCreateWithoutRevokedByInput
+      >
+    | Prisma.CertificateCreateWithoutRevokedByInput[]
+    | Prisma.CertificateUncheckedCreateWithoutRevokedByInput[];
+  connectOrCreate?:
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput
+    | Prisma.CertificateCreateOrConnectWithoutRevokedByInput[];
+  upsert?:
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutRevokedByInput
+    | Prisma.CertificateUpsertWithWhereUniqueWithoutRevokedByInput[];
+  createMany?: Prisma.CertificateCreateManyRevokedByInputEnvelope;
+  set?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  disconnect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  delete?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  connect?:
+    | Prisma.CertificateWhereUniqueInput
+    | Prisma.CertificateWhereUniqueInput[];
+  update?:
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutRevokedByInput
+    | Prisma.CertificateUpdateWithWhereUniqueWithoutRevokedByInput[];
+  updateMany?:
+    | Prisma.CertificateUpdateManyWithWhereWithoutRevokedByInput
+    | Prisma.CertificateUpdateManyWithWhereWithoutRevokedByInput[];
+  deleteMany?:
+    | Prisma.CertificateScalarWhereInput
+    | Prisma.CertificateScalarWhereInput[];
+};
+
 export type CertificateCreateWithoutVerificationsInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
   revokeReason?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutCertificatesInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutCertificatesInput;
   course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput;
   issuedBy?: Prisma.UserCreateNestedOneWithoutCertificatesIssuedInput;
+  revokedBy?: Prisma.UserCreateNestedOneWithoutCertificatesRevokedInput;
 };
 
 export type CertificateUncheckedCreateWithoutVerificationsInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -1034,11 +1491,25 @@ export type CertificateUpdateWithoutVerificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1051,26 +1522,44 @@ export type CertificateUpdateWithoutVerificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutCertificatesNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutCertificatesNestedInput;
   course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput;
   issuedBy?: Prisma.UserUpdateOneWithoutCertificatesIssuedNestedInput;
+  revokedBy?: Prisma.UserUpdateOneWithoutCertificatesRevokedNestedInput;
 };
 
 export type CertificateUncheckedUpdateWithoutVerificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1084,15 +1573,21 @@ export type CertificateCreateWithoutCourseInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
   revokeReason?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutCertificatesInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutCertificatesInput;
   issuedBy?: Prisma.UserCreateNestedOneWithoutCertificatesIssuedInput;
+  revokedBy?: Prisma.UserCreateNestedOneWithoutCertificatesRevokedInput;
   verifications?: Prisma.CertificateVerificationLogCreateNestedManyWithoutCertificateInput;
 };
 
@@ -1100,11 +1595,17 @@ export type CertificateUncheckedCreateWithoutCourseInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -1166,37 +1667,143 @@ export type CertificateScalarWhereInput = {
   id?: Prisma.StringFilter<'Certificate'> | string;
   referenceId?: Prisma.StringFilter<'Certificate'> | string;
   number?: Prisma.StringFilter<'Certificate'> | string;
+  verificationToken?: Prisma.StringFilter<'Certificate'> | string;
+  verificationUrl?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   traineeProfileId?: Prisma.StringFilter<'Certificate'> | string;
+  branchId?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   courseId?: Prisma.StringNullableFilter<'Certificate'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'Certificate'>
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFilter<'Certificate'>
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   issuedAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
+  expiresAt?:
+    | Prisma.DateTimeNullableFilter<'Certificate'>
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.DateTimeNullableFilter<'Certificate'>
     | Date
     | string
     | null;
+  revokedById?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   revokeReason?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   issuedById?: Prisma.StringNullableFilter<'Certificate'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Certificate'> | Date | string;
 };
 
-export type CertificateCreateWithoutTraineeProfileInput = {
+export type CertificateCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
   revokeReason?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutCertificatesInput;
   course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput;
   issuedBy?: Prisma.UserCreateNestedOneWithoutCertificatesIssuedInput;
+  revokedBy?: Prisma.UserCreateNestedOneWithoutCertificatesRevokedInput;
+  verifications?: Prisma.CertificateVerificationLogCreateNestedManyWithoutCertificateInput;
+};
+
+export type CertificateUncheckedCreateWithoutBranchInput = {
+  id?: string;
+  referenceId: string;
+  number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  traineeProfileId: string;
+  courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  status?: $Enums.CertificateStatus;
+  qrPayload?: string | null;
+  issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
+  revokedAt?: Date | string | null;
+  revokedById?: string | null;
+  revokeReason?: string | null;
+  issuedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  verifications?: Prisma.CertificateVerificationLogUncheckedCreateNestedManyWithoutCertificateInput;
+};
+
+export type CertificateCreateOrConnectWithoutBranchInput = {
+  where: Prisma.CertificateWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CertificateCreateWithoutBranchInput,
+    Prisma.CertificateUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type CertificateCreateManyBranchInputEnvelope = {
+  data:
+    | Prisma.CertificateCreateManyBranchInput
+    | Prisma.CertificateCreateManyBranchInput[];
+  skipDuplicates?: boolean;
+};
+
+export type CertificateUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.CertificateWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.CertificateUpdateWithoutBranchInput,
+    Prisma.CertificateUncheckedUpdateWithoutBranchInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CertificateCreateWithoutBranchInput,
+    Prisma.CertificateUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type CertificateUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.CertificateWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.CertificateUpdateWithoutBranchInput,
+    Prisma.CertificateUncheckedUpdateWithoutBranchInput
+  >;
+};
+
+export type CertificateUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.CertificateScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.CertificateUpdateManyMutationInput,
+    Prisma.CertificateUncheckedUpdateManyWithoutBranchInput
+  >;
+};
+
+export type CertificateCreateWithoutTraineeProfileInput = {
+  id?: string;
+  referenceId: string;
+  number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  status?: $Enums.CertificateStatus;
+  qrPayload?: string | null;
+  issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
+  revokedAt?: Date | string | null;
+  revokeReason?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutCertificatesInput;
+  course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput;
+  issuedBy?: Prisma.UserCreateNestedOneWithoutCertificatesIssuedInput;
+  revokedBy?: Prisma.UserCreateNestedOneWithoutCertificatesRevokedInput;
   verifications?: Prisma.CertificateVerificationLogCreateNestedManyWithoutCertificateInput;
 };
 
@@ -1204,11 +1811,17 @@ export type CertificateUncheckedCreateWithoutTraineeProfileInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -1263,15 +1876,21 @@ export type CertificateCreateWithoutIssuedByInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
   revokeReason?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutCertificatesInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutCertificatesInput;
   course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput;
+  revokedBy?: Prisma.UserCreateNestedOneWithoutCertificatesRevokedInput;
   verifications?: Prisma.CertificateVerificationLogCreateNestedManyWithoutCertificateInput;
 };
 
@@ -1279,12 +1898,18 @@ export type CertificateUncheckedCreateWithoutIssuedByInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1303,6 +1928,65 @@ export type CertificateCreateManyIssuedByInputEnvelope = {
   data:
     | Prisma.CertificateCreateManyIssuedByInput
     | Prisma.CertificateCreateManyIssuedByInput[];
+  skipDuplicates?: boolean;
+};
+
+export type CertificateCreateWithoutRevokedByInput = {
+  id?: string;
+  referenceId: string;
+  number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  status?: $Enums.CertificateStatus;
+  qrPayload?: string | null;
+  issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
+  revokedAt?: Date | string | null;
+  revokeReason?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutCertificatesInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutCertificatesInput;
+  course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput;
+  issuedBy?: Prisma.UserCreateNestedOneWithoutCertificatesIssuedInput;
+  verifications?: Prisma.CertificateVerificationLogCreateNestedManyWithoutCertificateInput;
+};
+
+export type CertificateUncheckedCreateWithoutRevokedByInput = {
+  id?: string;
+  referenceId: string;
+  number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  traineeProfileId: string;
+  branchId?: string | null;
+  courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  status?: $Enums.CertificateStatus;
+  qrPayload?: string | null;
+  issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
+  revokedAt?: Date | string | null;
+  revokeReason?: string | null;
+  issuedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  verifications?: Prisma.CertificateVerificationLogUncheckedCreateNestedManyWithoutCertificateInput;
+};
+
+export type CertificateCreateOrConnectWithoutRevokedByInput = {
+  where: Prisma.CertificateWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CertificateCreateWithoutRevokedByInput,
+    Prisma.CertificateUncheckedCreateWithoutRevokedByInput
+  >;
+};
+
+export type CertificateCreateManyRevokedByInputEnvelope = {
+  data:
+    | Prisma.CertificateCreateManyRevokedByInput
+    | Prisma.CertificateCreateManyRevokedByInput[];
   skipDuplicates?: boolean;
 };
 
@@ -1334,15 +2018,49 @@ export type CertificateUpdateManyWithWhereWithoutIssuedByInput = {
   >;
 };
 
+export type CertificateUpsertWithWhereUniqueWithoutRevokedByInput = {
+  where: Prisma.CertificateWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.CertificateUpdateWithoutRevokedByInput,
+    Prisma.CertificateUncheckedUpdateWithoutRevokedByInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CertificateCreateWithoutRevokedByInput,
+    Prisma.CertificateUncheckedCreateWithoutRevokedByInput
+  >;
+};
+
+export type CertificateUpdateWithWhereUniqueWithoutRevokedByInput = {
+  where: Prisma.CertificateWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.CertificateUpdateWithoutRevokedByInput,
+    Prisma.CertificateUncheckedUpdateWithoutRevokedByInput
+  >;
+};
+
+export type CertificateUpdateManyWithWhereWithoutRevokedByInput = {
+  where: Prisma.CertificateScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.CertificateUpdateManyMutationInput,
+    Prisma.CertificateUncheckedUpdateManyWithoutRevokedByInput
+  >;
+};
+
 export type CertificateCreateManyCourseInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -1353,11 +2071,25 @@ export type CertificateUpdateWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1370,7 +2102,9 @@ export type CertificateUpdateWithoutCourseInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutCertificatesNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutCertificatesNestedInput;
   issuedBy?: Prisma.UserUpdateOneWithoutCertificatesIssuedNestedInput;
+  revokedBy?: Prisma.UserUpdateOneWithoutCertificatesRevokedNestedInput;
   verifications?: Prisma.CertificateVerificationLogUpdateManyWithoutCertificateNestedInput;
 };
 
@@ -1378,17 +2112,33 @@ export type CertificateUncheckedUpdateWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1403,17 +2153,176 @@ export type CertificateUncheckedUpdateManyWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  revokeReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type CertificateCreateManyBranchInput = {
+  id?: string;
+  referenceId: string;
+  number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  traineeProfileId: string;
+  courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  status?: $Enums.CertificateStatus;
+  qrPayload?: string | null;
+  issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
+  revokedAt?: Date | string | null;
+  revokedById?: string | null;
+  revokeReason?: string | null;
+  issuedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type CertificateUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  status?:
+    | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
+    | $Enums.CertificateStatus;
+  qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokeReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutCertificatesNestedInput;
+  course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput;
+  issuedBy?: Prisma.UserUpdateOneWithoutCertificatesIssuedNestedInput;
+  revokedBy?: Prisma.UserUpdateOneWithoutCertificatesRevokedNestedInput;
+  verifications?: Prisma.CertificateVerificationLogUpdateManyWithoutCertificateNestedInput;
+};
+
+export type CertificateUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  status?:
+    | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
+    | $Enums.CertificateStatus;
+  qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  revokeReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  verifications?: Prisma.CertificateVerificationLogUncheckedUpdateManyWithoutCertificateNestedInput;
+};
+
+export type CertificateUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  status?:
+    | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
+    | $Enums.CertificateStatus;
+  qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1427,11 +2336,17 @@ export type CertificateCreateManyTraineeProfileInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
+  revokedById?: string | null;
   revokeReason?: string | null;
   issuedById?: string | null;
   createdAt?: Date | string;
@@ -1442,11 +2357,25 @@ export type CertificateUpdateWithoutTraineeProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1458,8 +2387,10 @@ export type CertificateUpdateWithoutTraineeProfileInput = {
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutCertificatesNestedInput;
   course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput;
   issuedBy?: Prisma.UserUpdateOneWithoutCertificatesIssuedNestedInput;
+  revokedBy?: Prisma.UserUpdateOneWithoutCertificatesRevokedNestedInput;
   verifications?: Prisma.CertificateVerificationLogUpdateManyWithoutCertificateNestedInput;
 };
 
@@ -1467,17 +2398,33 @@ export type CertificateUncheckedUpdateWithoutTraineeProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1492,17 +2439,33 @@ export type CertificateUncheckedUpdateManyWithoutTraineeProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1516,13 +2479,40 @@ export type CertificateCreateManyIssuedByInput = {
   id?: string;
   referenceId: string;
   number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
   traineeProfileId: string;
+  branchId?: string | null;
   courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   status?: $Enums.CertificateStatus;
   qrPayload?: string | null;
   issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
+  revokedAt?: Date | string | null;
+  revokedById?: string | null;
+  revokeReason?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type CertificateCreateManyRevokedByInput = {
+  id?: string;
+  referenceId: string;
+  number: string;
+  verificationToken: string;
+  verificationUrl?: string | null;
+  traineeProfileId: string;
+  branchId?: string | null;
+  courseId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  status?: $Enums.CertificateStatus;
+  qrPayload?: string | null;
+  issuedAt?: Date | string;
+  expiresAt?: Date | string | null;
   revokedAt?: Date | string | null;
   revokeReason?: string | null;
+  issuedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -1531,11 +2521,25 @@ export type CertificateUpdateWithoutIssuedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1548,7 +2552,9 @@ export type CertificateUpdateWithoutIssuedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutCertificatesNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutCertificatesNestedInput;
   course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput;
+  revokedBy?: Prisma.UserUpdateOneWithoutCertificatesRevokedNestedInput;
   verifications?: Prisma.CertificateVerificationLogUpdateManyWithoutCertificateNestedInput;
 };
 
@@ -1556,18 +2562,34 @@ export type CertificateUncheckedUpdateWithoutIssuedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
     | string
     | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   revokeReason?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1581,13 +2603,65 @@ export type CertificateUncheckedUpdateManyWithoutIssuedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   status?:
     | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
     | $Enums.CertificateStatus;
   qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  revokeReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type CertificateUpdateWithoutRevokedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  status?:
+    | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
+    | $Enums.CertificateStatus;
+  qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   revokedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1597,6 +2671,92 @@ export type CertificateUncheckedUpdateManyWithoutIssuedByInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutCertificatesNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutCertificatesNestedInput;
+  course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput;
+  issuedBy?: Prisma.UserUpdateOneWithoutCertificatesIssuedNestedInput;
+  verifications?: Prisma.CertificateVerificationLogUpdateManyWithoutCertificateNestedInput;
+};
+
+export type CertificateUncheckedUpdateWithoutRevokedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  status?:
+    | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
+    | $Enums.CertificateStatus;
+  qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokeReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  verifications?: Prisma.CertificateVerificationLogUncheckedUpdateManyWithoutCertificateNestedInput;
+};
+
+export type CertificateUncheckedUpdateManyWithoutRevokedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  number?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string;
+  verificationUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  status?:
+    | Prisma.EnumCertificateStatusFieldUpdateOperationsInput
+    | $Enums.CertificateStatus;
+  qrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  revokeReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -1647,19 +2807,27 @@ export type CertificateSelect<
     id?: boolean;
     referenceId?: boolean;
     number?: boolean;
+    verificationToken?: boolean;
+    verificationUrl?: boolean;
     traineeProfileId?: boolean;
+    branchId?: boolean;
     courseId?: boolean;
+    licenseClass?: boolean;
     status?: boolean;
     qrPayload?: boolean;
     issuedAt?: boolean;
+    expiresAt?: boolean;
     revokedAt?: boolean;
+    revokedById?: boolean;
     revokeReason?: boolean;
     issuedById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+    branch?: boolean | Prisma.Certificate$branchArgs<ExtArgs>;
     course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>;
     issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>;
+    revokedBy?: boolean | Prisma.Certificate$revokedByArgs<ExtArgs>;
     verifications?: boolean | Prisma.Certificate$verificationsArgs<ExtArgs>;
     _count?: boolean | Prisma.CertificateCountOutputTypeDefaultArgs<ExtArgs>;
   },
@@ -1674,19 +2842,27 @@ export type CertificateSelectCreateManyAndReturn<
     id?: boolean;
     referenceId?: boolean;
     number?: boolean;
+    verificationToken?: boolean;
+    verificationUrl?: boolean;
     traineeProfileId?: boolean;
+    branchId?: boolean;
     courseId?: boolean;
+    licenseClass?: boolean;
     status?: boolean;
     qrPayload?: boolean;
     issuedAt?: boolean;
+    expiresAt?: boolean;
     revokedAt?: boolean;
+    revokedById?: boolean;
     revokeReason?: boolean;
     issuedById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+    branch?: boolean | Prisma.Certificate$branchArgs<ExtArgs>;
     course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>;
     issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>;
+    revokedBy?: boolean | Prisma.Certificate$revokedByArgs<ExtArgs>;
   },
   ExtArgs['result']['certificate']
 >;
@@ -1699,19 +2875,27 @@ export type CertificateSelectUpdateManyAndReturn<
     id?: boolean;
     referenceId?: boolean;
     number?: boolean;
+    verificationToken?: boolean;
+    verificationUrl?: boolean;
     traineeProfileId?: boolean;
+    branchId?: boolean;
     courseId?: boolean;
+    licenseClass?: boolean;
     status?: boolean;
     qrPayload?: boolean;
     issuedAt?: boolean;
+    expiresAt?: boolean;
     revokedAt?: boolean;
+    revokedById?: boolean;
     revokeReason?: boolean;
     issuedById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+    branch?: boolean | Prisma.Certificate$branchArgs<ExtArgs>;
     course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>;
     issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>;
+    revokedBy?: boolean | Prisma.Certificate$revokedByArgs<ExtArgs>;
   },
   ExtArgs['result']['certificate']
 >;
@@ -1720,12 +2904,18 @@ export type CertificateSelectScalar = {
   id?: boolean;
   referenceId?: boolean;
   number?: boolean;
+  verificationToken?: boolean;
+  verificationUrl?: boolean;
   traineeProfileId?: boolean;
+  branchId?: boolean;
   courseId?: boolean;
+  licenseClass?: boolean;
   status?: boolean;
   qrPayload?: boolean;
   issuedAt?: boolean;
+  expiresAt?: boolean;
   revokedAt?: boolean;
+  revokedById?: boolean;
   revokeReason?: boolean;
   issuedById?: boolean;
   createdAt?: boolean;
@@ -1739,12 +2929,18 @@ export type CertificateOmit<
   | 'id'
   | 'referenceId'
   | 'number'
+  | 'verificationToken'
+  | 'verificationUrl'
   | 'traineeProfileId'
+  | 'branchId'
   | 'courseId'
+  | 'licenseClass'
   | 'status'
   | 'qrPayload'
   | 'issuedAt'
+  | 'expiresAt'
   | 'revokedAt'
+  | 'revokedById'
   | 'revokeReason'
   | 'issuedById'
   | 'createdAt'
@@ -1756,8 +2952,10 @@ export type CertificateInclude<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+  branch?: boolean | Prisma.Certificate$branchArgs<ExtArgs>;
   course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>;
   issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>;
+  revokedBy?: boolean | Prisma.Certificate$revokedByArgs<ExtArgs>;
   verifications?: boolean | Prisma.Certificate$verificationsArgs<ExtArgs>;
   _count?: boolean | Prisma.CertificateCountOutputTypeDefaultArgs<ExtArgs>;
 };
@@ -1766,16 +2964,20 @@ export type CertificateIncludeCreateManyAndReturn<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+  branch?: boolean | Prisma.Certificate$branchArgs<ExtArgs>;
   course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>;
   issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>;
+  revokedBy?: boolean | Prisma.Certificate$revokedByArgs<ExtArgs>;
 };
 export type CertificateIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
+  branch?: boolean | Prisma.Certificate$branchArgs<ExtArgs>;
   course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>;
   issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>;
+  revokedBy?: boolean | Prisma.Certificate$revokedByArgs<ExtArgs>;
 };
 
 export type $CertificatePayload<
@@ -1785,8 +2987,10 @@ export type $CertificatePayload<
   name: 'Certificate';
   objects: {
     traineeProfile: Prisma.$TraineeProfilePayload<ExtArgs>;
+    branch: Prisma.$BranchPayload<ExtArgs> | null;
     course: Prisma.$CoursePayload<ExtArgs> | null;
     issuedBy: Prisma.$UserPayload<ExtArgs> | null;
+    revokedBy: Prisma.$UserPayload<ExtArgs> | null;
     verifications: Prisma.$CertificateVerificationLogPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
@@ -1794,12 +2998,18 @@ export type $CertificatePayload<
       id: string;
       referenceId: string;
       number: string;
+      verificationToken: string;
+      verificationUrl: string | null;
       traineeProfileId: string;
+      branchId: string | null;
       courseId: string | null;
+      licenseClass: $Enums.LicenseClass | null;
       status: $Enums.CertificateStatus;
       qrPayload: string | null;
       issuedAt: Date;
+      expiresAt: Date | null;
       revokedAt: Date | null;
+      revokedById: string | null;
       revokeReason: string | null;
       issuedById: string | null;
       createdAt: Date;
@@ -2371,6 +3581,19 @@ export interface Prisma__CertificateClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  branch<T extends Prisma.Certificate$branchArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Certificate$branchArgs<ExtArgs>>,
+  ): Prisma.Prisma__BranchClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$BranchPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   course<T extends Prisma.Certificate$courseArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.Certificate$courseArgs<ExtArgs>>,
   ): Prisma.Prisma__CourseClient<
@@ -2386,6 +3609,19 @@ export interface Prisma__CertificateClient<
   >;
   issuedBy<T extends Prisma.Certificate$issuedByArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.Certificate$issuedByArgs<ExtArgs>>,
+  ): Prisma.Prisma__UserClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$UserPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  revokedBy<T extends Prisma.Certificate$revokedByArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Certificate$revokedByArgs<ExtArgs>>,
   ): Prisma.Prisma__UserClient<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
@@ -2453,12 +3689,18 @@ export interface CertificateFieldRefs {
   readonly id: Prisma.FieldRef<'Certificate', 'String'>;
   readonly referenceId: Prisma.FieldRef<'Certificate', 'String'>;
   readonly number: Prisma.FieldRef<'Certificate', 'String'>;
+  readonly verificationToken: Prisma.FieldRef<'Certificate', 'String'>;
+  readonly verificationUrl: Prisma.FieldRef<'Certificate', 'String'>;
   readonly traineeProfileId: Prisma.FieldRef<'Certificate', 'String'>;
+  readonly branchId: Prisma.FieldRef<'Certificate', 'String'>;
   readonly courseId: Prisma.FieldRef<'Certificate', 'String'>;
+  readonly licenseClass: Prisma.FieldRef<'Certificate', 'LicenseClass'>;
   readonly status: Prisma.FieldRef<'Certificate', 'CertificateStatus'>;
   readonly qrPayload: Prisma.FieldRef<'Certificate', 'String'>;
   readonly issuedAt: Prisma.FieldRef<'Certificate', 'DateTime'>;
+  readonly expiresAt: Prisma.FieldRef<'Certificate', 'DateTime'>;
   readonly revokedAt: Prisma.FieldRef<'Certificate', 'DateTime'>;
+  readonly revokedById: Prisma.FieldRef<'Certificate', 'String'>;
   readonly revokeReason: Prisma.FieldRef<'Certificate', 'String'>;
   readonly issuedById: Prisma.FieldRef<'Certificate', 'String'>;
   readonly createdAt: Prisma.FieldRef<'Certificate', 'DateTime'>;
@@ -2930,6 +4172,28 @@ export type CertificateDeleteManyArgs<
 };
 
 /**
+ * Certificate.branch
+ */
+export type Certificate$branchArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null;
+  where?: Prisma.BranchWhereInput;
+};
+
+/**
  * Certificate.course
  */
 export type Certificate$courseArgs<
@@ -2955,6 +4219,28 @@ export type Certificate$courseArgs<
  * Certificate.issuedBy
  */
 export type Certificate$issuedByArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null;
+  where?: Prisma.UserWhereInput;
+};
+
+/**
+ * Certificate.revokedBy
+ */
+export type Certificate$revokedByArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {

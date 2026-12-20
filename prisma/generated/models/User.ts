@@ -423,6 +423,7 @@ export type UserWhereInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentListRelationFilter;
   roadTestsExamined?: Prisma.RoadTestListRelationFilter;
   certificatesIssued?: Prisma.CertificateListRelationFilter;
+  certificatesRevoked?: Prisma.CertificateListRelationFilter;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryListRelationFilter;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogListRelationFilter;
   odometerLogsReviewed?: Prisma.OdometerStatusLogListRelationFilter;
@@ -529,6 +530,7 @@ export type UserOrderByWithRelationInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentOrderByRelationAggregateInput;
   roadTestsExamined?: Prisma.RoadTestOrderByRelationAggregateInput;
   certificatesIssued?: Prisma.CertificateOrderByRelationAggregateInput;
+  certificatesRevoked?: Prisma.CertificateOrderByRelationAggregateInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryOrderByRelationAggregateInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogOrderByRelationAggregateInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogOrderByRelationAggregateInput;
@@ -662,6 +664,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentListRelationFilter;
     roadTestsExamined?: Prisma.RoadTestListRelationFilter;
     certificatesIssued?: Prisma.CertificateListRelationFilter;
+    certificatesRevoked?: Prisma.CertificateListRelationFilter;
     vehicleStatusChanges?: Prisma.VehicleStatusHistoryListRelationFilter;
     odometerLogsAsTrainer?: Prisma.OdometerStatusLogListRelationFilter;
     odometerLogsReviewed?: Prisma.OdometerStatusLogListRelationFilter;
@@ -858,6 +861,7 @@ export type UserCreateInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -963,6 +967,7 @@ export type UserUncheckedCreateInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -1079,6 +1084,7 @@ export type UserUpdateInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -1198,6 +1204,7 @@ export type UserUncheckedUpdateInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -1940,6 +1947,15 @@ export type UserCreateNestedOneWithoutCertificatesIssuedInput = {
   connect?: Prisma.UserWhereUniqueInput;
 };
 
+export type UserCreateNestedOneWithoutCertificatesRevokedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutCertificatesRevokedInput,
+    Prisma.UserUncheckedCreateWithoutCertificatesRevokedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCertificatesRevokedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
 export type UserUpdateOneWithoutCertificatesIssuedNestedInput = {
   create?: Prisma.XOR<
     Prisma.UserCreateWithoutCertificatesIssuedInput,
@@ -1956,6 +1972,25 @@ export type UserUpdateOneWithoutCertificatesIssuedNestedInput = {
       Prisma.UserUpdateWithoutCertificatesIssuedInput
     >,
     Prisma.UserUncheckedUpdateWithoutCertificatesIssuedInput
+  >;
+};
+
+export type UserUpdateOneWithoutCertificatesRevokedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutCertificatesRevokedInput,
+    Prisma.UserUncheckedCreateWithoutCertificatesRevokedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCertificatesRevokedInput;
+  upsert?: Prisma.UserUpsertWithoutCertificatesRevokedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutCertificatesRevokedInput,
+      Prisma.UserUpdateWithoutCertificatesRevokedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutCertificatesRevokedInput
   >;
 };
 
@@ -3694,6 +3729,7 @@ export type UserCreateWithoutAdminInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -3798,6 +3834,7 @@ export type UserUncheckedCreateWithoutAdminInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -3941,6 +3978,7 @@ export type UserUpdateWithoutAdminInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -4059,6 +4097,7 @@ export type UserUncheckedUpdateWithoutAdminInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -4163,6 +4202,7 @@ export type UserCreateWithoutAnnouncementsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -4267,6 +4307,7 @@ export type UserUncheckedCreateWithoutAnnouncementsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -4410,6 +4451,7 @@ export type UserUpdateWithoutAnnouncementsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -4528,6 +4570,7 @@ export type UserUncheckedUpdateWithoutAnnouncementsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -4632,6 +4675,7 @@ export type UserCreateWithoutAnnouncementReadsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -4736,6 +4780,7 @@ export type UserUncheckedCreateWithoutAnnouncementReadsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -4879,6 +4924,7 @@ export type UserUpdateWithoutAnnouncementReadsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -4997,6 +5043,7 @@ export type UserUncheckedUpdateWithoutAnnouncementReadsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -5101,6 +5148,7 @@ export type UserCreateWithoutApprovalRequestsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -5205,6 +5253,7 @@ export type UserUncheckedCreateWithoutApprovalRequestsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -5317,6 +5366,7 @@ export type UserCreateWithoutApprovalRequestsAcceptedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -5421,6 +5471,7 @@ export type UserUncheckedCreateWithoutApprovalRequestsAcceptedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -5564,6 +5615,7 @@ export type UserUpdateWithoutApprovalRequestsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -5682,6 +5734,7 @@ export type UserUncheckedUpdateWithoutApprovalRequestsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -5817,6 +5870,7 @@ export type UserUpdateWithoutApprovalRequestsAcceptedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -5935,6 +5989,7 @@ export type UserUncheckedUpdateWithoutApprovalRequestsAcceptedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -6039,6 +6094,7 @@ export type UserCreateWithoutCreatedApprovalWorkflowsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -6143,6 +6199,7 @@ export type UserUncheckedCreateWithoutCreatedApprovalWorkflowsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -6286,6 +6343,7 @@ export type UserUpdateWithoutCreatedApprovalWorkflowsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -6404,6 +6462,7 @@ export type UserUncheckedUpdateWithoutCreatedApprovalWorkflowsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -6508,6 +6567,7 @@ export type UserCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -6612,6 +6672,7 @@ export type UserUncheckedCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -6756,6 +6817,7 @@ export type UserUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -6874,6 +6936,7 @@ export type UserUncheckedUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -6978,6 +7041,7 @@ export type UserCreateWithoutApprovalRequestStageApprovalsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -7082,6 +7146,7 @@ export type UserUncheckedCreateWithoutApprovalRequestStageApprovalsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -7226,6 +7291,7 @@ export type UserUpdateWithoutApprovalRequestStageApprovalsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -7344,6 +7410,7 @@ export type UserUncheckedUpdateWithoutApprovalRequestStageApprovalsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -7448,6 +7515,7 @@ export type UserCreateWithoutApprovalRequestEventsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -7552,6 +7620,7 @@ export type UserUncheckedCreateWithoutApprovalRequestEventsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -7695,6 +7764,7 @@ export type UserUpdateWithoutApprovalRequestEventsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -7813,6 +7883,7 @@ export type UserUncheckedUpdateWithoutApprovalRequestEventsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -7917,6 +7988,7 @@ export type UserCreateWithoutSessionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -8021,6 +8093,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -8164,6 +8237,7 @@ export type UserUpdateWithoutSessionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -8282,6 +8356,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -8386,6 +8461,7 @@ export type UserCreateWithoutTokensInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -8490,6 +8566,7 @@ export type UserUncheckedCreateWithoutTokensInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -8633,6 +8710,7 @@ export type UserUpdateWithoutTokensInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -8751,6 +8829,7 @@ export type UserUncheckedUpdateWithoutTokensInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -8855,6 +8934,7 @@ export type UserCreateWithoutAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -8959,6 +9039,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -9102,6 +9183,7 @@ export type UserUpdateWithoutAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -9220,6 +9302,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -9325,6 +9408,7 @@ export type UserCreateWithoutFixedAssetsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -9429,6 +9513,7 @@ export type UserUncheckedCreateWithoutFixedAssetsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -9572,6 +9657,7 @@ export type UserUpdateWithoutFixedAssetsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -9690,6 +9776,7 @@ export type UserUncheckedUpdateWithoutFixedAssetsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -9794,6 +9881,7 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -9898,6 +9986,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -10041,6 +10130,7 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -10159,6 +10249,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -10263,6 +10354,7 @@ export type UserCreateWithoutPayrollRunsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -10367,6 +10459,7 @@ export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -10510,6 +10603,7 @@ export type UserUpdateWithoutPayrollRunsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -10628,6 +10722,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -10731,6 +10826,7 @@ export type UserCreateWithoutAttendanceAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -10835,6 +10931,7 @@ export type UserUncheckedCreateWithoutAttendanceAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -10947,6 +11044,7 @@ export type UserCreateWithoutAttendanceAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -11051,6 +11149,7 @@ export type UserUncheckedCreateWithoutAttendanceAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -11194,6 +11293,7 @@ export type UserUpdateWithoutAttendanceAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -11312,6 +11412,7 @@ export type UserUncheckedUpdateWithoutAttendanceAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -11447,6 +11548,7 @@ export type UserUpdateWithoutAttendanceAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -11565,6 +11667,7 @@ export type UserUncheckedUpdateWithoutAttendanceAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -11669,6 +11772,7 @@ export type UserCreateWithoutPreTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -11773,6 +11877,7 @@ export type UserUncheckedCreateWithoutPreTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -11916,6 +12021,7 @@ export type UserUpdateWithoutPreTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -12034,6 +12140,7 @@ export type UserUncheckedUpdateWithoutPreTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -12138,6 +12245,7 @@ export type UserCreateWithoutPostTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -12242,6 +12350,7 @@ export type UserUncheckedCreateWithoutPostTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -12385,6 +12494,7 @@ export type UserUpdateWithoutPostTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -12503,6 +12613,7 @@ export type UserUncheckedUpdateWithoutPostTripInspectionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -12607,6 +12718,7 @@ export type UserCreateWithoutCertificatesIssuedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -12711,6 +12823,7 @@ export type UserUncheckedCreateWithoutCertificatesIssuedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -12734,6 +12847,224 @@ export type UserCreateOrConnectWithoutCertificatesIssuedInput = {
   create: Prisma.XOR<
     Prisma.UserCreateWithoutCertificatesIssuedInput,
     Prisma.UserUncheckedCreateWithoutCertificatesIssuedInput
+  >;
+};
+
+export type UserCreateWithoutCertificatesRevokedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutCertificatesRevokedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutCertificatesRevokedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutCertificatesRevokedInput,
+    Prisma.UserUncheckedCreateWithoutCertificatesRevokedInput
   >;
 };
 
@@ -12854,6 +13185,7 @@ export type UserUpdateWithoutCertificatesIssuedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -12972,6 +13304,262 @@ export type UserUncheckedUpdateWithoutCertificatesIssuedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUpsertWithoutCertificatesRevokedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutCertificatesRevokedInput,
+    Prisma.UserUncheckedUpdateWithoutCertificatesRevokedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutCertificatesRevokedInput,
+    Prisma.UserUncheckedCreateWithoutCertificatesRevokedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutCertificatesRevokedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutCertificatesRevokedInput,
+    Prisma.UserUncheckedUpdateWithoutCertificatesRevokedInput
+  >;
+};
+
+export type UserUpdateWithoutCertificatesRevokedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutCertificatesRevokedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -13076,6 +13664,7 @@ export type UserCreateWithoutCompetencyChecklistsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -13180,6 +13769,7 @@ export type UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -13323,6 +13913,7 @@ export type UserUpdateWithoutCompetencyChecklistsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -13441,6 +14032,7 @@ export type UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -13545,6 +14137,7 @@ export type UserCreateWithoutPracticalAssessmentsAsTrainerInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -13649,6 +14242,7 @@ export type UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -13793,6 +14387,7 @@ export type UserUpdateWithoutPracticalAssessmentsAsTrainerInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -13911,6 +14506,7 @@ export type UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -14015,6 +14611,7 @@ export type UserCreateWithoutSkillScoresScoredInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -14119,6 +14716,7 @@ export type UserUncheckedCreateWithoutSkillScoresScoredInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -14262,6 +14860,7 @@ export type UserUpdateWithoutSkillScoresScoredInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -14380,6 +14979,7 @@ export type UserUncheckedUpdateWithoutSkillScoresScoredInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -14484,6 +15084,7 @@ export type UserCreateWithoutRoadTestsExaminedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -14588,6 +15189,7 @@ export type UserUncheckedCreateWithoutRoadTestsExaminedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -14731,6 +15333,7 @@ export type UserUpdateWithoutRoadTestsExaminedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -14849,6 +15452,7 @@ export type UserUncheckedUpdateWithoutRoadTestsExaminedInput = {
   competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -14953,6 +15557,7 @@ export type UserCreateWithoutEnrollmentsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -15057,6 +15662,7 @@ export type UserUncheckedCreateWithoutEnrollmentsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -15200,6 +15806,7 @@ export type UserUpdateWithoutEnrollmentsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -15318,6 +15925,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -15422,6 +16030,7 @@ export type UserCreateWithoutEnrollmentDocumentsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -15526,6 +16135,7 @@ export type UserUncheckedCreateWithoutEnrollmentDocumentsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -15669,6 +16279,7 @@ export type UserUpdateWithoutEnrollmentDocumentsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -15787,6 +16398,7 @@ export type UserUncheckedUpdateWithoutEnrollmentDocumentsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -15891,6 +16503,7 @@ export type UserCreateWithoutWaitlistEntriesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -15995,6 +16608,7 @@ export type UserUncheckedCreateWithoutWaitlistEntriesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -16138,6 +16752,7 @@ export type UserUpdateWithoutWaitlistEntriesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -16256,6 +16871,7 @@ export type UserUncheckedUpdateWithoutWaitlistEntriesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -16360,6 +16976,7 @@ export type UserCreateWithoutPromoRedemptionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -16464,6 +17081,7 @@ export type UserUncheckedCreateWithoutPromoRedemptionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -16607,6 +17225,7 @@ export type UserUpdateWithoutPromoRedemptionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -16725,6 +17344,7 @@ export type UserUncheckedUpdateWithoutPromoRedemptionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -16829,6 +17449,7 @@ export type UserCreateWithoutSupportTicketsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -16933,6 +17554,7 @@ export type UserUncheckedCreateWithoutSupportTicketsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -17045,6 +17667,7 @@ export type UserCreateWithoutSupportTicketsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -17149,6 +17772,7 @@ export type UserUncheckedCreateWithoutSupportTicketsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -17292,6 +17916,7 @@ export type UserUpdateWithoutSupportTicketsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -17410,6 +18035,7 @@ export type UserUncheckedUpdateWithoutSupportTicketsRequestedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -17545,6 +18171,7 @@ export type UserUpdateWithoutSupportTicketsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -17663,6 +18290,7 @@ export type UserUncheckedUpdateWithoutSupportTicketsAssignedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -17767,6 +18395,7 @@ export type UserCreateWithoutFeedbackAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -17871,6 +18500,7 @@ export type UserUncheckedCreateWithoutFeedbackAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -18014,6 +18644,7 @@ export type UserUpdateWithoutFeedbackAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -18132,6 +18763,7 @@ export type UserUncheckedUpdateWithoutFeedbackAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -18237,6 +18869,7 @@ export type UserCreateWithoutVehicleStatusChangesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
@@ -18341,6 +18974,7 @@ export type UserUncheckedCreateWithoutVehicleStatusChangesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -18484,6 +19118,7 @@ export type UserUpdateWithoutVehicleStatusChangesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
@@ -18602,6 +19237,7 @@ export type UserUncheckedUpdateWithoutVehicleStatusChangesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -18706,6 +19342,7 @@ export type UserCreateWithoutOdometerLogsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
@@ -18810,6 +19447,7 @@ export type UserUncheckedCreateWithoutOdometerLogsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -18922,6 +19560,7 @@ export type UserCreateWithoutOdometerLogsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
@@ -19026,6 +19665,7 @@ export type UserUncheckedCreateWithoutOdometerLogsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -19169,6 +19809,7 @@ export type UserUpdateWithoutOdometerLogsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
@@ -19287,6 +19928,7 @@ export type UserUncheckedUpdateWithoutOdometerLogsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -19422,6 +20064,7 @@ export type UserUpdateWithoutOdometerLogsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
@@ -19540,6 +20183,7 @@ export type UserUncheckedUpdateWithoutOdometerLogsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -19644,6 +20288,7 @@ export type UserCreateWithoutFuelTariffsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -19748,6 +20393,7 @@ export type UserUncheckedCreateWithoutFuelTariffsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -19891,6 +20537,7 @@ export type UserUpdateWithoutFuelTariffsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -20009,6 +20656,7 @@ export type UserUncheckedUpdateWithoutFuelTariffsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -20113,6 +20761,7 @@ export type UserCreateWithoutFuelRequestsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -20217,6 +20866,7 @@ export type UserUncheckedCreateWithoutFuelRequestsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -20329,6 +20979,7 @@ export type UserCreateWithoutFuelRequestsApprovedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -20433,6 +21084,7 @@ export type UserUncheckedCreateWithoutFuelRequestsApprovedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -20576,6 +21228,7 @@ export type UserUpdateWithoutFuelRequestsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -20694,6 +21347,7 @@ export type UserUncheckedUpdateWithoutFuelRequestsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -20829,6 +21483,7 @@ export type UserUpdateWithoutFuelRequestsApprovedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -20947,6 +21602,7 @@ export type UserUncheckedUpdateWithoutFuelRequestsApprovedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -21051,6 +21707,7 @@ export type UserCreateWithoutWorkOrdersCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -21155,6 +21812,7 @@ export type UserUncheckedCreateWithoutWorkOrdersCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -21298,6 +21956,7 @@ export type UserUpdateWithoutWorkOrdersCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -21416,6 +22075,7 @@ export type UserUncheckedUpdateWithoutWorkOrdersCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -21520,6 +22180,7 @@ export type UserCreateWithoutMaintenanceClearedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -21624,6 +22285,7 @@ export type UserUncheckedCreateWithoutMaintenanceClearedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -21767,6 +22429,7 @@ export type UserUpdateWithoutMaintenanceClearedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -21885,6 +22548,7 @@ export type UserUncheckedUpdateWithoutMaintenanceClearedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -21988,6 +22652,7 @@ export type UserCreateWithoutBranchesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -22092,6 +22757,7 @@ export type UserUncheckedCreateWithoutBranchesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -22235,6 +22901,7 @@ export type UserUpdateWithoutBranchesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -22353,6 +23020,7 @@ export type UserUncheckedUpdateWithoutBranchesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -22457,6 +23125,7 @@ export type UserCreateWithoutBranchMembershipsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -22561,6 +23230,7 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -22704,6 +23374,7 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -22822,6 +23493,7 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -22926,6 +23598,7 @@ export type UserCreateWithoutTraineeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -23030,6 +23703,7 @@ export type UserUncheckedCreateWithoutTraineeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -23173,6 +23847,7 @@ export type UserUpdateWithoutTraineeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -23291,6 +23966,7 @@ export type UserUncheckedUpdateWithoutTraineeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -23395,6 +24071,7 @@ export type UserCreateWithoutTrainerProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -23499,6 +24176,7 @@ export type UserUncheckedCreateWithoutTrainerProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -23642,6 +24320,7 @@ export type UserUpdateWithoutTrainerProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -23760,6 +24439,7 @@ export type UserUncheckedUpdateWithoutTrainerProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -23864,6 +24544,7 @@ export type UserCreateWithoutEmployeeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -23968,6 +24649,7 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -24111,6 +24793,7 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -24229,6 +24912,7 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -24333,6 +25017,7 @@ export type UserCreateWithoutGuardianOfInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -24437,6 +25122,7 @@ export type UserUncheckedCreateWithoutGuardianOfInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -24549,6 +25235,7 @@ export type UserCreateWithoutGuardiansForMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -24653,6 +25340,7 @@ export type UserUncheckedCreateWithoutGuardiansForMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -24796,6 +25484,7 @@ export type UserUpdateWithoutGuardianOfInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -24914,6 +25603,7 @@ export type UserUncheckedUpdateWithoutGuardianOfInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -25049,6 +25739,7 @@ export type UserUpdateWithoutGuardiansForMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -25167,6 +25858,7 @@ export type UserUncheckedUpdateWithoutGuardiansForMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -25272,6 +25964,7 @@ export type UserCreateWithoutAccidentsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -25376,6 +26069,7 @@ export type UserUncheckedCreateWithoutAccidentsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -25488,6 +26182,7 @@ export type UserCreateWithoutAccidentsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -25592,6 +26287,7 @@ export type UserUncheckedCreateWithoutAccidentsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -25704,6 +26400,7 @@ export type UserCreateWithoutAccidentsConfirmedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -25808,6 +26505,7 @@ export type UserUncheckedCreateWithoutAccidentsConfirmedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -25951,6 +26649,7 @@ export type UserUpdateWithoutAccidentsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -26069,6 +26768,7 @@ export type UserUncheckedUpdateWithoutAccidentsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -26204,6 +26904,7 @@ export type UserUpdateWithoutAccidentsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -26322,6 +27023,7 @@ export type UserUncheckedUpdateWithoutAccidentsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -26457,6 +27159,7 @@ export type UserUpdateWithoutAccidentsConfirmedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -26575,6 +27278,7 @@ export type UserUncheckedUpdateWithoutAccidentsConfirmedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -26679,6 +27383,7 @@ export type UserCreateWithoutSafetyReviewsGivenInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -26783,6 +27488,7 @@ export type UserUncheckedCreateWithoutSafetyReviewsGivenInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -26926,6 +27632,7 @@ export type UserUpdateWithoutSafetyReviewsGivenInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -27044,6 +27751,7 @@ export type UserUncheckedUpdateWithoutSafetyReviewsGivenInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -27148,6 +27856,7 @@ export type UserCreateWithoutSafetyAppealsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -27252,6 +27961,7 @@ export type UserUncheckedCreateWithoutSafetyAppealsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -27395,6 +28105,7 @@ export type UserUpdateWithoutSafetyAppealsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -27513,6 +28224,7 @@ export type UserUncheckedUpdateWithoutSafetyAppealsReviewedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -27616,6 +28328,7 @@ export type UserCreateWithoutPricingRulesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -27720,6 +28433,7 @@ export type UserUncheckedCreateWithoutPricingRulesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -27863,6 +28577,7 @@ export type UserUpdateWithoutPricingRulesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -27981,6 +28696,7 @@ export type UserUncheckedUpdateWithoutPricingRulesCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -28085,6 +28801,7 @@ export type UserCreateWithoutBookingsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -28189,6 +28906,7 @@ export type UserUncheckedCreateWithoutBookingsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -28332,6 +29050,7 @@ export type UserUpdateWithoutBookingsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -28450,6 +29169,7 @@ export type UserUncheckedUpdateWithoutBookingsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -28554,6 +29274,7 @@ export type UserCreateWithoutSessionsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -28658,6 +29379,7 @@ export type UserUncheckedCreateWithoutSessionsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -28770,6 +29492,7 @@ export type UserCreateWithoutSessionsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -28874,6 +29597,7 @@ export type UserUncheckedCreateWithoutSessionsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -28986,6 +29710,7 @@ export type UserCreateWithoutSessionsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -29090,6 +29815,7 @@ export type UserUncheckedCreateWithoutSessionsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -29233,6 +29959,7 @@ export type UserUpdateWithoutSessionsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -29351,6 +30078,7 @@ export type UserUncheckedUpdateWithoutSessionsAsTrainerInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -29486,6 +30214,7 @@ export type UserUpdateWithoutSessionsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -29604,6 +30333,7 @@ export type UserUncheckedUpdateWithoutSessionsAsTraineeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -29739,6 +30469,7 @@ export type UserUpdateWithoutSessionsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -29857,6 +30588,7 @@ export type UserUncheckedUpdateWithoutSessionsCreatedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -29961,6 +30693,7 @@ export type UserCreateWithoutSessionOverridesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -30065,6 +30798,7 @@ export type UserUncheckedCreateWithoutSessionOverridesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -30208,6 +30942,7 @@ export type UserUpdateWithoutSessionOverridesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -30326,6 +31061,7 @@ export type UserUncheckedUpdateWithoutSessionOverridesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -30430,6 +31166,7 @@ export type UserCreateWithoutSessionSubstitutionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -30534,6 +31271,7 @@ export type UserUncheckedCreateWithoutSessionSubstitutionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -30677,6 +31415,7 @@ export type UserUpdateWithoutSessionSubstitutionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -30795,6 +31534,7 @@ export type UserUncheckedUpdateWithoutSessionSubstitutionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -30899,6 +31639,7 @@ export type UserCreateWithoutInvoicesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -31003,6 +31744,7 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -31146,6 +31888,7 @@ export type UserUpdateWithoutInvoicesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -31264,6 +32007,7 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -31368,6 +32112,7 @@ export type UserCreateWithoutFinancialTransactionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -31472,6 +32217,7 @@ export type UserUncheckedCreateWithoutFinancialTransactionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -31615,6 +32361,7 @@ export type UserUpdateWithoutFinancialTransactionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -31733,6 +32480,7 @@ export type UserUncheckedUpdateWithoutFinancialTransactionsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -31837,6 +32585,7 @@ export type UserCreateWithoutWalletsLockedByUserInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -31941,6 +32690,7 @@ export type UserUncheckedCreateWithoutWalletsLockedByUserInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -32084,6 +32834,7 @@ export type UserUpdateWithoutWalletsLockedByUserInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -32202,6 +32953,7 @@ export type UserUncheckedUpdateWithoutWalletsLockedByUserInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -32306,6 +33058,7 @@ export type UserCreateWithoutTopUpRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -32410,6 +33163,7 @@ export type UserUncheckedCreateWithoutTopUpRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -32553,6 +33307,7 @@ export type UserUpdateWithoutTopUpRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -32671,6 +33426,7 @@ export type UserUncheckedUpdateWithoutTopUpRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -32775,6 +33531,7 @@ export type UserCreateWithoutPayoutRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -32879,6 +33636,7 @@ export type UserUncheckedCreateWithoutPayoutRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -32991,6 +33749,7 @@ export type UserCreateWithoutPayoutsProcessedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -33095,6 +33854,7 @@ export type UserUncheckedCreateWithoutPayoutsProcessedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -33238,6 +33998,7 @@ export type UserUpdateWithoutPayoutRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -33356,6 +34117,7 @@ export type UserUncheckedUpdateWithoutPayoutRequestsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -33491,6 +34253,7 @@ export type UserUpdateWithoutPayoutsProcessedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -33609,6 +34372,7 @@ export type UserUncheckedUpdateWithoutPayoutsProcessedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -33713,6 +34477,7 @@ export type UserCreateWithoutPayoutBankAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -33817,6 +34582,7 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -33929,6 +34695,7 @@ export type UserCreateWithoutPayoutBankAccountsVerifiedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -34033,6 +34800,7 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsVerifiedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -34176,6 +34944,7 @@ export type UserUpdateWithoutPayoutBankAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -34294,6 +35063,7 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -34429,6 +35199,7 @@ export type UserUpdateWithoutPayoutBankAccountsVerifiedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -34547,6 +35318,7 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsVerifiedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -34651,6 +35423,7 @@ export type UserCreateWithoutWalletRequestHistoryInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -34755,6 +35528,7 @@ export type UserUncheckedCreateWithoutWalletRequestHistoryInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -34898,6 +35672,7 @@ export type UserUpdateWithoutWalletRequestHistoryInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -35016,6 +35791,7 @@ export type UserUncheckedUpdateWithoutWalletRequestHistoryInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -35120,6 +35896,7 @@ export type UserCreateWithoutWalletSharingOwnedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -35224,6 +36001,7 @@ export type UserUncheckedCreateWithoutWalletSharingOwnedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -35336,6 +36114,7 @@ export type UserCreateWithoutWalletSharingWithMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -35440,6 +36219,7 @@ export type UserUncheckedCreateWithoutWalletSharingWithMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -35583,6 +36363,7 @@ export type UserUpdateWithoutWalletSharingOwnedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -35701,6 +36482,7 @@ export type UserUncheckedUpdateWithoutWalletSharingOwnedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -35836,6 +36618,7 @@ export type UserUpdateWithoutWalletSharingWithMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -35954,6 +36737,7 @@ export type UserUncheckedUpdateWithoutWalletSharingWithMeInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -36058,6 +36842,7 @@ export type UserCreateWithoutWalletNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -36162,6 +36947,7 @@ export type UserUncheckedCreateWithoutWalletNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -36305,6 +37091,7 @@ export type UserUpdateWithoutWalletNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -36423,6 +37210,7 @@ export type UserUncheckedUpdateWithoutWalletNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -36527,6 +37315,7 @@ export type UserCreateWithoutTransactionReceiptsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -36631,6 +37420,7 @@ export type UserUncheckedCreateWithoutTransactionReceiptsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -36774,6 +37564,7 @@ export type UserUpdateWithoutTransactionReceiptsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -36892,6 +37683,7 @@ export type UserUncheckedUpdateWithoutTransactionReceiptsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -36996,6 +37788,7 @@ export type UserCreateWithoutReceivedNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -37100,6 +37893,7 @@ export type UserUncheckedCreateWithoutReceivedNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -37212,6 +38006,7 @@ export type UserCreateWithoutSentNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -37316,6 +38111,7 @@ export type UserUncheckedCreateWithoutSentNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -37459,6 +38255,7 @@ export type UserUpdateWithoutReceivedNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -37577,6 +38374,7 @@ export type UserUncheckedUpdateWithoutReceivedNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -37712,6 +38510,7 @@ export type UserUpdateWithoutSentNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -37830,6 +38629,7 @@ export type UserUncheckedUpdateWithoutSentNotificationsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -37934,6 +38734,7 @@ export type UserCreateWithoutCustomRolesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -38038,6 +38839,7 @@ export type UserUncheckedCreateWithoutCustomRolesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -38181,6 +38983,7 @@ export type UserUpdateWithoutCustomRolesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -38299,6 +39102,7 @@ export type UserUncheckedUpdateWithoutCustomRolesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -38403,6 +39207,7 @@ export type UserCreateWithoutAuthorityBundleInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -38507,6 +39312,7 @@ export type UserUncheckedCreateWithoutAuthorityBundleInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -38686,6 +39492,7 @@ export type UserCreateWithoutAddressesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -38790,6 +39597,7 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -38933,6 +39741,7 @@ export type UserUpdateWithoutAddressesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -39051,6 +39860,7 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -39155,6 +39965,7 @@ export type UserCreateWithoutSecurityInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -39259,6 +40070,7 @@ export type UserUncheckedCreateWithoutSecurityInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -39402,6 +40214,7 @@ export type UserUpdateWithoutSecurityInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -39520,6 +40333,7 @@ export type UserUncheckedUpdateWithoutSecurityInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -39624,6 +40438,7 @@ export type UserCreateWithoutPreferencesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -39728,6 +40543,7 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -39871,6 +40687,7 @@ export type UserUpdateWithoutPreferencesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -39989,6 +40806,7 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -40093,6 +40911,7 @@ export type UserCreateWithoutGroupsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -40197,6 +41016,7 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -40340,6 +41160,7 @@ export type UserUpdateWithoutGroupsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -40458,6 +41279,7 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -40599,6 +41421,7 @@ export type UserUpdateWithoutAuthorityBundleInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -40714,6 +41537,7 @@ export type UserUncheckedUpdateWithoutAuthorityBundleInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -40830,6 +41654,7 @@ export type UserCountOutputType = {
   practicalAssessmentsAsTrainer: number;
   roadTestsExamined: number;
   certificatesIssued: number;
+  certificatesRevoked: number;
   vehicleStatusChanges: number;
   odometerLogsAsTrainer: number;
   odometerLogsReviewed: number;
@@ -40956,6 +41781,9 @@ export type UserCountOutputTypeSelect<
     | UserCountOutputTypeCountPracticalAssessmentsAsTrainerArgs;
   roadTestsExamined?: boolean | UserCountOutputTypeCountRoadTestsExaminedArgs;
   certificatesIssued?: boolean | UserCountOutputTypeCountCertificatesIssuedArgs;
+  certificatesRevoked?:
+    | boolean
+    | UserCountOutputTypeCountCertificatesRevokedArgs;
   vehicleStatusChanges?:
     | boolean
     | UserCountOutputTypeCountVehicleStatusChangesArgs;
@@ -41566,6 +42394,16 @@ export type UserCountOutputTypeCountCertificatesIssuedArgs<
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountCertificatesRevokedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.CertificateWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountVehicleStatusChangesArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -41863,6 +42701,9 @@ export type UserSelect<
       | Prisma.User$practicalAssessmentsAsTrainerArgs<ExtArgs>;
     roadTestsExamined?: boolean | Prisma.User$roadTestsExaminedArgs<ExtArgs>;
     certificatesIssued?: boolean | Prisma.User$certificatesIssuedArgs<ExtArgs>;
+    certificatesRevoked?:
+      | boolean
+      | Prisma.User$certificatesRevokedArgs<ExtArgs>;
     vehicleStatusChanges?:
       | boolean
       | Prisma.User$vehicleStatusChangesArgs<ExtArgs>;
@@ -42124,6 +42965,7 @@ export type UserInclude<
     | Prisma.User$practicalAssessmentsAsTrainerArgs<ExtArgs>;
   roadTestsExamined?: boolean | Prisma.User$roadTestsExaminedArgs<ExtArgs>;
   certificatesIssued?: boolean | Prisma.User$certificatesIssuedArgs<ExtArgs>;
+  certificatesRevoked?: boolean | Prisma.User$certificatesRevokedArgs<ExtArgs>;
   vehicleStatusChanges?:
     | boolean
     | Prisma.User$vehicleStatusChangesArgs<ExtArgs>;
@@ -42238,6 +43080,7 @@ export type $UserPayload<
     practicalAssessmentsAsTrainer: Prisma.$PracticalAssessmentPayload<ExtArgs>[];
     roadTestsExamined: Prisma.$RoadTestPayload<ExtArgs>[];
     certificatesIssued: Prisma.$CertificatePayload<ExtArgs>[];
+    certificatesRevoked: Prisma.$CertificatePayload<ExtArgs>[];
     vehicleStatusChanges: Prisma.$VehicleStatusHistoryPayload<ExtArgs>[];
     odometerLogsAsTrainer: Prisma.$OdometerStatusLogPayload<ExtArgs>[];
     odometerLogsReviewed: Prisma.$OdometerStatusLogPayload<ExtArgs>[];
@@ -43605,6 +44448,19 @@ export interface Prisma__UserClient<
     T extends Prisma.User$certificatesIssuedArgs<ExtArgs> = {},
   >(
     args?: Prisma.Subset<T, Prisma.User$certificatesIssuedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$CertificatePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  certificatesRevoked<
+    T extends Prisma.User$certificatesRevokedArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$certificatesRevokedArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$CertificatePayload<ExtArgs>,
@@ -46182,6 +47038,37 @@ export type User$roadTestsExaminedArgs<
  * User.certificatesIssued
  */
 export type User$certificatesIssuedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Certificate
+   */
+  select?: Prisma.CertificateSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Certificate
+   */
+  omit?: Prisma.CertificateOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CertificateInclude<ExtArgs> | null;
+  where?: Prisma.CertificateWhereInput;
+  orderBy?:
+    | Prisma.CertificateOrderByWithRelationInput
+    | Prisma.CertificateOrderByWithRelationInput[];
+  cursor?: Prisma.CertificateWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.CertificateScalarFieldEnum
+    | Prisma.CertificateScalarFieldEnum[];
+};
+
+/**
+ * User.certificatesRevoked
+ */
+export type User$certificatesRevokedArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
