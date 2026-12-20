@@ -308,6 +308,11 @@ export type ResourceLibraryItem = Prisma.ResourceLibraryItemModel;
  */
 export type Question = Prisma.QuestionModel;
 /**
+ * Model QuestionOption
+ *
+ */
+export type QuestionOption = Prisma.QuestionOptionModel;
+/**
  * Model Exam
  *
  */
@@ -317,6 +322,16 @@ export type Exam = Prisma.ExamModel;
  *
  */
 export type ExamAttempt = Prisma.ExamAttemptModel;
+/**
+ * Model ExamAttemptQuestion
+ *
+ */
+export type ExamAttemptQuestion = Prisma.ExamAttemptQuestionModel;
+/**
+ * Model ExamAttemptAnswer
+ *
+ */
+export type ExamAttemptAnswer = Prisma.ExamAttemptAnswerModel;
 /**
  * Model WorkOrder
  *

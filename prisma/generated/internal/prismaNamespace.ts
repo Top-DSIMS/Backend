@@ -470,8 +470,11 @@ export const ModelName = {
   LessonProgress: 'LessonProgress',
   ResourceLibraryItem: 'ResourceLibraryItem',
   Question: 'Question',
+  QuestionOption: 'QuestionOption',
   Exam: 'Exam',
   ExamAttempt: 'ExamAttempt',
+  ExamAttemptQuestion: 'ExamAttemptQuestion',
+  ExamAttemptAnswer: 'ExamAttemptAnswer',
   WorkOrder: 'WorkOrder',
   MaintenanceRecord: 'MaintenanceRecord',
   PartsInventory: 'PartsInventory',
@@ -619,8 +622,11 @@ export type TypeMap<
       | 'lessonProgress'
       | 'resourceLibraryItem'
       | 'question'
+      | 'questionOption'
       | 'exam'
       | 'examAttempt'
+      | 'examAttemptQuestion'
+      | 'examAttemptAnswer'
       | 'workOrder'
       | 'maintenanceRecord'
       | 'partsInventory'
@@ -5099,6 +5105,82 @@ export type TypeMap<
         };
       };
     };
+    QuestionOption: {
+      payload: Prisma.$QuestionOptionPayload<ExtArgs>;
+      fields: Prisma.QuestionOptionFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.QuestionOptionFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.QuestionOptionFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>;
+        };
+        findFirst: {
+          args: Prisma.QuestionOptionFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.QuestionOptionFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>;
+        };
+        findMany: {
+          args: Prisma.QuestionOptionFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>[];
+        };
+        create: {
+          args: Prisma.QuestionOptionCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>;
+        };
+        createMany: {
+          args: Prisma.QuestionOptionCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.QuestionOptionCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>[];
+        };
+        delete: {
+          args: Prisma.QuestionOptionDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>;
+        };
+        update: {
+          args: Prisma.QuestionOptionUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>;
+        };
+        deleteMany: {
+          args: Prisma.QuestionOptionDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.QuestionOptionUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.QuestionOptionUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>[];
+        };
+        upsert: {
+          args: Prisma.QuestionOptionUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuestionOptionPayload>;
+        };
+        aggregate: {
+          args: Prisma.QuestionOptionAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuestionOption>;
+        };
+        groupBy: {
+          args: Prisma.QuestionOptionGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.QuestionOptionGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.QuestionOptionCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.QuestionOptionCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
     Exam: {
       payload: Prisma.$ExamPayload<ExtArgs>;
       fields: Prisma.ExamFieldRefs;
@@ -5247,6 +5329,158 @@ export type TypeMap<
           args: Prisma.ExamAttemptCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.ExamAttemptCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    ExamAttemptQuestion: {
+      payload: Prisma.$ExamAttemptQuestionPayload<ExtArgs>;
+      fields: Prisma.ExamAttemptQuestionFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ExamAttemptQuestionFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ExamAttemptQuestionFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>;
+        };
+        findFirst: {
+          args: Prisma.ExamAttemptQuestionFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ExamAttemptQuestionFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>;
+        };
+        findMany: {
+          args: Prisma.ExamAttemptQuestionFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>[];
+        };
+        create: {
+          args: Prisma.ExamAttemptQuestionCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>;
+        };
+        createMany: {
+          args: Prisma.ExamAttemptQuestionCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ExamAttemptQuestionCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>[];
+        };
+        delete: {
+          args: Prisma.ExamAttemptQuestionDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>;
+        };
+        update: {
+          args: Prisma.ExamAttemptQuestionUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>;
+        };
+        deleteMany: {
+          args: Prisma.ExamAttemptQuestionDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ExamAttemptQuestionUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ExamAttemptQuestionUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>[];
+        };
+        upsert: {
+          args: Prisma.ExamAttemptQuestionUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptQuestionPayload>;
+        };
+        aggregate: {
+          args: Prisma.ExamAttemptQuestionAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExamAttemptQuestion>;
+        };
+        groupBy: {
+          args: Prisma.ExamAttemptQuestionGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ExamAttemptQuestionGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ExamAttemptQuestionCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ExamAttemptQuestionCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    ExamAttemptAnswer: {
+      payload: Prisma.$ExamAttemptAnswerPayload<ExtArgs>;
+      fields: Prisma.ExamAttemptAnswerFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ExamAttemptAnswerFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ExamAttemptAnswerFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>;
+        };
+        findFirst: {
+          args: Prisma.ExamAttemptAnswerFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ExamAttemptAnswerFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>;
+        };
+        findMany: {
+          args: Prisma.ExamAttemptAnswerFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>[];
+        };
+        create: {
+          args: Prisma.ExamAttemptAnswerCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>;
+        };
+        createMany: {
+          args: Prisma.ExamAttemptAnswerCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ExamAttemptAnswerCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>[];
+        };
+        delete: {
+          args: Prisma.ExamAttemptAnswerDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>;
+        };
+        update: {
+          args: Prisma.ExamAttemptAnswerUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>;
+        };
+        deleteMany: {
+          args: Prisma.ExamAttemptAnswerDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ExamAttemptAnswerUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ExamAttemptAnswerUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>[];
+        };
+        upsert: {
+          args: Prisma.ExamAttemptAnswerUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamAttemptAnswerPayload>;
+        };
+        aggregate: {
+          args: Prisma.ExamAttemptAnswerAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExamAttemptAnswer>;
+        };
+        groupBy: {
+          args: Prisma.ExamAttemptAnswerGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ExamAttemptAnswerGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ExamAttemptAnswerCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ExamAttemptAnswerCountAggregateOutputType>
             | number;
         };
       };
@@ -11338,6 +11572,9 @@ export type ResourceLibraryItemScalarFieldEnum =
 export const QuestionScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  courseId: 'courseId',
+  moduleId: 'moduleId',
+  lessonId: 'lessonId',
   topic: 'topic',
   difficulty: 'difficulty',
   licenseClass: 'licenseClass',
@@ -11353,6 +11590,20 @@ export const QuestionScalarFieldEnum = {
 
 export type QuestionScalarFieldEnum =
   (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum];
+
+export const QuestionOptionScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  optionKey: 'optionKey',
+  text: 'text',
+  isCorrect: 'isCorrect',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type QuestionOptionScalarFieldEnum =
+  (typeof QuestionOptionScalarFieldEnum)[keyof typeof QuestionOptionScalarFieldEnum];
 
 export const ExamScalarFieldEnum = {
   id: 'id',
@@ -11378,11 +11629,18 @@ export const ExamAttemptScalarFieldEnum = {
   examId: 'examId',
   traineeProfileId: 'traineeProfileId',
   status: 'status',
+  totalQuestions: 'totalQuestions',
+  correctCount: 'correctCount',
+  incorrectCount: 'incorrectCount',
+  unansweredCount: 'unansweredCount',
   score: 'score',
+  passThreshold: 'passThreshold',
+  passed: 'passed',
   topicBreakdown: 'topicBreakdown',
   focusLossCount: 'focusLossCount',
   startedAt: 'startedAt',
   submittedAt: 'submittedAt',
+  scoredAt: 'scoredAt',
   answersJson: 'answersJson',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -11390,6 +11648,30 @@ export const ExamAttemptScalarFieldEnum = {
 
 export type ExamAttemptScalarFieldEnum =
   (typeof ExamAttemptScalarFieldEnum)[keyof typeof ExamAttemptScalarFieldEnum];
+
+export const ExamAttemptQuestionScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  questionId: 'questionId',
+  sortOrder: 'sortOrder',
+  shuffledOptionIds: 'shuffledOptionIds',
+  createdAt: 'createdAt',
+} as const;
+
+export type ExamAttemptQuestionScalarFieldEnum =
+  (typeof ExamAttemptQuestionScalarFieldEnum)[keyof typeof ExamAttemptQuestionScalarFieldEnum];
+
+export const ExamAttemptAnswerScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  questionId: 'questionId',
+  selectedOptionId: 'selectedOptionId',
+  isCorrect: 'isCorrect',
+  answeredAt: 'answeredAt',
+} as const;
+
+export type ExamAttemptAnswerScalarFieldEnum =
+  (typeof ExamAttemptAnswerScalarFieldEnum)[keyof typeof ExamAttemptAnswerScalarFieldEnum];
 
 export const WorkOrderScalarFieldEnum = {
   id: 'id',
@@ -13979,8 +14261,11 @@ export type GlobalOmitConfig = {
   lessonProgress?: Prisma.LessonProgressOmit;
   resourceLibraryItem?: Prisma.ResourceLibraryItemOmit;
   question?: Prisma.QuestionOmit;
+  questionOption?: Prisma.QuestionOptionOmit;
   exam?: Prisma.ExamOmit;
   examAttempt?: Prisma.ExamAttemptOmit;
+  examAttemptQuestion?: Prisma.ExamAttemptQuestionOmit;
+  examAttemptAnswer?: Prisma.ExamAttemptAnswerOmit;
   workOrder?: Prisma.WorkOrderOmit;
   maintenanceRecord?: Prisma.MaintenanceRecordOmit;
   partsInventory?: Prisma.PartsInventoryOmit;

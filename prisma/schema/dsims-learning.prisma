@@ -13,9 +13,10 @@ model Course {
   updatedAt    DateTime             @updatedAt
   deletedAt    DateTime?
 
-  modules   Module[]
-  exams     Exam[]
-  feedback  FeedbackRating[]
+  modules      Module[]
+  questions    Question[]
+  exams        Exam[]
+  feedback     FeedbackRating[]
   certificates Certificate[]
 
   @@index([licenseClass, status])
@@ -32,8 +33,9 @@ model Module {
   createdAt   DateTime             @default(now())
   updatedAt   DateTime             @updatedAt
 
-  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  lessons Lesson[]
+  course    Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons   Lesson[]
+  questions Question[]
 
   @@index([courseId, sortOrder])
   @@map("modules")
@@ -55,8 +57,9 @@ model Lesson {
   createdAt   DateTime             @default(now())
   updatedAt   DateTime             @updatedAt
 
-  module   Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  progress LessonProgress[]
+  module    Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress  LessonProgress[]
+  questions Question[]
 
   @@index([moduleId, sortOrder])
   @@map("lessons")
@@ -106,6 +109,9 @@ model ResourceLibraryItem {
 model Question {
   id           String             @id @default(uuid())
   referenceId  String             @unique
+  courseId     String?
+  moduleId     String?
+  lessonId     String?
   topic        String
   difficulty   QuestionDifficulty @default(MEDIUM)
   licenseClass LicenseClass?
@@ -113,13 +119,41 @@ model Question {
   prompt       String             @db.Text
   explanation  String?            @db.Text
   imageUrl     String?
-  choicesJson  Json // [{ key, text, isCorrect }]
+  choicesJson  Json? // Legacy column; options and correct answers live in question_options
   isActive     Boolean            @default(true)
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
 
+  course           Course?               @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  module           Module?               @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  lesson           Lesson?               @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  options          QuestionOption[]
+  attemptQuestions ExamAttemptQuestion[]
+  attemptAnswers   ExamAttemptAnswer[]
+
   @@index([topic, difficulty, licenseClass])
+  @@index([courseId, isActive])
+  @@index([moduleId, isActive])
+  @@index([lessonId, isActive])
   @@map("question_bank")
+}
+
+model QuestionOption {
+  id         String   @id @default(uuid())
+  questionId String
+  optionKey  String // e.g. "A", "B", "C", "D"
+  text       String   @db.Text
+  isCorrect  Boolean  @default(false)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  question Question            @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers  ExamAttemptAnswer[]
+
+  @@unique([questionId, optionKey])
+  @@index([questionId, sortOrder])
+  @@map("question_options")
 }
 
 model Exam {
@@ -149,19 +183,64 @@ model ExamAttempt {
   examId           String
   traineeProfileId String
   status           ExamAttemptStatus @default(IN_PROGRESS)
+  totalQuestions   Int               @default(0)
+  correctCount     Int?
+  incorrectCount   Int?
+  unansweredCount  Int?
   score            Decimal?          @db.Decimal(5, 2)
+  passThreshold    Int?
+  passed           Boolean?
   topicBreakdown   Json?
-  focusLossCount  Int               @default(0)
+  focusLossCount   Int               @default(0)
   startedAt        DateTime          @default(now())
   submittedAt      DateTime?
-  answersJson      Json?
+  scoredAt         DateTime?
+  answersJson      Json? // Legacy column; submitted answers live in exam_attempt_answers
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
 
-  exam           Exam           @relation(fields: [examId], references: [id], onDelete: Restrict)
-  traineeProfile TraineeProfile @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  exam             Exam                  @relation(fields: [examId], references: [id], onDelete: Restrict)
+  traineeProfile   TraineeProfile        @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  attemptQuestions ExamAttemptQuestion[]
+  answers          ExamAttemptAnswer[]
 
   @@index([traineeProfileId, examId])
   @@index([status, startedAt])
   @@map("exam_attempts")
+}
+
+model ExamAttemptQuestion {
+  id                String   @id @default(uuid())
+  attemptId         String
+  questionId        String
+  sortOrder         Int
+  shuffledOptionIds Json // string[] preserving per-attempt shuffled option order
+  createdAt         DateTime @default(now())
+
+  attempt  ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question    @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId, sortOrder])
+  @@index([questionId])
+  @@map("exam_attempt_questions")
+}
+
+model ExamAttemptAnswer {
+  id               String   @id @default(uuid())
+  attemptId        String
+  questionId       String
+  selectedOptionId String?
+  isCorrect        Boolean  @default(false)
+  answeredAt       DateTime @default(now())
+
+  attempt        ExamAttempt     @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question       Question        @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  selectedOption QuestionOption? @relation(fields: [selectedOptionId], references: [id], onDelete: Restrict)
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+  @@index([questionId])
+  @@index([selectedOptionId])
+  @@map("exam_attempt_answers")
 }

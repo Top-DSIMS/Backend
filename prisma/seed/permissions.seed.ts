@@ -132,6 +132,27 @@ export const RESOURCES: Array<{
     scope: PermissionScope.both,
   },
   {
+    slug: 'learning:questions',
+    name: 'Learning Question Bank',
+    category: 'learning',
+    description: 'Mock exam question bank and options',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'learning:exams',
+    name: 'Learning Exams',
+    category: 'learning',
+    description: 'Mock exam definitions and publication status',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'learning:exam-attempts',
+    name: 'Learning Exam Attempts',
+    category: 'learning',
+    description: 'Trainee mock exam attempts, submissions, and results',
+    scope: PermissionScope.both,
+  },
+  {
     slug: 'page:admin',
     name: 'Admin Panel',
     category: 'page',
@@ -459,6 +480,7 @@ const CUSTOM_ROLES: Array<{
       { resource: 'wallet-export:own', actions: ['read', 'export'] },
       { resource: 'learning:courses', actions: ['read', 'list'] },
       { resource: 'learning:content', actions: ['read', 'list'] },
+      { resource: 'learning:exams', actions: ['read', 'list'] },
     ],
   },
   {
@@ -503,6 +525,7 @@ const CUSTOM_ROLES: Array<{
       { resource: 'notification:inbox', actions: ['read', 'list'] },
       { resource: 'learning:courses', actions: ['read', 'list'] },
       { resource: 'learning:content', actions: ['read', 'list'] },
+      { resource: 'learning:exams', actions: ['read', 'list'] },
     ],
   },
 ];

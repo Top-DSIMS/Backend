@@ -112,8 +112,11 @@ export const ModelName = {
   LessonProgress: 'LessonProgress',
   ResourceLibraryItem: 'ResourceLibraryItem',
   Question: 'Question',
+  QuestionOption: 'QuestionOption',
   Exam: 'Exam',
   ExamAttempt: 'ExamAttempt',
+  ExamAttemptQuestion: 'ExamAttemptQuestion',
+  ExamAttemptAnswer: 'ExamAttemptAnswer',
   WorkOrder: 'WorkOrder',
   MaintenanceRecord: 'MaintenanceRecord',
   PartsInventory: 'PartsInventory',
@@ -1155,6 +1158,9 @@ export type ResourceLibraryItemScalarFieldEnum =
 export const QuestionScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  courseId: 'courseId',
+  moduleId: 'moduleId',
+  lessonId: 'lessonId',
   topic: 'topic',
   difficulty: 'difficulty',
   licenseClass: 'licenseClass',
@@ -1170,6 +1176,20 @@ export const QuestionScalarFieldEnum = {
 
 export type QuestionScalarFieldEnum =
   (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum];
+
+export const QuestionOptionScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  optionKey: 'optionKey',
+  text: 'text',
+  isCorrect: 'isCorrect',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type QuestionOptionScalarFieldEnum =
+  (typeof QuestionOptionScalarFieldEnum)[keyof typeof QuestionOptionScalarFieldEnum];
 
 export const ExamScalarFieldEnum = {
   id: 'id',
@@ -1195,11 +1215,18 @@ export const ExamAttemptScalarFieldEnum = {
   examId: 'examId',
   traineeProfileId: 'traineeProfileId',
   status: 'status',
+  totalQuestions: 'totalQuestions',
+  correctCount: 'correctCount',
+  incorrectCount: 'incorrectCount',
+  unansweredCount: 'unansweredCount',
   score: 'score',
+  passThreshold: 'passThreshold',
+  passed: 'passed',
   topicBreakdown: 'topicBreakdown',
   focusLossCount: 'focusLossCount',
   startedAt: 'startedAt',
   submittedAt: 'submittedAt',
+  scoredAt: 'scoredAt',
   answersJson: 'answersJson',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1207,6 +1234,30 @@ export const ExamAttemptScalarFieldEnum = {
 
 export type ExamAttemptScalarFieldEnum =
   (typeof ExamAttemptScalarFieldEnum)[keyof typeof ExamAttemptScalarFieldEnum];
+
+export const ExamAttemptQuestionScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  questionId: 'questionId',
+  sortOrder: 'sortOrder',
+  shuffledOptionIds: 'shuffledOptionIds',
+  createdAt: 'createdAt',
+} as const;
+
+export type ExamAttemptQuestionScalarFieldEnum =
+  (typeof ExamAttemptQuestionScalarFieldEnum)[keyof typeof ExamAttemptQuestionScalarFieldEnum];
+
+export const ExamAttemptAnswerScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  questionId: 'questionId',
+  selectedOptionId: 'selectedOptionId',
+  isCorrect: 'isCorrect',
+  answeredAt: 'answeredAt',
+} as const;
+
+export type ExamAttemptAnswerScalarFieldEnum =
+  (typeof ExamAttemptAnswerScalarFieldEnum)[keyof typeof ExamAttemptAnswerScalarFieldEnum];
 
 export const WorkOrderScalarFieldEnum = {
   id: 'id',

@@ -214,3 +214,91 @@ None.
 ### Integration notes for other teams
 
 - None beyond the previous LMS entries.
+
+---
+
+## 2026-12-20 — Trainee Mock Exams & Question Bank (LMS)
+
+- **Team/module:** Learning (LMS) — `src/modules/learning`
+- **Developer:** Antigravity (agent)
+- **Jira:** EPIC-04 / STORY-04-02-BE (Feature F08)
+- **Agent/task:** Implement question bank management, mock exam definitions, randomized exam attempts, backend-only automatic scoring, results, and attempt history.
+
+### Summary of changes
+
+- Extended the existing Prisma LMS exam models (`Question`, `ExamAttempt`, `Course`, `Module`, `Lesson`) rather than creating redundant tables, adding normalized `QuestionOption`, `ExamAttemptQuestion`, and `ExamAttemptAnswer` models plus persisted result fields on `ExamAttempt`.
+- Added migration `20261220150000_mock_exams` including foreign keys, indexes, and a partial unique index enforcing at most one `IN_PROGRESS` attempt per `(traineeProfileId, examId)`.
+- Added `learning:questions`, `learning:exams`, and `learning:exam-attempts` permission resources and seeded grants for `PLATFORM_ADMIN`, `TRAINEE`, `Manager`, and `Viewer` (`SUPER_ADMIN` inherits all resources automatically).
+- Added Question Bank (`src/modules/learning/questions/`) with staff CRUD, soft-deactivation, optional course/module/lesson hierarchy validation, single-correct-option validation, and safe trainee read projections that omit `isCorrect` and `explanation`.
+- Added Exams and Mock Exam Attempts (`src/modules/learning/exams/`) supporting exam CRUD + publish/unpublish, starting randomized/shuffled attempts, retrieving active attempts, transactional answer submission with strict validation and atomic double-submit protection, backend-only scoring (`score`, `percentage`, `correctCount`, `incorrectCount`, `unansweredCount`, `passed` via `exam.passThreshold` defaulting to `70`, `topicBreakdown`), result review gated until after submission, and paginated attempt history with owner/staff access controls.
+- Adaptive exam mode was intentionally not implemented (planned for a later phase).
+
+### Files created or modified
+
+- Modified `prisma/schema/dsims-learning.prisma`
+- Created `prisma/schema/migrations/20261220150000_mock_exams/migration.sql`
+- Modified `src/modules/learning/shared/learning.constants.ts`
+- Modified `src/modules/learning/learning.module.ts`
+- Modified `prisma/seed/permissions.seed.ts`
+- Modified `prisma/seed/authority-bundle.seed.ts`
+- Created `src/modules/learning/questions/question.controller.ts`
+- Created `src/modules/learning/questions/question.service.ts`
+- Created `src/modules/learning/questions/dto/create-question.dto.ts`
+- Created `src/modules/learning/questions/dto/update-question.dto.ts`
+- Created `src/modules/learning/questions/dto/list-questions-query.dto.ts`
+- Created `src/modules/learning/exams/exam.controller.ts`
+- Created `src/modules/learning/exams/exam.service.ts`
+- Created `src/modules/learning/exams/exam-attempt.controller.ts`
+- Created `src/modules/learning/exams/exam-attempt.service.ts`
+- Created `src/modules/learning/exams/dto/create-exam.dto.ts`
+- Created `src/modules/learning/exams/dto/update-exam.dto.ts`
+- Created `src/modules/learning/exams/dto/list-exams-query.dto.ts`
+- Created `src/modules/learning/exams/dto/submit-exam-attempt.dto.ts`
+- Created `src/modules/learning/exams/dto/list-exam-attempts-query.dto.ts`
+- Created `test/unit/modules/learning/question.service.spec.ts`
+- Created `test/unit/modules/learning/exam.service.spec.ts`
+- Created `test/unit/modules/learning/exam-attempt.service.spec.ts`
+- Created `test/e2e/learning-exams.e2e-spec.ts`
+- Modified `docs/agent-work-log.md` (this entry)
+
+### API / interface changes
+
+Additive only; no existing endpoint changed. New endpoints under `/api/v1/learning`:
+
+- `POST /learning/questions`, `GET /learning/questions`, `GET /learning/questions/:id`, `PATCH /learning/questions/:id`, `DELETE /learning/questions/:id`
+- `POST /learning/exams`, `GET /learning/exams`, `GET /learning/exams/:id`, `PATCH /learning/exams/:id`, `PATCH /learning/exams/:id/publish`, `PATCH /learning/exams/:id/unpublish`
+- `POST /learning/exams/:examId/attempts`, `GET /learning/exams/:examId/attempts/active`
+- `GET /learning/exam-attempts/me`, `GET /learning/exam-attempts/:attemptId`, `POST /learning/exam-attempts/:attemptId/submit`, `GET /learning/exam-attempts/:attemptId/result`
+- `GET /learning/trainees/:traineeProfileId/exam-attempts`
+
+### Database changes
+
+- Extended `question_bank` with nullable `courseId`, `moduleId`, `lessonId` foreign keys/indexes and made legacy `choicesJson` nullable.
+- Extended `exam_attempts` with `totalQuestions`, `correctCount`, `incorrectCount`, `unansweredCount`, `passThreshold`, `passed`, and `scoredAt`.
+- Added tables `question_options`, `exam_attempt_questions`, and `exam_attempt_answers` with foreign keys, unique constraints, and indexes.
+- Added partial unique index `exam_attempts_one_active_per_trainee_exam_idx` on `exam_attempts ("traineeProfileId", "examId") WHERE "status" = 'IN_PROGRESS'`.
+- Added permission resources `learning:questions`, `learning:exams`, `learning:exam-attempts` and authority-bundle/role seed grants.
+- Migration was NOT applied to a live database in this environment (PostgreSQL on ports 5434/5432 was not running).
+
+### Tests executed and results
+
+- `pnpm prisma:generate` — **PASS**
+- `prisma validate --schema=./prisma/schema` — **PASS**
+- `pnpm check:permission-metadata` — **PASS** (`ok`)
+- `pnpm test -- learning` — **PASS** (6 suites, 58 tests)
+- `jest --config ./test/jest-unit.json test/unit/modules/learning/question.service.spec.ts test/unit/modules/learning/exam-attempt.service.spec.ts --runInBand` (after fixing TS7022/TS7024 mock annotations) — **PASS** (2 suites, 28 tests)
+- `jest --config ./test/jest-e2e.json learning --runInBand` — **PASS** (2 suites, 19 tests)
+- `node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit --skipLibCheck --incremental false` — **PASS** (0 errors)
+- `pnpm lint:check` — **PASS** (0 errors; 71 pre-existing warnings in unrelated modules, 0 warnings in new/modified files)
+- `node --max-old-space-size=4096 ./node_modules/@nestjs/cli/bin/nest.js build` — **PASS**
+- Not executed: `prisma migrate deploy` and `pnpm prisma:seed` against a live PostgreSQL instance (no PostgreSQL running on 5434 or 5432 in this environment).
+
+### Outstanding issues / blockers
+
+- Live PostgreSQL migration/seed/smoke test pending in an environment with PostgreSQL running (`docs/local-database.md`).
+- Legacy `question_bank.choicesJson` and `exam_attempts.answersJson` columns remain nullable for backward compatibility and are not populated by the new services.
+
+### Integration notes for other teams
+
+- **Frontend:** Create and publish exams (`PATCH /learning/exams/:id/publish`) and populate active questions (`POST /learning/questions`) before trainees start attempts. Submit only `{ answers: [{ questionId, selectedOptionId }] }`; extra fields like `score`, `passed`, or `isCorrect` are rejected with `400`.
+- **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` in each environment to apply migration `20261220150000_mock_exams` and seed the new permissions.
