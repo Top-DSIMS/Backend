@@ -96,6 +96,7 @@ model User {
   practicalAssessmentsAsTrainer PracticalAssessment[]   @relation("PracticalAssessmentTrainer")
   roadTestsExamined          RoadTest[]                 @relation("RoadTestExaminer")
   certificatesIssued         Certificate[]              @relation("CertificateIssuer")
+  certificatesRevoked        Certificate[]              @relation("CertificateRevoker")
   vehicleStatusChanges       VehicleStatusHistory[]     @relation("VehicleStatusActor")
   odometerLogsAsTrainer      OdometerStatusLog[]        @relation("OdometerTrainer")
   odometerLogsReviewed       OdometerStatusLog[]        @relation("OdometerReviewer")

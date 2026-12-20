@@ -147,6 +147,10 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'learning:practical-assessments',
         actions: ['create', 'read', 'update', 'delete', 'list'],
       },
+      {
+        resource: 'learning:certificates',
+        actions: ['create', 'read', 'update', 'list'],
+      },
     ],
   },
   {
@@ -287,6 +291,10 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'learning:practical-assessments',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:certificates',
         actions: ['read', 'list'],
       },
     ],

@@ -16,6 +16,9 @@ import { ProgressController } from './progress/progress.controller';
 import { ProgressService } from './progress/progress.service';
 import { ChecklistController } from './checklists/checklist.controller';
 import { ChecklistService } from './checklists/checklist.service';
+import { CertificateController } from './certificates/certificate.controller';
+import { CertificateService } from './certificates/certificate.service';
+import { PublicCertificateController } from './certificates/public-certificate.controller';
 import { PracticalAssessmentController } from './practical-assessments/practical-assessment.controller';
 import { PracticalAssessmentService } from './practical-assessments/practical-assessment.service';
 import { QuestionController } from './questions/question.controller';
@@ -38,6 +41,8 @@ import { QuestionService } from './questions/question.service';
     ExamAttemptController,
     ChecklistController,
     PracticalAssessmentController,
+    CertificateController,
+    PublicCertificateController,
   ],
   providers: [
     CourseService,
@@ -49,6 +54,7 @@ import { QuestionService } from './questions/question.service';
     ExamAttemptService,
     ChecklistService,
     PracticalAssessmentService,
+    CertificateService,
   ],
   exports: [
     CourseService,
@@ -60,6 +66,7 @@ import { QuestionService } from './questions/question.service';
     ExamAttemptService,
     ChecklistService,
     PracticalAssessmentService,
+    CertificateService,
   ],
 })
 export class LearningModule {}

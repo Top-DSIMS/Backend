@@ -412,6 +412,7 @@ export type PayrollRunStatus =
 export const CertificateStatus = {
   ISSUED: 'ISSUED',
   REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED',
 } as const;
 
 export type CertificateStatus =

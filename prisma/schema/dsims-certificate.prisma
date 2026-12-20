@@ -1,26 +1,35 @@
 //* TOP DSIMS — verifiable certificates (§7.6, §17.2)
 
 model Certificate {
-  id               String            @id @default(uuid())
-  referenceId      String            @unique
-  number           String            @unique
-  traineeProfileId String
-  courseId         String?
-  status           CertificateStatus @default(ISSUED)
-  qrPayload        String?
-  issuedAt         DateTime          @default(now())
-  revokedAt        DateTime?
-  revokeReason     String?           @db.Text
-  issuedById       String?
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+  id                String            @id @default(uuid())
+  referenceId       String            @unique
+  number            String            @unique
+  verificationToken String            @unique
+  verificationUrl   String?
+  traineeProfileId  String
+  branchId          String?
+  courseId          String?
+  licenseClass      LicenseClass?
+  status            CertificateStatus @default(ISSUED)
+  qrPayload         String?
+  issuedAt          DateTime          @default(now())
+  expiresAt         DateTime?
+  revokedAt         DateTime?
+  revokedById       String?
+  revokeReason      String?           @db.Text
+  issuedById        String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
 
-  traineeProfile TraineeProfile @relation(fields: [traineeProfileId], references: [id], onDelete: Restrict)
-  course         Course?        @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  issuedBy       User?          @relation("CertificateIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  traineeProfile TraineeProfile               @relation(fields: [traineeProfileId], references: [id], onDelete: Restrict)
+  branch         Branch?                      @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  course         Course?                      @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  issuedBy       User?                        @relation("CertificateIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
+  revokedBy      User?                        @relation("CertificateRevoker", fields: [revokedById], references: [id], onDelete: SetNull)
   verifications  CertificateVerificationLog[]
 
   @@index([traineeProfileId])
+  @@index([branchId, status])
   @@index([status, issuedAt])
   @@map("certificates")
 }

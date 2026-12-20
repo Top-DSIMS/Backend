@@ -167,6 +167,14 @@ export const RESOURCES: Array<{
     scope: PermissionScope.both,
   },
   {
+    slug: 'learning:certificates',
+    name: 'Learning Certificates',
+    category: 'learning',
+    description:
+      'Digital certificate issuance, retrieval, revocation, and QR access',
+    scope: PermissionScope.both,
+  },
+  {
     slug: 'page:admin',
     name: 'Admin Panel',
     category: 'page',
@@ -497,6 +505,7 @@ const CUSTOM_ROLES: Array<{
       { resource: 'learning:exams', actions: ['read', 'list'] },
       { resource: 'learning:checklists', actions: ['read', 'list'] },
       { resource: 'learning:practical-assessments', actions: ['read', 'list'] },
+      { resource: 'learning:certificates', actions: ['read', 'list'] },
     ],
   },
   {
@@ -544,6 +553,7 @@ const CUSTOM_ROLES: Array<{
       { resource: 'learning:exams', actions: ['read', 'list'] },
       { resource: 'learning:checklists', actions: ['read', 'list'] },
       { resource: 'learning:practical-assessments', actions: ['read', 'list'] },
+      { resource: 'learning:certificates', actions: ['read', 'list'] },
     ],
   },
 ];

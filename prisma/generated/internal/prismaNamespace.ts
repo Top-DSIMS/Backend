@@ -11228,12 +11228,18 @@ export const CertificateScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
   number: 'number',
+  verificationToken: 'verificationToken',
+  verificationUrl: 'verificationUrl',
   traineeProfileId: 'traineeProfileId',
+  branchId: 'branchId',
   courseId: 'courseId',
+  licenseClass: 'licenseClass',
   status: 'status',
   qrPayload: 'qrPayload',
   issuedAt: 'issuedAt',
+  expiresAt: 'expiresAt',
   revokedAt: 'revokedAt',
+  revokedById: 'revokedById',
   revokeReason: 'revokeReason',
   issuedById: 'issuedById',
   createdAt: 'createdAt',
@@ -13328,18 +13334,6 @@ export type ListEnumInspectionResultFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'InspectionResult[]'>;
 
 /**
- * Reference to a field of type 'CertificateStatus'
- */
-export type EnumCertificateStatusFieldRefInput<$PrismaModel> =
-  FieldRefInputType<$PrismaModel, 'CertificateStatus'>;
-
-/**
- * Reference to a field of type 'CertificateStatus[]'
- */
-export type ListEnumCertificateStatusFieldRefInput<$PrismaModel> =
-  FieldRefInputType<$PrismaModel, 'CertificateStatus[]'>;
-
-/**
  * Reference to a field of type 'LicenseClass'
  */
 export type EnumLicenseClassFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -13354,6 +13348,18 @@ export type ListEnumLicenseClassFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
   'LicenseClass[]'
 >;
+
+/**
+ * Reference to a field of type 'CertificateStatus'
+ */
+export type EnumCertificateStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'CertificateStatus'>;
+
+/**
+ * Reference to a field of type 'CertificateStatus[]'
+ */
+export type ListEnumCertificateStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'CertificateStatus[]'>;
 
 /**
  * Reference to a field of type 'PracticalAssessmentStatus'

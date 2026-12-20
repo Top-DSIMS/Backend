@@ -26,6 +26,7 @@ model Branch {
   tickets      SupportTicket[]
   pricingRules PricingRule[]
   payrollRuns  PayrollRun[]
+  certificates Certificate[]
 
   @@index([isActive])
   @@index([deletedAt])

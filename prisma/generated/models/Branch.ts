@@ -257,6 +257,7 @@ export type BranchWhereInput = {
   tickets?: Prisma.SupportTicketListRelationFilter;
   pricingRules?: Prisma.PricingRuleListRelationFilter;
   payrollRuns?: Prisma.PayrollRunListRelationFilter;
+  certificates?: Prisma.CertificateListRelationFilter;
 };
 
 export type BranchOrderByWithRelationInput = {
@@ -284,6 +285,7 @@ export type BranchOrderByWithRelationInput = {
   tickets?: Prisma.SupportTicketOrderByRelationAggregateInput;
   pricingRules?: Prisma.PricingRuleOrderByRelationAggregateInput;
   payrollRuns?: Prisma.PayrollRunOrderByRelationAggregateInput;
+  certificates?: Prisma.CertificateOrderByRelationAggregateInput;
 };
 
 export type BranchWhereUniqueInput = Prisma.AtLeast<
@@ -318,6 +320,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<
     tickets?: Prisma.SupportTicketListRelationFilter;
     pricingRules?: Prisma.PricingRuleListRelationFilter;
     payrollRuns?: Prisma.PayrollRunListRelationFilter;
+    certificates?: Prisma.CertificateListRelationFilter;
   },
   'id' | 'referenceId' | 'code'
 >;
@@ -393,6 +396,7 @@ export type BranchCreateInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateInput = {
@@ -419,6 +423,7 @@ export type BranchUncheckedCreateInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUpdateInput = {
@@ -449,6 +454,7 @@ export type BranchUpdateInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateInput = {
@@ -479,6 +485,7 @@ export type BranchUncheckedUpdateInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateManyInput = {
@@ -623,6 +630,34 @@ export type BranchUpdateOneWithoutPayrollRunsNestedInput = {
       Prisma.BranchUpdateWithoutPayrollRunsInput
     >,
     Prisma.BranchUncheckedUpdateWithoutPayrollRunsInput
+  >;
+};
+
+export type BranchCreateNestedOneWithoutCertificatesInput = {
+  create?: Prisma.XOR<
+    Prisma.BranchCreateWithoutCertificatesInput,
+    Prisma.BranchUncheckedCreateWithoutCertificatesInput
+  >;
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutCertificatesInput;
+  connect?: Prisma.BranchWhereUniqueInput;
+};
+
+export type BranchUpdateOneWithoutCertificatesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.BranchCreateWithoutCertificatesInput,
+    Prisma.BranchUncheckedCreateWithoutCertificatesInput
+  >;
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutCertificatesInput;
+  upsert?: Prisma.BranchUpsertWithoutCertificatesInput;
+  disconnect?: Prisma.BranchWhereInput | boolean;
+  delete?: Prisma.BranchWhereInput | boolean;
+  connect?: Prisma.BranchWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.BranchUpdateToOneWithWhereWithoutCertificatesInput,
+      Prisma.BranchUpdateWithoutCertificatesInput
+    >,
+    Prisma.BranchUncheckedUpdateWithoutCertificatesInput
   >;
 };
 
@@ -1009,6 +1044,7 @@ export type BranchCreateWithoutPayrollRunsInput = {
   geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutPayrollRunsInput = {
@@ -1034,6 +1070,7 @@ export type BranchUncheckedCreateWithoutPayrollRunsInput = {
   geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutPayrollRunsInput = {
@@ -1091,6 +1128,7 @@ export type BranchUpdateWithoutPayrollRunsInput = {
   geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutPayrollRunsInput = {
@@ -1120,6 +1158,147 @@ export type BranchUncheckedUpdateWithoutPayrollRunsInput = {
   geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
+};
+
+export type BranchCreateWithoutCertificatesInput = {
+  id?: string;
+  referenceId: string;
+  name: string;
+  code: string;
+  address?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutBranchesCreatedInput;
+  yards?: Prisma.YardCreateNestedManyWithoutBranchInput;
+  memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
+  packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
+  vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
+  employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
+  geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
+  tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
+  pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+};
+
+export type BranchUncheckedCreateWithoutCertificatesInput = {
+  id?: string;
+  referenceId: string;
+  name: string;
+  code: string;
+  address?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  isActive?: boolean;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  yards?: Prisma.YardUncheckedCreateNestedManyWithoutBranchInput;
+  memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
+  packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
+  vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
+  employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
+  geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
+  tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
+  pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+};
+
+export type BranchCreateOrConnectWithoutCertificatesInput = {
+  where: Prisma.BranchWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.BranchCreateWithoutCertificatesInput,
+    Prisma.BranchUncheckedCreateWithoutCertificatesInput
+  >;
+};
+
+export type BranchUpsertWithoutCertificatesInput = {
+  update: Prisma.XOR<
+    Prisma.BranchUpdateWithoutCertificatesInput,
+    Prisma.BranchUncheckedUpdateWithoutCertificatesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.BranchCreateWithoutCertificatesInput,
+    Prisma.BranchUncheckedCreateWithoutCertificatesInput
+  >;
+  where?: Prisma.BranchWhereInput;
+};
+
+export type BranchUpdateToOneWithWhereWithoutCertificatesInput = {
+  where?: Prisma.BranchWhereInput;
+  data: Prisma.XOR<
+    Prisma.BranchUpdateWithoutCertificatesInput,
+    Prisma.BranchUncheckedUpdateWithoutCertificatesInput
+  >;
+};
+
+export type BranchUpdateWithoutCertificatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  code?: Prisma.StringFieldUpdateOperationsInput | string;
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdBy?: Prisma.UserUpdateOneWithoutBranchesCreatedNestedInput;
+  yards?: Prisma.YardUpdateManyWithoutBranchNestedInput;
+  memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
+  packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
+  vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
+  employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
+  geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
+  tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
+  pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+};
+
+export type BranchUncheckedUpdateWithoutCertificatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  code?: Prisma.StringFieldUpdateOperationsInput | string;
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  yards?: Prisma.YardUncheckedUpdateManyWithoutBranchNestedInput;
+  memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
+  packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
+  vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
+  employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
+  geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
+  tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
+  pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutPackagesInput = {
@@ -1145,6 +1324,7 @@ export type BranchCreateWithoutPackagesInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutPackagesInput = {
@@ -1170,6 +1350,7 @@ export type BranchUncheckedCreateWithoutPackagesInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutPackagesInput = {
@@ -1227,6 +1408,7 @@ export type BranchUpdateWithoutPackagesInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutPackagesInput = {
@@ -1256,6 +1438,7 @@ export type BranchUncheckedUpdateWithoutPackagesInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutEnrollmentsInput = {
@@ -1281,6 +1464,7 @@ export type BranchCreateWithoutEnrollmentsInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutEnrollmentsInput = {
@@ -1306,6 +1490,7 @@ export type BranchUncheckedCreateWithoutEnrollmentsInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutEnrollmentsInput = {
@@ -1363,6 +1548,7 @@ export type BranchUpdateWithoutEnrollmentsInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1392,6 +1578,7 @@ export type BranchUncheckedUpdateWithoutEnrollmentsInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutTicketsInput = {
@@ -1417,6 +1604,7 @@ export type BranchCreateWithoutTicketsInput = {
   geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutTicketsInput = {
@@ -1442,6 +1630,7 @@ export type BranchUncheckedCreateWithoutTicketsInput = {
   geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutTicketsInput = {
@@ -1499,6 +1688,7 @@ export type BranchUpdateWithoutTicketsInput = {
   geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutTicketsInput = {
@@ -1528,6 +1718,7 @@ export type BranchUncheckedUpdateWithoutTicketsInput = {
   geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutVehiclesInput = {
@@ -1553,6 +1744,7 @@ export type BranchCreateWithoutVehiclesInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutVehiclesInput = {
@@ -1578,6 +1770,7 @@ export type BranchUncheckedCreateWithoutVehiclesInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutVehiclesInput = {
@@ -1635,6 +1828,7 @@ export type BranchUpdateWithoutVehiclesInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutVehiclesInput = {
@@ -1664,6 +1858,7 @@ export type BranchUncheckedUpdateWithoutVehiclesInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutYardsInput = {
@@ -1689,6 +1884,7 @@ export type BranchCreateWithoutYardsInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutYardsInput = {
@@ -1714,6 +1910,7 @@ export type BranchUncheckedCreateWithoutYardsInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutYardsInput = {
@@ -1771,6 +1968,7 @@ export type BranchUpdateWithoutYardsInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutYardsInput = {
@@ -1800,6 +1998,7 @@ export type BranchUncheckedUpdateWithoutYardsInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutMembershipsInput = {
@@ -1825,6 +2024,7 @@ export type BranchCreateWithoutMembershipsInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutMembershipsInput = {
@@ -1850,6 +2050,7 @@ export type BranchUncheckedCreateWithoutMembershipsInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutMembershipsInput = {
@@ -1907,6 +2108,7 @@ export type BranchUpdateWithoutMembershipsInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutMembershipsInput = {
@@ -1936,6 +2138,7 @@ export type BranchUncheckedUpdateWithoutMembershipsInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutEmployeesInput = {
@@ -1961,6 +2164,7 @@ export type BranchCreateWithoutEmployeesInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutEmployeesInput = {
@@ -1986,6 +2190,7 @@ export type BranchUncheckedCreateWithoutEmployeesInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutEmployeesInput = {
@@ -2043,6 +2248,7 @@ export type BranchUpdateWithoutEmployeesInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutEmployeesInput = {
@@ -2072,6 +2278,7 @@ export type BranchUncheckedUpdateWithoutEmployeesInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutPricingRulesInput = {
@@ -2097,6 +2304,7 @@ export type BranchCreateWithoutPricingRulesInput = {
   geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutPricingRulesInput = {
@@ -2122,6 +2330,7 @@ export type BranchUncheckedCreateWithoutPricingRulesInput = {
   geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutPricingRulesInput = {
@@ -2179,6 +2388,7 @@ export type BranchUpdateWithoutPricingRulesInput = {
   geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutPricingRulesInput = {
@@ -2208,6 +2418,7 @@ export type BranchUncheckedUpdateWithoutPricingRulesInput = {
   geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutSlotsInput = {
@@ -2233,6 +2444,7 @@ export type BranchCreateWithoutSlotsInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutSlotsInput = {
@@ -2258,6 +2470,7 @@ export type BranchUncheckedCreateWithoutSlotsInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutSlotsInput = {
@@ -2315,6 +2528,7 @@ export type BranchUpdateWithoutSlotsInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutSlotsInput = {
@@ -2344,6 +2558,7 @@ export type BranchUncheckedUpdateWithoutSlotsInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutGeofencesInput = {
@@ -2369,6 +2584,7 @@ export type BranchCreateWithoutGeofencesInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutGeofencesInput = {
@@ -2394,6 +2610,7 @@ export type BranchUncheckedCreateWithoutGeofencesInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutGeofencesInput = {
@@ -2451,6 +2668,7 @@ export type BranchUpdateWithoutGeofencesInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutGeofencesInput = {
@@ -2480,6 +2698,7 @@ export type BranchUncheckedUpdateWithoutGeofencesInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchCreateWithoutCreatedByInput = {
@@ -2505,6 +2724,7 @@ export type BranchCreateWithoutCreatedByInput = {
   tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchUncheckedCreateWithoutCreatedByInput = {
@@ -2530,6 +2750,7 @@ export type BranchUncheckedCreateWithoutCreatedByInput = {
   tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
   pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
 };
 
 export type BranchCreateOrConnectWithoutCreatedByInput = {
@@ -2634,6 +2855,7 @@ export type BranchUpdateWithoutCreatedByInput = {
   tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateWithoutCreatedByInput = {
@@ -2663,6 +2885,7 @@ export type BranchUncheckedUpdateWithoutCreatedByInput = {
   tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
   pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
 };
 
 export type BranchUncheckedUpdateManyWithoutCreatedByInput = {
@@ -2699,6 +2922,7 @@ export type BranchCountOutputType = {
   tickets: number;
   pricingRules: number;
   payrollRuns: number;
+  certificates: number;
 };
 
 export type BranchCountOutputTypeSelect<
@@ -2716,6 +2940,7 @@ export type BranchCountOutputTypeSelect<
   tickets?: boolean | BranchCountOutputTypeCountTicketsArgs;
   pricingRules?: boolean | BranchCountOutputTypeCountPricingRulesArgs;
   payrollRuns?: boolean | BranchCountOutputTypeCountPayrollRunsArgs;
+  certificates?: boolean | BranchCountOutputTypeCountCertificatesArgs;
 };
 
 /**
@@ -2841,6 +3066,16 @@ export type BranchCountOutputTypeCountPayrollRunsArgs<
   where?: Prisma.PayrollRunWhereInput;
 };
 
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountCertificatesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.CertificateWhereInput;
+};
+
 export type BranchSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -2870,6 +3105,7 @@ export type BranchSelect<
     tickets?: boolean | Prisma.Branch$ticketsArgs<ExtArgs>;
     pricingRules?: boolean | Prisma.Branch$pricingRulesArgs<ExtArgs>;
     payrollRuns?: boolean | Prisma.Branch$payrollRunsArgs<ExtArgs>;
+    certificates?: boolean | Prisma.Branch$certificatesArgs<ExtArgs>;
     _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['branch']
@@ -2968,6 +3204,7 @@ export type BranchInclude<
   tickets?: boolean | Prisma.Branch$ticketsArgs<ExtArgs>;
   pricingRules?: boolean | Prisma.Branch$pricingRulesArgs<ExtArgs>;
   payrollRuns?: boolean | Prisma.Branch$payrollRunsArgs<ExtArgs>;
+  certificates?: boolean | Prisma.Branch$certificatesArgs<ExtArgs>;
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type BranchIncludeCreateManyAndReturn<
@@ -3001,6 +3238,7 @@ export type $BranchPayload<
     tickets: Prisma.$SupportTicketPayload<ExtArgs>[];
     pricingRules: Prisma.$PricingRulePayload<ExtArgs>[];
     payrollRuns: Prisma.$PayrollRunPayload<ExtArgs>[];
+    certificates: Prisma.$CertificatePayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -3694,6 +3932,17 @@ export interface Prisma__BranchClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$PayrollRunPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  certificates<T extends Prisma.Branch$certificatesArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Branch$certificatesArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$CertificatePayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -4561,6 +4810,37 @@ export type Branch$payrollRunsArgs<
   distinct?:
     | Prisma.PayrollRunScalarFieldEnum
     | Prisma.PayrollRunScalarFieldEnum[];
+};
+
+/**
+ * Branch.certificates
+ */
+export type Branch$certificatesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Certificate
+   */
+  select?: Prisma.CertificateSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Certificate
+   */
+  omit?: Prisma.CertificateOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CertificateInclude<ExtArgs> | null;
+  where?: Prisma.CertificateWhereInput;
+  orderBy?:
+    | Prisma.CertificateOrderByWithRelationInput
+    | Prisma.CertificateOrderByWithRelationInput[];
+  cursor?: Prisma.CertificateWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.CertificateScalarFieldEnum
+    | Prisma.CertificateScalarFieldEnum[];
 };
 
 /**
