@@ -203,6 +203,11 @@ enum SkillProficiencyLevel {
   INDEPENDENT // 4
 }
 
+enum PracticalAssessmentStatus {
+  DRAFT
+  SUBMITTED
+}
+
 enum RoadTestItemResult {
   PASS
   MINOR

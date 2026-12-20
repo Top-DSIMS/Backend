@@ -27,20 +27,24 @@ export type AggregateSkill = {
 };
 
 export type SkillAvgAggregateOutputType = {
+  maxScore: number | null;
   sortOrder: number | null;
 };
 
 export type SkillSumAggregateOutputType = {
+  maxScore: number | null;
   sortOrder: number | null;
 };
 
 export type SkillMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  checklistId: string | null;
   licenseClass: $Enums.LicenseClass | null;
   skillGroup: string | null;
   name: string | null;
   description: string | null;
+  maxScore: number | null;
   sortOrder: number | null;
   isActive: boolean | null;
   createdAt: Date | null;
@@ -50,10 +54,12 @@ export type SkillMinAggregateOutputType = {
 export type SkillMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  checklistId: string | null;
   licenseClass: $Enums.LicenseClass | null;
   skillGroup: string | null;
   name: string | null;
   description: string | null;
+  maxScore: number | null;
   sortOrder: number | null;
   isActive: boolean | null;
   createdAt: Date | null;
@@ -63,10 +69,12 @@ export type SkillMaxAggregateOutputType = {
 export type SkillCountAggregateOutputType = {
   id: number;
   referenceId: number;
+  checklistId: number;
   licenseClass: number;
   skillGroup: number;
   name: number;
   description: number;
+  maxScore: number;
   sortOrder: number;
   isActive: number;
   createdAt: number;
@@ -75,20 +83,24 @@ export type SkillCountAggregateOutputType = {
 };
 
 export type SkillAvgAggregateInputType = {
+  maxScore?: true;
   sortOrder?: true;
 };
 
 export type SkillSumAggregateInputType = {
+  maxScore?: true;
   sortOrder?: true;
 };
 
 export type SkillMinAggregateInputType = {
   id?: true;
   referenceId?: true;
+  checklistId?: true;
   licenseClass?: true;
   skillGroup?: true;
   name?: true;
   description?: true;
+  maxScore?: true;
   sortOrder?: true;
   isActive?: true;
   createdAt?: true;
@@ -98,10 +110,12 @@ export type SkillMinAggregateInputType = {
 export type SkillMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
+  checklistId?: true;
   licenseClass?: true;
   skillGroup?: true;
   name?: true;
   description?: true;
+  maxScore?: true;
   sortOrder?: true;
   isActive?: true;
   createdAt?: true;
@@ -111,10 +125,12 @@ export type SkillMaxAggregateInputType = {
 export type SkillCountAggregateInputType = {
   id?: true;
   referenceId?: true;
+  checklistId?: true;
   licenseClass?: true;
   skillGroup?: true;
   name?: true;
   description?: true;
+  maxScore?: true;
   sortOrder?: true;
   isActive?: true;
   createdAt?: true;
@@ -218,10 +234,12 @@ export type SkillGroupByArgs<
 export type SkillGroupByOutputType = {
   id: string;
   referenceId: string;
+  checklistId: string | null;
   licenseClass: $Enums.LicenseClass;
   skillGroup: string;
   name: string;
   description: string | null;
+  maxScore: number;
   sortOrder: number;
   isActive: boolean;
   createdAt: Date;
@@ -251,28 +269,37 @@ export type SkillWhereInput = {
   NOT?: Prisma.SkillWhereInput | Prisma.SkillWhereInput[];
   id?: Prisma.StringFilter<'Skill'> | string;
   referenceId?: Prisma.StringFilter<'Skill'> | string;
+  checklistId?: Prisma.StringNullableFilter<'Skill'> | string | null;
   licenseClass?: Prisma.EnumLicenseClassFilter<'Skill'> | $Enums.LicenseClass;
   skillGroup?: Prisma.StringFilter<'Skill'> | string;
   name?: Prisma.StringFilter<'Skill'> | string;
   description?: Prisma.StringNullableFilter<'Skill'> | string | null;
+  maxScore?: Prisma.IntFilter<'Skill'> | number;
   sortOrder?: Prisma.IntFilter<'Skill'> | number;
   isActive?: Prisma.BoolFilter<'Skill'> | boolean;
   createdAt?: Prisma.DateTimeFilter<'Skill'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Skill'> | Date | string;
+  checklist?: Prisma.XOR<
+    Prisma.CompetencyChecklistNullableScalarRelationFilter,
+    Prisma.CompetencyChecklistWhereInput
+  > | null;
   scores?: Prisma.SkillScoreListRelationFilter;
 };
 
 export type SkillOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  checklistId?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
   skillGroup?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  checklist?: Prisma.CompetencyChecklistOrderByWithRelationInput;
   scores?: Prisma.SkillScoreOrderByRelationAggregateInput;
 };
 
@@ -284,14 +311,20 @@ export type SkillWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.SkillWhereInput | Prisma.SkillWhereInput[];
     OR?: Prisma.SkillWhereInput[];
     NOT?: Prisma.SkillWhereInput | Prisma.SkillWhereInput[];
+    checklistId?: Prisma.StringNullableFilter<'Skill'> | string | null;
     licenseClass?: Prisma.EnumLicenseClassFilter<'Skill'> | $Enums.LicenseClass;
     skillGroup?: Prisma.StringFilter<'Skill'> | string;
     name?: Prisma.StringFilter<'Skill'> | string;
     description?: Prisma.StringNullableFilter<'Skill'> | string | null;
+    maxScore?: Prisma.IntFilter<'Skill'> | number;
     sortOrder?: Prisma.IntFilter<'Skill'> | number;
     isActive?: Prisma.BoolFilter<'Skill'> | boolean;
     createdAt?: Prisma.DateTimeFilter<'Skill'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Skill'> | Date | string;
+    checklist?: Prisma.XOR<
+      Prisma.CompetencyChecklistNullableScalarRelationFilter,
+      Prisma.CompetencyChecklistWhereInput
+    > | null;
     scores?: Prisma.SkillScoreListRelationFilter;
   },
   'id' | 'referenceId' | 'licenseClass_skillGroup_name'
@@ -300,10 +333,12 @@ export type SkillWhereUniqueInput = Prisma.AtLeast<
 export type SkillOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  checklistId?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
   skillGroup?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -325,6 +360,10 @@ export type SkillScalarWhereWithAggregatesInput = {
     | Prisma.SkillScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Skill'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'Skill'> | string;
+  checklistId?:
+    | Prisma.StringNullableWithAggregatesFilter<'Skill'>
+    | string
+    | null;
   licenseClass?:
     | Prisma.EnumLicenseClassWithAggregatesFilter<'Skill'>
     | $Enums.LicenseClass;
@@ -334,6 +373,7 @@ export type SkillScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'Skill'>
     | string
     | null;
+  maxScore?: Prisma.IntWithAggregatesFilter<'Skill'> | number;
   sortOrder?: Prisma.IntWithAggregatesFilter<'Skill'> | number;
   isActive?: Prisma.BoolWithAggregatesFilter<'Skill'> | boolean;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'Skill'> | Date | string;
@@ -347,20 +387,24 @@ export type SkillCreateInput = {
   skillGroup: string;
   name: string;
   description?: string | null;
+  maxScore?: number;
   sortOrder?: number;
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  checklist?: Prisma.CompetencyChecklistCreateNestedOneWithoutItemsInput;
   scores?: Prisma.SkillScoreCreateNestedManyWithoutSkillInput;
 };
 
 export type SkillUncheckedCreateInput = {
   id?: string;
   referenceId: string;
+  checklistId?: string | null;
   licenseClass: $Enums.LicenseClass;
   skillGroup: string;
   name: string;
   description?: string | null;
+  maxScore?: number;
   sortOrder?: number;
   isActive?: boolean;
   createdAt?: Date | string;
@@ -377,22 +421,26 @@ export type SkillUpdateInput = {
   skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  checklist?: Prisma.CompetencyChecklistUpdateOneWithoutItemsNestedInput;
   scores?: Prisma.SkillScoreUpdateManyWithoutSkillNestedInput;
 };
 
 export type SkillUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  checklistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
   skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -403,10 +451,12 @@ export type SkillUncheckedUpdateInput = {
 export type SkillCreateManyInput = {
   id?: string;
   referenceId: string;
+  checklistId?: string | null;
   licenseClass: $Enums.LicenseClass;
   skillGroup: string;
   name: string;
   description?: string | null;
+  maxScore?: number;
   sortOrder?: number;
   isActive?: boolean;
   createdAt?: Date | string;
@@ -422,6 +472,7 @@ export type SkillUpdateManyMutationInput = {
   skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -431,16 +482,28 @@ export type SkillUpdateManyMutationInput = {
 export type SkillUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  checklistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
   skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type SkillListRelationFilter = {
+  every?: Prisma.SkillWhereInput;
+  some?: Prisma.SkillWhereInput;
+  none?: Prisma.SkillWhereInput;
+};
+
+export type SkillOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder;
 };
 
 export type SkillLicenseClassSkillGroupNameCompoundUniqueInput = {
@@ -452,10 +515,12 @@ export type SkillLicenseClassSkillGroupNameCompoundUniqueInput = {
 export type SkillCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  checklistId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
   skillGroup?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -463,16 +528,19 @@ export type SkillCountOrderByAggregateInput = {
 };
 
 export type SkillAvgOrderByAggregateInput = {
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
 };
 
 export type SkillMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  checklistId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
   skillGroup?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -482,10 +550,12 @@ export type SkillMaxOrderByAggregateInput = {
 export type SkillMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  checklistId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
   skillGroup?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -493,6 +563,7 @@ export type SkillMinOrderByAggregateInput = {
 };
 
 export type SkillSumOrderByAggregateInput = {
+  maxScore?: Prisma.SortOrder;
   sortOrder?: Prisma.SortOrder;
 };
 
@@ -501,8 +572,90 @@ export type SkillScalarRelationFilter = {
   isNot?: Prisma.SkillWhereInput;
 };
 
-export type EnumLicenseClassFieldUpdateOperationsInput = {
-  set?: $Enums.LicenseClass;
+export type SkillCreateNestedManyWithoutChecklistInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillCreateWithoutChecklistInput,
+        Prisma.SkillUncheckedCreateWithoutChecklistInput
+      >
+    | Prisma.SkillCreateWithoutChecklistInput[]
+    | Prisma.SkillUncheckedCreateWithoutChecklistInput[];
+  connectOrCreate?:
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput[];
+  createMany?: Prisma.SkillCreateManyChecklistInputEnvelope;
+  connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+};
+
+export type SkillUncheckedCreateNestedManyWithoutChecklistInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillCreateWithoutChecklistInput,
+        Prisma.SkillUncheckedCreateWithoutChecklistInput
+      >
+    | Prisma.SkillCreateWithoutChecklistInput[]
+    | Prisma.SkillUncheckedCreateWithoutChecklistInput[];
+  connectOrCreate?:
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput[];
+  createMany?: Prisma.SkillCreateManyChecklistInputEnvelope;
+  connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+};
+
+export type SkillUpdateManyWithoutChecklistNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillCreateWithoutChecklistInput,
+        Prisma.SkillUncheckedCreateWithoutChecklistInput
+      >
+    | Prisma.SkillCreateWithoutChecklistInput[]
+    | Prisma.SkillUncheckedCreateWithoutChecklistInput[];
+  connectOrCreate?:
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput[];
+  upsert?:
+    | Prisma.SkillUpsertWithWhereUniqueWithoutChecklistInput
+    | Prisma.SkillUpsertWithWhereUniqueWithoutChecklistInput[];
+  createMany?: Prisma.SkillCreateManyChecklistInputEnvelope;
+  set?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  disconnect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  delete?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  update?:
+    | Prisma.SkillUpdateWithWhereUniqueWithoutChecklistInput
+    | Prisma.SkillUpdateWithWhereUniqueWithoutChecklistInput[];
+  updateMany?:
+    | Prisma.SkillUpdateManyWithWhereWithoutChecklistInput
+    | Prisma.SkillUpdateManyWithWhereWithoutChecklistInput[];
+  deleteMany?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[];
+};
+
+export type SkillUncheckedUpdateManyWithoutChecklistNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillCreateWithoutChecklistInput,
+        Prisma.SkillUncheckedCreateWithoutChecklistInput
+      >
+    | Prisma.SkillCreateWithoutChecklistInput[]
+    | Prisma.SkillUncheckedCreateWithoutChecklistInput[];
+  connectOrCreate?:
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput
+    | Prisma.SkillCreateOrConnectWithoutChecklistInput[];
+  upsert?:
+    | Prisma.SkillUpsertWithWhereUniqueWithoutChecklistInput
+    | Prisma.SkillUpsertWithWhereUniqueWithoutChecklistInput[];
+  createMany?: Prisma.SkillCreateManyChecklistInputEnvelope;
+  set?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  disconnect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  delete?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  connect?: Prisma.SkillWhereUniqueInput | Prisma.SkillWhereUniqueInput[];
+  update?:
+    | Prisma.SkillUpdateWithWhereUniqueWithoutChecklistInput
+    | Prisma.SkillUpdateWithWhereUniqueWithoutChecklistInput[];
+  updateMany?:
+    | Prisma.SkillUpdateManyWithWhereWithoutChecklistInput
+    | Prisma.SkillUpdateManyWithWhereWithoutChecklistInput[];
+  deleteMany?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[];
 };
 
 export type SkillCreateNestedOneWithoutScoresInput = {
@@ -531,6 +684,97 @@ export type SkillUpdateOneRequiredWithoutScoresNestedInput = {
   >;
 };
 
+export type SkillCreateWithoutChecklistInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  skillGroup: string;
+  name: string;
+  description?: string | null;
+  maxScore?: number;
+  sortOrder?: number;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  scores?: Prisma.SkillScoreCreateNestedManyWithoutSkillInput;
+};
+
+export type SkillUncheckedCreateWithoutChecklistInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  skillGroup: string;
+  name: string;
+  description?: string | null;
+  maxScore?: number;
+  sortOrder?: number;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  scores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSkillInput;
+};
+
+export type SkillCreateOrConnectWithoutChecklistInput = {
+  where: Prisma.SkillWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.SkillCreateWithoutChecklistInput,
+    Prisma.SkillUncheckedCreateWithoutChecklistInput
+  >;
+};
+
+export type SkillCreateManyChecklistInputEnvelope = {
+  data:
+    | Prisma.SkillCreateManyChecklistInput
+    | Prisma.SkillCreateManyChecklistInput[];
+  skipDuplicates?: boolean;
+};
+
+export type SkillUpsertWithWhereUniqueWithoutChecklistInput = {
+  where: Prisma.SkillWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.SkillUpdateWithoutChecklistInput,
+    Prisma.SkillUncheckedUpdateWithoutChecklistInput
+  >;
+  create: Prisma.XOR<
+    Prisma.SkillCreateWithoutChecklistInput,
+    Prisma.SkillUncheckedCreateWithoutChecklistInput
+  >;
+};
+
+export type SkillUpdateWithWhereUniqueWithoutChecklistInput = {
+  where: Prisma.SkillWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.SkillUpdateWithoutChecklistInput,
+    Prisma.SkillUncheckedUpdateWithoutChecklistInput
+  >;
+};
+
+export type SkillUpdateManyWithWhereWithoutChecklistInput = {
+  where: Prisma.SkillScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.SkillUpdateManyMutationInput,
+    Prisma.SkillUncheckedUpdateManyWithoutChecklistInput
+  >;
+};
+
+export type SkillScalarWhereInput = {
+  AND?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[];
+  OR?: Prisma.SkillScalarWhereInput[];
+  NOT?: Prisma.SkillScalarWhereInput | Prisma.SkillScalarWhereInput[];
+  id?: Prisma.StringFilter<'Skill'> | string;
+  referenceId?: Prisma.StringFilter<'Skill'> | string;
+  checklistId?: Prisma.StringNullableFilter<'Skill'> | string | null;
+  licenseClass?: Prisma.EnumLicenseClassFilter<'Skill'> | $Enums.LicenseClass;
+  skillGroup?: Prisma.StringFilter<'Skill'> | string;
+  name?: Prisma.StringFilter<'Skill'> | string;
+  description?: Prisma.StringNullableFilter<'Skill'> | string | null;
+  maxScore?: Prisma.IntFilter<'Skill'> | number;
+  sortOrder?: Prisma.IntFilter<'Skill'> | number;
+  isActive?: Prisma.BoolFilter<'Skill'> | boolean;
+  createdAt?: Prisma.DateTimeFilter<'Skill'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'Skill'> | Date | string;
+};
+
 export type SkillCreateWithoutScoresInput = {
   id?: string;
   referenceId: string;
@@ -538,19 +782,23 @@ export type SkillCreateWithoutScoresInput = {
   skillGroup: string;
   name: string;
   description?: string | null;
+  maxScore?: number;
   sortOrder?: number;
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  checklist?: Prisma.CompetencyChecklistCreateNestedOneWithoutItemsInput;
 };
 
 export type SkillUncheckedCreateWithoutScoresInput = {
   id?: string;
   referenceId: string;
+  checklistId?: string | null;
   licenseClass: $Enums.LicenseClass;
   skillGroup: string;
   name: string;
   description?: string | null;
+  maxScore?: number;
   sortOrder?: number;
   isActive?: boolean;
   createdAt?: Date | string;
@@ -594,13 +842,46 @@ export type SkillUpdateWithoutScoresInput = {
   skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  checklist?: Prisma.CompetencyChecklistUpdateOneWithoutItemsNestedInput;
+};
+
+export type SkillUncheckedUpdateWithoutScoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  checklistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
-export type SkillUncheckedUpdateWithoutScoresInput = {
+export type SkillCreateManyChecklistInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  skillGroup: string;
+  name: string;
+  description?: string | null;
+  maxScore?: number;
+  sortOrder?: number;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type SkillUpdateWithoutChecklistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   licenseClass?:
@@ -609,6 +890,41 @@ export type SkillUncheckedUpdateWithoutScoresInput = {
   skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  scores?: Prisma.SkillScoreUpdateManyWithoutSkillNestedInput;
+};
+
+export type SkillUncheckedUpdateWithoutChecklistInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  scores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSkillNestedInput;
+};
+
+export type SkillUncheckedUpdateManyWithoutChecklistInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  skillGroup?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -660,14 +976,17 @@ export type SkillSelect<
   {
     id?: boolean;
     referenceId?: boolean;
+    checklistId?: boolean;
     licenseClass?: boolean;
     skillGroup?: boolean;
     name?: boolean;
     description?: boolean;
+    maxScore?: boolean;
     sortOrder?: boolean;
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    checklist?: boolean | Prisma.Skill$checklistArgs<ExtArgs>;
     scores?: boolean | Prisma.Skill$scoresArgs<ExtArgs>;
     _count?: boolean | Prisma.SkillCountOutputTypeDefaultArgs<ExtArgs>;
   },
@@ -681,14 +1000,17 @@ export type SkillSelectCreateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    checklistId?: boolean;
     licenseClass?: boolean;
     skillGroup?: boolean;
     name?: boolean;
     description?: boolean;
+    maxScore?: boolean;
     sortOrder?: boolean;
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    checklist?: boolean | Prisma.Skill$checklistArgs<ExtArgs>;
   },
   ExtArgs['result']['skill']
 >;
@@ -700,14 +1022,17 @@ export type SkillSelectUpdateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    checklistId?: boolean;
     licenseClass?: boolean;
     skillGroup?: boolean;
     name?: boolean;
     description?: boolean;
+    maxScore?: boolean;
     sortOrder?: boolean;
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    checklist?: boolean | Prisma.Skill$checklistArgs<ExtArgs>;
   },
   ExtArgs['result']['skill']
 >;
@@ -715,10 +1040,12 @@ export type SkillSelectUpdateManyAndReturn<
 export type SkillSelectScalar = {
   id?: boolean;
   referenceId?: boolean;
+  checklistId?: boolean;
   licenseClass?: boolean;
   skillGroup?: boolean;
   name?: boolean;
   description?: boolean;
+  maxScore?: boolean;
   sortOrder?: boolean;
   isActive?: boolean;
   createdAt?: boolean;
@@ -731,10 +1058,12 @@ export type SkillOmit<
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
   | 'referenceId'
+  | 'checklistId'
   | 'licenseClass'
   | 'skillGroup'
   | 'name'
   | 'description'
+  | 'maxScore'
   | 'sortOrder'
   | 'isActive'
   | 'createdAt'
@@ -745,17 +1074,22 @@ export type SkillInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  checklist?: boolean | Prisma.Skill$checklistArgs<ExtArgs>;
   scores?: boolean | Prisma.Skill$scoresArgs<ExtArgs>;
   _count?: boolean | Prisma.SkillCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type SkillIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = {};
+> = {
+  checklist?: boolean | Prisma.Skill$checklistArgs<ExtArgs>;
+};
 export type SkillIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = {};
+> = {
+  checklist?: boolean | Prisma.Skill$checklistArgs<ExtArgs>;
+};
 
 export type $SkillPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -763,16 +1097,19 @@ export type $SkillPayload<
 > = {
   name: 'Skill';
   objects: {
+    checklist: Prisma.$CompetencyChecklistPayload<ExtArgs> | null;
     scores: Prisma.$SkillScorePayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
       referenceId: string;
+      checklistId: string | null;
       licenseClass: $Enums.LicenseClass;
       skillGroup: string;
       name: string;
       description: string | null;
+      maxScore: number;
       sortOrder: number;
       isActive: boolean;
       createdAt: Date;
@@ -1327,6 +1664,19 @@ export interface Prisma__SkillClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  checklist<T extends Prisma.Skill$checklistArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Skill$checklistArgs<ExtArgs>>,
+  ): Prisma.Prisma__CompetencyChecklistClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$CompetencyChecklistPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   scores<T extends Prisma.Skill$scoresArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.Skill$scoresArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
@@ -1382,10 +1732,12 @@ export interface Prisma__SkillClient<
 export interface SkillFieldRefs {
   readonly id: Prisma.FieldRef<'Skill', 'String'>;
   readonly referenceId: Prisma.FieldRef<'Skill', 'String'>;
+  readonly checklistId: Prisma.FieldRef<'Skill', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'Skill', 'LicenseClass'>;
   readonly skillGroup: Prisma.FieldRef<'Skill', 'String'>;
   readonly name: Prisma.FieldRef<'Skill', 'String'>;
   readonly description: Prisma.FieldRef<'Skill', 'String'>;
+  readonly maxScore: Prisma.FieldRef<'Skill', 'Int'>;
   readonly sortOrder: Prisma.FieldRef<'Skill', 'Int'>;
   readonly isActive: Prisma.FieldRef<'Skill', 'Boolean'>;
   readonly createdAt: Prisma.FieldRef<'Skill', 'DateTime'>;
@@ -1668,6 +2020,10 @@ export type SkillCreateManyAndReturnArgs<
    */
   data: Prisma.SkillCreateManyInput | Prisma.SkillCreateManyInput[];
   skipDuplicates?: boolean;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SkillIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -1753,6 +2109,10 @@ export type SkillUpdateManyAndReturnArgs<
    * Limit how many Skills to update.
    */
   limit?: number;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SkillIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -1828,6 +2188,28 @@ export type SkillDeleteManyArgs<
    * Limit how many Skills to delete.
    */
   limit?: number;
+};
+
+/**
+ * Skill.checklist
+ */
+export type Skill$checklistArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the CompetencyChecklist
+   */
+  select?: Prisma.CompetencyChecklistSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the CompetencyChecklist
+   */
+  omit?: Prisma.CompetencyChecklistOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompetencyChecklistInclude<ExtArgs> | null;
+  where?: Prisma.CompetencyChecklistWhereInput;
 };
 
 /**

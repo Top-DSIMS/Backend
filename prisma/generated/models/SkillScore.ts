@@ -20,17 +20,33 @@ export type SkillScoreModel =
 
 export type AggregateSkillScore = {
   _count: SkillScoreCountAggregateOutputType | null;
+  _avg: SkillScoreAvgAggregateOutputType | null;
+  _sum: SkillScoreSumAggregateOutputType | null;
   _min: SkillScoreMinAggregateOutputType | null;
   _max: SkillScoreMaxAggregateOutputType | null;
+};
+
+export type SkillScoreAvgAggregateOutputType = {
+  score: number | null;
+  maxScore: number | null;
+};
+
+export type SkillScoreSumAggregateOutputType = {
+  score: number | null;
+  maxScore: number | null;
 };
 
 export type SkillScoreMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  assessmentId: string | null;
   sessionId: string | null;
   traineeProfileId: string | null;
   skillId: string | null;
   level: $Enums.SkillProficiencyLevel | null;
+  score: number | null;
+  maxScore: number | null;
+  isNotApplicable: boolean | null;
   comment: string | null;
   scoredById: string | null;
   scoredAt: Date | null;
@@ -41,10 +57,14 @@ export type SkillScoreMinAggregateOutputType = {
 export type SkillScoreMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  assessmentId: string | null;
   sessionId: string | null;
   traineeProfileId: string | null;
   skillId: string | null;
   level: $Enums.SkillProficiencyLevel | null;
+  score: number | null;
+  maxScore: number | null;
+  isNotApplicable: boolean | null;
   comment: string | null;
   scoredById: string | null;
   scoredAt: Date | null;
@@ -55,10 +75,14 @@ export type SkillScoreMaxAggregateOutputType = {
 export type SkillScoreCountAggregateOutputType = {
   id: number;
   referenceId: number;
+  assessmentId: number;
   sessionId: number;
   traineeProfileId: number;
   skillId: number;
   level: number;
+  score: number;
+  maxScore: number;
+  isNotApplicable: number;
   comment: number;
   scoredById: number;
   scoredAt: number;
@@ -67,13 +91,27 @@ export type SkillScoreCountAggregateOutputType = {
   _all: number;
 };
 
+export type SkillScoreAvgAggregateInputType = {
+  score?: true;
+  maxScore?: true;
+};
+
+export type SkillScoreSumAggregateInputType = {
+  score?: true;
+  maxScore?: true;
+};
+
 export type SkillScoreMinAggregateInputType = {
   id?: true;
   referenceId?: true;
+  assessmentId?: true;
   sessionId?: true;
   traineeProfileId?: true;
   skillId?: true;
   level?: true;
+  score?: true;
+  maxScore?: true;
+  isNotApplicable?: true;
   comment?: true;
   scoredById?: true;
   scoredAt?: true;
@@ -84,10 +122,14 @@ export type SkillScoreMinAggregateInputType = {
 export type SkillScoreMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
+  assessmentId?: true;
   sessionId?: true;
   traineeProfileId?: true;
   skillId?: true;
   level?: true;
+  score?: true;
+  maxScore?: true;
+  isNotApplicable?: true;
   comment?: true;
   scoredById?: true;
   scoredAt?: true;
@@ -98,10 +140,14 @@ export type SkillScoreMaxAggregateInputType = {
 export type SkillScoreCountAggregateInputType = {
   id?: true;
   referenceId?: true;
+  assessmentId?: true;
   sessionId?: true;
   traineeProfileId?: true;
   skillId?: true;
   level?: true;
+  score?: true;
+  maxScore?: true;
+  isNotApplicable?: true;
   comment?: true;
   scoredById?: true;
   scoredAt?: true;
@@ -153,6 +199,18 @@ export type SkillScoreAggregateArgs<
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    *
+   * Select which fields to average
+   **/
+  _avg?: SkillScoreAvgAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+   **/
+  _sum?: SkillScoreSumAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
    **/
   _min?: SkillScoreMinAggregateInputType;
@@ -185,6 +243,8 @@ export type SkillScoreGroupByArgs<
   take?: number;
   skip?: number;
   _count?: SkillScoreCountAggregateInputType | true;
+  _avg?: SkillScoreAvgAggregateInputType;
+  _sum?: SkillScoreSumAggregateInputType;
   _min?: SkillScoreMinAggregateInputType;
   _max?: SkillScoreMaxAggregateInputType;
 };
@@ -192,16 +252,22 @@ export type SkillScoreGroupByArgs<
 export type SkillScoreGroupByOutputType = {
   id: string;
   referenceId: string;
+  assessmentId: string | null;
   sessionId: string;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level: $Enums.SkillProficiencyLevel | null;
+  score: number | null;
+  maxScore: number;
+  isNotApplicable: boolean;
   comment: string | null;
   scoredById: string;
   scoredAt: Date;
   createdAt: Date;
   updatedAt: Date;
   _count: SkillScoreCountAggregateOutputType | null;
+  _avg: SkillScoreAvgAggregateOutputType | null;
+  _sum: SkillScoreSumAggregateOutputType | null;
   _min: SkillScoreMinAggregateOutputType | null;
   _max: SkillScoreMaxAggregateOutputType | null;
 };
@@ -225,17 +291,26 @@ export type SkillScoreWhereInput = {
   NOT?: Prisma.SkillScoreWhereInput | Prisma.SkillScoreWhereInput[];
   id?: Prisma.StringFilter<'SkillScore'> | string;
   referenceId?: Prisma.StringFilter<'SkillScore'> | string;
+  assessmentId?: Prisma.StringNullableFilter<'SkillScore'> | string | null;
   sessionId?: Prisma.StringFilter<'SkillScore'> | string;
   traineeProfileId?: Prisma.StringFilter<'SkillScore'> | string;
   skillId?: Prisma.StringFilter<'SkillScore'> | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFilter<'SkillScore'>
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.EnumSkillProficiencyLevelNullableFilter<'SkillScore'>
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.IntNullableFilter<'SkillScore'> | number | null;
+  maxScore?: Prisma.IntFilter<'SkillScore'> | number;
+  isNotApplicable?: Prisma.BoolFilter<'SkillScore'> | boolean;
   comment?: Prisma.StringNullableFilter<'SkillScore'> | string | null;
   scoredById?: Prisma.StringFilter<'SkillScore'> | string;
   scoredAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
   createdAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
+  assessment?: Prisma.XOR<
+    Prisma.PracticalAssessmentNullableScalarRelationFilter,
+    Prisma.PracticalAssessmentWhereInput
+  > | null;
   session?: Prisma.XOR<
     Prisma.TrainingSessionScalarRelationFilter,
     Prisma.TrainingSessionWhereInput
@@ -251,15 +326,20 @@ export type SkillScoreWhereInput = {
 export type SkillScoreOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  assessmentId?: Prisma.SortOrderInput | Prisma.SortOrder;
   sessionId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   skillId?: Prisma.SortOrder;
-  level?: Prisma.SortOrder;
+  level?: Prisma.SortOrderInput | Prisma.SortOrder;
+  score?: Prisma.SortOrderInput | Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
+  isNotApplicable?: Prisma.SortOrder;
   comment?: Prisma.SortOrderInput | Prisma.SortOrder;
   scoredById?: Prisma.SortOrder;
   scoredAt?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  assessment?: Prisma.PracticalAssessmentOrderByWithRelationInput;
   session?: Prisma.TrainingSessionOrderByWithRelationInput;
   traineeProfile?: Prisma.TraineeProfileOrderByWithRelationInput;
   skill?: Prisma.SkillOrderByWithRelationInput;
@@ -270,20 +350,30 @@ export type SkillScoreWhereUniqueInput = Prisma.AtLeast<
   {
     id?: string;
     referenceId?: string;
+    assessmentId_skillId?: Prisma.SkillScoreAssessmentIdSkillIdCompoundUniqueInput;
     AND?: Prisma.SkillScoreWhereInput | Prisma.SkillScoreWhereInput[];
     OR?: Prisma.SkillScoreWhereInput[];
     NOT?: Prisma.SkillScoreWhereInput | Prisma.SkillScoreWhereInput[];
+    assessmentId?: Prisma.StringNullableFilter<'SkillScore'> | string | null;
     sessionId?: Prisma.StringFilter<'SkillScore'> | string;
     traineeProfileId?: Prisma.StringFilter<'SkillScore'> | string;
     skillId?: Prisma.StringFilter<'SkillScore'> | string;
     level?:
-      | Prisma.EnumSkillProficiencyLevelFilter<'SkillScore'>
-      | $Enums.SkillProficiencyLevel;
+      | Prisma.EnumSkillProficiencyLevelNullableFilter<'SkillScore'>
+      | $Enums.SkillProficiencyLevel
+      | null;
+    score?: Prisma.IntNullableFilter<'SkillScore'> | number | null;
+    maxScore?: Prisma.IntFilter<'SkillScore'> | number;
+    isNotApplicable?: Prisma.BoolFilter<'SkillScore'> | boolean;
     comment?: Prisma.StringNullableFilter<'SkillScore'> | string | null;
     scoredById?: Prisma.StringFilter<'SkillScore'> | string;
     scoredAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
     createdAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
+    assessment?: Prisma.XOR<
+      Prisma.PracticalAssessmentNullableScalarRelationFilter,
+      Prisma.PracticalAssessmentWhereInput
+    > | null;
     session?: Prisma.XOR<
       Prisma.TrainingSessionScalarRelationFilter,
       Prisma.TrainingSessionWhereInput
@@ -301,24 +391,30 @@ export type SkillScoreWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserWhereInput
     >;
   },
-  'id' | 'referenceId'
+  'id' | 'referenceId' | 'assessmentId_skillId'
 >;
 
 export type SkillScoreOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  assessmentId?: Prisma.SortOrderInput | Prisma.SortOrder;
   sessionId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   skillId?: Prisma.SortOrder;
-  level?: Prisma.SortOrder;
+  level?: Prisma.SortOrderInput | Prisma.SortOrder;
+  score?: Prisma.SortOrderInput | Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
+  isNotApplicable?: Prisma.SortOrder;
   comment?: Prisma.SortOrderInput | Prisma.SortOrder;
   scoredById?: Prisma.SortOrder;
   scoredAt?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   _count?: Prisma.SkillScoreCountOrderByAggregateInput;
+  _avg?: Prisma.SkillScoreAvgOrderByAggregateInput;
   _max?: Prisma.SkillScoreMaxOrderByAggregateInput;
   _min?: Prisma.SkillScoreMinOrderByAggregateInput;
+  _sum?: Prisma.SkillScoreSumOrderByAggregateInput;
 };
 
 export type SkillScoreScalarWhereWithAggregatesInput = {
@@ -331,12 +427,20 @@ export type SkillScoreScalarWhereWithAggregatesInput = {
     | Prisma.SkillScoreScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'SkillScore'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'SkillScore'> | string;
+  assessmentId?:
+    | Prisma.StringNullableWithAggregatesFilter<'SkillScore'>
+    | string
+    | null;
   sessionId?: Prisma.StringWithAggregatesFilter<'SkillScore'> | string;
   traineeProfileId?: Prisma.StringWithAggregatesFilter<'SkillScore'> | string;
   skillId?: Prisma.StringWithAggregatesFilter<'SkillScore'> | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelWithAggregatesFilter<'SkillScore'>
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.EnumSkillProficiencyLevelNullableWithAggregatesFilter<'SkillScore'>
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.IntNullableWithAggregatesFilter<'SkillScore'> | number | null;
+  maxScore?: Prisma.IntWithAggregatesFilter<'SkillScore'> | number;
+  isNotApplicable?: Prisma.BoolWithAggregatesFilter<'SkillScore'> | boolean;
   comment?:
     | Prisma.StringNullableWithAggregatesFilter<'SkillScore'>
     | string
@@ -350,11 +454,15 @@ export type SkillScoreScalarWhereWithAggregatesInput = {
 export type SkillScoreCreateInput = {
   id?: string;
   referenceId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  assessment?: Prisma.PracticalAssessmentCreateNestedOneWithoutScoresInput;
   session: Prisma.TrainingSessionCreateNestedOneWithoutSkillScoresInput;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutSkillScoresInput;
   skill: Prisma.SkillCreateNestedOneWithoutScoresInput;
@@ -364,10 +472,14 @@ export type SkillScoreCreateInput = {
 export type SkillScoreUncheckedCreateInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -379,12 +491,17 @@ export type SkillScoreUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  assessment?: Prisma.PracticalAssessmentUpdateOneWithoutScoresNestedInput;
   session?: Prisma.TrainingSessionUpdateOneRequiredWithoutSkillScoresNestedInput;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutSkillScoresNestedInput;
   skill?: Prisma.SkillUpdateOneRequiredWithoutScoresNestedInput;
@@ -394,12 +511,20 @@ export type SkillScoreUpdateInput = {
 export type SkillScoreUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -410,10 +535,14 @@ export type SkillScoreUncheckedUpdateInput = {
 export type SkillScoreCreateManyInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -425,8 +554,12 @@ export type SkillScoreUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -436,12 +569,20 @@ export type SkillScoreUpdateManyMutationInput = {
 export type SkillScoreUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -459,13 +600,22 @@ export type SkillScoreOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
 };
 
+export type SkillScoreAssessmentIdSkillIdCompoundUniqueInput = {
+  assessmentId: string;
+  skillId: string;
+};
+
 export type SkillScoreCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  assessmentId?: Prisma.SortOrder;
   sessionId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   skillId?: Prisma.SortOrder;
   level?: Prisma.SortOrder;
+  score?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
+  isNotApplicable?: Prisma.SortOrder;
   comment?: Prisma.SortOrder;
   scoredById?: Prisma.SortOrder;
   scoredAt?: Prisma.SortOrder;
@@ -473,13 +623,22 @@ export type SkillScoreCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder;
 };
 
+export type SkillScoreAvgOrderByAggregateInput = {
+  score?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
+};
+
 export type SkillScoreMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  assessmentId?: Prisma.SortOrder;
   sessionId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   skillId?: Prisma.SortOrder;
   level?: Prisma.SortOrder;
+  score?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
+  isNotApplicable?: Prisma.SortOrder;
   comment?: Prisma.SortOrder;
   scoredById?: Prisma.SortOrder;
   scoredAt?: Prisma.SortOrder;
@@ -490,15 +649,24 @@ export type SkillScoreMaxOrderByAggregateInput = {
 export type SkillScoreMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  assessmentId?: Prisma.SortOrder;
   sessionId?: Prisma.SortOrder;
   traineeProfileId?: Prisma.SortOrder;
   skillId?: Prisma.SortOrder;
   level?: Prisma.SortOrder;
+  score?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
+  isNotApplicable?: Prisma.SortOrder;
   comment?: Prisma.SortOrder;
   scoredById?: Prisma.SortOrder;
   scoredAt?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+};
+
+export type SkillScoreSumOrderByAggregateInput = {
+  score?: Prisma.SortOrder;
+  maxScore?: Prisma.SortOrder;
 };
 
 export type SkillScoreCreateNestedManyWithoutSkillInput = {
@@ -607,8 +775,114 @@ export type SkillScoreUncheckedUpdateManyWithoutSkillNestedInput = {
     | Prisma.SkillScoreScalarWhereInput[];
 };
 
-export type EnumSkillProficiencyLevelFieldUpdateOperationsInput = {
-  set?: $Enums.SkillProficiencyLevel;
+export type SkillScoreCreateNestedManyWithoutAssessmentInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillScoreCreateWithoutAssessmentInput,
+        Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput
+      >
+    | Prisma.SkillScoreCreateWithoutAssessmentInput[]
+    | Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput[];
+  connectOrCreate?:
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput[];
+  createMany?: Prisma.SkillScoreCreateManyAssessmentInputEnvelope;
+  connect?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+};
+
+export type SkillScoreUncheckedCreateNestedManyWithoutAssessmentInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillScoreCreateWithoutAssessmentInput,
+        Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput
+      >
+    | Prisma.SkillScoreCreateWithoutAssessmentInput[]
+    | Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput[];
+  connectOrCreate?:
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput[];
+  createMany?: Prisma.SkillScoreCreateManyAssessmentInputEnvelope;
+  connect?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+};
+
+export type SkillScoreUpdateManyWithoutAssessmentNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillScoreCreateWithoutAssessmentInput,
+        Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput
+      >
+    | Prisma.SkillScoreCreateWithoutAssessmentInput[]
+    | Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput[];
+  connectOrCreate?:
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput[];
+  upsert?:
+    | Prisma.SkillScoreUpsertWithWhereUniqueWithoutAssessmentInput
+    | Prisma.SkillScoreUpsertWithWhereUniqueWithoutAssessmentInput[];
+  createMany?: Prisma.SkillScoreCreateManyAssessmentInputEnvelope;
+  set?: Prisma.SkillScoreWhereUniqueInput | Prisma.SkillScoreWhereUniqueInput[];
+  disconnect?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+  delete?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+  connect?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+  update?:
+    | Prisma.SkillScoreUpdateWithWhereUniqueWithoutAssessmentInput
+    | Prisma.SkillScoreUpdateWithWhereUniqueWithoutAssessmentInput[];
+  updateMany?:
+    | Prisma.SkillScoreUpdateManyWithWhereWithoutAssessmentInput
+    | Prisma.SkillScoreUpdateManyWithWhereWithoutAssessmentInput[];
+  deleteMany?:
+    | Prisma.SkillScoreScalarWhereInput
+    | Prisma.SkillScoreScalarWhereInput[];
+};
+
+export type SkillScoreUncheckedUpdateManyWithoutAssessmentNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.SkillScoreCreateWithoutAssessmentInput,
+        Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput
+      >
+    | Prisma.SkillScoreCreateWithoutAssessmentInput[]
+    | Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput[];
+  connectOrCreate?:
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput
+    | Prisma.SkillScoreCreateOrConnectWithoutAssessmentInput[];
+  upsert?:
+    | Prisma.SkillScoreUpsertWithWhereUniqueWithoutAssessmentInput
+    | Prisma.SkillScoreUpsertWithWhereUniqueWithoutAssessmentInput[];
+  createMany?: Prisma.SkillScoreCreateManyAssessmentInputEnvelope;
+  set?: Prisma.SkillScoreWhereUniqueInput | Prisma.SkillScoreWhereUniqueInput[];
+  disconnect?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+  delete?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+  connect?:
+    | Prisma.SkillScoreWhereUniqueInput
+    | Prisma.SkillScoreWhereUniqueInput[];
+  update?:
+    | Prisma.SkillScoreUpdateWithWhereUniqueWithoutAssessmentInput
+    | Prisma.SkillScoreUpdateWithWhereUniqueWithoutAssessmentInput[];
+  updateMany?:
+    | Prisma.SkillScoreUpdateManyWithWhereWithoutAssessmentInput
+    | Prisma.SkillScoreUpdateManyWithWhereWithoutAssessmentInput[];
+  deleteMany?:
+    | Prisma.SkillScoreScalarWhereInput
+    | Prisma.SkillScoreScalarWhereInput[];
+};
+
+export type NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput = {
+  set?: $Enums.SkillProficiencyLevel | null;
 };
 
 export type SkillScoreCreateNestedManyWithoutTraineeProfileInput = {
@@ -932,11 +1206,15 @@ export type SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput = {
 export type SkillScoreCreateWithoutSkillInput = {
   id?: string;
   referenceId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  assessment?: Prisma.PracticalAssessmentCreateNestedOneWithoutScoresInput;
   session: Prisma.TrainingSessionCreateNestedOneWithoutSkillScoresInput;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutSkillScoresInput;
   scoredBy: Prisma.UserCreateNestedOneWithoutSkillScoresScoredInput;
@@ -945,9 +1223,13 @@ export type SkillScoreCreateWithoutSkillInput = {
 export type SkillScoreUncheckedCreateWithoutSkillInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   traineeProfileId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -1004,12 +1286,17 @@ export type SkillScoreScalarWhereInput = {
   NOT?: Prisma.SkillScoreScalarWhereInput | Prisma.SkillScoreScalarWhereInput[];
   id?: Prisma.StringFilter<'SkillScore'> | string;
   referenceId?: Prisma.StringFilter<'SkillScore'> | string;
+  assessmentId?: Prisma.StringNullableFilter<'SkillScore'> | string | null;
   sessionId?: Prisma.StringFilter<'SkillScore'> | string;
   traineeProfileId?: Prisma.StringFilter<'SkillScore'> | string;
   skillId?: Prisma.StringFilter<'SkillScore'> | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFilter<'SkillScore'>
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.EnumSkillProficiencyLevelNullableFilter<'SkillScore'>
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.IntNullableFilter<'SkillScore'> | number | null;
+  maxScore?: Prisma.IntFilter<'SkillScore'> | number;
+  isNotApplicable?: Prisma.BoolFilter<'SkillScore'> | boolean;
   comment?: Prisma.StringNullableFilter<'SkillScore'> | string | null;
   scoredById?: Prisma.StringFilter<'SkillScore'> | string;
   scoredAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
@@ -1017,14 +1304,95 @@ export type SkillScoreScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<'SkillScore'> | Date | string;
 };
 
-export type SkillScoreCreateWithoutTraineeProfileInput = {
+export type SkillScoreCreateWithoutAssessmentInput = {
   id?: string;
   referenceId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  session: Prisma.TrainingSessionCreateNestedOneWithoutSkillScoresInput;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutSkillScoresInput;
+  skill: Prisma.SkillCreateNestedOneWithoutScoresInput;
+  scoredBy: Prisma.UserCreateNestedOneWithoutSkillScoresScoredInput;
+};
+
+export type SkillScoreUncheckedCreateWithoutAssessmentInput = {
+  id?: string;
+  referenceId: string;
+  sessionId: string;
+  traineeProfileId: string;
+  skillId: string;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
+  comment?: string | null;
+  scoredById: string;
+  scoredAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type SkillScoreCreateOrConnectWithoutAssessmentInput = {
+  where: Prisma.SkillScoreWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.SkillScoreCreateWithoutAssessmentInput,
+    Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput
+  >;
+};
+
+export type SkillScoreCreateManyAssessmentInputEnvelope = {
+  data:
+    | Prisma.SkillScoreCreateManyAssessmentInput
+    | Prisma.SkillScoreCreateManyAssessmentInput[];
+  skipDuplicates?: boolean;
+};
+
+export type SkillScoreUpsertWithWhereUniqueWithoutAssessmentInput = {
+  where: Prisma.SkillScoreWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.SkillScoreUpdateWithoutAssessmentInput,
+    Prisma.SkillScoreUncheckedUpdateWithoutAssessmentInput
+  >;
+  create: Prisma.XOR<
+    Prisma.SkillScoreCreateWithoutAssessmentInput,
+    Prisma.SkillScoreUncheckedCreateWithoutAssessmentInput
+  >;
+};
+
+export type SkillScoreUpdateWithWhereUniqueWithoutAssessmentInput = {
+  where: Prisma.SkillScoreWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.SkillScoreUpdateWithoutAssessmentInput,
+    Prisma.SkillScoreUncheckedUpdateWithoutAssessmentInput
+  >;
+};
+
+export type SkillScoreUpdateManyWithWhereWithoutAssessmentInput = {
+  where: Prisma.SkillScoreScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.SkillScoreUpdateManyMutationInput,
+    Prisma.SkillScoreUncheckedUpdateManyWithoutAssessmentInput
+  >;
+};
+
+export type SkillScoreCreateWithoutTraineeProfileInput = {
+  id?: string;
+  referenceId: string;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
+  comment?: string | null;
+  scoredAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  assessment?: Prisma.PracticalAssessmentCreateNestedOneWithoutScoresInput;
   session: Prisma.TrainingSessionCreateNestedOneWithoutSkillScoresInput;
   skill: Prisma.SkillCreateNestedOneWithoutScoresInput;
   scoredBy: Prisma.UserCreateNestedOneWithoutSkillScoresScoredInput;
@@ -1033,9 +1401,13 @@ export type SkillScoreCreateWithoutTraineeProfileInput = {
 export type SkillScoreUncheckedCreateWithoutTraineeProfileInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -1089,11 +1461,15 @@ export type SkillScoreUpdateManyWithWhereWithoutTraineeProfileInput = {
 export type SkillScoreCreateWithoutSessionInput = {
   id?: string;
   referenceId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  assessment?: Prisma.PracticalAssessmentCreateNestedOneWithoutScoresInput;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutSkillScoresInput;
   skill: Prisma.SkillCreateNestedOneWithoutScoresInput;
   scoredBy: Prisma.UserCreateNestedOneWithoutSkillScoresScoredInput;
@@ -1102,9 +1478,13 @@ export type SkillScoreCreateWithoutSessionInput = {
 export type SkillScoreUncheckedCreateWithoutSessionInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -1158,11 +1538,15 @@ export type SkillScoreUpdateManyWithWhereWithoutSessionInput = {
 export type SkillScoreCreateWithoutScoredByInput = {
   id?: string;
   referenceId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  assessment?: Prisma.PracticalAssessmentCreateNestedOneWithoutScoresInput;
   session: Prisma.TrainingSessionCreateNestedOneWithoutSkillScoresInput;
   traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutSkillScoresInput;
   skill: Prisma.SkillCreateNestedOneWithoutScoresInput;
@@ -1171,10 +1555,14 @@ export type SkillScoreCreateWithoutScoredByInput = {
 export type SkillScoreUncheckedCreateWithoutScoredByInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
@@ -1227,9 +1615,13 @@ export type SkillScoreUpdateManyWithWhereWithoutScoredByInput = {
 export type SkillScoreCreateManySkillInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   traineeProfileId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -1241,12 +1633,17 @@ export type SkillScoreUpdateWithoutSkillInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  assessment?: Prisma.PracticalAssessmentUpdateOneWithoutScoresNestedInput;
   session?: Prisma.TrainingSessionUpdateOneRequiredWithoutSkillScoresNestedInput;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutSkillScoresNestedInput;
   scoredBy?: Prisma.UserUpdateOneRequiredWithoutSkillScoresScoredNestedInput;
@@ -1255,11 +1652,19 @@ export type SkillScoreUpdateWithoutSkillInput = {
 export type SkillScoreUncheckedUpdateWithoutSkillInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1270,11 +1675,96 @@ export type SkillScoreUncheckedUpdateWithoutSkillInput = {
 export type SkillScoreUncheckedUpdateManyWithoutSkillInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
+  scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type SkillScoreCreateManyAssessmentInput = {
+  id?: string;
+  referenceId: string;
+  sessionId: string;
+  traineeProfileId: string;
+  skillId: string;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
+  comment?: string | null;
+  scoredById: string;
+  scoredAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type SkillScoreUpdateWithoutAssessmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  level?:
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  session?: Prisma.TrainingSessionUpdateOneRequiredWithoutSkillScoresNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutSkillScoresNestedInput;
+  skill?: Prisma.SkillUpdateOneRequiredWithoutScoresNestedInput;
+  scoredBy?: Prisma.UserUpdateOneRequiredWithoutSkillScoresScoredNestedInput;
+};
+
+export type SkillScoreUncheckedUpdateWithoutAssessmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  skillId?: Prisma.StringFieldUpdateOperationsInput | string;
+  level?:
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
+  scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type SkillScoreUncheckedUpdateManyWithoutAssessmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  skillId?: Prisma.StringFieldUpdateOperationsInput | string;
+  level?:
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1285,9 +1775,13 @@ export type SkillScoreUncheckedUpdateManyWithoutSkillInput = {
 export type SkillScoreCreateManyTraineeProfileInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -1299,12 +1793,17 @@ export type SkillScoreUpdateWithoutTraineeProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  assessment?: Prisma.PracticalAssessmentUpdateOneWithoutScoresNestedInput;
   session?: Prisma.TrainingSessionUpdateOneRequiredWithoutSkillScoresNestedInput;
   skill?: Prisma.SkillUpdateOneRequiredWithoutScoresNestedInput;
   scoredBy?: Prisma.UserUpdateOneRequiredWithoutSkillScoresScoredNestedInput;
@@ -1313,11 +1812,19 @@ export type SkillScoreUpdateWithoutTraineeProfileInput = {
 export type SkillScoreUncheckedUpdateWithoutTraineeProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1328,11 +1835,19 @@ export type SkillScoreUncheckedUpdateWithoutTraineeProfileInput = {
 export type SkillScoreUncheckedUpdateManyWithoutTraineeProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1343,9 +1858,13 @@ export type SkillScoreUncheckedUpdateManyWithoutTraineeProfileInput = {
 export type SkillScoreCreateManySessionInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredById: string;
   scoredAt?: Date | string;
@@ -1357,12 +1876,17 @@ export type SkillScoreUpdateWithoutSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  assessment?: Prisma.PracticalAssessmentUpdateOneWithoutScoresNestedInput;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutSkillScoresNestedInput;
   skill?: Prisma.SkillUpdateOneRequiredWithoutScoresNestedInput;
   scoredBy?: Prisma.UserUpdateOneRequiredWithoutSkillScoresScoredNestedInput;
@@ -1371,11 +1895,19 @@ export type SkillScoreUpdateWithoutSessionInput = {
 export type SkillScoreUncheckedUpdateWithoutSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1386,11 +1918,19 @@ export type SkillScoreUncheckedUpdateWithoutSessionInput = {
 export type SkillScoreUncheckedUpdateManyWithoutSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredById?: Prisma.StringFieldUpdateOperationsInput | string;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1401,10 +1941,14 @@ export type SkillScoreUncheckedUpdateManyWithoutSessionInput = {
 export type SkillScoreCreateManyScoredByInput = {
   id?: string;
   referenceId: string;
+  assessmentId?: string | null;
   sessionId: string;
   traineeProfileId: string;
   skillId: string;
-  level: $Enums.SkillProficiencyLevel;
+  level?: $Enums.SkillProficiencyLevel | null;
+  score?: number | null;
+  maxScore?: number;
+  isNotApplicable?: boolean;
   comment?: string | null;
   scoredAt?: Date | string;
   createdAt?: Date | string;
@@ -1415,12 +1959,17 @@ export type SkillScoreUpdateWithoutScoredByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  assessment?: Prisma.PracticalAssessmentUpdateOneWithoutScoresNestedInput;
   session?: Prisma.TrainingSessionUpdateOneRequiredWithoutSkillScoresNestedInput;
   traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutSkillScoresNestedInput;
   skill?: Prisma.SkillUpdateOneRequiredWithoutScoresNestedInput;
@@ -1429,12 +1978,20 @@ export type SkillScoreUpdateWithoutScoredByInput = {
 export type SkillScoreUncheckedUpdateWithoutScoredByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1444,12 +2001,20 @@ export type SkillScoreUncheckedUpdateWithoutScoredByInput = {
 export type SkillScoreUncheckedUpdateManyWithoutScoredByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  assessmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   sessionId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
   skillId?: Prisma.StringFieldUpdateOperationsInput | string;
   level?:
-    | Prisma.EnumSkillProficiencyLevelFieldUpdateOperationsInput
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NullableEnumSkillProficiencyLevelFieldUpdateOperationsInput
+    | $Enums.SkillProficiencyLevel
+    | null;
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  maxScore?: Prisma.IntFieldUpdateOperationsInput | number;
+  isNotApplicable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   scoredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1463,15 +2028,20 @@ export type SkillScoreSelect<
   {
     id?: boolean;
     referenceId?: boolean;
+    assessmentId?: boolean;
     sessionId?: boolean;
     traineeProfileId?: boolean;
     skillId?: boolean;
     level?: boolean;
+    score?: boolean;
+    maxScore?: boolean;
+    isNotApplicable?: boolean;
     comment?: boolean;
     scoredById?: boolean;
     scoredAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    assessment?: boolean | Prisma.SkillScore$assessmentArgs<ExtArgs>;
     session?: boolean | Prisma.TrainingSessionDefaultArgs<ExtArgs>;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
     skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>;
@@ -1487,15 +2057,20 @@ export type SkillScoreSelectCreateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    assessmentId?: boolean;
     sessionId?: boolean;
     traineeProfileId?: boolean;
     skillId?: boolean;
     level?: boolean;
+    score?: boolean;
+    maxScore?: boolean;
+    isNotApplicable?: boolean;
     comment?: boolean;
     scoredById?: boolean;
     scoredAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    assessment?: boolean | Prisma.SkillScore$assessmentArgs<ExtArgs>;
     session?: boolean | Prisma.TrainingSessionDefaultArgs<ExtArgs>;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
     skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>;
@@ -1511,15 +2086,20 @@ export type SkillScoreSelectUpdateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    assessmentId?: boolean;
     sessionId?: boolean;
     traineeProfileId?: boolean;
     skillId?: boolean;
     level?: boolean;
+    score?: boolean;
+    maxScore?: boolean;
+    isNotApplicable?: boolean;
     comment?: boolean;
     scoredById?: boolean;
     scoredAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    assessment?: boolean | Prisma.SkillScore$assessmentArgs<ExtArgs>;
     session?: boolean | Prisma.TrainingSessionDefaultArgs<ExtArgs>;
     traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
     skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>;
@@ -1531,10 +2111,14 @@ export type SkillScoreSelectUpdateManyAndReturn<
 export type SkillScoreSelectScalar = {
   id?: boolean;
   referenceId?: boolean;
+  assessmentId?: boolean;
   sessionId?: boolean;
   traineeProfileId?: boolean;
   skillId?: boolean;
   level?: boolean;
+  score?: boolean;
+  maxScore?: boolean;
+  isNotApplicable?: boolean;
   comment?: boolean;
   scoredById?: boolean;
   scoredAt?: boolean;
@@ -1548,10 +2132,14 @@ export type SkillScoreOmit<
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
   | 'referenceId'
+  | 'assessmentId'
   | 'sessionId'
   | 'traineeProfileId'
   | 'skillId'
   | 'level'
+  | 'score'
+  | 'maxScore'
+  | 'isNotApplicable'
   | 'comment'
   | 'scoredById'
   | 'scoredAt'
@@ -1563,6 +2151,7 @@ export type SkillScoreInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  assessment?: boolean | Prisma.SkillScore$assessmentArgs<ExtArgs>;
   session?: boolean | Prisma.TrainingSessionDefaultArgs<ExtArgs>;
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
   skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>;
@@ -1572,6 +2161,7 @@ export type SkillScoreIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  assessment?: boolean | Prisma.SkillScore$assessmentArgs<ExtArgs>;
   session?: boolean | Prisma.TrainingSessionDefaultArgs<ExtArgs>;
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
   skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>;
@@ -1581,6 +2171,7 @@ export type SkillScoreIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  assessment?: boolean | Prisma.SkillScore$assessmentArgs<ExtArgs>;
   session?: boolean | Prisma.TrainingSessionDefaultArgs<ExtArgs>;
   traineeProfile?: boolean | Prisma.TraineeProfileDefaultArgs<ExtArgs>;
   skill?: boolean | Prisma.SkillDefaultArgs<ExtArgs>;
@@ -1593,6 +2184,7 @@ export type $SkillScorePayload<
 > = {
   name: 'SkillScore';
   objects: {
+    assessment: Prisma.$PracticalAssessmentPayload<ExtArgs> | null;
     session: Prisma.$TrainingSessionPayload<ExtArgs>;
     traineeProfile: Prisma.$TraineeProfilePayload<ExtArgs>;
     skill: Prisma.$SkillPayload<ExtArgs>;
@@ -1602,10 +2194,14 @@ export type $SkillScorePayload<
     {
       id: string;
       referenceId: string;
+      assessmentId: string | null;
       sessionId: string;
       traineeProfileId: string;
       skillId: string;
-      level: $Enums.SkillProficiencyLevel;
+      level: $Enums.SkillProficiencyLevel | null;
+      score: number | null;
+      maxScore: number;
+      isNotApplicable: boolean;
       comment: string | null;
       scoredById: string;
       scoredAt: Date;
@@ -2161,6 +2757,19 @@ export interface Prisma__SkillScoreClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  assessment<T extends Prisma.SkillScore$assessmentArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.SkillScore$assessmentArgs<ExtArgs>>,
+  ): Prisma.Prisma__PracticalAssessmentClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$PracticalAssessmentPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   session<T extends Prisma.TrainingSessionDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.TrainingSessionDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__TrainingSessionClient<
@@ -2261,10 +2870,14 @@ export interface Prisma__SkillScoreClient<
 export interface SkillScoreFieldRefs {
   readonly id: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly referenceId: Prisma.FieldRef<'SkillScore', 'String'>;
+  readonly assessmentId: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly sessionId: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly traineeProfileId: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly skillId: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly level: Prisma.FieldRef<'SkillScore', 'SkillProficiencyLevel'>;
+  readonly score: Prisma.FieldRef<'SkillScore', 'Int'>;
+  readonly maxScore: Prisma.FieldRef<'SkillScore', 'Int'>;
+  readonly isNotApplicable: Prisma.FieldRef<'SkillScore', 'Boolean'>;
   readonly comment: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly scoredById: Prisma.FieldRef<'SkillScore', 'String'>;
   readonly scoredAt: Prisma.FieldRef<'SkillScore', 'DateTime'>;
@@ -2734,6 +3347,28 @@ export type SkillScoreDeleteManyArgs<
    * Limit how many SkillScores to delete.
    */
   limit?: number;
+};
+
+/**
+ * SkillScore.assessment
+ */
+export type SkillScore$assessmentArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the PracticalAssessment
+   */
+  select?: Prisma.PracticalAssessmentSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the PracticalAssessment
+   */
+  omit?: Prisma.PracticalAssessmentOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PracticalAssessmentInclude<ExtArgs> | null;
+  where?: Prisma.PracticalAssessmentWhereInput;
 };
 
 /**

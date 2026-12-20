@@ -278,6 +278,7 @@ export type TrainingSessionWhereInput = {
   attendanceLogs?: Prisma.QrAttendanceLogListRelationFilter;
   odometerLogs?: Prisma.OdometerStatusLogListRelationFilter;
   skillScores?: Prisma.SkillScoreListRelationFilter;
+  practicalAssessments?: Prisma.PracticalAssessmentListRelationFilter;
   preTripInspections?: Prisma.PreTripInspectionListRelationFilter;
   postTripInspections?: Prisma.PostTripInspectionListRelationFilter;
   accidentReports?: Prisma.AccidentReportListRelationFilter;
@@ -311,6 +312,7 @@ export type TrainingSessionOrderByWithRelationInput = {
   attendanceLogs?: Prisma.QrAttendanceLogOrderByRelationAggregateInput;
   odometerLogs?: Prisma.OdometerStatusLogOrderByRelationAggregateInput;
   skillScores?: Prisma.SkillScoreOrderByRelationAggregateInput;
+  practicalAssessments?: Prisma.PracticalAssessmentOrderByRelationAggregateInput;
   preTripInspections?: Prisma.PreTripInspectionOrderByRelationAggregateInput;
   postTripInspections?: Prisma.PostTripInspectionOrderByRelationAggregateInput;
   accidentReports?: Prisma.AccidentReportOrderByRelationAggregateInput;
@@ -371,6 +373,7 @@ export type TrainingSessionWhereUniqueInput = Prisma.AtLeast<
     attendanceLogs?: Prisma.QrAttendanceLogListRelationFilter;
     odometerLogs?: Prisma.OdometerStatusLogListRelationFilter;
     skillScores?: Prisma.SkillScoreListRelationFilter;
+    practicalAssessments?: Prisma.PracticalAssessmentListRelationFilter;
     preTripInspections?: Prisma.PreTripInspectionListRelationFilter;
     postTripInspections?: Prisma.PostTripInspectionListRelationFilter;
     accidentReports?: Prisma.AccidentReportListRelationFilter;
@@ -463,6 +466,7 @@ export type TrainingSessionCreateInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -491,6 +495,7 @@ export type TrainingSessionUncheckedCreateInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -524,6 +529,7 @@ export type TrainingSessionUpdateInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -557,6 +563,7 @@ export type TrainingSessionUncheckedUpdateInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -765,6 +772,33 @@ export type TrainingSessionUpdateOneRequiredWithoutPostTripInspectionsNestedInpu
         Prisma.TrainingSessionUpdateWithoutPostTripInspectionsInput
       >,
       Prisma.TrainingSessionUncheckedUpdateWithoutPostTripInspectionsInput
+    >;
+  };
+
+export type TrainingSessionCreateNestedOneWithoutPracticalAssessmentsInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutPracticalAssessmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutPracticalAssessmentsInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+};
+
+export type TrainingSessionUpdateOneRequiredWithoutPracticalAssessmentsNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TrainingSessionCreateWithoutPracticalAssessmentsInput,
+      Prisma.TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput
+    >;
+    connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutPracticalAssessmentsInput;
+    upsert?: Prisma.TrainingSessionUpsertWithoutPracticalAssessmentsInput;
+    connect?: Prisma.TrainingSessionWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TrainingSessionUpdateToOneWithWhereWithoutPracticalAssessmentsInput,
+        Prisma.TrainingSessionUpdateWithoutPracticalAssessmentsInput
+      >,
+      Prisma.TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput
     >;
   };
 
@@ -1586,6 +1620,7 @@ export type TrainingSessionCreateWithoutAttendanceLogsInput = {
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -1613,6 +1648,7 @@ export type TrainingSessionUncheckedCreateWithoutAttendanceLogsInput = {
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -1673,6 +1709,7 @@ export type TrainingSessionUpdateWithoutAttendanceLogsInput = {
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -1705,6 +1742,7 @@ export type TrainingSessionUncheckedUpdateWithoutAttendanceLogsInput = {
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -1733,6 +1771,7 @@ export type TrainingSessionCreateWithoutPreTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
@@ -1760,6 +1799,7 @@ export type TrainingSessionUncheckedCreateWithoutPreTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
@@ -1821,6 +1861,7 @@ export type TrainingSessionUpdateWithoutPreTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
@@ -1853,6 +1894,7 @@ export type TrainingSessionUncheckedUpdateWithoutPreTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
@@ -1880,6 +1922,7 @@ export type TrainingSessionCreateWithoutPostTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
@@ -1907,6 +1950,7 @@ export type TrainingSessionUncheckedCreateWithoutPostTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
@@ -1968,6 +2012,7 @@ export type TrainingSessionUpdateWithoutPostTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
@@ -2000,7 +2045,159 @@ export type TrainingSessionUncheckedUpdateWithoutPostTripInspectionsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionCreateWithoutPracticalAssessmentsInput = {
+  id?: string;
+  referenceId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput = {
+  id?: string;
+  referenceId: string;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutPracticalAssessmentsInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutPracticalAssessmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput
+  >;
+};
+
+export type TrainingSessionUpsertWithoutPracticalAssessmentsInput = {
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutPracticalAssessmentsInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutPracticalAssessmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput
+  >;
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+export type TrainingSessionUpdateToOneWithWhereWithoutPracticalAssessmentsInput =
+  {
+    where?: Prisma.TrainingSessionWhereInput;
+    data: Prisma.XOR<
+      Prisma.TrainingSessionUpdateWithoutPracticalAssessmentsInput,
+      Prisma.TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput
+    >;
+  };
+
+export type TrainingSessionUpdateWithoutPracticalAssessmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
@@ -2026,6 +2223,7 @@ export type TrainingSessionCreateWithoutSkillScoresInput = {
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -2053,6 +2251,7 @@ export type TrainingSessionUncheckedCreateWithoutSkillScoresInput = {
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -2113,6 +2312,7 @@ export type TrainingSessionUpdateWithoutSkillScoresInput = {
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -2145,6 +2345,7 @@ export type TrainingSessionUncheckedUpdateWithoutSkillScoresInput = {
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2173,6 +2374,7 @@ export type TrainingSessionCreateWithoutFeedbackRatingsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -2200,6 +2402,7 @@ export type TrainingSessionUncheckedCreateWithoutFeedbackRatingsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -2260,6 +2463,7 @@ export type TrainingSessionUpdateWithoutFeedbackRatingsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -2292,6 +2496,7 @@ export type TrainingSessionUncheckedUpdateWithoutFeedbackRatingsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2318,6 +2523,7 @@ export type TrainingSessionCreateWithoutVehicleInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -2345,6 +2551,7 @@ export type TrainingSessionUncheckedCreateWithoutVehicleInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -2443,6 +2650,7 @@ export type TrainingSessionCreateWithoutOdometerLogsInput = {
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -2470,6 +2678,7 @@ export type TrainingSessionUncheckedCreateWithoutOdometerLogsInput = {
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -2530,6 +2739,7 @@ export type TrainingSessionUpdateWithoutOdometerLogsInput = {
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -2562,6 +2772,7 @@ export type TrainingSessionUncheckedUpdateWithoutOdometerLogsInput = {
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2589,6 +2800,7 @@ export type TrainingSessionCreateWithoutYardInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -2616,6 +2828,7 @@ export type TrainingSessionUncheckedCreateWithoutYardInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -2687,6 +2900,7 @@ export type TrainingSessionCreateWithoutAccidentReportsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
@@ -2714,6 +2928,7 @@ export type TrainingSessionUncheckedCreateWithoutAccidentReportsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
@@ -2774,6 +2989,7 @@ export type TrainingSessionUpdateWithoutAccidentReportsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
@@ -2806,6 +3022,7 @@ export type TrainingSessionUncheckedUpdateWithoutAccidentReportsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2832,6 +3049,7 @@ export type TrainingSessionCreateWithoutBookingInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -2859,6 +3077,7 @@ export type TrainingSessionUncheckedCreateWithoutBookingInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -2919,6 +3138,7 @@ export type TrainingSessionUpdateWithoutBookingInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -2951,6 +3171,7 @@ export type TrainingSessionUncheckedUpdateWithoutBookingInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2979,6 +3200,7 @@ export type TrainingSessionCreateWithoutOverrideLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3006,6 +3228,7 @@ export type TrainingSessionUncheckedCreateWithoutOverrideLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3066,6 +3289,7 @@ export type TrainingSessionUpdateWithoutOverrideLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -3098,6 +3322,7 @@ export type TrainingSessionUncheckedUpdateWithoutOverrideLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3125,6 +3350,7 @@ export type TrainingSessionCreateWithoutSubstitutionsFromInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3152,6 +3378,7 @@ export type TrainingSessionUncheckedCreateWithoutSubstitutionsFromInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3187,6 +3414,7 @@ export type TrainingSessionCreateWithoutSubstitutionsToInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3214,6 +3442,7 @@ export type TrainingSessionUncheckedCreateWithoutSubstitutionsToInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3274,6 +3503,7 @@ export type TrainingSessionUpdateWithoutSubstitutionsFromInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -3306,6 +3536,7 @@ export type TrainingSessionUncheckedUpdateWithoutSubstitutionsFromInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3358,6 +3589,7 @@ export type TrainingSessionUpdateWithoutSubstitutionsToInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -3390,6 +3622,7 @@ export type TrainingSessionUncheckedUpdateWithoutSubstitutionsToInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3417,6 +3650,7 @@ export type TrainingSessionCreateWithoutTripLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3444,6 +3678,7 @@ export type TrainingSessionUncheckedCreateWithoutTripLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3504,6 +3739,7 @@ export type TrainingSessionUpdateWithoutTripLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -3536,6 +3772,7 @@ export type TrainingSessionUncheckedUpdateWithoutTripLogsInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3562,6 +3799,7 @@ export type TrainingSessionCreateWithoutTrainerInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3589,6 +3827,7 @@ export type TrainingSessionUncheckedCreateWithoutTrainerInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3631,6 +3870,7 @@ export type TrainingSessionCreateWithoutTraineeInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3658,6 +3898,7 @@ export type TrainingSessionUncheckedCreateWithoutTraineeInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3700,6 +3941,7 @@ export type TrainingSessionCreateWithoutCreatedByInput = {
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
@@ -3727,6 +3969,7 @@ export type TrainingSessionUncheckedCreateWithoutCreatedByInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
@@ -3873,6 +4116,7 @@ export type TrainingSessionUpdateWithoutVehicleInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -3905,6 +4149,7 @@ export type TrainingSessionUncheckedUpdateWithoutVehicleInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3972,6 +4217,7 @@ export type TrainingSessionUpdateWithoutYardInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -4004,6 +4250,7 @@ export type TrainingSessionUncheckedUpdateWithoutYardInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4101,6 +4348,7 @@ export type TrainingSessionUpdateWithoutTrainerInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -4133,6 +4381,7 @@ export type TrainingSessionUncheckedUpdateWithoutTrainerInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4185,6 +4434,7 @@ export type TrainingSessionUpdateWithoutTraineeInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -4217,6 +4467,7 @@ export type TrainingSessionUncheckedUpdateWithoutTraineeInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4269,6 +4520,7 @@ export type TrainingSessionUpdateWithoutCreatedByInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
@@ -4301,6 +4553,7 @@ export type TrainingSessionUncheckedUpdateWithoutCreatedByInput = {
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4339,6 +4592,7 @@ export type TrainingSessionCountOutputType = {
   attendanceLogs: number;
   odometerLogs: number;
   skillScores: number;
+  practicalAssessments: number;
   preTripInspections: number;
   postTripInspections: number;
   accidentReports: number;
@@ -4358,6 +4612,9 @@ export type TrainingSessionCountOutputTypeSelect<
     | TrainingSessionCountOutputTypeCountAttendanceLogsArgs;
   odometerLogs?: boolean | TrainingSessionCountOutputTypeCountOdometerLogsArgs;
   skillScores?: boolean | TrainingSessionCountOutputTypeCountSkillScoresArgs;
+  practicalAssessments?:
+    | boolean
+    | TrainingSessionCountOutputTypeCountPracticalAssessmentsArgs;
   preTripInspections?:
     | boolean
     | TrainingSessionCountOutputTypeCountPreTripInspectionsArgs;
@@ -4421,6 +4678,16 @@ export type TrainingSessionCountOutputTypeCountSkillScoresArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.SkillScoreWhereInput;
+};
+
+/**
+ * TrainingSessionCountOutputType without action
+ */
+export type TrainingSessionCountOutputTypeCountPracticalAssessmentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.PracticalAssessmentWhereInput;
 };
 
 /**
@@ -4532,6 +4799,9 @@ export type TrainingSessionSelect<
       | Prisma.TrainingSession$attendanceLogsArgs<ExtArgs>;
     odometerLogs?: boolean | Prisma.TrainingSession$odometerLogsArgs<ExtArgs>;
     skillScores?: boolean | Prisma.TrainingSession$skillScoresArgs<ExtArgs>;
+    practicalAssessments?:
+      | boolean
+      | Prisma.TrainingSession$practicalAssessmentsArgs<ExtArgs>;
     preTripInspections?:
       | boolean
       | Prisma.TrainingSession$preTripInspectionsArgs<ExtArgs>;
@@ -4661,6 +4931,9 @@ export type TrainingSessionInclude<
   attendanceLogs?: boolean | Prisma.TrainingSession$attendanceLogsArgs<ExtArgs>;
   odometerLogs?: boolean | Prisma.TrainingSession$odometerLogsArgs<ExtArgs>;
   skillScores?: boolean | Prisma.TrainingSession$skillScoresArgs<ExtArgs>;
+  practicalAssessments?:
+    | boolean
+    | Prisma.TrainingSession$practicalAssessmentsArgs<ExtArgs>;
   preTripInspections?:
     | boolean
     | Prisma.TrainingSession$preTripInspectionsArgs<ExtArgs>;
@@ -4719,6 +4992,7 @@ export type $TrainingSessionPayload<
     attendanceLogs: Prisma.$QrAttendanceLogPayload<ExtArgs>[];
     odometerLogs: Prisma.$OdometerStatusLogPayload<ExtArgs>[];
     skillScores: Prisma.$SkillScorePayload<ExtArgs>[];
+    practicalAssessments: Prisma.$PracticalAssessmentPayload<ExtArgs>[];
     preTripInspections: Prisma.$PreTripInspectionPayload<ExtArgs>[];
     postTripInspections: Prisma.$PostTripInspectionPayload<ExtArgs>[];
     accidentReports: Prisma.$AccidentReportPayload<ExtArgs>[];
@@ -5416,6 +5690,22 @@ export interface Prisma__TrainingSessionClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$SkillScorePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  practicalAssessments<
+    T extends Prisma.TrainingSession$practicalAssessmentsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TrainingSession$practicalAssessmentsArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$PracticalAssessmentPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -6200,6 +6490,37 @@ export type TrainingSession$skillScoresArgs<
   distinct?:
     | Prisma.SkillScoreScalarFieldEnum
     | Prisma.SkillScoreScalarFieldEnum[];
+};
+
+/**
+ * TrainingSession.practicalAssessments
+ */
+export type TrainingSession$practicalAssessmentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the PracticalAssessment
+   */
+  select?: Prisma.PracticalAssessmentSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the PracticalAssessment
+   */
+  omit?: Prisma.PracticalAssessmentOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PracticalAssessmentInclude<ExtArgs> | null;
+  where?: Prisma.PracticalAssessmentWhereInput;
+  orderBy?:
+    | Prisma.PracticalAssessmentOrderByWithRelationInput
+    | Prisma.PracticalAssessmentOrderByWithRelationInput[];
+  cursor?: Prisma.PracticalAssessmentWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.PracticalAssessmentScalarFieldEnum
+    | Prisma.PracticalAssessmentScalarFieldEnum[];
 };
 
 /**

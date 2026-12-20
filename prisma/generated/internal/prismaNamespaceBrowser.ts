@@ -85,7 +85,9 @@ export const ModelName = {
   InspectionItem: 'InspectionItem',
   Certificate: 'Certificate',
   CertificateVerificationLog: 'CertificateVerificationLog',
+  CompetencyChecklist: 'CompetencyChecklist',
   Skill: 'Skill',
+  PracticalAssessment: 'PracticalAssessment',
   SkillScore: 'SkillScore',
   RoadTest: 'RoadTest',
   RoadTestItem: 'RoadTestItem',
@@ -685,13 +687,31 @@ export const CertificateVerificationLogScalarFieldEnum = {
 export type CertificateVerificationLogScalarFieldEnum =
   (typeof CertificateVerificationLogScalarFieldEnum)[keyof typeof CertificateVerificationLogScalarFieldEnum];
 
+export const CompetencyChecklistScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  licenseClass: 'licenseClass',
+  title: 'title',
+  description: 'description',
+  passThreshold: 'passThreshold',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CompetencyChecklistScalarFieldEnum =
+  (typeof CompetencyChecklistScalarFieldEnum)[keyof typeof CompetencyChecklistScalarFieldEnum];
+
 export const SkillScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  checklistId: 'checklistId',
   licenseClass: 'licenseClass',
   skillGroup: 'skillGroup',
   name: 'name',
   description: 'description',
+  maxScore: 'maxScore',
   sortOrder: 'sortOrder',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -701,13 +721,40 @@ export const SkillScalarFieldEnum = {
 export type SkillScalarFieldEnum =
   (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum];
 
+export const PracticalAssessmentScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  checklistId: 'checklistId',
+  sessionId: 'sessionId',
+  traineeProfileId: 'traineeProfileId',
+  trainerUserId: 'trainerUserId',
+  licenseClass: 'licenseClass',
+  status: 'status',
+  passThreshold: 'passThreshold',
+  totalScore: 'totalScore',
+  maxScore: 'maxScore',
+  percentage: 'percentage',
+  passed: 'passed',
+  trainerFeedback: 'trainerFeedback',
+  submittedAt: 'submittedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type PracticalAssessmentScalarFieldEnum =
+  (typeof PracticalAssessmentScalarFieldEnum)[keyof typeof PracticalAssessmentScalarFieldEnum];
+
 export const SkillScoreScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  assessmentId: 'assessmentId',
   sessionId: 'sessionId',
   traineeProfileId: 'traineeProfileId',
   skillId: 'skillId',
   level: 'level',
+  score: 'score',
+  maxScore: 'maxScore',
+  isNotApplicable: 'isNotApplicable',
   comment: 'comment',
   scoredById: 'scoredById',
   scoredAt: 'scoredAt',

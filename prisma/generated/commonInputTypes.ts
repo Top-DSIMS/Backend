@@ -1125,39 +1125,109 @@ export type EnumLicenseClassWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumLicenseClassFilter<$PrismaModel>;
 };
 
-export type EnumSkillProficiencyLevelFilter<$PrismaModel = never> = {
+export type EnumPracticalAssessmentStatusFilter<$PrismaModel = never> = {
   equals?:
-    | $Enums.SkillProficiencyLevel
-    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | $Enums.PracticalAssessmentStatus
+    | Prisma.EnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
   in?:
-    | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
   notIn?:
-    | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
   not?:
-    | Prisma.NestedEnumSkillProficiencyLevelFilter<$PrismaModel>
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NestedEnumPracticalAssessmentStatusFilter<$PrismaModel>
+    | $Enums.PracticalAssessmentStatus;
 };
 
-export type EnumSkillProficiencyLevelWithAggregatesFilter<
+export type FloatFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedFloatFilter<$PrismaModel> | number;
+};
+
+export type EnumPracticalAssessmentStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.PracticalAssessmentStatus
+    | Prisma.EnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumPracticalAssessmentStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.PracticalAssessmentStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumPracticalAssessmentStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumPracticalAssessmentStatusFilter<$PrismaModel>;
+};
+
+export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _sum?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _min?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _max?: Prisma.NestedFloatFilter<$PrismaModel>;
+};
+
+export type EnumSkillProficiencyLevelNullableFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.SkillProficiencyLevel
+    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.SkillProficiencyLevel[]
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.SkillProficiencyLevel[]
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumSkillProficiencyLevelNullableFilter<$PrismaModel>
+    | $Enums.SkillProficiencyLevel
+    | null;
+};
+
+export type EnumSkillProficiencyLevelNullableWithAggregatesFilter<
   $PrismaModel = never,
 > = {
   equals?:
     | $Enums.SkillProficiencyLevel
-    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
   in?:
     | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
   notIn?:
     | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
   not?:
-    | Prisma.NestedEnumSkillProficiencyLevelWithAggregatesFilter<$PrismaModel>
-    | $Enums.SkillProficiencyLevel;
-  _count?: Prisma.NestedIntFilter<$PrismaModel>;
-  _min?: Prisma.NestedEnumSkillProficiencyLevelFilter<$PrismaModel>;
-  _max?: Prisma.NestedEnumSkillProficiencyLevelFilter<$PrismaModel>;
+    | Prisma.NestedEnumSkillProficiencyLevelNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.SkillProficiencyLevel
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumSkillProficiencyLevelNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumSkillProficiencyLevelNullableFilter<$PrismaModel>;
 };
 
 export type EnumRoadTestResultNullableFilter<$PrismaModel = never> = {
@@ -4801,39 +4871,100 @@ export type NestedEnumLicenseClassWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumLicenseClassFilter<$PrismaModel>;
 };
 
-export type NestedEnumSkillProficiencyLevelFilter<$PrismaModel = never> = {
+export type NestedEnumPracticalAssessmentStatusFilter<$PrismaModel = never> = {
   equals?:
-    | $Enums.SkillProficiencyLevel
-    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | $Enums.PracticalAssessmentStatus
+    | Prisma.EnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
   in?:
-    | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
   notIn?:
-    | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
   not?:
-    | Prisma.NestedEnumSkillProficiencyLevelFilter<$PrismaModel>
-    | $Enums.SkillProficiencyLevel;
+    | Prisma.NestedEnumPracticalAssessmentStatusFilter<$PrismaModel>
+    | $Enums.PracticalAssessmentStatus;
 };
 
-export type NestedEnumSkillProficiencyLevelWithAggregatesFilter<
+export type NestedEnumPracticalAssessmentStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.PracticalAssessmentStatus
+    | Prisma.EnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.PracticalAssessmentStatus[]
+    | Prisma.ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumPracticalAssessmentStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.PracticalAssessmentStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumPracticalAssessmentStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumPracticalAssessmentStatusFilter<$PrismaModel>;
+};
+
+export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _sum?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _min?: Prisma.NestedFloatFilter<$PrismaModel>;
+  _max?: Prisma.NestedFloatFilter<$PrismaModel>;
+};
+
+export type NestedEnumSkillProficiencyLevelNullableFilter<
   $PrismaModel = never,
 > = {
   equals?:
     | $Enums.SkillProficiencyLevel
-    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
   in?:
     | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
   notIn?:
     | $Enums.SkillProficiencyLevel[]
-    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>;
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
   not?:
-    | Prisma.NestedEnumSkillProficiencyLevelWithAggregatesFilter<$PrismaModel>
-    | $Enums.SkillProficiencyLevel;
-  _count?: Prisma.NestedIntFilter<$PrismaModel>;
-  _min?: Prisma.NestedEnumSkillProficiencyLevelFilter<$PrismaModel>;
-  _max?: Prisma.NestedEnumSkillProficiencyLevelFilter<$PrismaModel>;
+    | Prisma.NestedEnumSkillProficiencyLevelNullableFilter<$PrismaModel>
+    | $Enums.SkillProficiencyLevel
+    | null;
+};
+
+export type NestedEnumSkillProficiencyLevelNullableWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.SkillProficiencyLevel
+    | Prisma.EnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.SkillProficiencyLevel[]
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.SkillProficiencyLevel[]
+    | Prisma.ListEnumSkillProficiencyLevelFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumSkillProficiencyLevelNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.SkillProficiencyLevel
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumSkillProficiencyLevelNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumSkillProficiencyLevelNullableFilter<$PrismaModel>;
 };
 
 export type NestedEnumRoadTestResultNullableFilter<$PrismaModel = never> = {

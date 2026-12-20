@@ -443,7 +443,9 @@ export const ModelName = {
   InspectionItem: 'InspectionItem',
   Certificate: 'Certificate',
   CertificateVerificationLog: 'CertificateVerificationLog',
+  CompetencyChecklist: 'CompetencyChecklist',
   Skill: 'Skill',
+  PracticalAssessment: 'PracticalAssessment',
   SkillScore: 'SkillScore',
   RoadTest: 'RoadTest',
   RoadTestItem: 'RoadTestItem',
@@ -595,7 +597,9 @@ export type TypeMap<
       | 'inspectionItem'
       | 'certificate'
       | 'certificateVerificationLog'
+      | 'competencyChecklist'
       | 'skill'
+      | 'practicalAssessment'
       | 'skillScore'
       | 'roadTest'
       | 'roadTestItem'
@@ -3053,6 +3057,82 @@ export type TypeMap<
         };
       };
     };
+    CompetencyChecklist: {
+      payload: Prisma.$CompetencyChecklistPayload<ExtArgs>;
+      fields: Prisma.CompetencyChecklistFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.CompetencyChecklistFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.CompetencyChecklistFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>;
+        };
+        findFirst: {
+          args: Prisma.CompetencyChecklistFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.CompetencyChecklistFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>;
+        };
+        findMany: {
+          args: Prisma.CompetencyChecklistFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>[];
+        };
+        create: {
+          args: Prisma.CompetencyChecklistCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>;
+        };
+        createMany: {
+          args: Prisma.CompetencyChecklistCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.CompetencyChecklistCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>[];
+        };
+        delete: {
+          args: Prisma.CompetencyChecklistDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>;
+        };
+        update: {
+          args: Prisma.CompetencyChecklistUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>;
+        };
+        deleteMany: {
+          args: Prisma.CompetencyChecklistDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.CompetencyChecklistUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.CompetencyChecklistUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>[];
+        };
+        upsert: {
+          args: Prisma.CompetencyChecklistUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CompetencyChecklistPayload>;
+        };
+        aggregate: {
+          args: Prisma.CompetencyChecklistAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCompetencyChecklist>;
+        };
+        groupBy: {
+          args: Prisma.CompetencyChecklistGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.CompetencyChecklistGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.CompetencyChecklistCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.CompetencyChecklistCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
     Skill: {
       payload: Prisma.$SkillPayload<ExtArgs>;
       fields: Prisma.SkillFieldRefs;
@@ -3125,6 +3205,82 @@ export type TypeMap<
           args: Prisma.SkillCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.SkillCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    PracticalAssessment: {
+      payload: Prisma.$PracticalAssessmentPayload<ExtArgs>;
+      fields: Prisma.PracticalAssessmentFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.PracticalAssessmentFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.PracticalAssessmentFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>;
+        };
+        findFirst: {
+          args: Prisma.PracticalAssessmentFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.PracticalAssessmentFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>;
+        };
+        findMany: {
+          args: Prisma.PracticalAssessmentFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>[];
+        };
+        create: {
+          args: Prisma.PracticalAssessmentCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>;
+        };
+        createMany: {
+          args: Prisma.PracticalAssessmentCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.PracticalAssessmentCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>[];
+        };
+        delete: {
+          args: Prisma.PracticalAssessmentDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>;
+        };
+        update: {
+          args: Prisma.PracticalAssessmentUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>;
+        };
+        deleteMany: {
+          args: Prisma.PracticalAssessmentDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.PracticalAssessmentUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.PracticalAssessmentUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>[];
+        };
+        upsert: {
+          args: Prisma.PracticalAssessmentUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PracticalAssessmentPayload>;
+        };
+        aggregate: {
+          args: Prisma.PracticalAssessmentAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePracticalAssessment>;
+        };
+        groupBy: {
+          args: Prisma.PracticalAssessmentGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.PracticalAssessmentGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.PracticalAssessmentCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.PracticalAssessmentCountAggregateOutputType>
             | number;
         };
       };
@@ -11099,13 +11255,31 @@ export const CertificateVerificationLogScalarFieldEnum = {
 export type CertificateVerificationLogScalarFieldEnum =
   (typeof CertificateVerificationLogScalarFieldEnum)[keyof typeof CertificateVerificationLogScalarFieldEnum];
 
+export const CompetencyChecklistScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  licenseClass: 'licenseClass',
+  title: 'title',
+  description: 'description',
+  passThreshold: 'passThreshold',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CompetencyChecklistScalarFieldEnum =
+  (typeof CompetencyChecklistScalarFieldEnum)[keyof typeof CompetencyChecklistScalarFieldEnum];
+
 export const SkillScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  checklistId: 'checklistId',
   licenseClass: 'licenseClass',
   skillGroup: 'skillGroup',
   name: 'name',
   description: 'description',
+  maxScore: 'maxScore',
   sortOrder: 'sortOrder',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -11115,13 +11289,40 @@ export const SkillScalarFieldEnum = {
 export type SkillScalarFieldEnum =
   (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum];
 
+export const PracticalAssessmentScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  checklistId: 'checklistId',
+  sessionId: 'sessionId',
+  traineeProfileId: 'traineeProfileId',
+  trainerUserId: 'trainerUserId',
+  licenseClass: 'licenseClass',
+  status: 'status',
+  passThreshold: 'passThreshold',
+  totalScore: 'totalScore',
+  maxScore: 'maxScore',
+  percentage: 'percentage',
+  passed: 'passed',
+  trainerFeedback: 'trainerFeedback',
+  submittedAt: 'submittedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type PracticalAssessmentScalarFieldEnum =
+  (typeof PracticalAssessmentScalarFieldEnum)[keyof typeof PracticalAssessmentScalarFieldEnum];
+
 export const SkillScoreScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  assessmentId: 'assessmentId',
   sessionId: 'sessionId',
   traineeProfileId: 'traineeProfileId',
   skillId: 'skillId',
   level: 'level',
+  score: 'score',
+  maxScore: 'maxScore',
+  isNotApplicable: 'isNotApplicable',
   comment: 'comment',
   scoredById: 'scoredById',
   scoredAt: 'scoredAt',
@@ -13155,6 +13356,34 @@ export type ListEnumLicenseClassFieldRefInput<$PrismaModel> = FieldRefInputType<
 >;
 
 /**
+ * Reference to a field of type 'PracticalAssessmentStatus'
+ */
+export type EnumPracticalAssessmentStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'PracticalAssessmentStatus'>;
+
+/**
+ * Reference to a field of type 'PracticalAssessmentStatus[]'
+ */
+export type ListEnumPracticalAssessmentStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'PracticalAssessmentStatus[]'>;
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'Float'
+>;
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'Float[]'
+>;
+
+/**
  * Reference to a field of type 'SkillProficiencyLevel'
  */
 export type EnumSkillProficiencyLevelFieldRefInput<$PrismaModel> =
@@ -14085,22 +14314,6 @@ export type ListEnumAuditActionTypeFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'AuditActionType[]'>;
 
 /**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'Float'
->;
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'Float[]'
->;
-
-/**
  * Batch Payload for updateMany & deleteMany & createMany
  */
 export type BatchPayload = {
@@ -14234,7 +14447,9 @@ export type GlobalOmitConfig = {
   inspectionItem?: Prisma.InspectionItemOmit;
   certificate?: Prisma.CertificateOmit;
   certificateVerificationLog?: Prisma.CertificateVerificationLogOmit;
+  competencyChecklist?: Prisma.CompetencyChecklistOmit;
   skill?: Prisma.SkillOmit;
+  practicalAssessment?: Prisma.PracticalAssessmentOmit;
   skillScore?: Prisma.SkillScoreOmit;
   roadTest?: Prisma.RoadTestOmit;
   roadTestItem?: Prisma.RoadTestItemOmit;

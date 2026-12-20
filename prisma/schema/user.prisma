@@ -92,6 +92,8 @@ model User {
   preTripInspections         PreTripInspection[]        @relation("PreTripInspector")
   postTripInspections        PostTripInspection[]       @relation("PostTripInspector")
   skillScoresScored          SkillScore[]               @relation("SkillScoreScorer")
+  competencyChecklistsCreated CompetencyChecklist[]     @relation("CompetencyChecklistCreatedBy")
+  practicalAssessmentsAsTrainer PracticalAssessment[]   @relation("PracticalAssessmentTrainer")
   roadTestsExamined          RoadTest[]                 @relation("RoadTestExaminer")
   certificatesIssued         Certificate[]              @relation("CertificateIssuer")
   vehicleStatusChanges       VehicleStatusHistory[]     @relation("VehicleStatusActor")

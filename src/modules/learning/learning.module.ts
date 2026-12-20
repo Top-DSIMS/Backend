@@ -14,12 +14,17 @@ import { ExamController } from './exams/exam.controller';
 import { ExamService } from './exams/exam.service';
 import { ProgressController } from './progress/progress.controller';
 import { ProgressService } from './progress/progress.service';
+import { ChecklistController } from './checklists/checklist.controller';
+import { ChecklistService } from './checklists/checklist.service';
+import { PracticalAssessmentController } from './practical-assessments/practical-assessment.controller';
+import { PracticalAssessmentService } from './practical-assessments/practical-assessment.service';
 import { QuestionController } from './questions/question.controller';
 import { QuestionService } from './questions/question.service';
 
 /**
  * DSIMS Learning (LMS) domain: staff-authored courses, modules and lessons,
- * persisted trainee lesson progress, question bank, and mock exams.
+ * persisted trainee lesson progress, question bank, mock exams,
+ * competency checklists, and practical driving assessments.
  */
 @Module({
   imports: [PrismaModule, PermissionModule, AuthModule],
@@ -31,6 +36,8 @@ import { QuestionService } from './questions/question.service';
     QuestionController,
     ExamController,
     ExamAttemptController,
+    ChecklistController,
+    PracticalAssessmentController,
   ],
   providers: [
     CourseService,
@@ -40,6 +47,8 @@ import { QuestionService } from './questions/question.service';
     QuestionService,
     ExamService,
     ExamAttemptService,
+    ChecklistService,
+    PracticalAssessmentService,
   ],
   exports: [
     CourseService,
@@ -49,6 +58,8 @@ import { QuestionService } from './questions/question.service';
     QuestionService,
     ExamService,
     ExamAttemptService,
+    ChecklistService,
+    PracticalAssessmentService,
   ],
 })
 export class LearningModule {}
