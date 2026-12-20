@@ -100,6 +100,7 @@ model TrainingSession {
   attendanceLogs     QrAttendanceLog[]
   odometerLogs       OdometerStatusLog[]
   skillScores        SkillScore[]
+  practicalAssessments PracticalAssessment[]
   preTripInspections PreTripInspection[]
   postTripInspections PostTripInspection[]
   accidentReports    AccidentReport[]

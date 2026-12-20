@@ -139,6 +139,14 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         actions: ['create', 'read', 'update', 'delete', 'list'],
       },
       { resource: 'learning:exam-attempts', actions: ['read', 'list'] },
+      {
+        resource: 'learning:checklists',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      {
+        resource: 'learning:practical-assessments',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
     ],
   },
   {
@@ -271,6 +279,60 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'learning:exam-attempts',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:checklists',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:practical-assessments',
+        actions: ['read', 'list'],
+      },
+    ],
+  },
+  {
+    name: 'TRAINER',
+    slug: 'trainer',
+    description:
+      'Driving instructor: manage assigned sessions, competency checklists, and practical driving assessments.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'update'],
+      },
+      {
+        resource: 'learning:courses',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:content',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:progress',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:questions',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:exams',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:exam-attempts',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:checklists',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:practical-assessments',
         actions: ['create', 'read', 'update', 'list'],
       },
     ],

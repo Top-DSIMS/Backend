@@ -302,3 +302,85 @@ Additive only; no existing endpoint changed. New endpoints under `/api/v1/learni
 
 - **Frontend:** Create and publish exams (`PATCH /learning/exams/:id/publish`) and populate active questions (`POST /learning/questions`) before trainees start attempts. Submit only `{ answers: [{ questionId, selectedOptionId }] }`; extra fields like `score`, `passed`, or `isCorrect` are rejected with `400`.
 - **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` in each environment to apply migration `20261220150000_mock_exams` and seed the new permissions.
+
+---
+
+## 2026-12-20 — Practical Driving Skills Assessment (LMS)
+
+- **Team/module:** Learning (LMS) — `src/modules/learning`
+- **Developer:** Antigravity (agent)
+- **Jira:** EPIC-04 / STORY-04-03-BE (Feature F06)
+- **Agent/task:** Implement license-class-based competency checklists and trainer practical driving skills assessments with backend-only scoring and history.
+
+### Summary of changes
+
+- Extended the existing DSIMS competency schema (`prisma/schema/dsims-competency.prisma`) rather than duplicating `Skill` and `SkillScore`, adding `CompetencyChecklist`, `PracticalAssessment`, and `PracticalAssessmentStatus` (`DRAFT`, `SUBMITTED`), and linking `Skill` (with `checklistId`, `maxScore`) and `SkillScore` (with `assessmentId`, `score`, `maxScore`, `isNotApplicable`, nullable `level`).
+- Added migration `20261220163000_practical_assessments` with foreign keys, indexes, `@@unique([sessionId, traineeProfileId])` on `practical_assessments`, and `@@unique([assessmentId, skillId])` on `skill_scores`.
+- Added `learning:checklists` and `learning:practical-assessments` permission resources and seeded grants for `PLATFORM_ADMIN`, `TRAINER` (new system bundle), `TRAINEE`, `Manager`, and `Viewer` (`SUPER_ADMIN` inherits all resources).
+- Implemented Competency Checklists (`src/modules/learning/checklists/`) with CRUD, license-class lookup (`GET /learning/checklists/by-license-class/:licenseClass`) validating license class and optional trainee enrollment match, and item management with soft-deactivation (`isActive: false`) so historical scores are preserved.
+- Implemented Practical Driving Assessments (`src/modules/learning/practical-assessments/`) with trainer/session/trainee/license-class validation, transactional evaluation submission, backend-only scoring (`totalScore`, `maxScore`, `percentage`, `passed` against configurable `passThreshold` defaulting to `70`, excluding `isNotApplicable` items), atomic immutability once `SUBMITTED`, result retrieval, and trainee/trainer history endpoints.
+
+### Files created or modified
+
+- Modified `prisma/schema/dsims-enums.prisma`
+- Modified `prisma/schema/dsims-competency.prisma`
+- Modified `prisma/schema/user.prisma`
+- Modified `prisma/schema/dsims-profile.prisma`
+- Modified `prisma/schema/dsims-scheduling.prisma`
+- Created `prisma/schema/migrations/20261220163000_practical_assessments/migration.sql`
+- Modified `prisma/seed/permissions.seed.ts`
+- Modified `prisma/seed/authority-bundle.seed.ts`
+- Modified `src/modules/learning/shared/learning.constants.ts`
+- Modified `src/modules/learning/learning.module.ts`
+- Created `src/modules/learning/checklists/checklist.controller.ts`
+- Created `src/modules/learning/checklists/checklist.service.ts`
+- Created `src/modules/learning/checklists/dto/create-checklist.dto.ts`
+- Created `src/modules/learning/checklists/dto/update-checklist.dto.ts`
+- Created `src/modules/learning/checklists/dto/list-checklists-query.dto.ts`
+- Created `src/modules/learning/practical-assessments/practical-assessment.controller.ts`
+- Created `src/modules/learning/practical-assessments/practical-assessment.service.ts`
+- Created `src/modules/learning/practical-assessments/dto/create-practical-assessment.dto.ts`
+- Created `src/modules/learning/practical-assessments/dto/submit-practical-assessment.dto.ts`
+- Created `src/modules/learning/practical-assessments/dto/list-practical-assessments-query.dto.ts`
+- Created `test/unit/modules/learning/checklist.service.spec.ts`
+- Created `test/unit/modules/learning/practical-assessment.service.spec.ts`
+- Created `test/e2e/learning-practical-assessments.e2e-spec.ts`
+- Modified `docs/agent-work-log.md` (this entry)
+
+### API / interface changes
+
+Additive only; no existing endpoint changed. New endpoints under `/api/v1/learning`:
+
+- `POST /learning/checklists`, `GET /learning/checklists`, `GET /learning/checklists/by-license-class/:licenseClass`, `GET /learning/checklists/:id`, `PATCH /learning/checklists/:id`
+- `POST /learning/checklists/:id/items`, `PATCH /learning/checklists/:id/items/:itemId`, `DELETE /learning/checklists/:id/items/:itemId`
+- `POST /learning/practical-assessments`, `GET /learning/practical-assessments/me`, `GET /learning/practical-assessments/:id`, `POST /learning/practical-assessments/:id/submit`, `GET /learning/practical-assessments/:id/result`
+- `GET /learning/trainees/:traineeProfileId/practical-assessments`
+
+### Database changes
+
+- Added enum `PracticalAssessmentStatus` (`DRAFT`, `SUBMITTED`).
+- Added tables `competency_checklists` and `practical_assessments`.
+- Extended `skills` (`checklistId`, `maxScore`) and `skill_scores` (`assessmentId`, `score`, `maxScore`, `isNotApplicable`, nullable `level`).
+- Added permission resources `learning:checklists` and `learning:practical-assessments` plus `TRAINER` authority bundle and permission grants.
+- Migration was NOT applied to a live PostgreSQL instance in this environment (no local DB running).
+
+### Tests executed and results
+
+- `pnpm prisma:generate` — **PASS**
+- `npx prisma validate --schema=./prisma/schema` — **PASS**
+- `pnpm check:permission-metadata` — **PASS** (`ok`)
+- `pnpm test -- learning` — **PASS** (8 suites, 72 tests)
+- `npx jest --config ./test/jest-e2e.json learning --runInBand` — **PASS** (3 suites, 23 tests)
+- `node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit --skipLibCheck --incremental false` — **PASS** (0 errors)
+- `pnpm lint:check` — **PASS** (0 errors; 71 pre-existing warnings in unrelated modules)
+- `node --max-old-space-size=4096 ./node_modules/@nestjs/cli/bin/nest.js build` — **PASS**
+- Not executed: `prisma migrate deploy` and `pnpm prisma:seed` against a live PostgreSQL instance.
+
+### Outstanding issues / blockers
+
+- Live PostgreSQL migration (`20261220163000_practical_assessments`), seed execution, and live DB smoke test remain pending in an environment with PostgreSQL running (`docs/local-database.md`).
+
+### Integration notes for other teams
+
+- **Frontend:** Fetch active criteria for a trainee's license class via `GET /learning/checklists/by-license-class/:licenseClass?traineeProfileId=<uuid>`. On `POST /learning/practical-assessments/:id/submit`, send only `{ evaluations: [{ skillId, level?, score?, isNotApplicable?, comment? }], trainerFeedback? }`; client-supplied score totals are rejected with `400`.
+- **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` to apply `20261220163000_practical_assessments` and seed the `TRAINER` bundle and new `learning:*` permissions.

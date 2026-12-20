@@ -419,6 +419,8 @@ export type UserWhereInput = {
   preTripInspections?: Prisma.PreTripInspectionListRelationFilter;
   postTripInspections?: Prisma.PostTripInspectionListRelationFilter;
   skillScoresScored?: Prisma.SkillScoreListRelationFilter;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistListRelationFilter;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentListRelationFilter;
   roadTestsExamined?: Prisma.RoadTestListRelationFilter;
   certificatesIssued?: Prisma.CertificateListRelationFilter;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryListRelationFilter;
@@ -523,6 +525,8 @@ export type UserOrderByWithRelationInput = {
   preTripInspections?: Prisma.PreTripInspectionOrderByRelationAggregateInput;
   postTripInspections?: Prisma.PostTripInspectionOrderByRelationAggregateInput;
   skillScoresScored?: Prisma.SkillScoreOrderByRelationAggregateInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistOrderByRelationAggregateInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentOrderByRelationAggregateInput;
   roadTestsExamined?: Prisma.RoadTestOrderByRelationAggregateInput;
   certificatesIssued?: Prisma.CertificateOrderByRelationAggregateInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryOrderByRelationAggregateInput;
@@ -654,6 +658,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     preTripInspections?: Prisma.PreTripInspectionListRelationFilter;
     postTripInspections?: Prisma.PostTripInspectionListRelationFilter;
     skillScoresScored?: Prisma.SkillScoreListRelationFilter;
+    competencyChecklistsCreated?: Prisma.CompetencyChecklistListRelationFilter;
+    practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentListRelationFilter;
     roadTestsExamined?: Prisma.RoadTestListRelationFilter;
     certificatesIssued?: Prisma.CertificateListRelationFilter;
     vehicleStatusChanges?: Prisma.VehicleStatusHistoryListRelationFilter;
@@ -848,6 +854,8 @@ export type UserCreateInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -951,6 +959,8 @@ export type UserUncheckedCreateInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -1065,6 +1075,8 @@ export type UserUpdateInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -1182,6 +1194,8 @@ export type UserUncheckedUpdateInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -1944,6 +1958,61 @@ export type UserUpdateOneWithoutCertificatesIssuedNestedInput = {
     Prisma.UserUncheckedUpdateWithoutCertificatesIssuedInput
   >;
 };
+
+export type UserCreateNestedOneWithoutCompetencyChecklistsCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutCompetencyChecklistsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompetencyChecklistsCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutCompetencyChecklistsCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutCompetencyChecklistsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompetencyChecklistsCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutCompetencyChecklistsCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutCompetencyChecklistsCreatedInput,
+      Prisma.UserUpdateWithoutCompetencyChecklistsCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutPracticalAssessmentsAsTrainerInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutPracticalAssessmentsAsTrainerInput,
+    Prisma.UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPracticalAssessmentsAsTrainerInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutPracticalAssessmentsAsTrainerNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.UserCreateWithoutPracticalAssessmentsAsTrainerInput,
+      Prisma.UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput
+    >;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutPracticalAssessmentsAsTrainerInput;
+    upsert?: Prisma.UserUpsertWithoutPracticalAssessmentsAsTrainerInput;
+    connect?: Prisma.UserWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.UserUpdateToOneWithWhereWithoutPracticalAssessmentsAsTrainerInput,
+        Prisma.UserUpdateWithoutPracticalAssessmentsAsTrainerInput
+      >,
+      Prisma.UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput
+    >;
+  };
 
 export type UserCreateNestedOneWithoutSkillScoresScoredInput = {
   create?: Prisma.XOR<
@@ -3621,6 +3690,8 @@ export type UserCreateWithoutAdminInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -3723,6 +3794,8 @@ export type UserUncheckedCreateWithoutAdminInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -3864,6 +3937,8 @@ export type UserUpdateWithoutAdminInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -3980,6 +4055,8 @@ export type UserUncheckedUpdateWithoutAdminInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -4082,6 +4159,8 @@ export type UserCreateWithoutAnnouncementsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -4184,6 +4263,8 @@ export type UserUncheckedCreateWithoutAnnouncementsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -4325,6 +4406,8 @@ export type UserUpdateWithoutAnnouncementsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -4441,6 +4524,8 @@ export type UserUncheckedUpdateWithoutAnnouncementsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -4543,6 +4628,8 @@ export type UserCreateWithoutAnnouncementReadsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -4645,6 +4732,8 @@ export type UserUncheckedCreateWithoutAnnouncementReadsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -4786,6 +4875,8 @@ export type UserUpdateWithoutAnnouncementReadsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -4902,6 +4993,8 @@ export type UserUncheckedUpdateWithoutAnnouncementReadsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -5004,6 +5097,8 @@ export type UserCreateWithoutApprovalRequestsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -5106,6 +5201,8 @@ export type UserUncheckedCreateWithoutApprovalRequestsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -5216,6 +5313,8 @@ export type UserCreateWithoutApprovalRequestsAcceptedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -5318,6 +5417,8 @@ export type UserUncheckedCreateWithoutApprovalRequestsAcceptedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -5459,6 +5560,8 @@ export type UserUpdateWithoutApprovalRequestsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -5575,6 +5678,8 @@ export type UserUncheckedUpdateWithoutApprovalRequestsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -5708,6 +5813,8 @@ export type UserUpdateWithoutApprovalRequestsAcceptedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -5824,6 +5931,8 @@ export type UserUncheckedUpdateWithoutApprovalRequestsAcceptedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -5926,6 +6035,8 @@ export type UserCreateWithoutCreatedApprovalWorkflowsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -6028,6 +6139,8 @@ export type UserUncheckedCreateWithoutCreatedApprovalWorkflowsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -6169,6 +6282,8 @@ export type UserUpdateWithoutCreatedApprovalWorkflowsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -6285,6 +6400,8 @@ export type UserUncheckedUpdateWithoutCreatedApprovalWorkflowsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -6387,6 +6504,8 @@ export type UserCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -6489,6 +6608,8 @@ export type UserUncheckedCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -6631,6 +6752,8 @@ export type UserUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -6747,6 +6870,8 @@ export type UserUncheckedUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -6849,6 +6974,8 @@ export type UserCreateWithoutApprovalRequestStageApprovalsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -6951,6 +7078,8 @@ export type UserUncheckedCreateWithoutApprovalRequestStageApprovalsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -7093,6 +7222,8 @@ export type UserUpdateWithoutApprovalRequestStageApprovalsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -7209,6 +7340,8 @@ export type UserUncheckedUpdateWithoutApprovalRequestStageApprovalsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -7311,6 +7444,8 @@ export type UserCreateWithoutApprovalRequestEventsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -7413,6 +7548,8 @@ export type UserUncheckedCreateWithoutApprovalRequestEventsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -7554,6 +7691,8 @@ export type UserUpdateWithoutApprovalRequestEventsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -7670,6 +7809,8 @@ export type UserUncheckedUpdateWithoutApprovalRequestEventsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -7772,6 +7913,8 @@ export type UserCreateWithoutSessionsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -7874,6 +8017,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -8015,6 +8160,8 @@ export type UserUpdateWithoutSessionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -8131,6 +8278,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -8233,6 +8382,8 @@ export type UserCreateWithoutTokensInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -8335,6 +8486,8 @@ export type UserUncheckedCreateWithoutTokensInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -8476,6 +8629,8 @@ export type UserUpdateWithoutTokensInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -8592,6 +8747,8 @@ export type UserUncheckedUpdateWithoutTokensInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -8694,6 +8851,8 @@ export type UserCreateWithoutAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -8796,6 +8955,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -8937,6 +9098,8 @@ export type UserUpdateWithoutAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -9053,6 +9216,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -9156,6 +9321,8 @@ export type UserCreateWithoutFixedAssetsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -9258,6 +9425,8 @@ export type UserUncheckedCreateWithoutFixedAssetsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -9399,6 +9568,8 @@ export type UserUpdateWithoutFixedAssetsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -9515,6 +9686,8 @@ export type UserUncheckedUpdateWithoutFixedAssetsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -9617,6 +9790,8 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -9719,6 +9894,8 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -9860,6 +10037,8 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -9976,6 +10155,8 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -10078,6 +10259,8 @@ export type UserCreateWithoutPayrollRunsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -10180,6 +10363,8 @@ export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -10321,6 +10506,8 @@ export type UserUpdateWithoutPayrollRunsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -10437,6 +10624,8 @@ export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -10538,6 +10727,8 @@ export type UserCreateWithoutAttendanceAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -10640,6 +10831,8 @@ export type UserUncheckedCreateWithoutAttendanceAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -10750,6 +10943,8 @@ export type UserCreateWithoutAttendanceAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -10852,6 +11047,8 @@ export type UserUncheckedCreateWithoutAttendanceAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -10993,6 +11190,8 @@ export type UserUpdateWithoutAttendanceAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -11109,6 +11308,8 @@ export type UserUncheckedUpdateWithoutAttendanceAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -11242,6 +11443,8 @@ export type UserUpdateWithoutAttendanceAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -11358,6 +11561,8 @@ export type UserUncheckedUpdateWithoutAttendanceAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -11460,6 +11665,8 @@ export type UserCreateWithoutPreTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -11562,6 +11769,8 @@ export type UserUncheckedCreateWithoutPreTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -11703,6 +11912,8 @@ export type UserUpdateWithoutPreTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -11819,6 +12030,8 @@ export type UserUncheckedUpdateWithoutPreTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -11921,6 +12134,8 @@ export type UserCreateWithoutPostTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -12023,6 +12238,8 @@ export type UserUncheckedCreateWithoutPostTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -12164,6 +12381,8 @@ export type UserUpdateWithoutPostTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -12280,6 +12499,8 @@ export type UserUncheckedUpdateWithoutPostTripInspectionsInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -12383,6 +12604,8 @@ export type UserCreateWithoutCertificatesIssuedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
@@ -12485,6 +12708,8 @@ export type UserUncheckedCreateWithoutCertificatesIssuedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
@@ -12626,6 +12851,8 @@ export type UserUpdateWithoutCertificatesIssuedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
@@ -12742,7 +12969,948 @@ export type UserUncheckedUpdateWithoutCertificatesIssuedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutCompetencyChecklistsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutCompetencyChecklistsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutCompetencyChecklistsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutCompetencyChecklistsCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutCompetencyChecklistsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutCompetencyChecklistsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutCompetencyChecklistsCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutCompetencyChecklistsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutCompetencyChecklistsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutPracticalAssessmentsAsTrainerInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutPracticalAssessmentsAsTrainerInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutPracticalAssessmentsAsTrainerInput,
+    Prisma.UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput
+  >;
+};
+
+export type UserUpsertWithoutPracticalAssessmentsAsTrainerInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutPracticalAssessmentsAsTrainerInput,
+    Prisma.UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutPracticalAssessmentsAsTrainerInput,
+    Prisma.UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutPracticalAssessmentsAsTrainerInput =
+  {
+    where?: Prisma.UserWhereInput;
+    data: Prisma.XOR<
+      Prisma.UserUpdateWithoutPracticalAssessmentsAsTrainerInput,
+      Prisma.UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput
+    >;
+  };
+
+export type UserUpdateWithoutPracticalAssessmentsAsTrainerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -12843,6 +14011,8 @@ export type UserCreateWithoutSkillScoresScoredInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -12945,6 +14115,8 @@ export type UserUncheckedCreateWithoutSkillScoresScoredInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -13086,6 +14258,8 @@ export type UserUpdateWithoutSkillScoresScoredInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -13202,6 +14376,8 @@ export type UserUncheckedUpdateWithoutSkillScoresScoredInput = {
   attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -13305,6 +14481,8 @@ export type UserCreateWithoutRoadTestsExaminedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
@@ -13407,6 +14585,8 @@ export type UserUncheckedCreateWithoutRoadTestsExaminedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
@@ -13548,6 +14728,8 @@ export type UserUpdateWithoutRoadTestsExaminedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
@@ -13664,6 +14846,8 @@ export type UserUncheckedUpdateWithoutRoadTestsExaminedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -13765,6 +14949,8 @@ export type UserCreateWithoutEnrollmentsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -13867,6 +15053,8 @@ export type UserUncheckedCreateWithoutEnrollmentsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -14008,6 +15196,8 @@ export type UserUpdateWithoutEnrollmentsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -14124,6 +15314,8 @@ export type UserUncheckedUpdateWithoutEnrollmentsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -14226,6 +15418,8 @@ export type UserCreateWithoutEnrollmentDocumentsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -14328,6 +15522,8 @@ export type UserUncheckedCreateWithoutEnrollmentDocumentsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -14469,6 +15665,8 @@ export type UserUpdateWithoutEnrollmentDocumentsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -14585,6 +15783,8 @@ export type UserUncheckedUpdateWithoutEnrollmentDocumentsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -14687,6 +15887,8 @@ export type UserCreateWithoutWaitlistEntriesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -14789,6 +15991,8 @@ export type UserUncheckedCreateWithoutWaitlistEntriesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -14930,6 +16134,8 @@ export type UserUpdateWithoutWaitlistEntriesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -15046,6 +16252,8 @@ export type UserUncheckedUpdateWithoutWaitlistEntriesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -15148,6 +16356,8 @@ export type UserCreateWithoutPromoRedemptionsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -15250,6 +16460,8 @@ export type UserUncheckedCreateWithoutPromoRedemptionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -15391,6 +16603,8 @@ export type UserUpdateWithoutPromoRedemptionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -15507,6 +16721,8 @@ export type UserUncheckedUpdateWithoutPromoRedemptionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -15609,6 +16825,8 @@ export type UserCreateWithoutSupportTicketsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -15711,6 +16929,8 @@ export type UserUncheckedCreateWithoutSupportTicketsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -15821,6 +17041,8 @@ export type UserCreateWithoutSupportTicketsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -15923,6 +17145,8 @@ export type UserUncheckedCreateWithoutSupportTicketsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -16064,6 +17288,8 @@ export type UserUpdateWithoutSupportTicketsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -16180,6 +17406,8 @@ export type UserUncheckedUpdateWithoutSupportTicketsRequestedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -16313,6 +17541,8 @@ export type UserUpdateWithoutSupportTicketsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -16429,6 +17659,8 @@ export type UserUncheckedUpdateWithoutSupportTicketsAssignedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -16531,6 +17763,8 @@ export type UserCreateWithoutFeedbackAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -16633,6 +17867,8 @@ export type UserUncheckedCreateWithoutFeedbackAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -16774,6 +18010,8 @@ export type UserUpdateWithoutFeedbackAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -16890,6 +18128,8 @@ export type UserUncheckedUpdateWithoutFeedbackAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -16993,6 +18233,8 @@ export type UserCreateWithoutVehicleStatusChangesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
@@ -17095,6 +18337,8 @@ export type UserUncheckedCreateWithoutVehicleStatusChangesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
@@ -17236,6 +18480,8 @@ export type UserUpdateWithoutVehicleStatusChangesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
@@ -17352,6 +18598,8 @@ export type UserUncheckedUpdateWithoutVehicleStatusChangesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -17454,6 +18702,8 @@ export type UserCreateWithoutOdometerLogsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -17556,6 +18806,8 @@ export type UserUncheckedCreateWithoutOdometerLogsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -17666,6 +18918,8 @@ export type UserCreateWithoutOdometerLogsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -17768,6 +19022,8 @@ export type UserUncheckedCreateWithoutOdometerLogsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -17909,6 +19165,8 @@ export type UserUpdateWithoutOdometerLogsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -18025,6 +19283,8 @@ export type UserUncheckedUpdateWithoutOdometerLogsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -18158,6 +19418,8 @@ export type UserUpdateWithoutOdometerLogsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -18274,6 +19536,8 @@ export type UserUncheckedUpdateWithoutOdometerLogsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -18376,6 +19640,8 @@ export type UserCreateWithoutFuelTariffsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -18478,6 +19744,8 @@ export type UserUncheckedCreateWithoutFuelTariffsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -18619,6 +19887,8 @@ export type UserUpdateWithoutFuelTariffsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -18735,6 +20005,8 @@ export type UserUncheckedUpdateWithoutFuelTariffsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -18837,6 +20109,8 @@ export type UserCreateWithoutFuelRequestsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -18939,6 +20213,8 @@ export type UserUncheckedCreateWithoutFuelRequestsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -19049,6 +20325,8 @@ export type UserCreateWithoutFuelRequestsApprovedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -19151,6 +20429,8 @@ export type UserUncheckedCreateWithoutFuelRequestsApprovedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -19292,6 +20572,8 @@ export type UserUpdateWithoutFuelRequestsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -19408,6 +20690,8 @@ export type UserUncheckedUpdateWithoutFuelRequestsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -19541,6 +20825,8 @@ export type UserUpdateWithoutFuelRequestsApprovedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -19657,6 +20943,8 @@ export type UserUncheckedUpdateWithoutFuelRequestsApprovedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -19759,6 +21047,8 @@ export type UserCreateWithoutWorkOrdersCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -19861,6 +21151,8 @@ export type UserUncheckedCreateWithoutWorkOrdersCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -20002,6 +21294,8 @@ export type UserUpdateWithoutWorkOrdersCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -20118,6 +21412,8 @@ export type UserUncheckedUpdateWithoutWorkOrdersCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -20220,6 +21516,8 @@ export type UserCreateWithoutMaintenanceClearedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -20322,6 +21620,8 @@ export type UserUncheckedCreateWithoutMaintenanceClearedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -20463,6 +21763,8 @@ export type UserUpdateWithoutMaintenanceClearedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -20579,6 +21881,8 @@ export type UserUncheckedUpdateWithoutMaintenanceClearedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -20680,6 +21984,8 @@ export type UserCreateWithoutBranchesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -20782,6 +22088,8 @@ export type UserUncheckedCreateWithoutBranchesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -20923,6 +22231,8 @@ export type UserUpdateWithoutBranchesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -21039,6 +22349,8 @@ export type UserUncheckedUpdateWithoutBranchesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -21141,6 +22453,8 @@ export type UserCreateWithoutBranchMembershipsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -21243,6 +22557,8 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -21384,6 +22700,8 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -21500,6 +22818,8 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -21602,6 +22922,8 @@ export type UserCreateWithoutTraineeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -21704,6 +23026,8 @@ export type UserUncheckedCreateWithoutTraineeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -21845,6 +23169,8 @@ export type UserUpdateWithoutTraineeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -21961,6 +23287,8 @@ export type UserUncheckedUpdateWithoutTraineeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -22063,6 +23391,8 @@ export type UserCreateWithoutTrainerProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -22165,6 +23495,8 @@ export type UserUncheckedCreateWithoutTrainerProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -22306,6 +23638,8 @@ export type UserUpdateWithoutTrainerProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -22422,6 +23756,8 @@ export type UserUncheckedUpdateWithoutTrainerProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -22524,6 +23860,8 @@ export type UserCreateWithoutEmployeeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -22626,6 +23964,8 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -22767,6 +24107,8 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -22883,6 +24225,8 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -22985,6 +24329,8 @@ export type UserCreateWithoutGuardianOfInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -23087,6 +24433,8 @@ export type UserUncheckedCreateWithoutGuardianOfInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -23197,6 +24545,8 @@ export type UserCreateWithoutGuardiansForMeInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -23299,6 +24649,8 @@ export type UserUncheckedCreateWithoutGuardiansForMeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -23440,6 +24792,8 @@ export type UserUpdateWithoutGuardianOfInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -23556,6 +24910,8 @@ export type UserUncheckedUpdateWithoutGuardianOfInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -23689,6 +25045,8 @@ export type UserUpdateWithoutGuardiansForMeInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -23805,6 +25163,8 @@ export type UserUncheckedUpdateWithoutGuardiansForMeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -23908,6 +25268,8 @@ export type UserCreateWithoutAccidentsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -24010,6 +25372,8 @@ export type UserUncheckedCreateWithoutAccidentsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -24120,6 +25484,8 @@ export type UserCreateWithoutAccidentsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -24222,6 +25588,8 @@ export type UserUncheckedCreateWithoutAccidentsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -24332,6 +25700,8 @@ export type UserCreateWithoutAccidentsConfirmedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -24434,6 +25804,8 @@ export type UserUncheckedCreateWithoutAccidentsConfirmedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -24575,6 +25947,8 @@ export type UserUpdateWithoutAccidentsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -24691,6 +26065,8 @@ export type UserUncheckedUpdateWithoutAccidentsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -24824,6 +26200,8 @@ export type UserUpdateWithoutAccidentsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -24940,6 +26318,8 @@ export type UserUncheckedUpdateWithoutAccidentsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -25073,6 +26453,8 @@ export type UserUpdateWithoutAccidentsConfirmedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -25189,6 +26571,8 @@ export type UserUncheckedUpdateWithoutAccidentsConfirmedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -25291,6 +26675,8 @@ export type UserCreateWithoutSafetyReviewsGivenInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -25393,6 +26779,8 @@ export type UserUncheckedCreateWithoutSafetyReviewsGivenInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -25534,6 +26922,8 @@ export type UserUpdateWithoutSafetyReviewsGivenInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -25650,6 +27040,8 @@ export type UserUncheckedUpdateWithoutSafetyReviewsGivenInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -25752,6 +27144,8 @@ export type UserCreateWithoutSafetyAppealsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -25854,6 +27248,8 @@ export type UserUncheckedCreateWithoutSafetyAppealsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -25995,6 +27391,8 @@ export type UserUpdateWithoutSafetyAppealsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -26111,6 +27509,8 @@ export type UserUncheckedUpdateWithoutSafetyAppealsReviewedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -26212,6 +27612,8 @@ export type UserCreateWithoutPricingRulesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -26314,6 +27716,8 @@ export type UserUncheckedCreateWithoutPricingRulesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -26455,6 +27859,8 @@ export type UserUpdateWithoutPricingRulesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -26571,6 +27977,8 @@ export type UserUncheckedUpdateWithoutPricingRulesCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -26673,6 +28081,8 @@ export type UserCreateWithoutBookingsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -26775,6 +28185,8 @@ export type UserUncheckedCreateWithoutBookingsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -26916,6 +28328,8 @@ export type UserUpdateWithoutBookingsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -27032,6 +28446,8 @@ export type UserUncheckedUpdateWithoutBookingsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -27134,6 +28550,8 @@ export type UserCreateWithoutSessionsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -27236,6 +28654,8 @@ export type UserUncheckedCreateWithoutSessionsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -27346,6 +28766,8 @@ export type UserCreateWithoutSessionsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -27448,6 +28870,8 @@ export type UserUncheckedCreateWithoutSessionsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -27558,6 +28982,8 @@ export type UserCreateWithoutSessionsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -27660,6 +29086,8 @@ export type UserUncheckedCreateWithoutSessionsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -27801,6 +29229,8 @@ export type UserUpdateWithoutSessionsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -27917,6 +29347,8 @@ export type UserUncheckedUpdateWithoutSessionsAsTrainerInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -28050,6 +29482,8 @@ export type UserUpdateWithoutSessionsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -28166,6 +29600,8 @@ export type UserUncheckedUpdateWithoutSessionsAsTraineeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -28299,6 +29735,8 @@ export type UserUpdateWithoutSessionsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -28415,6 +29853,8 @@ export type UserUncheckedUpdateWithoutSessionsCreatedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -28517,6 +29957,8 @@ export type UserCreateWithoutSessionOverridesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -28619,6 +30061,8 @@ export type UserUncheckedCreateWithoutSessionOverridesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -28760,6 +30204,8 @@ export type UserUpdateWithoutSessionOverridesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -28876,6 +30322,8 @@ export type UserUncheckedUpdateWithoutSessionOverridesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -28978,6 +30426,8 @@ export type UserCreateWithoutSessionSubstitutionsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -29080,6 +30530,8 @@ export type UserUncheckedCreateWithoutSessionSubstitutionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -29221,6 +30673,8 @@ export type UserUpdateWithoutSessionSubstitutionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -29337,6 +30791,8 @@ export type UserUncheckedUpdateWithoutSessionSubstitutionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -29439,6 +30895,8 @@ export type UserCreateWithoutInvoicesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -29541,6 +30999,8 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -29682,6 +31142,8 @@ export type UserUpdateWithoutInvoicesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -29798,6 +31260,8 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -29900,6 +31364,8 @@ export type UserCreateWithoutFinancialTransactionsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -30002,6 +31468,8 @@ export type UserUncheckedCreateWithoutFinancialTransactionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -30143,6 +31611,8 @@ export type UserUpdateWithoutFinancialTransactionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -30259,6 +31729,8 @@ export type UserUncheckedUpdateWithoutFinancialTransactionsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -30361,6 +31833,8 @@ export type UserCreateWithoutWalletsLockedByUserInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -30463,6 +31937,8 @@ export type UserUncheckedCreateWithoutWalletsLockedByUserInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -30604,6 +32080,8 @@ export type UserUpdateWithoutWalletsLockedByUserInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -30720,6 +32198,8 @@ export type UserUncheckedUpdateWithoutWalletsLockedByUserInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -30822,6 +32302,8 @@ export type UserCreateWithoutTopUpRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -30924,6 +32406,8 @@ export type UserUncheckedCreateWithoutTopUpRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -31065,6 +32549,8 @@ export type UserUpdateWithoutTopUpRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -31181,6 +32667,8 @@ export type UserUncheckedUpdateWithoutTopUpRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -31283,6 +32771,8 @@ export type UserCreateWithoutPayoutRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -31385,6 +32875,8 @@ export type UserUncheckedCreateWithoutPayoutRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -31495,6 +32987,8 @@ export type UserCreateWithoutPayoutsProcessedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -31597,6 +33091,8 @@ export type UserUncheckedCreateWithoutPayoutsProcessedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -31738,6 +33234,8 @@ export type UserUpdateWithoutPayoutRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -31854,6 +33352,8 @@ export type UserUncheckedUpdateWithoutPayoutRequestsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -31987,6 +33487,8 @@ export type UserUpdateWithoutPayoutsProcessedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -32103,6 +33605,8 @@ export type UserUncheckedUpdateWithoutPayoutsProcessedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -32205,6 +33709,8 @@ export type UserCreateWithoutPayoutBankAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -32307,6 +33813,8 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -32417,6 +33925,8 @@ export type UserCreateWithoutPayoutBankAccountsVerifiedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -32519,6 +34029,8 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsVerifiedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -32660,6 +34172,8 @@ export type UserUpdateWithoutPayoutBankAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -32776,6 +34290,8 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -32909,6 +34425,8 @@ export type UserUpdateWithoutPayoutBankAccountsVerifiedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -33025,6 +34543,8 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsVerifiedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -33127,6 +34647,8 @@ export type UserCreateWithoutWalletRequestHistoryInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -33229,6 +34751,8 @@ export type UserUncheckedCreateWithoutWalletRequestHistoryInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -33370,6 +34894,8 @@ export type UserUpdateWithoutWalletRequestHistoryInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -33486,6 +35012,8 @@ export type UserUncheckedUpdateWithoutWalletRequestHistoryInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -33588,6 +35116,8 @@ export type UserCreateWithoutWalletSharingOwnedInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -33690,6 +35220,8 @@ export type UserUncheckedCreateWithoutWalletSharingOwnedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -33800,6 +35332,8 @@ export type UserCreateWithoutWalletSharingWithMeInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -33902,6 +35436,8 @@ export type UserUncheckedCreateWithoutWalletSharingWithMeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -34043,6 +35579,8 @@ export type UserUpdateWithoutWalletSharingOwnedInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -34159,6 +35697,8 @@ export type UserUncheckedUpdateWithoutWalletSharingOwnedInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -34292,6 +35832,8 @@ export type UserUpdateWithoutWalletSharingWithMeInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -34408,6 +35950,8 @@ export type UserUncheckedUpdateWithoutWalletSharingWithMeInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -34510,6 +36054,8 @@ export type UserCreateWithoutWalletNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -34612,6 +36158,8 @@ export type UserUncheckedCreateWithoutWalletNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -34753,6 +36301,8 @@ export type UserUpdateWithoutWalletNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -34869,6 +36419,8 @@ export type UserUncheckedUpdateWithoutWalletNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -34971,6 +36523,8 @@ export type UserCreateWithoutTransactionReceiptsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -35073,6 +36627,8 @@ export type UserUncheckedCreateWithoutTransactionReceiptsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -35214,6 +36770,8 @@ export type UserUpdateWithoutTransactionReceiptsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -35330,6 +36888,8 @@ export type UserUncheckedUpdateWithoutTransactionReceiptsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -35432,6 +36992,8 @@ export type UserCreateWithoutReceivedNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -35534,6 +37096,8 @@ export type UserUncheckedCreateWithoutReceivedNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -35644,6 +37208,8 @@ export type UserCreateWithoutSentNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -35746,6 +37312,8 @@ export type UserUncheckedCreateWithoutSentNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -35887,6 +37455,8 @@ export type UserUpdateWithoutReceivedNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -36003,6 +37573,8 @@ export type UserUncheckedUpdateWithoutReceivedNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -36136,6 +37708,8 @@ export type UserUpdateWithoutSentNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -36252,6 +37826,8 @@ export type UserUncheckedUpdateWithoutSentNotificationsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -36354,6 +37930,8 @@ export type UserCreateWithoutCustomRolesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -36456,6 +38034,8 @@ export type UserUncheckedCreateWithoutCustomRolesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -36597,6 +38177,8 @@ export type UserUpdateWithoutCustomRolesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -36713,6 +38295,8 @@ export type UserUncheckedUpdateWithoutCustomRolesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -36815,6 +38399,8 @@ export type UserCreateWithoutAuthorityBundleInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -36917,6 +38503,8 @@ export type UserUncheckedCreateWithoutAuthorityBundleInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -37094,6 +38682,8 @@ export type UserCreateWithoutAddressesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -37196,6 +38786,8 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -37337,6 +38929,8 @@ export type UserUpdateWithoutAddressesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -37453,6 +39047,8 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -37555,6 +39151,8 @@ export type UserCreateWithoutSecurityInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -37657,6 +39255,8 @@ export type UserUncheckedCreateWithoutSecurityInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -37798,6 +39398,8 @@ export type UserUpdateWithoutSecurityInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -37914,6 +39516,8 @@ export type UserUncheckedUpdateWithoutSecurityInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -38016,6 +39620,8 @@ export type UserCreateWithoutPreferencesInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -38118,6 +39724,8 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -38259,6 +39867,8 @@ export type UserUpdateWithoutPreferencesInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -38375,6 +39985,8 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -38477,6 +40089,8 @@ export type UserCreateWithoutGroupsInput = {
   preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
@@ -38579,6 +40193,8 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
@@ -38720,6 +40336,8 @@ export type UserUpdateWithoutGroupsInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -38836,6 +40454,8 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -38975,6 +40595,8 @@ export type UserUpdateWithoutAuthorityBundleInput = {
   preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
@@ -39088,6 +40710,8 @@ export type UserUncheckedUpdateWithoutAuthorityBundleInput = {
   preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
   skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
@@ -39202,6 +40826,8 @@ export type UserCountOutputType = {
   preTripInspections: number;
   postTripInspections: number;
   skillScoresScored: number;
+  competencyChecklistsCreated: number;
+  practicalAssessmentsAsTrainer: number;
   roadTestsExamined: number;
   certificatesIssued: number;
   vehicleStatusChanges: number;
@@ -39322,6 +40948,12 @@ export type UserCountOutputTypeSelect<
     | boolean
     | UserCountOutputTypeCountPostTripInspectionsArgs;
   skillScoresScored?: boolean | UserCountOutputTypeCountSkillScoresScoredArgs;
+  competencyChecklistsCreated?:
+    | boolean
+    | UserCountOutputTypeCountCompetencyChecklistsCreatedArgs;
+  practicalAssessmentsAsTrainer?:
+    | boolean
+    | UserCountOutputTypeCountPracticalAssessmentsAsTrainerArgs;
   roadTestsExamined?: boolean | UserCountOutputTypeCountRoadTestsExaminedArgs;
   certificatesIssued?: boolean | UserCountOutputTypeCountCertificatesIssuedArgs;
   vehicleStatusChanges?:
@@ -39894,6 +41526,26 @@ export type UserCountOutputTypeCountSkillScoresScoredArgs<
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountCompetencyChecklistsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.CompetencyChecklistWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPracticalAssessmentsAsTrainerArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.PracticalAssessmentWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountRoadTestsExaminedArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -40203,6 +41855,12 @@ export type UserSelect<
       | boolean
       | Prisma.User$postTripInspectionsArgs<ExtArgs>;
     skillScoresScored?: boolean | Prisma.User$skillScoresScoredArgs<ExtArgs>;
+    competencyChecklistsCreated?:
+      | boolean
+      | Prisma.User$competencyChecklistsCreatedArgs<ExtArgs>;
+    practicalAssessmentsAsTrainer?:
+      | boolean
+      | Prisma.User$practicalAssessmentsAsTrainerArgs<ExtArgs>;
     roadTestsExamined?: boolean | Prisma.User$roadTestsExaminedArgs<ExtArgs>;
     certificatesIssued?: boolean | Prisma.User$certificatesIssuedArgs<ExtArgs>;
     vehicleStatusChanges?:
@@ -40458,6 +42116,12 @@ export type UserInclude<
   preTripInspections?: boolean | Prisma.User$preTripInspectionsArgs<ExtArgs>;
   postTripInspections?: boolean | Prisma.User$postTripInspectionsArgs<ExtArgs>;
   skillScoresScored?: boolean | Prisma.User$skillScoresScoredArgs<ExtArgs>;
+  competencyChecklistsCreated?:
+    | boolean
+    | Prisma.User$competencyChecklistsCreatedArgs<ExtArgs>;
+  practicalAssessmentsAsTrainer?:
+    | boolean
+    | Prisma.User$practicalAssessmentsAsTrainerArgs<ExtArgs>;
   roadTestsExamined?: boolean | Prisma.User$roadTestsExaminedArgs<ExtArgs>;
   certificatesIssued?: boolean | Prisma.User$certificatesIssuedArgs<ExtArgs>;
   vehicleStatusChanges?:
@@ -40570,6 +42234,8 @@ export type $UserPayload<
     preTripInspections: Prisma.$PreTripInspectionPayload<ExtArgs>[];
     postTripInspections: Prisma.$PostTripInspectionPayload<ExtArgs>[];
     skillScoresScored: Prisma.$SkillScorePayload<ExtArgs>[];
+    competencyChecklistsCreated: Prisma.$CompetencyChecklistPayload<ExtArgs>[];
+    practicalAssessmentsAsTrainer: Prisma.$PracticalAssessmentPayload<ExtArgs>[];
     roadTestsExamined: Prisma.$RoadTestPayload<ExtArgs>[];
     certificatesIssued: Prisma.$CertificatePayload<ExtArgs>[];
     vehicleStatusChanges: Prisma.$VehicleStatusHistoryPayload<ExtArgs>[];
@@ -41886,6 +43552,38 @@ export interface Prisma__UserClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$SkillScorePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  competencyChecklistsCreated<
+    T extends Prisma.User$competencyChecklistsCreatedArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.User$competencyChecklistsCreatedArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$CompetencyChecklistPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  practicalAssessmentsAsTrainer<
+    T extends Prisma.User$practicalAssessmentsAsTrainerArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.User$practicalAssessmentsAsTrainerArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$PracticalAssessmentPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -44387,6 +46085,68 @@ export type User$skillScoresScoredArgs<
   distinct?:
     | Prisma.SkillScoreScalarFieldEnum
     | Prisma.SkillScoreScalarFieldEnum[];
+};
+
+/**
+ * User.competencyChecklistsCreated
+ */
+export type User$competencyChecklistsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the CompetencyChecklist
+   */
+  select?: Prisma.CompetencyChecklistSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the CompetencyChecklist
+   */
+  omit?: Prisma.CompetencyChecklistOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompetencyChecklistInclude<ExtArgs> | null;
+  where?: Prisma.CompetencyChecklistWhereInput;
+  orderBy?:
+    | Prisma.CompetencyChecklistOrderByWithRelationInput
+    | Prisma.CompetencyChecklistOrderByWithRelationInput[];
+  cursor?: Prisma.CompetencyChecklistWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.CompetencyChecklistScalarFieldEnum
+    | Prisma.CompetencyChecklistScalarFieldEnum[];
+};
+
+/**
+ * User.practicalAssessmentsAsTrainer
+ */
+export type User$practicalAssessmentsAsTrainerArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the PracticalAssessment
+   */
+  select?: Prisma.PracticalAssessmentSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the PracticalAssessment
+   */
+  omit?: Prisma.PracticalAssessmentOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PracticalAssessmentInclude<ExtArgs> | null;
+  where?: Prisma.PracticalAssessmentWhereInput;
+  orderBy?:
+    | Prisma.PracticalAssessmentOrderByWithRelationInput
+    | Prisma.PracticalAssessmentOrderByWithRelationInput[];
+  cursor?: Prisma.PracticalAssessmentWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.PracticalAssessmentScalarFieldEnum
+    | Prisma.PracticalAssessmentScalarFieldEnum[];
 };
 
 /**

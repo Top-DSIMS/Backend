@@ -153,6 +153,20 @@ export const RESOURCES: Array<{
     scope: PermissionScope.both,
   },
   {
+    slug: 'learning:checklists',
+    name: 'Learning Competency Checklists',
+    category: 'learning',
+    description: 'Practical driving competency checklists and skill items',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'learning:practical-assessments',
+    name: 'Learning Practical Assessments',
+    category: 'learning',
+    description: 'Trainer practical driving assessments and competency scores',
+    scope: PermissionScope.both,
+  },
+  {
     slug: 'page:admin',
     name: 'Admin Panel',
     category: 'page',
@@ -481,6 +495,8 @@ const CUSTOM_ROLES: Array<{
       { resource: 'learning:courses', actions: ['read', 'list'] },
       { resource: 'learning:content', actions: ['read', 'list'] },
       { resource: 'learning:exams', actions: ['read', 'list'] },
+      { resource: 'learning:checklists', actions: ['read', 'list'] },
+      { resource: 'learning:practical-assessments', actions: ['read', 'list'] },
     ],
   },
   {
@@ -526,6 +542,8 @@ const CUSTOM_ROLES: Array<{
       { resource: 'learning:courses', actions: ['read', 'list'] },
       { resource: 'learning:content', actions: ['read', 'list'] },
       { resource: 'learning:exams', actions: ['read', 'list'] },
+      { resource: 'learning:checklists', actions: ['read', 'list'] },
+      { resource: 'learning:practical-assessments', actions: ['read', 'list'] },
     ],
   },
 ];

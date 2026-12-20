@@ -285,6 +285,14 @@ export const SkillProficiencyLevel = {
 export type SkillProficiencyLevel =
   (typeof SkillProficiencyLevel)[keyof typeof SkillProficiencyLevel];
 
+export const PracticalAssessmentStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+} as const;
+
+export type PracticalAssessmentStatus =
+  (typeof PracticalAssessmentStatus)[keyof typeof PracticalAssessmentStatus];
+
 export const RoadTestItemResult = {
   PASS: 'PASS',
   MINOR: 'MINOR',

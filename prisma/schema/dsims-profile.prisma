@@ -21,6 +21,7 @@ model TraineeProfile {
   lessonProgress LessonProgress[]
   examAttempts   ExamAttempt[]
   skillScores    SkillScore[]
+  practicalAssessments PracticalAssessment[]
   roadTests      RoadTest[]       @relation("TraineeRoadTests")
   feedbackGiven  FeedbackRating[] @relation("TraineeFeedback")
 

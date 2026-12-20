@@ -1,44 +1,108 @@
-//* TOP DSIMS — skills checklist and road tests (§7.4–7.5, §17.2)
+//* TOP DSIMS — skills checklist, practical assessments, and road tests (§7.4–7.5, §17.2)
+
+model CompetencyChecklist {
+  id            String       @id @default(uuid())
+  referenceId   String       @unique
+  licenseClass  LicenseClass
+  title         String
+  description   String?      @db.Text
+  passThreshold Int          @default(70)
+  isActive      Boolean      @default(true)
+  createdById   String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  createdBy   User?                 @relation("CompetencyChecklistCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  items       Skill[]
+  assessments PracticalAssessment[]
+
+  @@index([licenseClass, isActive])
+  @@map("competency_checklists")
+}
 
 model Skill {
   id           String       @id @default(uuid())
   referenceId  String       @unique
+  checklistId  String?
   licenseClass LicenseClass
   skillGroup   String // vehicle control, maneuvers, road behavior, hazard, conditions
   name         String
   description  String?      @db.Text
+  maxScore     Int          @default(4)
   sortOrder    Int          @default(0)
   isActive     Boolean      @default(true)
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
-  scores SkillScore[]
+  checklist CompetencyChecklist? @relation(fields: [checklistId], references: [id], onDelete: Cascade)
+  scores    SkillScore[]
 
   @@unique([licenseClass, skillGroup, name])
   @@index([licenseClass, isActive])
+  @@index([checklistId, isActive, sortOrder])
   @@map("skills")
 }
 
+model PracticalAssessment {
+  id               String                    @id @default(uuid())
+  referenceId      String                    @unique
+  checklistId      String
+  sessionId        String
+  traineeProfileId String
+  trainerUserId    String
+  licenseClass     LicenseClass
+  status           PracticalAssessmentStatus @default(DRAFT)
+  passThreshold    Int                       @default(70)
+  totalScore       Int                       @default(0)
+  maxScore         Int                       @default(0)
+  percentage       Float                     @default(0)
+  passed           Boolean?
+  trainerFeedback  String?                   @db.Text
+  submittedAt      DateTime?
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+
+  checklist      CompetencyChecklist @relation(fields: [checklistId], references: [id], onDelete: Restrict)
+  session        TrainingSession     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  traineeProfile TraineeProfile      @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  trainer        User                @relation("PracticalAssessmentTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  scores         SkillScore[]
+
+  @@unique([sessionId, traineeProfileId])
+  @@index([traineeProfileId, submittedAt])
+  @@index([trainerUserId, status])
+  @@index([licenseClass, status])
+  @@index([checklistId])
+  @@map("practical_assessments")
+}
+
 model SkillScore {
-  id               String                @id @default(uuid())
-  referenceId      String                @unique
+  id               String                 @id @default(uuid())
+  referenceId      String                 @unique
+  assessmentId     String?
   sessionId        String
   traineeProfileId String
   skillId          String
-  level            SkillProficiencyLevel
-  comment          String?               @db.Text
+  level            SkillProficiencyLevel?
+  score            Int?
+  maxScore         Int                    @default(4)
+  isNotApplicable  Boolean                @default(false)
+  comment          String?                @db.Text
   scoredById       String
-  scoredAt         DateTime              @default(now())
-  createdAt        DateTime              @default(now())
-  updatedAt        DateTime              @updatedAt
+  scoredAt         DateTime               @default(now())
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
 
-  session        TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  traineeProfile TraineeProfile  @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
-  skill          Skill           @relation(fields: [skillId], references: [id], onDelete: Restrict)
-  scoredBy       User            @relation("SkillScoreScorer", fields: [scoredById], references: [id], onDelete: Restrict)
+  assessment     PracticalAssessment? @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  session        TrainingSession      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  traineeProfile TraineeProfile       @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+  skill          Skill                @relation(fields: [skillId], references: [id], onDelete: Restrict)
+  scoredBy       User                 @relation("SkillScoreScorer", fields: [scoredById], references: [id], onDelete: Restrict)
 
+  @@unique([assessmentId, skillId])
   @@index([traineeProfileId, skillId, scoredAt])
   @@index([sessionId])
+  @@index([assessmentId])
   @@map("skill_scores")
 }
 

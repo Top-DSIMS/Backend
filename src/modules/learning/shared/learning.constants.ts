@@ -7,9 +7,16 @@ export const LESSON_REFERENCE_PREFIX = 'LSN';
 export const QUESTION_REFERENCE_PREFIX = 'QST';
 export const EXAM_REFERENCE_PREFIX = 'EXM';
 export const EXAM_ATTEMPT_REFERENCE_PREFIX = 'EXA';
+export const CHECKLIST_REFERENCE_PREFIX = 'CHK';
+export const SKILL_REFERENCE_PREFIX = 'SKL';
+export const PRACTICAL_ASSESSMENT_REFERENCE_PREFIX = 'PRA';
+export const SKILL_SCORE_REFERENCE_PREFIX = 'SKC';
 
 /** Default number of questions sampled when an exam does not set questionCount. */
 export const DEFAULT_MOCK_EXAM_QUESTION_COUNT = 20;
+
+/** Default minimum percentage required to pass a practical assessment. */
+export const DEFAULT_PRACTICAL_PASS_THRESHOLD = 70;
 
 /** Permission resources gating LMS routes. */
 export const LEARNING_PERMISSIONS = {
@@ -19,6 +26,8 @@ export const LEARNING_PERMISSIONS = {
   questions: 'learning:questions',
   exams: 'learning:exams',
   examAttempts: 'learning:exam-attempts',
+  checklists: 'learning:checklists',
+  practicalAssessments: 'learning:practical-assessments',
 } as const;
 
 /** True when the actor may manage (create/update/publish) course content. */
@@ -43,5 +52,27 @@ export function canManageQuestions(
 export function canManageExams(user: AuthSession['user'] | undefined): boolean {
   return Boolean(
     user?.permissions?.[LEARNING_PERMISSIONS.exams]?.includes('update'),
+  );
+}
+
+/** True when the actor may create/update competency checklists and skill items. */
+export function canManageChecklists(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  return Boolean(
+    user?.permissions?.[LEARNING_PERMISSIONS.checklists]?.includes('update'),
+  );
+}
+
+/** True when the actor has administrative access across all trainers' practical assessments. */
+export function canAdministerPracticalAssessments(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  return Boolean(
+    user?.role === 'SUPER_ADMIN' ||
+    user?.role === 'ADMIN' ||
+    user?.permissions?.[LEARNING_PERMISSIONS.practicalAssessments]?.includes(
+      'delete',
+    ),
   );
 }

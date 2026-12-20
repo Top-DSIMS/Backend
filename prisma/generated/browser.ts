@@ -173,10 +173,20 @@ export type Certificate = Prisma.CertificateModel;
  */
 export type CertificateVerificationLog = Prisma.CertificateVerificationLogModel;
 /**
+ * Model CompetencyChecklist
+ *
+ */
+export type CompetencyChecklist = Prisma.CompetencyChecklistModel;
+/**
  * Model Skill
  *
  */
 export type Skill = Prisma.SkillModel;
+/**
+ * Model PracticalAssessment
+ *
+ */
+export type PracticalAssessment = Prisma.PracticalAssessmentModel;
 /**
  * Model SkillScore
  *
