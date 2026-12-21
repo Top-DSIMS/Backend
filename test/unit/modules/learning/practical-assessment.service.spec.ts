@@ -98,7 +98,7 @@ describe('PracticalAssessmentService', () => {
         enrollment: {
           id: 'enr-1',
           licenseClass: LicenseClass.B,
-          status: EnrollmentStatus.ACTIVE,
+          status: EnrollmentStatus.IN_TRAINING,
         },
       },
     });
