@@ -1,4 +1,14 @@
-import { Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Inject,
+  Optional,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+  forwardRef,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -18,6 +28,7 @@ import {
   canManageLearning,
   LEARNING_PERMISSIONS,
 } from '../shared/learning.constants';
+import { EnrollmentTheoryService } from '../../enrollment/history/enrollment-theory.service';
 import { MyProgressQueryDto } from './dto/my-progress-query.dto';
 import { ProgressService } from './progress.service';
 
@@ -27,7 +38,12 @@ import { ProgressService } from './progress.service';
 @UseGuards(PermissionGuard)
 @Controller('learning')
 export class ProgressController {
-  constructor(private readonly progress: ProgressService) {}
+  constructor(
+    private readonly progress: ProgressService,
+    @Optional()
+    @Inject(forwardRef(() => EnrollmentTheoryService))
+    private readonly theory?: EnrollmentTheoryService,
+  ) {}
 
   @Post('lessons/:lessonId/start')
   @Audit('UPDATE')
@@ -54,11 +70,17 @@ export class ProgressController {
     resource: LEARNING_PERMISSIONS.progress,
     action: 'update',
   })
-  complete(
+  async complete(
     @AuthUser() user: AuthSession['user'],
     @Param('lessonId', ParseUuidPipe) lessonId: string,
   ) {
-    return this.progress.completeLesson(user.id, lessonId);
+    const result = await this.progress.completeLesson(user.id, lessonId);
+    try {
+      await this.theory?.tryAutoCompleteForUser(user.id);
+    } catch {
+      // Theory auto-complete must not fail lesson completion.
+    }
+    return result;
   }
 
   @Get('progress/me')

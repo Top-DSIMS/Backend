@@ -9,7 +9,11 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
-import { LicenseClass } from '../../../../../prisma/generated/client';
+import {
+  LearningMaterialKind,
+  LicenseCategory,
+  LicenseClass,
+} from '../../../../../prisma/generated/client';
 
 export class UpdateCourseDto {
   @ApiPropertyOptional()
@@ -19,10 +23,20 @@ export class UpdateCourseDto {
   @MaxLength(200)
   title?: string;
 
+  @ApiPropertyOptional({ enum: LicenseCategory })
+  @IsOptional()
+  @IsEnum(LicenseCategory)
+  licenseCategory?: LicenseCategory;
+
   @ApiPropertyOptional({ enum: LicenseClass })
   @IsOptional()
   @IsEnum(LicenseClass)
   licenseClass?: LicenseClass;
+
+  @ApiPropertyOptional({ enum: LearningMaterialKind })
+  @IsOptional()
+  @IsEnum(LearningMaterialKind)
+  materialKind?: LearningMaterialKind;
 
   @ApiPropertyOptional()
   @IsOptional()

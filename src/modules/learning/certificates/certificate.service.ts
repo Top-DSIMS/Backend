@@ -144,7 +144,12 @@ export class CertificateService {
         traineeProfileId: traineeProfile.id,
         deletedAt: null,
         status: {
-          in: [EnrollmentStatus.ACTIVE, EnrollmentStatus.COMPLETED],
+          in: [
+            EnrollmentStatus.ENROLLED,
+            EnrollmentStatus.IN_TRAINING,
+            EnrollmentStatus.TRAINING_COMPLETED,
+            EnrollmentStatus.ELIGIBLE_FOR_NATIONAL_EXAM,
+          ],
         },
         OR: [{ branchId: branch.id }, { branchId: null }],
         ...(dto.licenseClass || course?.licenseClass

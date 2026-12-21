@@ -571,10 +571,7 @@ export class PracticalAssessmentService {
     } | null,
   ) {
     if (bookingEnrollment) {
-      if (
-        bookingEnrollment.status === EnrollmentStatus.CANCELLED ||
-        bookingEnrollment.status === EnrollmentStatus.SUSPENDED
-      ) {
+      if (bookingEnrollment.status === EnrollmentStatus.CANCELLED) {
         throw new BadRequestException(
           'Session booking enrollment is not active',
         );
@@ -594,7 +591,7 @@ export class PracticalAssessmentService {
           checklistLicenseClass as Prisma.EnumLicenseClassFilter['equals'],
         deletedAt: null,
         status: {
-          notIn: [EnrollmentStatus.CANCELLED, EnrollmentStatus.SUSPENDED],
+          notIn: [EnrollmentStatus.CANCELLED],
         },
       },
       select: { id: true },

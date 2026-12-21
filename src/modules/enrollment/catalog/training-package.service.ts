@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { LicenseClass } from '../../../../prisma/generated/client';
+import {
+  LicenseCategory,
+  LicenseClass,
+} from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 @Injectable()
@@ -9,6 +12,7 @@ export class TrainingPackageService {
   list(params: {
     branchId?: string;
     licenseClass?: LicenseClass;
+    licenseCategory?: LicenseCategory;
     limit?: number;
     offset?: number;
   }) {
@@ -19,6 +23,9 @@ export class TrainingPackageService {
       deletedAt: null,
       ...(params.branchId ? { branchId: params.branchId } : {}),
       ...(params.licenseClass ? { licenseClass: params.licenseClass } : {}),
+      ...(params.licenseCategory
+        ? { licenseCategory: params.licenseCategory }
+        : {}),
     };
     return this.prisma.client
       .$transaction([

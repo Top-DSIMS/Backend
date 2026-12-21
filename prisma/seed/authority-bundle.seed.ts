@@ -122,6 +122,26 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         actions: ['read', 'list', 'create', 'update'],
       },
       {
+        resource: 'enrollment:classes',
+        actions: ['create', 'read', 'list', 'update', 'assign'],
+      },
+      {
+        resource: 'enrollment:promos',
+        actions: ['create', 'read', 'list', 'update'],
+      },
+      {
+        resource: 'enrollment:referrals',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:pricing',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:history',
+        actions: ['read', 'list'],
+      },
+      {
         resource: 'learning:courses',
         actions: ['create', 'read', 'update', 'delete', 'list'],
       },
@@ -150,6 +170,10 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       {
         resource: 'learning:certificates',
         actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:resources',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
       },
     ],
   },
@@ -250,6 +274,18 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         actions: ['read', 'list'],
       },
       {
+        resource: 'enrollment:referrals',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'enrollment:pricing',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:history',
+        actions: ['read', 'list'],
+      },
+      {
         resource: 'invoice:own',
         actions: ['read', 'list', 'create'],
       },
@@ -297,13 +333,17 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'learning:certificates',
         actions: ['read', 'list'],
       },
+      {
+        resource: 'learning:resources',
+        actions: ['read', 'list'],
+      },
     ],
   },
   {
     name: 'TRAINER',
     slug: 'trainer',
     description:
-      'Driving instructor: manage assigned sessions, competency checklists, and practical driving assessments.',
+      'Driving instructor: manage assigned sessions, competency checklists, and practical driving assessments. LMS and exams are read-only.',
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
@@ -336,12 +376,62 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         actions: ['read', 'list'],
       },
       {
+        resource: 'learning:resources',
+        actions: ['read', 'list'],
+      },
+      {
         resource: 'learning:checklists',
         actions: ['create', 'read', 'update', 'list'],
       },
       {
         resource: 'learning:practical-assessments',
         actions: ['create', 'read', 'update', 'list'],
+      },
+    ],
+  },
+  {
+    name: 'THEORY_TEACHER',
+    slug: 'theory_teacher',
+    description:
+      'Theory teacher: upload LMS materials, author question bank items and mock exams, view learning/exam performance.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'update'],
+      },
+      {
+        resource: 'learning:courses',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:content',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:resources',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:questions',
+        actions: ['create', 'read', 'update', 'delete', 'list'],
+      },
+      {
+        resource: 'learning:exams',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'learning:progress',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:exam-attempts',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:certificates',
+        actions: ['read', 'list'],
       },
     ],
   },
@@ -379,6 +469,26 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       {
         resource: 'enrollment:profile',
         actions: ['read', 'list', 'create', 'update'],
+      },
+      {
+        resource: 'enrollment:classes',
+        actions: ['create', 'read', 'list', 'update', 'assign'],
+      },
+      {
+        resource: 'enrollment:promos',
+        actions: ['create', 'read', 'list', 'update'],
+      },
+      {
+        resource: 'enrollment:referrals',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:pricing',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'enrollment:history',
+        actions: ['read', 'list'],
       },
       {
         resource: 'invoice:own',

@@ -8,6 +8,7 @@ import {
   Prisma,
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
+import { LearningAccessService } from '../shared/learning-access.service';
 import { MyProgressQueryDto } from './dto/my-progress-query.dto';
 
 const progressInclude = {
@@ -60,12 +61,25 @@ export interface CourseProgressSummary {
 
 @Injectable()
 export class ProgressService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly access: LearningAccessService,
+  ) {}
 
   /** Records that the authenticated trainee opened a published lesson. Idempotent. */
   async startLesson(userId: string, lessonId: string) {
-    const profile = await this.requireTraineeProfile(userId);
+    const ctx = await this.access.requireTraineeLearningContext(userId);
+    const profile = { id: ctx.traineeProfileId };
     const lesson = await this.loadPublishedLesson(lessonId);
+    this.access.assertMaterialKindAccess(
+      ctx,
+      lesson.module.course.materialKind,
+    );
+    this.access.assertCategoryMatch(
+      ctx,
+      lesson.module.course.licenseCategory,
+      lesson.module.course.licenseClass,
+    );
     const now = new Date();
 
     return this.prisma.client.lessonProgress.upsert({
@@ -90,8 +104,18 @@ export class ProgressService {
 
   /** Marks a published lesson complete. Re-completing keeps the original completion time. */
   async completeLesson(userId: string, lessonId: string) {
-    const profile = await this.requireTraineeProfile(userId);
+    const ctx = await this.access.requireTraineeLearningContext(userId);
+    const profile = { id: ctx.traineeProfileId };
     const lesson = await this.loadPublishedLesson(lessonId);
+    this.access.assertMaterialKindAccess(
+      ctx,
+      lesson.module.course.materialKind,
+    );
+    this.access.assertCategoryMatch(
+      ctx,
+      lesson.module.course.licenseCategory,
+      lesson.module.course.licenseClass,
+    );
     const now = new Date();
 
     return this.prisma.client.$transaction(async (tx) => {
@@ -322,7 +346,20 @@ export class ProgressService {
           },
         },
       },
-      select: { id: true },
+      select: {
+        id: true,
+        module: {
+          select: {
+            course: {
+              select: {
+                materialKind: true,
+                licenseCategory: true,
+                licenseClass: true,
+              },
+            },
+          },
+        },
+      },
     });
 
     if (!lesson) {

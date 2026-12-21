@@ -49,8 +49,11 @@ export class QuestionController {
     resource: LEARNING_PERMISSIONS.questions,
     action: 'create',
   })
-  create(@Body() dto: CreateQuestionDto) {
-    return this.questions.create(dto);
+  create(
+    @AuthUser() user: AuthSession['user'],
+    @Body() dto: CreateQuestionDto,
+  ) {
+    return this.questions.create(dto, user.id);
   }
 
   @Get()

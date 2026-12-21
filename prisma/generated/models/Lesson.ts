@@ -51,6 +51,9 @@ export type LessonMinAggregateOutputType = {
   sortOrder: number | null;
   status: $Enums.ContentPublishStatus | null;
   durationMin: number | null;
+  downloadable: boolean | null;
+  offlineFileUrl: string | null;
+  createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -68,6 +71,9 @@ export type LessonMaxAggregateOutputType = {
   sortOrder: number | null;
   status: $Enums.ContentPublishStatus | null;
   durationMin: number | null;
+  downloadable: boolean | null;
+  offlineFileUrl: string | null;
+  createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -85,6 +91,9 @@ export type LessonCountAggregateOutputType = {
   sortOrder: number;
   status: number;
   durationMin: number;
+  downloadable: number;
+  offlineFileUrl: number;
+  createdById: number;
   createdAt: number;
   updatedAt: number;
   _all: number;
@@ -115,6 +124,9 @@ export type LessonMinAggregateInputType = {
   sortOrder?: true;
   status?: true;
   durationMin?: true;
+  downloadable?: true;
+  offlineFileUrl?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -132,6 +144,9 @@ export type LessonMaxAggregateInputType = {
   sortOrder?: true;
   status?: true;
   durationMin?: true;
+  downloadable?: true;
+  offlineFileUrl?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -149,6 +164,9 @@ export type LessonCountAggregateInputType = {
   sortOrder?: true;
   status?: true;
   durationMin?: true;
+  downloadable?: true;
+  offlineFileUrl?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
   _all?: true;
@@ -260,6 +278,9 @@ export type LessonGroupByOutputType = {
   sortOrder: number;
   status: $Enums.ContentPublishStatus;
   durationMin: number | null;
+  downloadable: boolean;
+  offlineFileUrl: string | null;
+  createdById: string | null;
   createdAt: Date;
   updatedAt: Date;
   _count: LessonCountAggregateOutputType | null;
@@ -300,8 +321,15 @@ export type LessonWhereInput = {
     | Prisma.EnumContentPublishStatusFilter<'Lesson'>
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.IntNullableFilter<'Lesson'> | number | null;
+  downloadable?: Prisma.BoolFilter<'Lesson'> | boolean;
+  offlineFileUrl?: Prisma.StringNullableFilter<'Lesson'> | string | null;
+  createdById?: Prisma.StringNullableFilter<'Lesson'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'Lesson'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Lesson'> | Date | string;
+  createdBy?: Prisma.XOR<
+    Prisma.UserNullableScalarRelationFilter,
+    Prisma.UserWhereInput
+  > | null;
   module?: Prisma.XOR<
     Prisma.ModuleScalarRelationFilter,
     Prisma.ModuleWhereInput
@@ -323,8 +351,12 @@ export type LessonOrderByWithRelationInput = {
   sortOrder?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   durationMin?: Prisma.SortOrderInput | Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  createdBy?: Prisma.UserOrderByWithRelationInput;
   module?: Prisma.ModuleOrderByWithRelationInput;
   progress?: Prisma.LessonProgressOrderByRelationAggregateInput;
   questions?: Prisma.QuestionOrderByRelationAggregateInput;
@@ -349,8 +381,15 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<
       | Prisma.EnumContentPublishStatusFilter<'Lesson'>
       | $Enums.ContentPublishStatus;
     durationMin?: Prisma.IntNullableFilter<'Lesson'> | number | null;
+    downloadable?: Prisma.BoolFilter<'Lesson'> | boolean;
+    offlineFileUrl?: Prisma.StringNullableFilter<'Lesson'> | string | null;
+    createdById?: Prisma.StringNullableFilter<'Lesson'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'Lesson'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Lesson'> | Date | string;
+    createdBy?: Prisma.XOR<
+      Prisma.UserNullableScalarRelationFilter,
+      Prisma.UserWhereInput
+    > | null;
     module?: Prisma.XOR<
       Prisma.ModuleScalarRelationFilter,
       Prisma.ModuleWhereInput
@@ -374,6 +413,9 @@ export type LessonOrderByWithAggregationInput = {
   sortOrder?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   durationMin?: Prisma.SortOrderInput | Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   _count?: Prisma.LessonCountOrderByAggregateInput;
@@ -414,6 +456,15 @@ export type LessonScalarWhereWithAggregatesInput = {
     | Prisma.IntNullableWithAggregatesFilter<'Lesson'>
     | number
     | null;
+  downloadable?: Prisma.BoolWithAggregatesFilter<'Lesson'> | boolean;
+  offlineFileUrl?:
+    | Prisma.StringNullableWithAggregatesFilter<'Lesson'>
+    | string
+    | null;
+  createdById?:
+    | Prisma.StringNullableWithAggregatesFilter<'Lesson'>
+    | string
+    | null;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'Lesson'> | Date | string;
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<'Lesson'> | Date | string;
 };
@@ -430,8 +481,11 @@ export type LessonCreateInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutLessonsCreatedInput;
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
@@ -450,6 +504,9 @@ export type LessonUncheckedCreateInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
@@ -470,8 +527,14 @@ export type LessonUpdateInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutLessonsCreatedNestedInput;
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
@@ -492,6 +555,12 @@ export type LessonUncheckedUpdateInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
@@ -511,6 +580,9 @@ export type LessonCreateManyInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -529,6 +601,11 @@ export type LessonUpdateManyMutationInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -548,6 +625,12 @@ export type LessonUncheckedUpdateManyInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -575,6 +658,9 @@ export type LessonCountOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   durationMin?: Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -598,6 +684,9 @@ export type LessonMaxOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   durationMin?: Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -615,6 +704,9 @@ export type LessonMinOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   durationMin?: Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -775,6 +867,92 @@ export type LessonUpdateOneWithoutQuestionsNestedInput = {
   >;
 };
 
+export type LessonCreateNestedManyWithoutCreatedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.LessonCreateWithoutCreatedByInput,
+        Prisma.LessonUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.LessonCreateWithoutCreatedByInput[]
+    | Prisma.LessonUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput[];
+  createMany?: Prisma.LessonCreateManyCreatedByInputEnvelope;
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+};
+
+export type LessonUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.LessonCreateWithoutCreatedByInput,
+        Prisma.LessonUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.LessonCreateWithoutCreatedByInput[]
+    | Prisma.LessonUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput[];
+  createMany?: Prisma.LessonCreateManyCreatedByInputEnvelope;
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+};
+
+export type LessonUpdateManyWithoutCreatedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.LessonCreateWithoutCreatedByInput,
+        Prisma.LessonUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.LessonCreateWithoutCreatedByInput[]
+    | Prisma.LessonUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput[];
+  upsert?:
+    | Prisma.LessonUpsertWithWhereUniqueWithoutCreatedByInput
+    | Prisma.LessonUpsertWithWhereUniqueWithoutCreatedByInput[];
+  createMany?: Prisma.LessonCreateManyCreatedByInputEnvelope;
+  set?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  disconnect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  delete?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  update?:
+    | Prisma.LessonUpdateWithWhereUniqueWithoutCreatedByInput
+    | Prisma.LessonUpdateWithWhereUniqueWithoutCreatedByInput[];
+  updateMany?:
+    | Prisma.LessonUpdateManyWithWhereWithoutCreatedByInput
+    | Prisma.LessonUpdateManyWithWhereWithoutCreatedByInput[];
+  deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[];
+};
+
+export type LessonUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.LessonCreateWithoutCreatedByInput,
+        Prisma.LessonUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.LessonCreateWithoutCreatedByInput[]
+    | Prisma.LessonUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput
+    | Prisma.LessonCreateOrConnectWithoutCreatedByInput[];
+  upsert?:
+    | Prisma.LessonUpsertWithWhereUniqueWithoutCreatedByInput
+    | Prisma.LessonUpsertWithWhereUniqueWithoutCreatedByInput[];
+  createMany?: Prisma.LessonCreateManyCreatedByInputEnvelope;
+  set?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  disconnect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  delete?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[];
+  update?:
+    | Prisma.LessonUpdateWithWhereUniqueWithoutCreatedByInput
+    | Prisma.LessonUpdateWithWhereUniqueWithoutCreatedByInput[];
+  updateMany?:
+    | Prisma.LessonUpdateManyWithWhereWithoutCreatedByInput
+    | Prisma.LessonUpdateManyWithWhereWithoutCreatedByInput[];
+  deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[];
+};
+
 export type LessonCreateWithoutModuleInput = {
   id?: string;
   referenceId: string;
@@ -787,8 +965,11 @@ export type LessonCreateWithoutModuleInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutLessonsCreatedInput;
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
 };
@@ -805,6 +986,9 @@ export type LessonUncheckedCreateWithoutModuleInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
@@ -872,6 +1056,9 @@ export type LessonScalarWhereInput = {
     | Prisma.EnumContentPublishStatusFilter<'Lesson'>
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.IntNullableFilter<'Lesson'> | number | null;
+  downloadable?: Prisma.BoolFilter<'Lesson'> | boolean;
+  offlineFileUrl?: Prisma.StringNullableFilter<'Lesson'> | string | null;
+  createdById?: Prisma.StringNullableFilter<'Lesson'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'Lesson'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Lesson'> | Date | string;
 };
@@ -888,8 +1075,11 @@ export type LessonCreateWithoutProgressInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutLessonsCreatedInput;
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
 };
@@ -907,6 +1097,9 @@ export type LessonUncheckedCreateWithoutProgressInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput;
@@ -954,8 +1147,14 @@ export type LessonUpdateWithoutProgressInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutLessonsCreatedNestedInput;
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
 };
@@ -975,6 +1174,12 @@ export type LessonUncheckedUpdateWithoutProgressInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput;
@@ -992,8 +1197,11 @@ export type LessonCreateWithoutQuestionsInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutLessonsCreatedInput;
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
 };
@@ -1011,6 +1219,9 @@ export type LessonUncheckedCreateWithoutQuestionsInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
@@ -1058,8 +1269,14 @@ export type LessonUpdateWithoutQuestionsInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutLessonsCreatedNestedInput;
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
 };
@@ -1079,9 +1296,100 @@ export type LessonUncheckedUpdateWithoutQuestionsInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
+};
+
+export type LessonCreateWithoutCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  contentType?: string | null;
+  contentUrl?: string | null;
+  body?: string | null;
+  language?: string;
+  version?: number;
+  sortOrder?: number;
+  status?: $Enums.ContentPublishStatus;
+  durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  module: Prisma.ModuleCreateNestedOneWithoutLessonsInput;
+  progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput;
+  questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput;
+};
+
+export type LessonUncheckedCreateWithoutCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  moduleId: string;
+  title: string;
+  contentType?: string | null;
+  contentUrl?: string | null;
+  body?: string | null;
+  language?: string;
+  version?: number;
+  sortOrder?: number;
+  status?: $Enums.ContentPublishStatus;
+  durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput;
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput;
+};
+
+export type LessonCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.LessonWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.LessonCreateWithoutCreatedByInput,
+    Prisma.LessonUncheckedCreateWithoutCreatedByInput
+  >;
+};
+
+export type LessonCreateManyCreatedByInputEnvelope = {
+  data:
+    | Prisma.LessonCreateManyCreatedByInput
+    | Prisma.LessonCreateManyCreatedByInput[];
+  skipDuplicates?: boolean;
+};
+
+export type LessonUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.LessonWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.LessonUpdateWithoutCreatedByInput,
+    Prisma.LessonUncheckedUpdateWithoutCreatedByInput
+  >;
+  create: Prisma.XOR<
+    Prisma.LessonCreateWithoutCreatedByInput,
+    Prisma.LessonUncheckedCreateWithoutCreatedByInput
+  >;
+};
+
+export type LessonUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.LessonWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.LessonUpdateWithoutCreatedByInput,
+    Prisma.LessonUncheckedUpdateWithoutCreatedByInput
+  >;
+};
+
+export type LessonUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.LessonScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.LessonUpdateManyMutationInput,
+    Prisma.LessonUncheckedUpdateManyWithoutCreatedByInput
+  >;
 };
 
 export type LessonCreateManyModuleInput = {
@@ -1096,6 +1404,9 @@ export type LessonCreateManyModuleInput = {
   sortOrder?: number;
   status?: $Enums.ContentPublishStatus;
   durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -1114,8 +1425,14 @@ export type LessonUpdateWithoutModuleInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutLessonsCreatedNestedInput;
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
 };
@@ -1134,6 +1451,12 @@ export type LessonUncheckedUpdateWithoutModuleInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
@@ -1154,6 +1477,107 @@ export type LessonUncheckedUpdateManyWithoutModuleInput = {
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type LessonCreateManyCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  moduleId: string;
+  title: string;
+  contentType?: string | null;
+  contentUrl?: string | null;
+  body?: string | null;
+  language?: string;
+  version?: number;
+  sortOrder?: number;
+  status?: $Enums.ContentPublishStatus;
+  durationMin?: number | null;
+  downloadable?: boolean;
+  offlineFileUrl?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type LessonUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput;
+  progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput;
+  questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput;
+};
+
+export type LessonUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  moduleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput;
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput;
+};
+
+export type LessonUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  moduleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  durationMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -1225,8 +1649,12 @@ export type LessonSelect<
     sortOrder?: boolean;
     status?: boolean;
     durationMin?: boolean;
+    downloadable?: boolean;
+    offlineFileUrl?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    createdBy?: boolean | Prisma.Lesson$createdByArgs<ExtArgs>;
     module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
     progress?: boolean | Prisma.Lesson$progressArgs<ExtArgs>;
     questions?: boolean | Prisma.Lesson$questionsArgs<ExtArgs>;
@@ -1252,8 +1680,12 @@ export type LessonSelectCreateManyAndReturn<
     sortOrder?: boolean;
     status?: boolean;
     durationMin?: boolean;
+    downloadable?: boolean;
+    offlineFileUrl?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    createdBy?: boolean | Prisma.Lesson$createdByArgs<ExtArgs>;
     module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['lesson']
@@ -1276,8 +1708,12 @@ export type LessonSelectUpdateManyAndReturn<
     sortOrder?: boolean;
     status?: boolean;
     durationMin?: boolean;
+    downloadable?: boolean;
+    offlineFileUrl?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    createdBy?: boolean | Prisma.Lesson$createdByArgs<ExtArgs>;
     module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['lesson']
@@ -1296,6 +1732,9 @@ export type LessonSelectScalar = {
   sortOrder?: boolean;
   status?: boolean;
   durationMin?: boolean;
+  downloadable?: boolean;
+  offlineFileUrl?: boolean;
+  createdById?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
 };
@@ -1316,6 +1755,9 @@ export type LessonOmit<
   | 'sortOrder'
   | 'status'
   | 'durationMin'
+  | 'downloadable'
+  | 'offlineFileUrl'
+  | 'createdById'
   | 'createdAt'
   | 'updatedAt',
   ExtArgs['result']['lesson']
@@ -1324,6 +1766,7 @@ export type LessonInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.Lesson$createdByArgs<ExtArgs>;
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
   progress?: boolean | Prisma.Lesson$progressArgs<ExtArgs>;
   questions?: boolean | Prisma.Lesson$questionsArgs<ExtArgs>;
@@ -1333,12 +1776,14 @@ export type LessonIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.Lesson$createdByArgs<ExtArgs>;
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
 };
 export type LessonIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.Lesson$createdByArgs<ExtArgs>;
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>;
 };
 
@@ -1348,6 +1793,7 @@ export type $LessonPayload<
 > = {
   name: 'Lesson';
   objects: {
+    createdBy: Prisma.$UserPayload<ExtArgs> | null;
     module: Prisma.$ModulePayload<ExtArgs>;
     progress: Prisma.$LessonProgressPayload<ExtArgs>[];
     questions: Prisma.$QuestionPayload<ExtArgs>[];
@@ -1366,6 +1812,9 @@ export type $LessonPayload<
       sortOrder: number;
       status: $Enums.ContentPublishStatus;
       durationMin: number | null;
+      downloadable: boolean;
+      offlineFileUrl: string | null;
+      createdById: string | null;
       createdAt: Date;
       updatedAt: Date;
     },
@@ -1918,6 +2367,19 @@ export interface Prisma__LessonClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  createdBy<T extends Prisma.Lesson$createdByArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Lesson$createdByArgs<ExtArgs>>,
+  ): Prisma.Prisma__UserClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$UserPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   module<T extends Prisma.ModuleDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.ModuleDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__ModuleClient<
@@ -2008,6 +2470,9 @@ export interface LessonFieldRefs {
   readonly sortOrder: Prisma.FieldRef<'Lesson', 'Int'>;
   readonly status: Prisma.FieldRef<'Lesson', 'ContentPublishStatus'>;
   readonly durationMin: Prisma.FieldRef<'Lesson', 'Int'>;
+  readonly downloadable: Prisma.FieldRef<'Lesson', 'Boolean'>;
+  readonly offlineFileUrl: Prisma.FieldRef<'Lesson', 'String'>;
+  readonly createdById: Prisma.FieldRef<'Lesson', 'String'>;
   readonly createdAt: Prisma.FieldRef<'Lesson', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'Lesson', 'DateTime'>;
 }
@@ -2462,6 +2927,28 @@ export type LessonDeleteManyArgs<
    * Limit how many Lessons to delete.
    */
   limit?: number;
+};
+
+/**
+ * Lesson.createdBy
+ */
+export type Lesson$createdByArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null;
+  where?: Prisma.UserWhereInput;
 };
 
 /**

@@ -17,6 +17,7 @@ import {
   DEFAULT_MOCK_EXAM_QUESTION_COUNT,
   EXAM_ATTEMPT_REFERENCE_PREFIX,
 } from '../shared/learning.constants';
+import { LearningAccessService } from '../shared/learning-access.service';
 import { ListExamAttemptsQueryDto } from './dto/list-exam-attempts-query.dto';
 import { SubmitExamAttemptDto } from './dto/submit-exam-attempt.dto';
 
@@ -98,7 +99,10 @@ type AttemptWithExamAndQuestions = Prisma.ExamAttemptGetPayload<{
 
 @Injectable()
 export class ExamAttemptService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly access: LearningAccessService,
+  ) {}
 
   /**
    * Starts a new mock exam attempt for the authenticated trainee.
@@ -107,7 +111,9 @@ export class ExamAttemptService {
    * Correct answers and explanations are never included in the response.
    */
   async startAttempt(userId: string, examId: string) {
-    const profile = await this.requireTraineeProfile(userId);
+    const ctx = await this.access.requireTraineeLearningContext(userId);
+    this.access.assertMockExamAccess(ctx);
+    const profile = { id: ctx.traineeProfileId, userId: ctx.userId };
 
     const exam = await this.prisma.client.exam.findFirst({
       where: {
@@ -121,6 +127,7 @@ export class ExamAttemptService {
         title: true,
         courseId: true,
         licenseClass: true,
+        licenseCategory: true,
         language: true,
         passThreshold: true,
         durationMin: true,
@@ -131,6 +138,12 @@ export class ExamAttemptService {
     if (!exam) {
       throw new NotFoundException('Exam not found or not published');
     }
+
+    this.access.assertCategoryMatch(
+      ctx,
+      exam.licenseCategory,
+      exam.licenseClass,
+    );
 
     const existingActive = await this.prisma.client.examAttempt.findFirst({
       where: {

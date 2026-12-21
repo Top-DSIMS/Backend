@@ -71,6 +71,20 @@ export class TraineeProfileService {
       }
     }
 
+    if (dto.faydaId) {
+      const dup = await this.prisma.client.traineeProfile.findFirst({
+        where: {
+          faydaId: dto.faydaId,
+          NOT: { id: profile.id },
+        },
+      });
+      if (dup) {
+        throw new ConflictException(
+          'Another trainee already uses this Fayda ID',
+        );
+      }
+    }
+
     if (dto.phoneNumber) {
       const phoneDup = await this.prisma.client.user.findFirst({
         where: {
@@ -91,7 +105,10 @@ export class TraineeProfileService {
         data: {
           dateOfBirth: dto.dateOfBirth ? new Date(dto.dateOfBirth) : undefined,
           nationalId: dto.nationalId,
+          faydaId: dto.faydaId,
           passportNumber: dto.passportNumber,
+          birthCertificateNumber: dto.birthCertificateNumber,
+          highestGrade: dto.highestGrade,
           preferredLanguage: dto.preferredLanguage,
           photoUrl: dto.photoUrl,
           emergencyContactName: dto.emergencyContactName,
@@ -131,10 +148,15 @@ export class TraineeProfileService {
         Boolean(dto.dateOfBirth || profile.dateOfBirth) &&
         Boolean(
           dto.nationalId ||
+          dto.faydaId ||
           dto.passportNumber ||
+          dto.birthCertificateNumber ||
           profile.nationalId ||
-          profile.passportNumber,
-        );
+          profile.faydaId ||
+          profile.passportNumber ||
+          profile.birthCertificateNumber,
+        ) &&
+        Boolean(dto.highestGrade || profile.highestGrade);
 
       if (complete) {
         await tx.user.update({
