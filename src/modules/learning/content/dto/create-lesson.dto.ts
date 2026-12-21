@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsEnum,
   IsInt,
   IsOptional,
@@ -74,4 +75,17 @@ export class CreateLessonDto {
   @IsOptional()
   @IsEnum(ContentPublishStatus)
   status?: ContentPublishStatus;
+
+  @ApiPropertyOptional({ default: false })
+  @IsOptional()
+  @IsBoolean()
+  downloadable?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Direct offline download URL for PDF/media assets',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  offlineFileUrl?: string;
 }

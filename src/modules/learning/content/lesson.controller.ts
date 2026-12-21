@@ -48,10 +48,11 @@ export class LessonController {
     action: 'create',
   })
   create(
+    @AuthUser() user: AuthSession['user'],
     @Param('moduleId', ParseUuidPipe) moduleId: string,
     @Body() dto: CreateLessonDto,
   ) {
-    return this.lessons.create(moduleId, dto);
+    return this.lessons.create(moduleId, dto, user.id);
   }
 
   @Get('modules/:moduleId/lessons')
@@ -97,5 +98,19 @@ export class LessonController {
   })
   update(@Param('id', ParseUuidPipe) id: string, @Body() dto: UpdateLessonDto) {
     return this.lessons.update(id, dto);
+  }
+
+  @Get('lessons/:id/download')
+  @ApiOperation({ summary: 'Get offline download URL for a lesson' })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({
+    resource: LEARNING_PERMISSIONS.content,
+    action: 'read',
+  })
+  download(
+    @AuthUser() user: AuthSession['user'],
+    @Param('id', ParseUuidPipe) id: string,
+  ) {
+    return this.lessons.getDownload(id, user.id, canManageLearning(user));
   }
 }
