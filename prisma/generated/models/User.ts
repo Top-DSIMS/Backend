@@ -402,8 +402,11 @@ export type UserWhereInput = {
   guardiansForMe?: Prisma.GuardianLinkListRelationFilter;
   enrollmentsCreated?: Prisma.EnrollmentListRelationFilter;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentListRelationFilter;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryListRelationFilter;
+  trainingClassesCreated?: Prisma.TrainingClassListRelationFilter;
   waitlistEntries?: Prisma.WaitlistEntryListRelationFilter;
   promoRedemptions?: Prisma.PromoRedemptionListRelationFilter;
+  referralInvitesSent?: Prisma.ReferralInvitationListRelationFilter;
   supportTicketsRequested?: Prisma.SupportTicketListRelationFilter;
   supportTicketsAssigned?: Prisma.SupportTicketListRelationFilter;
   feedbackAsTrainer?: Prisma.FeedbackRatingListRelationFilter;
@@ -424,6 +427,11 @@ export type UserWhereInput = {
   roadTestsExamined?: Prisma.RoadTestListRelationFilter;
   certificatesIssued?: Prisma.CertificateListRelationFilter;
   certificatesRevoked?: Prisma.CertificateListRelationFilter;
+  coursesCreated?: Prisma.CourseListRelationFilter;
+  lessonsCreated?: Prisma.LessonListRelationFilter;
+  resourcesCreated?: Prisma.ResourceLibraryItemListRelationFilter;
+  examsCreated?: Prisma.ExamListRelationFilter;
+  questionsCreated?: Prisma.QuestionListRelationFilter;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryListRelationFilter;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogListRelationFilter;
   odometerLogsReviewed?: Prisma.OdometerStatusLogListRelationFilter;
@@ -509,8 +517,11 @@ export type UserOrderByWithRelationInput = {
   guardiansForMe?: Prisma.GuardianLinkOrderByRelationAggregateInput;
   enrollmentsCreated?: Prisma.EnrollmentOrderByRelationAggregateInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentOrderByRelationAggregateInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryOrderByRelationAggregateInput;
+  trainingClassesCreated?: Prisma.TrainingClassOrderByRelationAggregateInput;
   waitlistEntries?: Prisma.WaitlistEntryOrderByRelationAggregateInput;
   promoRedemptions?: Prisma.PromoRedemptionOrderByRelationAggregateInput;
+  referralInvitesSent?: Prisma.ReferralInvitationOrderByRelationAggregateInput;
   supportTicketsRequested?: Prisma.SupportTicketOrderByRelationAggregateInput;
   supportTicketsAssigned?: Prisma.SupportTicketOrderByRelationAggregateInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingOrderByRelationAggregateInput;
@@ -531,6 +542,11 @@ export type UserOrderByWithRelationInput = {
   roadTestsExamined?: Prisma.RoadTestOrderByRelationAggregateInput;
   certificatesIssued?: Prisma.CertificateOrderByRelationAggregateInput;
   certificatesRevoked?: Prisma.CertificateOrderByRelationAggregateInput;
+  coursesCreated?: Prisma.CourseOrderByRelationAggregateInput;
+  lessonsCreated?: Prisma.LessonOrderByRelationAggregateInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemOrderByRelationAggregateInput;
+  examsCreated?: Prisma.ExamOrderByRelationAggregateInput;
+  questionsCreated?: Prisma.QuestionOrderByRelationAggregateInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryOrderByRelationAggregateInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogOrderByRelationAggregateInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogOrderByRelationAggregateInput;
@@ -643,8 +659,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     guardiansForMe?: Prisma.GuardianLinkListRelationFilter;
     enrollmentsCreated?: Prisma.EnrollmentListRelationFilter;
     enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentListRelationFilter;
+    enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryListRelationFilter;
+    trainingClassesCreated?: Prisma.TrainingClassListRelationFilter;
     waitlistEntries?: Prisma.WaitlistEntryListRelationFilter;
     promoRedemptions?: Prisma.PromoRedemptionListRelationFilter;
+    referralInvitesSent?: Prisma.ReferralInvitationListRelationFilter;
     supportTicketsRequested?: Prisma.SupportTicketListRelationFilter;
     supportTicketsAssigned?: Prisma.SupportTicketListRelationFilter;
     feedbackAsTrainer?: Prisma.FeedbackRatingListRelationFilter;
@@ -665,6 +684,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     roadTestsExamined?: Prisma.RoadTestListRelationFilter;
     certificatesIssued?: Prisma.CertificateListRelationFilter;
     certificatesRevoked?: Prisma.CertificateListRelationFilter;
+    coursesCreated?: Prisma.CourseListRelationFilter;
+    lessonsCreated?: Prisma.LessonListRelationFilter;
+    resourcesCreated?: Prisma.ResourceLibraryItemListRelationFilter;
+    examsCreated?: Prisma.ExamListRelationFilter;
+    questionsCreated?: Prisma.QuestionListRelationFilter;
     vehicleStatusChanges?: Prisma.VehicleStatusHistoryListRelationFilter;
     odometerLogsAsTrainer?: Prisma.OdometerStatusLogListRelationFilter;
     odometerLogsReviewed?: Prisma.OdometerStatusLogListRelationFilter;
@@ -840,8 +864,11 @@ export type UserCreateInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -862,6 +889,11 @@ export type UserCreateInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -946,8 +978,11 @@ export type UserUncheckedCreateInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -968,6 +1003,11 @@ export type UserUncheckedCreateInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -1063,8 +1103,11 @@ export type UserUpdateInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -1085,6 +1128,11 @@ export type UserUpdateInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -1183,8 +1231,11 @@ export type UserUncheckedUpdateInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -1205,6 +1256,11 @@ export type UserUncheckedUpdateInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -2209,6 +2265,88 @@ export type UserUpdateOneRequiredWithoutPromoRedemptionsNestedInput = {
   >;
 };
 
+export type UserCreateNestedOneWithoutEnrollmentStatusChangesInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutEnrollmentStatusChangesInput,
+    Prisma.UserUncheckedCreateWithoutEnrollmentStatusChangesInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEnrollmentStatusChangesInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutEnrollmentStatusChangesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutEnrollmentStatusChangesInput,
+    Prisma.UserUncheckedCreateWithoutEnrollmentStatusChangesInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEnrollmentStatusChangesInput;
+  upsert?: Prisma.UserUpsertWithoutEnrollmentStatusChangesInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutEnrollmentStatusChangesInput,
+      Prisma.UserUpdateWithoutEnrollmentStatusChangesInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutEnrollmentStatusChangesInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutTrainingClassesCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTrainingClassesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTrainingClassesCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrainingClassesCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutTrainingClassesCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutTrainingClassesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTrainingClassesCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrainingClassesCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutTrainingClassesCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutTrainingClassesCreatedInput,
+      Prisma.UserUpdateWithoutTrainingClassesCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutTrainingClassesCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutReferralInvitesSentInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutReferralInvitesSentInput,
+    Prisma.UserUncheckedCreateWithoutReferralInvitesSentInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReferralInvitesSentInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutReferralInvitesSentNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutReferralInvitesSentInput,
+    Prisma.UserUncheckedCreateWithoutReferralInvitesSentInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReferralInvitesSentInput;
+  upsert?: Prisma.UserUpsertWithoutReferralInvitesSentInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutReferralInvitesSentInput,
+      Prisma.UserUpdateWithoutReferralInvitesSentInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutReferralInvitesSentInput
+  >;
+};
+
 export type UserCreateNestedOneWithoutSupportTicketsRequestedInput = {
   create?: Prisma.XOR<
     Prisma.UserCreateWithoutSupportTicketsRequestedInput,
@@ -2452,6 +2590,146 @@ export type UserUpdateOneWithoutFuelRequestsApprovedNestedInput = {
       Prisma.UserUpdateWithoutFuelRequestsApprovedInput
     >,
     Prisma.UserUncheckedUpdateWithoutFuelRequestsApprovedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutCoursesCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutCoursesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCoursesCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoursesCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutCoursesCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutCoursesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCoursesCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoursesCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutCoursesCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutCoursesCreatedInput,
+      Prisma.UserUpdateWithoutCoursesCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutCoursesCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutLessonsCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutLessonsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutLessonsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonsCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutLessonsCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutLessonsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutLessonsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonsCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutLessonsCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutLessonsCreatedInput,
+      Prisma.UserUpdateWithoutLessonsCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutLessonsCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutResourcesCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutResourcesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutResourcesCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResourcesCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutResourcesCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutResourcesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutResourcesCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResourcesCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutResourcesCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutResourcesCreatedInput,
+      Prisma.UserUpdateWithoutResourcesCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutResourcesCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutQuestionsCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutQuestionsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutQuestionsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutQuestionsCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutQuestionsCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutQuestionsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutQuestionsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutQuestionsCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutQuestionsCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutQuestionsCreatedInput,
+      Prisma.UserUpdateWithoutQuestionsCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutQuestionsCreatedInput
+  >;
+};
+
+export type UserCreateNestedOneWithoutExamsCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutExamsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutExamsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExamsCreatedInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutExamsCreatedNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutExamsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutExamsCreatedInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExamsCreatedInput;
+  upsert?: Prisma.UserUpsertWithoutExamsCreatedInput;
+  disconnect?: Prisma.UserWhereInput | boolean;
+  delete?: Prisma.UserWhereInput | boolean;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutExamsCreatedInput,
+      Prisma.UserUpdateWithoutExamsCreatedInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutExamsCreatedInput
   >;
 };
 
@@ -3708,8 +3986,11 @@ export type UserCreateWithoutAdminInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -3730,6 +4011,11 @@ export type UserCreateWithoutAdminInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -3813,8 +4099,11 @@ export type UserUncheckedCreateWithoutAdminInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -3835,6 +4124,11 @@ export type UserUncheckedCreateWithoutAdminInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -3957,8 +4251,11 @@ export type UserUpdateWithoutAdminInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -3979,6 +4276,11 @@ export type UserUpdateWithoutAdminInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -4076,8 +4378,11 @@ export type UserUncheckedUpdateWithoutAdminInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -4098,6 +4403,11 @@ export type UserUncheckedUpdateWithoutAdminInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -4181,8 +4491,11 @@ export type UserCreateWithoutAnnouncementsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -4203,6 +4516,11 @@ export type UserCreateWithoutAnnouncementsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -4286,8 +4604,11 @@ export type UserUncheckedCreateWithoutAnnouncementsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -4308,6 +4629,11 @@ export type UserUncheckedCreateWithoutAnnouncementsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -4430,8 +4756,11 @@ export type UserUpdateWithoutAnnouncementsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -4452,6 +4781,11 @@ export type UserUpdateWithoutAnnouncementsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -4549,8 +4883,11 @@ export type UserUncheckedUpdateWithoutAnnouncementsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -4571,6 +4908,11 @@ export type UserUncheckedUpdateWithoutAnnouncementsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -4654,8 +4996,11 @@ export type UserCreateWithoutAnnouncementReadsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -4676,6 +5021,11 @@ export type UserCreateWithoutAnnouncementReadsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -4759,8 +5109,11 @@ export type UserUncheckedCreateWithoutAnnouncementReadsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -4781,6 +5134,11 @@ export type UserUncheckedCreateWithoutAnnouncementReadsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -4903,8 +5261,11 @@ export type UserUpdateWithoutAnnouncementReadsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -4925,6 +5286,11 @@ export type UserUpdateWithoutAnnouncementReadsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -5022,8 +5388,11 @@ export type UserUncheckedUpdateWithoutAnnouncementReadsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -5044,6 +5413,11 @@ export type UserUncheckedUpdateWithoutAnnouncementReadsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -5127,8 +5501,11 @@ export type UserCreateWithoutApprovalRequestsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -5149,6 +5526,11 @@ export type UserCreateWithoutApprovalRequestsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -5232,8 +5614,11 @@ export type UserUncheckedCreateWithoutApprovalRequestsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -5254,6 +5639,11 @@ export type UserUncheckedCreateWithoutApprovalRequestsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -5345,8 +5735,11 @@ export type UserCreateWithoutApprovalRequestsAcceptedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -5367,6 +5760,11 @@ export type UserCreateWithoutApprovalRequestsAcceptedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -5450,8 +5848,11 @@ export type UserUncheckedCreateWithoutApprovalRequestsAcceptedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -5472,6 +5873,11 @@ export type UserUncheckedCreateWithoutApprovalRequestsAcceptedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -5594,8 +6000,11 @@ export type UserUpdateWithoutApprovalRequestsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -5616,6 +6025,11 @@ export type UserUpdateWithoutApprovalRequestsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -5713,8 +6127,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -5735,6 +6152,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -5849,8 +6271,11 @@ export type UserUpdateWithoutApprovalRequestsAcceptedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -5871,6 +6296,11 @@ export type UserUpdateWithoutApprovalRequestsAcceptedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -5968,8 +6398,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestsAcceptedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -5990,6 +6423,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestsAcceptedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -6073,8 +6511,11 @@ export type UserCreateWithoutCreatedApprovalWorkflowsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -6095,6 +6536,11 @@ export type UserCreateWithoutCreatedApprovalWorkflowsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -6178,8 +6624,11 @@ export type UserUncheckedCreateWithoutCreatedApprovalWorkflowsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -6200,6 +6649,11 @@ export type UserUncheckedCreateWithoutCreatedApprovalWorkflowsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -6322,8 +6776,11 @@ export type UserUpdateWithoutCreatedApprovalWorkflowsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -6344,6 +6801,11 @@ export type UserUpdateWithoutCreatedApprovalWorkflowsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -6441,8 +6903,11 @@ export type UserUncheckedUpdateWithoutCreatedApprovalWorkflowsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -6463,6 +6928,11 @@ export type UserUncheckedUpdateWithoutCreatedApprovalWorkflowsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -6546,8 +7016,11 @@ export type UserCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -6568,6 +7041,11 @@ export type UserCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -6651,8 +7129,11 @@ export type UserUncheckedCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -6673,6 +7154,11 @@ export type UserUncheckedCreateWithoutApprovalWorkflowStagesAsApproverInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -6796,8 +7282,11 @@ export type UserUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -6818,6 +7307,11 @@ export type UserUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -6915,8 +7409,11 @@ export type UserUncheckedUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -6937,6 +7434,11 @@ export type UserUncheckedUpdateWithoutApprovalWorkflowStagesAsApproverInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -7020,8 +7522,11 @@ export type UserCreateWithoutApprovalRequestStageApprovalsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -7042,6 +7547,11 @@ export type UserCreateWithoutApprovalRequestStageApprovalsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -7125,8 +7635,11 @@ export type UserUncheckedCreateWithoutApprovalRequestStageApprovalsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -7147,6 +7660,11 @@ export type UserUncheckedCreateWithoutApprovalRequestStageApprovalsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -7270,8 +7788,11 @@ export type UserUpdateWithoutApprovalRequestStageApprovalsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -7292,6 +7813,11 @@ export type UserUpdateWithoutApprovalRequestStageApprovalsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -7389,8 +7915,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestStageApprovalsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -7411,6 +7940,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestStageApprovalsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -7494,8 +8028,11 @@ export type UserCreateWithoutApprovalRequestEventsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -7516,6 +8053,11 @@ export type UserCreateWithoutApprovalRequestEventsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -7599,8 +8141,11 @@ export type UserUncheckedCreateWithoutApprovalRequestEventsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -7621,6 +8166,11 @@ export type UserUncheckedCreateWithoutApprovalRequestEventsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -7743,8 +8293,11 @@ export type UserUpdateWithoutApprovalRequestEventsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -7765,6 +8318,11 @@ export type UserUpdateWithoutApprovalRequestEventsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -7862,8 +8420,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestEventsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -7884,6 +8445,11 @@ export type UserUncheckedUpdateWithoutApprovalRequestEventsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -7967,8 +8533,11 @@ export type UserCreateWithoutSessionsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -7989,6 +8558,11 @@ export type UserCreateWithoutSessionsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -8072,8 +8646,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -8094,6 +8671,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -8216,8 +8798,11 @@ export type UserUpdateWithoutSessionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -8238,6 +8823,11 @@ export type UserUpdateWithoutSessionsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -8335,8 +8925,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -8357,6 +8950,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -8440,8 +9038,11 @@ export type UserCreateWithoutTokensInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -8462,6 +9063,11 @@ export type UserCreateWithoutTokensInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -8545,8 +9151,11 @@ export type UserUncheckedCreateWithoutTokensInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -8567,6 +9176,11 @@ export type UserUncheckedCreateWithoutTokensInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -8689,8 +9303,11 @@ export type UserUpdateWithoutTokensInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -8711,6 +9328,11 @@ export type UserUpdateWithoutTokensInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -8808,8 +9430,11 @@ export type UserUncheckedUpdateWithoutTokensInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -8830,6 +9455,11 @@ export type UserUncheckedUpdateWithoutTokensInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -8913,8 +9543,11 @@ export type UserCreateWithoutAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -8935,6 +9568,11 @@ export type UserCreateWithoutAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -9018,8 +9656,11 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -9040,6 +9681,11 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -9162,8 +9808,11 @@ export type UserUpdateWithoutAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -9184,6 +9833,11 @@ export type UserUpdateWithoutAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -9281,8 +9935,11 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -9303,6 +9960,11 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -9387,8 +10049,11 @@ export type UserCreateWithoutFixedAssetsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -9409,6 +10074,11 @@ export type UserCreateWithoutFixedAssetsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -9492,8 +10162,11 @@ export type UserUncheckedCreateWithoutFixedAssetsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -9514,6 +10187,11 @@ export type UserUncheckedCreateWithoutFixedAssetsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -9636,8 +10314,11 @@ export type UserUpdateWithoutFixedAssetsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -9658,6 +10339,11 @@ export type UserUpdateWithoutFixedAssetsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -9755,8 +10441,11 @@ export type UserUncheckedUpdateWithoutFixedAssetsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -9777,6 +10466,11 @@ export type UserUncheckedUpdateWithoutFixedAssetsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -9860,8 +10554,11 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -9882,6 +10579,11 @@ export type UserCreateWithoutLeaveRequestsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -9965,8 +10667,11 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -9987,6 +10692,11 @@ export type UserUncheckedCreateWithoutLeaveRequestsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -10109,8 +10819,11 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -10131,6 +10844,11 @@ export type UserUpdateWithoutLeaveRequestsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -10228,8 +10946,11 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -10250,6 +10971,11 @@ export type UserUncheckedUpdateWithoutLeaveRequestsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -10333,8 +11059,11 @@ export type UserCreateWithoutPayrollRunsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -10355,6 +11084,11 @@ export type UserCreateWithoutPayrollRunsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -10438,8 +11172,11 @@ export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -10460,6 +11197,11 @@ export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -10582,8 +11324,11 @@ export type UserUpdateWithoutPayrollRunsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -10604,6 +11349,11 @@ export type UserUpdateWithoutPayrollRunsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -10701,8 +11451,11 @@ export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -10723,6 +11476,11 @@ export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -10806,8 +11564,11 @@ export type UserCreateWithoutAttendanceAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -10827,6 +11588,11 @@ export type UserCreateWithoutAttendanceAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -10911,8 +11677,11 @@ export type UserUncheckedCreateWithoutAttendanceAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -10932,6 +11701,11 @@ export type UserUncheckedCreateWithoutAttendanceAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -11024,8 +11798,11 @@ export type UserCreateWithoutAttendanceAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -11045,6 +11822,11 @@ export type UserCreateWithoutAttendanceAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -11129,8 +11911,11 @@ export type UserUncheckedCreateWithoutAttendanceAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -11150,6 +11935,11 @@ export type UserUncheckedCreateWithoutAttendanceAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -11273,8 +12063,11 @@ export type UserUpdateWithoutAttendanceAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -11294,6 +12087,11 @@ export type UserUpdateWithoutAttendanceAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -11392,8 +12190,11 @@ export type UserUncheckedUpdateWithoutAttendanceAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -11413,6 +12214,11 @@ export type UserUncheckedUpdateWithoutAttendanceAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -11528,8 +12334,11 @@ export type UserUpdateWithoutAttendanceAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -11549,6 +12358,11 @@ export type UserUpdateWithoutAttendanceAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -11647,8 +12461,11 @@ export type UserUncheckedUpdateWithoutAttendanceAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -11668,6 +12485,11 @@ export type UserUncheckedUpdateWithoutAttendanceAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -11752,8 +12574,11 @@ export type UserCreateWithoutPreTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -11773,6 +12598,11 @@ export type UserCreateWithoutPreTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -11857,8 +12687,11 @@ export type UserUncheckedCreateWithoutPreTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -11878,6 +12711,11 @@ export type UserUncheckedCreateWithoutPreTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -12001,8 +12839,11 @@ export type UserUpdateWithoutPreTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -12022,6 +12863,11 @@ export type UserUpdateWithoutPreTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -12120,8 +12966,11 @@ export type UserUncheckedUpdateWithoutPreTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -12141,6 +12990,11 @@ export type UserUncheckedUpdateWithoutPreTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -12225,8 +13079,11 @@ export type UserCreateWithoutPostTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -12246,6 +13103,11 @@ export type UserCreateWithoutPostTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -12330,8 +13192,11 @@ export type UserUncheckedCreateWithoutPostTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -12351,6 +13216,11 @@ export type UserUncheckedCreateWithoutPostTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -12474,8 +13344,11 @@ export type UserUpdateWithoutPostTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -12495,6 +13368,11 @@ export type UserUpdateWithoutPostTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -12593,8 +13471,11 @@ export type UserUncheckedUpdateWithoutPostTripInspectionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -12614,6 +13495,11 @@ export type UserUncheckedUpdateWithoutPostTripInspectionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -12698,8 +13584,11 @@ export type UserCreateWithoutCertificatesIssuedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -12719,6 +13608,11 @@ export type UserCreateWithoutCertificatesIssuedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -12803,8 +13697,11 @@ export type UserUncheckedCreateWithoutCertificatesIssuedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -12824,6 +13721,11 @@ export type UserUncheckedCreateWithoutCertificatesIssuedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -12916,8 +13818,11 @@ export type UserCreateWithoutCertificatesRevokedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -12937,6 +13842,11 @@ export type UserCreateWithoutCertificatesRevokedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -13021,8 +13931,11 @@ export type UserUncheckedCreateWithoutCertificatesRevokedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -13042,6 +13955,11 @@ export type UserUncheckedCreateWithoutCertificatesRevokedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -13165,8 +14083,11 @@ export type UserUpdateWithoutCertificatesIssuedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -13186,6 +14107,11 @@ export type UserUpdateWithoutCertificatesIssuedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -13284,8 +14210,11 @@ export type UserUncheckedUpdateWithoutCertificatesIssuedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -13305,6 +14234,11 @@ export type UserUncheckedUpdateWithoutCertificatesIssuedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -13420,8 +14354,11 @@ export type UserUpdateWithoutCertificatesRevokedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -13441,6 +14378,11 @@ export type UserUpdateWithoutCertificatesRevokedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -13539,8 +14481,11 @@ export type UserUncheckedUpdateWithoutCertificatesRevokedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -13560,6 +14505,11 @@ export type UserUncheckedUpdateWithoutCertificatesRevokedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -13644,8 +14594,11 @@ export type UserCreateWithoutCompetencyChecklistsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -13665,6 +14618,11 @@ export type UserCreateWithoutCompetencyChecklistsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -13749,8 +14707,11 @@ export type UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -13770,6 +14731,11 @@ export type UserUncheckedCreateWithoutCompetencyChecklistsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -13893,8 +14859,11 @@ export type UserUpdateWithoutCompetencyChecklistsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -13914,6 +14883,11 @@ export type UserUpdateWithoutCompetencyChecklistsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -14012,8 +14986,11 @@ export type UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -14033,6 +15010,11 @@ export type UserUncheckedUpdateWithoutCompetencyChecklistsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -14117,8 +15099,11 @@ export type UserCreateWithoutPracticalAssessmentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -14138,6 +15123,11 @@ export type UserCreateWithoutPracticalAssessmentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -14222,8 +15212,11 @@ export type UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -14243,6 +15236,11 @@ export type UserUncheckedCreateWithoutPracticalAssessmentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -14367,8 +15365,11 @@ export type UserUpdateWithoutPracticalAssessmentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -14388,6 +15389,11 @@ export type UserUpdateWithoutPracticalAssessmentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -14486,8 +15492,11 @@ export type UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -14507,6 +15516,11 @@ export type UserUncheckedUpdateWithoutPracticalAssessmentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -14591,8 +15605,11 @@ export type UserCreateWithoutSkillScoresScoredInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -14612,6 +15629,11 @@ export type UserCreateWithoutSkillScoresScoredInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -14696,8 +15718,11 @@ export type UserUncheckedCreateWithoutSkillScoresScoredInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -14717,6 +15742,11 @@ export type UserUncheckedCreateWithoutSkillScoresScoredInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -14840,8 +15870,11 @@ export type UserUpdateWithoutSkillScoresScoredInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -14861,6 +15894,11 @@ export type UserUpdateWithoutSkillScoresScoredInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -14959,8 +15997,11 @@ export type UserUncheckedUpdateWithoutSkillScoresScoredInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -14980,6 +16021,11 @@ export type UserUncheckedUpdateWithoutSkillScoresScoredInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -15064,8 +16110,11 @@ export type UserCreateWithoutRoadTestsExaminedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -15085,6 +16134,11 @@ export type UserCreateWithoutRoadTestsExaminedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -15169,8 +16223,11 @@ export type UserUncheckedCreateWithoutRoadTestsExaminedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -15190,6 +16247,11 @@ export type UserUncheckedCreateWithoutRoadTestsExaminedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -15313,8 +16375,11 @@ export type UserUpdateWithoutRoadTestsExaminedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -15334,6 +16399,11 @@ export type UserUpdateWithoutRoadTestsExaminedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -15432,8 +16502,11 @@ export type UserUncheckedUpdateWithoutRoadTestsExaminedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -15453,6 +16526,11 @@ export type UserUncheckedUpdateWithoutRoadTestsExaminedInput = {
   practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -15536,8 +16614,11 @@ export type UserCreateWithoutEnrollmentsCreatedInput = {
   guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -15558,6 +16639,11 @@ export type UserCreateWithoutEnrollmentsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -15641,8 +16727,11 @@ export type UserUncheckedCreateWithoutEnrollmentsCreatedInput = {
   guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -15663,6 +16752,11 @@ export type UserUncheckedCreateWithoutEnrollmentsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -15785,8 +16879,11 @@ export type UserUpdateWithoutEnrollmentsCreatedInput = {
   guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -15807,6 +16904,11 @@ export type UserUpdateWithoutEnrollmentsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -15904,8 +17006,11 @@ export type UserUncheckedUpdateWithoutEnrollmentsCreatedInput = {
   guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -15926,6 +17031,11 @@ export type UserUncheckedUpdateWithoutEnrollmentsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -16009,8 +17119,11 @@ export type UserCreateWithoutEnrollmentDocumentsReviewedInput = {
   guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -16031,6 +17144,11 @@ export type UserCreateWithoutEnrollmentDocumentsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -16114,8 +17232,11 @@ export type UserUncheckedCreateWithoutEnrollmentDocumentsReviewedInput = {
   guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -16136,6 +17257,11 @@ export type UserUncheckedCreateWithoutEnrollmentDocumentsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -16258,8 +17384,11 @@ export type UserUpdateWithoutEnrollmentDocumentsReviewedInput = {
   guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -16280,6 +17409,11 @@ export type UserUpdateWithoutEnrollmentDocumentsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -16377,8 +17511,11 @@ export type UserUncheckedUpdateWithoutEnrollmentDocumentsReviewedInput = {
   guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -16399,6 +17536,11 @@ export type UserUncheckedUpdateWithoutEnrollmentDocumentsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -16483,7 +17625,10 @@ export type UserCreateWithoutWaitlistEntriesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -16504,6 +17649,11 @@ export type UserCreateWithoutWaitlistEntriesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -16588,7 +17738,10 @@ export type UserUncheckedCreateWithoutWaitlistEntriesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -16609,6 +17762,11 @@ export type UserUncheckedCreateWithoutWaitlistEntriesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -16732,7 +17890,10 @@ export type UserUpdateWithoutWaitlistEntriesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -16753,6 +17914,11 @@ export type UserUpdateWithoutWaitlistEntriesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -16851,7 +18017,10 @@ export type UserUncheckedUpdateWithoutWaitlistEntriesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -16872,6 +18041,11 @@ export type UserUncheckedUpdateWithoutWaitlistEntriesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -16956,7 +18130,10 @@ export type UserCreateWithoutPromoRedemptionsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -16977,6 +18154,11 @@ export type UserCreateWithoutPromoRedemptionsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -17061,7 +18243,10 @@ export type UserUncheckedCreateWithoutPromoRedemptionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -17082,6 +18267,11 @@ export type UserUncheckedCreateWithoutPromoRedemptionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -17205,7 +18395,10 @@ export type UserUpdateWithoutPromoRedemptionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -17226,6 +18419,11 @@ export type UserUpdateWithoutPromoRedemptionsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -17324,7 +18522,10 @@ export type UserUncheckedUpdateWithoutPromoRedemptionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -17345,6 +18546,1526 @@ export type UserUncheckedUpdateWithoutPromoRedemptionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutEnrollmentStatusChangesInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutEnrollmentStatusChangesInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutEnrollmentStatusChangesInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutEnrollmentStatusChangesInput,
+    Prisma.UserUncheckedCreateWithoutEnrollmentStatusChangesInput
+  >;
+};
+
+export type UserUpsertWithoutEnrollmentStatusChangesInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutEnrollmentStatusChangesInput,
+    Prisma.UserUncheckedUpdateWithoutEnrollmentStatusChangesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutEnrollmentStatusChangesInput,
+    Prisma.UserUncheckedCreateWithoutEnrollmentStatusChangesInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutEnrollmentStatusChangesInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutEnrollmentStatusChangesInput,
+    Prisma.UserUncheckedUpdateWithoutEnrollmentStatusChangesInput
+  >;
+};
+
+export type UserUpdateWithoutEnrollmentStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutEnrollmentStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutTrainingClassesCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutTrainingClassesCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutTrainingClassesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTrainingClassesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTrainingClassesCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutTrainingClassesCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutTrainingClassesCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutTrainingClassesCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutTrainingClassesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutTrainingClassesCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutTrainingClassesCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutTrainingClassesCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutTrainingClassesCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutTrainingClassesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutTrainingClassesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutReferralInvitesSentInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutReferralInvitesSentInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutReferralInvitesSentInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutReferralInvitesSentInput,
+    Prisma.UserUncheckedCreateWithoutReferralInvitesSentInput
+  >;
+};
+
+export type UserUpsertWithoutReferralInvitesSentInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutReferralInvitesSentInput,
+    Prisma.UserUncheckedUpdateWithoutReferralInvitesSentInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutReferralInvitesSentInput,
+    Prisma.UserUncheckedCreateWithoutReferralInvitesSentInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutReferralInvitesSentInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutReferralInvitesSentInput,
+    Prisma.UserUncheckedUpdateWithoutReferralInvitesSentInput
+  >;
+};
+
+export type UserUpdateWithoutReferralInvitesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutReferralInvitesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -17429,8 +20150,11 @@ export type UserCreateWithoutSupportTicketsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
   pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
@@ -17450,6 +20174,11 @@ export type UserCreateWithoutSupportTicketsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -17534,8 +20263,11 @@ export type UserUncheckedCreateWithoutSupportTicketsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
   pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -17555,6 +20287,11 @@ export type UserUncheckedCreateWithoutSupportTicketsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -17647,8 +20384,11 @@ export type UserCreateWithoutSupportTicketsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
   pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
@@ -17668,6 +20408,11 @@ export type UserCreateWithoutSupportTicketsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -17752,8 +20497,11 @@ export type UserUncheckedCreateWithoutSupportTicketsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
   pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -17773,6 +20521,11 @@ export type UserUncheckedCreateWithoutSupportTicketsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -17896,8 +20649,11 @@ export type UserUpdateWithoutSupportTicketsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
   pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
@@ -17917,6 +20673,11 @@ export type UserUpdateWithoutSupportTicketsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -18015,8 +20776,11 @@ export type UserUncheckedUpdateWithoutSupportTicketsRequestedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
   pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -18036,6 +20800,11 @@ export type UserUncheckedUpdateWithoutSupportTicketsRequestedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -18151,8 +20920,11 @@ export type UserUpdateWithoutSupportTicketsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
   pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
@@ -18172,6 +20944,11 @@ export type UserUpdateWithoutSupportTicketsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -18270,8 +21047,11 @@ export type UserUncheckedUpdateWithoutSupportTicketsAssignedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
   pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -18291,6 +21071,11 @@ export type UserUncheckedUpdateWithoutSupportTicketsAssignedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -18375,8 +21160,11 @@ export type UserCreateWithoutFeedbackAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
@@ -18396,6 +21184,11 @@ export type UserCreateWithoutFeedbackAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -18480,8 +21273,11 @@ export type UserUncheckedCreateWithoutFeedbackAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -18501,6 +21297,11 @@ export type UserUncheckedCreateWithoutFeedbackAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -18624,8 +21425,11 @@ export type UserUpdateWithoutFeedbackAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
@@ -18645,6 +21449,11 @@ export type UserUpdateWithoutFeedbackAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -18743,8 +21552,11 @@ export type UserUncheckedUpdateWithoutFeedbackAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -18764,6 +21576,11 @@ export type UserUncheckedUpdateWithoutFeedbackAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -18848,8 +21665,11 @@ export type UserCreateWithoutVehicleStatusChangesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -18870,6 +21690,11 @@ export type UserCreateWithoutVehicleStatusChangesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
@@ -18953,8 +21778,11 @@ export type UserUncheckedCreateWithoutVehicleStatusChangesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -18975,6 +21803,11 @@ export type UserUncheckedCreateWithoutVehicleStatusChangesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -19097,8 +21930,11 @@ export type UserUpdateWithoutVehicleStatusChangesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -19119,6 +21955,11 @@ export type UserUpdateWithoutVehicleStatusChangesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
@@ -19216,8 +22057,11 @@ export type UserUncheckedUpdateWithoutVehicleStatusChangesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -19238,6 +22082,11 @@ export type UserUncheckedUpdateWithoutVehicleStatusChangesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -19321,8 +22170,11 @@ export type UserCreateWithoutOdometerLogsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -19343,6 +22195,11 @@ export type UserCreateWithoutOdometerLogsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
@@ -19426,8 +22283,11 @@ export type UserUncheckedCreateWithoutOdometerLogsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -19448,6 +22308,11 @@ export type UserUncheckedCreateWithoutOdometerLogsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -19539,8 +22404,11 @@ export type UserCreateWithoutOdometerLogsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -19561,6 +22429,11 @@ export type UserCreateWithoutOdometerLogsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
@@ -19644,8 +22517,11 @@ export type UserUncheckedCreateWithoutOdometerLogsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -19666,6 +22542,11 @@ export type UserUncheckedCreateWithoutOdometerLogsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
@@ -19788,8 +22669,11 @@ export type UserUpdateWithoutOdometerLogsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -19810,6 +22694,11 @@ export type UserUpdateWithoutOdometerLogsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
@@ -19907,8 +22796,11 @@ export type UserUncheckedUpdateWithoutOdometerLogsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -19929,6 +22821,11 @@ export type UserUncheckedUpdateWithoutOdometerLogsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -20043,8 +22940,11 @@ export type UserUpdateWithoutOdometerLogsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -20065,6 +22965,11 @@ export type UserUpdateWithoutOdometerLogsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
@@ -20162,8 +23067,11 @@ export type UserUncheckedUpdateWithoutOdometerLogsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -20184,6 +23092,11 @@ export type UserUncheckedUpdateWithoutOdometerLogsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
@@ -20267,8 +23180,11 @@ export type UserCreateWithoutFuelTariffsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -20289,6 +23205,11 @@ export type UserCreateWithoutFuelTariffsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -20372,8 +23293,11 @@ export type UserUncheckedCreateWithoutFuelTariffsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -20394,6 +23318,11 @@ export type UserUncheckedCreateWithoutFuelTariffsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -20516,8 +23445,11 @@ export type UserUpdateWithoutFuelTariffsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -20538,6 +23470,11 @@ export type UserUpdateWithoutFuelTariffsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -20635,8 +23572,11 @@ export type UserUncheckedUpdateWithoutFuelTariffsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -20657,6 +23597,11 @@ export type UserUncheckedUpdateWithoutFuelTariffsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -20740,8 +23685,11 @@ export type UserCreateWithoutFuelRequestsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -20762,6 +23710,11 @@ export type UserCreateWithoutFuelRequestsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -20845,8 +23798,11 @@ export type UserUncheckedCreateWithoutFuelRequestsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -20867,6 +23823,11 @@ export type UserUncheckedCreateWithoutFuelRequestsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -20958,8 +23919,11 @@ export type UserCreateWithoutFuelRequestsApprovedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -20980,6 +23944,11 @@ export type UserCreateWithoutFuelRequestsApprovedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -21063,8 +24032,11 @@ export type UserUncheckedCreateWithoutFuelRequestsApprovedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -21085,6 +24057,11 @@ export type UserUncheckedCreateWithoutFuelRequestsApprovedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -21207,8 +24184,11 @@ export type UserUpdateWithoutFuelRequestsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -21229,6 +24209,11 @@ export type UserUpdateWithoutFuelRequestsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -21326,8 +24311,11 @@ export type UserUncheckedUpdateWithoutFuelRequestsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -21348,6 +24336,11 @@ export type UserUncheckedUpdateWithoutFuelRequestsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -21462,8 +24455,11 @@ export type UserUpdateWithoutFuelRequestsApprovedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -21484,6 +24480,11 @@ export type UserUpdateWithoutFuelRequestsApprovedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -21581,8 +24582,11 @@ export type UserUncheckedUpdateWithoutFuelRequestsApprovedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -21603,11 +24607,2541 @@ export type UserUncheckedUpdateWithoutFuelRequestsApprovedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
   fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
   fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutCoursesCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutCoursesCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutCoursesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutCoursesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCoursesCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutCoursesCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutCoursesCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutCoursesCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutCoursesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutCoursesCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutCoursesCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutCoursesCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutCoursesCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutCoursesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutCoursesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutLessonsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutLessonsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutLessonsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutLessonsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutLessonsCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutLessonsCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutLessonsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutLessonsCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutLessonsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutLessonsCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutLessonsCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutLessonsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutLessonsCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutLessonsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutLessonsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutResourcesCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutResourcesCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutResourcesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutResourcesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutResourcesCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutResourcesCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutResourcesCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutResourcesCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutResourcesCreatedInput,
+    Prisma.UserUncheckedCreateWithoutResourcesCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutResourcesCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutResourcesCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutResourcesCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutResourcesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutResourcesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutQuestionsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutQuestionsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutQuestionsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutQuestionsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutQuestionsCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutQuestionsCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutQuestionsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutQuestionsCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutQuestionsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutQuestionsCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutQuestionsCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutQuestionsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutQuestionsCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutQuestionsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutQuestionsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserCreateWithoutExamsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput;
+  authorityBundle?: Prisma.AuthorityBundleCreateNestedOneWithoutUsersInput;
+  groups?: Prisma.UserGroupCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserUncheckedCreateWithoutExamsCreatedInput = {
+  id?: string;
+  referenceId: string;
+  name?: string;
+  email: string;
+  password?: string | null;
+  firstName: string;
+  middleName?: string | null;
+  lastName: string;
+  role?: $Enums.Role;
+  authorityBundleId?: string | null;
+  isEmailVerified?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  provider?: string | null;
+  providerId?: string | null;
+  avatar?: string | null;
+  phoneNumber?: string | null;
+  fcmToken?: string | null;
+  status?: $Enums.UserStatus;
+  onboardingCompleted?: boolean;
+  presence?: $Enums.UserPresence;
+  availabilityStatus?: $Enums.UserAvailabilityStatus;
+  availabilityNote?: string | null;
+  deletedAt?: Date | string | null;
+  tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+  security?: Prisma.SecurityUncheckedCreateNestedOneWithoutUserInput;
+  preferences?: Prisma.UserPreferencesUncheckedCreateNestedOneWithoutUserInput;
+  receivedNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput;
+  sentNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput;
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput;
+  groups?: Prisma.UserGroupUncheckedCreateNestedManyWithoutUserInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedCreateNestedManyWithoutUserInput;
+  admin?: Prisma.AdminUncheckedCreateNestedOneWithoutUserInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutAccepterInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedCreateNestedManyWithoutActorInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedCreateNestedManyWithoutCreatedByInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedCreateNestedManyWithoutApproverInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedCreateNestedManyWithoutApprovedByInput;
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutPublisherInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedCreateNestedManyWithoutUserInput;
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUserInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedCreateNestedManyWithoutUserInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedCreateNestedManyWithoutLockedByUserInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutUserInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedCreateNestedManyWithoutProcessedByUserInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutUserInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedCreateNestedManyWithoutUserInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutOwnerInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedCreateNestedManyWithoutSharedWithInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedCreateNestedManyWithoutUserInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedCreateNestedManyWithoutUserInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedCreateNestedOneWithoutUserInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedCreateNestedOneWithoutUserInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput;
+  branchesCreated?: Prisma.BranchUncheckedCreateNestedManyWithoutCreatedByInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutCreatedByInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutTraineeInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutActorInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutPerformedByInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTraineeInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutTrainerInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutInspectorInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutScoredByInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedCreateNestedManyWithoutCreatedByInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTrainerInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
+  certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedCreateNestedManyWithoutCreatedByInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutTrainerInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutApprovedByInput;
+  workOrdersCreated?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutClearedByInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTrainerInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutTraineeInput;
+  accidentsConfirmed?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutConfirmedByInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutReviewerInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUncheckedCreateNestedManyWithoutSecondReviewerInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutAssignedToInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewedByInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type UserCreateOrConnectWithoutExamsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutExamsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutExamsCreatedInput
+  >;
+};
+
+export type UserUpsertWithoutExamsCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutExamsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutExamsCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutExamsCreatedInput,
+    Prisma.UserUncheckedCreateWithoutExamsCreatedInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutExamsCreatedInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutExamsCreatedInput,
+    Prisma.UserUncheckedUpdateWithoutExamsCreatedInput
+  >;
+};
+
+export type UserUpdateWithoutExamsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput;
+  authorityBundle?: Prisma.AuthorityBundleUpdateOneWithoutUsersNestedInput;
+  groups?: Prisma.UserGroupUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUpdateManyWithoutApprovedByNestedInput;
+  workOrdersCreated?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput;
+  maintenanceCleared?: Prisma.MaintenanceRecordUpdateManyWithoutClearedByNestedInput;
+  accidentsAsTrainer?: Prisma.AccidentReportUpdateManyWithoutTrainerNestedInput;
+  accidentsAsTrainee?: Prisma.AccidentReportUpdateManyWithoutTraineeNestedInput;
+  accidentsConfirmed?: Prisma.AccidentReportUpdateManyWithoutConfirmedByNestedInput;
+  safetyReviewsGiven?: Prisma.SafetyReviewUpdateManyWithoutReviewerNestedInput;
+  safetyAppealsReviewed?: Prisma.SafetyAppealUpdateManyWithoutSecondReviewerNestedInput;
+  fixedAssetsAssigned?: Prisma.FixedAssetUpdateManyWithoutAssignedToNestedInput;
+  leaveRequestsReviewed?: Prisma.LeaveRequestUpdateManyWithoutReviewedByNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutExamsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  authorityBundleId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  fcmToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  presence?:
+    | Prisma.EnumUserPresenceFieldUpdateOperationsInput
+    | $Enums.UserPresence;
+  availabilityStatus?:
+    | Prisma.EnumUserAvailabilityStatusFieldUpdateOperationsInput
+    | $Enums.UserAvailabilityStatus;
+  availabilityNote?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+  security?: Prisma.SecurityUncheckedUpdateOneWithoutUserNestedInput;
+  preferences?: Prisma.UserPreferencesUncheckedUpdateOneWithoutUserNestedInput;
+  receivedNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput;
+  sentNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput;
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput;
+  groups?: Prisma.UserGroupUncheckedUpdateManyWithoutUserNestedInput;
+  customRoles?: Prisma.UserCustomRoleUncheckedUpdateManyWithoutUserNestedInput;
+  admin?: Prisma.AdminUncheckedUpdateOneWithoutUserNestedInput;
+  approvalRequestsRequested?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  approvalRequestsAccepted?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutAccepterNestedInput;
+  approvalRequestEvents?: Prisma.ApprovalRequestEventUncheckedUpdateManyWithoutActorNestedInput;
+  createdApprovalWorkflows?: Prisma.ApprovalWorkflowUncheckedUpdateManyWithoutCreatedByNestedInput;
+  approvalWorkflowStagesAsApprover?: Prisma.ApprovalWorkflowStageUncheckedUpdateManyWithoutApproverNestedInput;
+  approvalRequestStageApprovals?: Prisma.ApprovalRequestStageApprovalUncheckedUpdateManyWithoutApprovedByNestedInput;
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutPublisherNestedInput;
+  announcementReads?: Prisma.AnnouncementReadUncheckedUpdateManyWithoutUserNestedInput;
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUserNestedInput;
+  financialTransactions?: Prisma.FinancialTransactionUncheckedUpdateManyWithoutUserNestedInput;
+  walletsLockedByUser?: Prisma.WalletUncheckedUpdateManyWithoutLockedByUserNestedInput;
+  topUpRequests?: Prisma.WalletTopUpRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutRequests?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutUserNestedInput;
+  payoutsProcessed?: Prisma.WalletPayoutRequestUncheckedUpdateManyWithoutProcessedByUserNestedInput;
+  payoutBankAccounts?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutUserNestedInput;
+  payoutBankAccountsVerified?: Prisma.PayoutBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput;
+  walletRequestHistory?: Prisma.WalletRequestHistoryUncheckedUpdateManyWithoutUserNestedInput;
+  walletSharingOwned?: Prisma.WalletSharingUncheckedUpdateManyWithoutOwnerNestedInput;
+  walletSharingWithMe?: Prisma.WalletSharingUncheckedUpdateManyWithoutSharedWithNestedInput;
+  walletNotifications?: Prisma.WalletNotificationUncheckedUpdateManyWithoutUserNestedInput;
+  transactionReceipts?: Prisma.TransactionReceiptUncheckedUpdateManyWithoutUserNestedInput;
+  traineeProfile?: Prisma.TraineeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  trainerProfile?: Prisma.TrainerProfileUncheckedUpdateOneWithoutUserNestedInput;
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput;
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  branchesCreated?: Prisma.BranchUncheckedUpdateManyWithoutCreatedByNestedInput;
+  guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
+  guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
+  enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
+  supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
+  supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
+  feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
+  pricingRulesCreated?: Prisma.PricingRuleUncheckedUpdateManyWithoutCreatedByNestedInput;
+  bookingsAsTrainee?: Prisma.BookingUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsAsTrainer?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput;
+  sessionsAsTrainee?: Prisma.TrainingSessionUncheckedUpdateManyWithoutTraineeNestedInput;
+  sessionsCreated?: Prisma.TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  sessionOverrides?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutActorNestedInput;
+  sessionSubstitutions?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutPerformedByNestedInput;
+  attendanceAsTrainee?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTraineeNestedInput;
+  attendanceAsTrainer?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutInspectorNestedInput;
+  skillScoresScored?: Prisma.SkillScoreUncheckedUpdateManyWithoutScoredByNestedInput;
+  competencyChecklistsCreated?: Prisma.CompetencyChecklistUncheckedUpdateManyWithoutCreatedByNestedInput;
+  practicalAssessmentsAsTrainer?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTrainerNestedInput;
+  roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
+  certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
+  certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
+  vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
+  odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
+  fuelTariffsCreated?: Prisma.FuelPriceTariffUncheckedUpdateManyWithoutCreatedByNestedInput;
+  fuelRequestsAsTrainer?: Prisma.FuelRequestUncheckedUpdateManyWithoutTrainerNestedInput;
+  fuelRequestsApproved?: Prisma.FuelRequestUncheckedUpdateManyWithoutApprovedByNestedInput;
   workOrdersCreated?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput;
   maintenanceCleared?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutClearedByNestedInput;
   accidentsAsTrainer?: Prisma.AccidentReportUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -21686,8 +27220,11 @@ export type UserCreateWithoutWorkOrdersCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -21708,6 +27245,11 @@ export type UserCreateWithoutWorkOrdersCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -21791,8 +27333,11 @@ export type UserUncheckedCreateWithoutWorkOrdersCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -21813,6 +27358,11 @@ export type UserUncheckedCreateWithoutWorkOrdersCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -21935,8 +27485,11 @@ export type UserUpdateWithoutWorkOrdersCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -21957,6 +27510,11 @@ export type UserUpdateWithoutWorkOrdersCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -22054,8 +27612,11 @@ export type UserUncheckedUpdateWithoutWorkOrdersCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -22076,6 +27637,11 @@ export type UserUncheckedUpdateWithoutWorkOrdersCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -22159,8 +27725,11 @@ export type UserCreateWithoutMaintenanceClearedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -22181,6 +27750,11 @@ export type UserCreateWithoutMaintenanceClearedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -22264,8 +27838,11 @@ export type UserUncheckedCreateWithoutMaintenanceClearedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -22286,6 +27863,11 @@ export type UserUncheckedCreateWithoutMaintenanceClearedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -22408,8 +27990,11 @@ export type UserUpdateWithoutMaintenanceClearedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -22430,6 +28015,11 @@ export type UserUpdateWithoutMaintenanceClearedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -22527,8 +28117,11 @@ export type UserUncheckedUpdateWithoutMaintenanceClearedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -22549,6 +28142,11 @@ export type UserUncheckedUpdateWithoutMaintenanceClearedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -22631,8 +28229,11 @@ export type UserCreateWithoutBranchesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -22653,6 +28254,11 @@ export type UserCreateWithoutBranchesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -22736,8 +28342,11 @@ export type UserUncheckedCreateWithoutBranchesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -22758,6 +28367,11 @@ export type UserUncheckedCreateWithoutBranchesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -22880,8 +28494,11 @@ export type UserUpdateWithoutBranchesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -22902,6 +28519,11 @@ export type UserUpdateWithoutBranchesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -22999,8 +28621,11 @@ export type UserUncheckedUpdateWithoutBranchesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -23021,6 +28646,11 @@ export type UserUncheckedUpdateWithoutBranchesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -23104,8 +28734,11 @@ export type UserCreateWithoutBranchMembershipsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -23126,6 +28759,11 @@ export type UserCreateWithoutBranchMembershipsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -23209,8 +28847,11 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -23231,6 +28872,11 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -23353,8 +28999,11 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -23375,6 +29024,11 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -23472,8 +29126,11 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -23494,6 +29151,11 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -23577,8 +29239,11 @@ export type UserCreateWithoutTraineeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -23599,6 +29264,11 @@ export type UserCreateWithoutTraineeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -23682,8 +29352,11 @@ export type UserUncheckedCreateWithoutTraineeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -23704,6 +29377,11 @@ export type UserUncheckedCreateWithoutTraineeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -23826,8 +29504,11 @@ export type UserUpdateWithoutTraineeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -23848,6 +29529,11 @@ export type UserUpdateWithoutTraineeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -23945,8 +29631,11 @@ export type UserUncheckedUpdateWithoutTraineeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -23967,6 +29656,11 @@ export type UserUncheckedUpdateWithoutTraineeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -24050,8 +29744,11 @@ export type UserCreateWithoutTrainerProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -24072,6 +29769,11 @@ export type UserCreateWithoutTrainerProfileInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -24155,8 +29857,11 @@ export type UserUncheckedCreateWithoutTrainerProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -24177,6 +29882,11 @@ export type UserUncheckedCreateWithoutTrainerProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -24299,8 +30009,11 @@ export type UserUpdateWithoutTrainerProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -24321,6 +30034,11 @@ export type UserUpdateWithoutTrainerProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -24418,8 +30136,11 @@ export type UserUncheckedUpdateWithoutTrainerProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -24440,6 +30161,11 @@ export type UserUncheckedUpdateWithoutTrainerProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -24523,8 +30249,11 @@ export type UserCreateWithoutEmployeeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -24545,6 +30274,11 @@ export type UserCreateWithoutEmployeeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -24628,8 +30362,11 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -24650,6 +30387,11 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -24772,8 +30514,11 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -24794,6 +30539,11 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -24891,8 +30641,11 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -24913,6 +30666,11 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -24996,8 +30754,11 @@ export type UserCreateWithoutGuardianOfInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -25018,6 +30779,11 @@ export type UserCreateWithoutGuardianOfInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -25101,8 +30867,11 @@ export type UserUncheckedCreateWithoutGuardianOfInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -25123,6 +30892,11 @@ export type UserUncheckedCreateWithoutGuardianOfInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -25214,8 +30988,11 @@ export type UserCreateWithoutGuardiansForMeInput = {
   guardianOf?: Prisma.GuardianLinkCreateNestedManyWithoutGuardianInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -25236,6 +31013,11 @@ export type UserCreateWithoutGuardiansForMeInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -25319,8 +31101,11 @@ export type UserUncheckedCreateWithoutGuardiansForMeInput = {
   guardianOf?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutGuardianInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -25341,6 +31126,11 @@ export type UserUncheckedCreateWithoutGuardiansForMeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -25463,8 +31253,11 @@ export type UserUpdateWithoutGuardianOfInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -25485,6 +31278,11 @@ export type UserUpdateWithoutGuardianOfInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -25582,8 +31380,11 @@ export type UserUncheckedUpdateWithoutGuardianOfInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -25604,6 +31405,11 @@ export type UserUncheckedUpdateWithoutGuardianOfInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -25718,8 +31524,11 @@ export type UserUpdateWithoutGuardiansForMeInput = {
   guardianOf?: Prisma.GuardianLinkUpdateManyWithoutGuardianNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -25740,6 +31549,11 @@ export type UserUpdateWithoutGuardiansForMeInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -25837,8 +31651,11 @@ export type UserUncheckedUpdateWithoutGuardiansForMeInput = {
   guardianOf?: Prisma.GuardianLinkUncheckedUpdateManyWithoutGuardianNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -25859,6 +31676,11 @@ export type UserUncheckedUpdateWithoutGuardiansForMeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -25943,8 +31765,11 @@ export type UserCreateWithoutAccidentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -25965,6 +31790,11 @@ export type UserCreateWithoutAccidentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -26048,8 +31878,11 @@ export type UserUncheckedCreateWithoutAccidentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -26070,6 +31903,11 @@ export type UserUncheckedCreateWithoutAccidentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -26161,8 +31999,11 @@ export type UserCreateWithoutAccidentsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -26183,6 +32024,11 @@ export type UserCreateWithoutAccidentsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -26266,8 +32112,11 @@ export type UserUncheckedCreateWithoutAccidentsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -26288,6 +32137,11 @@ export type UserUncheckedCreateWithoutAccidentsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -26379,8 +32233,11 @@ export type UserCreateWithoutAccidentsConfirmedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -26401,6 +32258,11 @@ export type UserCreateWithoutAccidentsConfirmedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -26484,8 +32346,11 @@ export type UserUncheckedCreateWithoutAccidentsConfirmedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -26506,6 +32371,11 @@ export type UserUncheckedCreateWithoutAccidentsConfirmedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -26628,8 +32498,11 @@ export type UserUpdateWithoutAccidentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -26650,6 +32523,11 @@ export type UserUpdateWithoutAccidentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -26747,8 +32625,11 @@ export type UserUncheckedUpdateWithoutAccidentsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -26769,6 +32650,11 @@ export type UserUncheckedUpdateWithoutAccidentsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -26883,8 +32769,11 @@ export type UserUpdateWithoutAccidentsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -26905,6 +32794,11 @@ export type UserUpdateWithoutAccidentsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -27002,8 +32896,11 @@ export type UserUncheckedUpdateWithoutAccidentsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -27024,6 +32921,11 @@ export type UserUncheckedUpdateWithoutAccidentsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -27138,8 +33040,11 @@ export type UserUpdateWithoutAccidentsConfirmedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -27160,6 +33065,11 @@ export type UserUpdateWithoutAccidentsConfirmedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -27257,8 +33167,11 @@ export type UserUncheckedUpdateWithoutAccidentsConfirmedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -27279,6 +33192,11 @@ export type UserUncheckedUpdateWithoutAccidentsConfirmedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -27362,8 +33280,11 @@ export type UserCreateWithoutSafetyReviewsGivenInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -27384,6 +33305,11 @@ export type UserCreateWithoutSafetyReviewsGivenInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -27467,8 +33393,11 @@ export type UserUncheckedCreateWithoutSafetyReviewsGivenInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -27489,6 +33418,11 @@ export type UserUncheckedCreateWithoutSafetyReviewsGivenInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -27611,8 +33545,11 @@ export type UserUpdateWithoutSafetyReviewsGivenInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -27633,6 +33570,11 @@ export type UserUpdateWithoutSafetyReviewsGivenInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -27730,8 +33672,11 @@ export type UserUncheckedUpdateWithoutSafetyReviewsGivenInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -27752,6 +33697,11 @@ export type UserUncheckedUpdateWithoutSafetyReviewsGivenInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -27835,8 +33785,11 @@ export type UserCreateWithoutSafetyAppealsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -27857,6 +33810,11 @@ export type UserCreateWithoutSafetyAppealsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -27940,8 +33898,11 @@ export type UserUncheckedCreateWithoutSafetyAppealsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -27962,6 +33923,11 @@ export type UserUncheckedCreateWithoutSafetyAppealsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -28084,8 +34050,11 @@ export type UserUpdateWithoutSafetyAppealsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -28106,6 +34075,11 @@ export type UserUpdateWithoutSafetyAppealsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -28203,8 +34177,11 @@ export type UserUncheckedUpdateWithoutSafetyAppealsReviewedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -28225,6 +34202,11 @@ export type UserUncheckedUpdateWithoutSafetyAppealsReviewedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -28308,8 +34290,11 @@ export type UserCreateWithoutPricingRulesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -28329,6 +34314,11 @@ export type UserCreateWithoutPricingRulesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -28413,8 +34403,11 @@ export type UserUncheckedCreateWithoutPricingRulesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -28434,6 +34427,11 @@ export type UserUncheckedCreateWithoutPricingRulesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -28557,8 +34555,11 @@ export type UserUpdateWithoutPricingRulesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -28578,6 +34579,11 @@ export type UserUpdateWithoutPricingRulesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -28676,8 +34682,11 @@ export type UserUncheckedUpdateWithoutPricingRulesCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -28697,6 +34706,11 @@ export type UserUncheckedUpdateWithoutPricingRulesCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -28781,8 +34795,11 @@ export type UserCreateWithoutBookingsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -28802,6 +34819,11 @@ export type UserCreateWithoutBookingsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -28886,8 +34908,11 @@ export type UserUncheckedCreateWithoutBookingsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -28907,6 +34932,11 @@ export type UserUncheckedCreateWithoutBookingsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -29030,8 +35060,11 @@ export type UserUpdateWithoutBookingsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -29051,6 +35084,11 @@ export type UserUpdateWithoutBookingsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -29149,8 +35187,11 @@ export type UserUncheckedUpdateWithoutBookingsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -29170,6 +35211,11 @@ export type UserUncheckedUpdateWithoutBookingsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -29254,8 +35300,11 @@ export type UserCreateWithoutSessionsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -29275,6 +35324,11 @@ export type UserCreateWithoutSessionsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -29359,8 +35413,11 @@ export type UserUncheckedCreateWithoutSessionsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -29380,6 +35437,11 @@ export type UserUncheckedCreateWithoutSessionsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -29472,8 +35534,11 @@ export type UserCreateWithoutSessionsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -29493,6 +35558,11 @@ export type UserCreateWithoutSessionsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -29577,8 +35647,11 @@ export type UserUncheckedCreateWithoutSessionsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -29598,6 +35671,11 @@ export type UserUncheckedCreateWithoutSessionsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -29690,8 +35768,11 @@ export type UserCreateWithoutSessionsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -29711,6 +35792,11 @@ export type UserCreateWithoutSessionsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -29795,8 +35881,11 @@ export type UserUncheckedCreateWithoutSessionsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -29816,6 +35905,11 @@ export type UserUncheckedCreateWithoutSessionsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -29939,8 +36033,11 @@ export type UserUpdateWithoutSessionsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -29960,6 +36057,11 @@ export type UserUpdateWithoutSessionsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -30058,8 +36160,11 @@ export type UserUncheckedUpdateWithoutSessionsAsTrainerInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -30079,6 +36184,11 @@ export type UserUncheckedUpdateWithoutSessionsAsTrainerInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -30194,8 +36304,11 @@ export type UserUpdateWithoutSessionsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -30215,6 +36328,11 @@ export type UserUpdateWithoutSessionsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -30313,8 +36431,11 @@ export type UserUncheckedUpdateWithoutSessionsAsTraineeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -30334,6 +36455,11 @@ export type UserUncheckedUpdateWithoutSessionsAsTraineeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -30449,8 +36575,11 @@ export type UserUpdateWithoutSessionsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -30470,6 +36599,11 @@ export type UserUpdateWithoutSessionsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -30568,8 +36702,11 @@ export type UserUncheckedUpdateWithoutSessionsCreatedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -30589,6 +36726,11 @@ export type UserUncheckedUpdateWithoutSessionsCreatedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -30673,8 +36815,11 @@ export type UserCreateWithoutSessionOverridesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -30694,6 +36839,11 @@ export type UserCreateWithoutSessionOverridesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -30778,8 +36928,11 @@ export type UserUncheckedCreateWithoutSessionOverridesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -30799,6 +36952,11 @@ export type UserUncheckedCreateWithoutSessionOverridesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -30922,8 +37080,11 @@ export type UserUpdateWithoutSessionOverridesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -30943,6 +37104,11 @@ export type UserUpdateWithoutSessionOverridesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -31041,8 +37207,11 @@ export type UserUncheckedUpdateWithoutSessionOverridesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -31062,6 +37231,11 @@ export type UserUncheckedUpdateWithoutSessionOverridesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -31146,8 +37320,11 @@ export type UserCreateWithoutSessionSubstitutionsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -31167,6 +37344,11 @@ export type UserCreateWithoutSessionSubstitutionsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -31251,8 +37433,11 @@ export type UserUncheckedCreateWithoutSessionSubstitutionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -31272,6 +37457,11 @@ export type UserUncheckedCreateWithoutSessionSubstitutionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -31395,8 +37585,11 @@ export type UserUpdateWithoutSessionSubstitutionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -31416,6 +37609,11 @@ export type UserUpdateWithoutSessionSubstitutionsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -31514,8 +37712,11 @@ export type UserUncheckedUpdateWithoutSessionSubstitutionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -31535,6 +37736,11 @@ export type UserUncheckedUpdateWithoutSessionSubstitutionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -31618,8 +37824,11 @@ export type UserCreateWithoutInvoicesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -31640,6 +37849,11 @@ export type UserCreateWithoutInvoicesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -31723,8 +37937,11 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -31745,6 +37962,11 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -31867,8 +38089,11 @@ export type UserUpdateWithoutInvoicesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -31889,6 +38114,11 @@ export type UserUpdateWithoutInvoicesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -31986,8 +38216,11 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -32008,6 +38241,11 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -32091,8 +38329,11 @@ export type UserCreateWithoutFinancialTransactionsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -32113,6 +38354,11 @@ export type UserCreateWithoutFinancialTransactionsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -32196,8 +38442,11 @@ export type UserUncheckedCreateWithoutFinancialTransactionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -32218,6 +38467,11 @@ export type UserUncheckedCreateWithoutFinancialTransactionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -32340,8 +38594,11 @@ export type UserUpdateWithoutFinancialTransactionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -32362,6 +38619,11 @@ export type UserUpdateWithoutFinancialTransactionsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -32459,8 +38721,11 @@ export type UserUncheckedUpdateWithoutFinancialTransactionsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -32481,6 +38746,11 @@ export type UserUncheckedUpdateWithoutFinancialTransactionsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -32564,8 +38834,11 @@ export type UserCreateWithoutWalletsLockedByUserInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -32586,6 +38859,11 @@ export type UserCreateWithoutWalletsLockedByUserInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -32669,8 +38947,11 @@ export type UserUncheckedCreateWithoutWalletsLockedByUserInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -32691,6 +38972,11 @@ export type UserUncheckedCreateWithoutWalletsLockedByUserInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -32813,8 +39099,11 @@ export type UserUpdateWithoutWalletsLockedByUserInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -32835,6 +39124,11 @@ export type UserUpdateWithoutWalletsLockedByUserInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -32932,8 +39226,11 @@ export type UserUncheckedUpdateWithoutWalletsLockedByUserInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -32954,6 +39251,11 @@ export type UserUncheckedUpdateWithoutWalletsLockedByUserInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -33037,8 +39339,11 @@ export type UserCreateWithoutTopUpRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -33059,6 +39364,11 @@ export type UserCreateWithoutTopUpRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -33142,8 +39452,11 @@ export type UserUncheckedCreateWithoutTopUpRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -33164,6 +39477,11 @@ export type UserUncheckedCreateWithoutTopUpRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -33286,8 +39604,11 @@ export type UserUpdateWithoutTopUpRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -33308,6 +39629,11 @@ export type UserUpdateWithoutTopUpRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -33405,8 +39731,11 @@ export type UserUncheckedUpdateWithoutTopUpRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -33427,6 +39756,11 @@ export type UserUncheckedUpdateWithoutTopUpRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -33510,8 +39844,11 @@ export type UserCreateWithoutPayoutRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -33532,6 +39869,11 @@ export type UserCreateWithoutPayoutRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -33615,8 +39957,11 @@ export type UserUncheckedCreateWithoutPayoutRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -33637,6 +39982,11 @@ export type UserUncheckedCreateWithoutPayoutRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -33728,8 +40078,11 @@ export type UserCreateWithoutPayoutsProcessedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -33750,6 +40103,11 @@ export type UserCreateWithoutPayoutsProcessedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -33833,8 +40191,11 @@ export type UserUncheckedCreateWithoutPayoutsProcessedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -33855,6 +40216,11 @@ export type UserUncheckedCreateWithoutPayoutsProcessedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -33977,8 +40343,11 @@ export type UserUpdateWithoutPayoutRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -33999,6 +40368,11 @@ export type UserUpdateWithoutPayoutRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -34096,8 +40470,11 @@ export type UserUncheckedUpdateWithoutPayoutRequestsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -34118,6 +40495,11 @@ export type UserUncheckedUpdateWithoutPayoutRequestsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -34232,8 +40614,11 @@ export type UserUpdateWithoutPayoutsProcessedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -34254,6 +40639,11 @@ export type UserUpdateWithoutPayoutsProcessedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -34351,8 +40741,11 @@ export type UserUncheckedUpdateWithoutPayoutsProcessedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -34373,6 +40766,11 @@ export type UserUncheckedUpdateWithoutPayoutsProcessedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -34456,8 +40854,11 @@ export type UserCreateWithoutPayoutBankAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -34478,6 +40879,11 @@ export type UserCreateWithoutPayoutBankAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -34561,8 +40967,11 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -34583,6 +40992,11 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -34674,8 +41088,11 @@ export type UserCreateWithoutPayoutBankAccountsVerifiedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -34696,6 +41113,11 @@ export type UserCreateWithoutPayoutBankAccountsVerifiedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -34779,8 +41201,11 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsVerifiedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -34801,6 +41226,11 @@ export type UserUncheckedCreateWithoutPayoutBankAccountsVerifiedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -34923,8 +41353,11 @@ export type UserUpdateWithoutPayoutBankAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -34945,6 +41378,11 @@ export type UserUpdateWithoutPayoutBankAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -35042,8 +41480,11 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -35064,6 +41505,11 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -35178,8 +41624,11 @@ export type UserUpdateWithoutPayoutBankAccountsVerifiedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -35200,6 +41649,11 @@ export type UserUpdateWithoutPayoutBankAccountsVerifiedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -35297,8 +41751,11 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsVerifiedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -35319,6 +41776,11 @@ export type UserUncheckedUpdateWithoutPayoutBankAccountsVerifiedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -35402,8 +41864,11 @@ export type UserCreateWithoutWalletRequestHistoryInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -35424,6 +41889,11 @@ export type UserCreateWithoutWalletRequestHistoryInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -35507,8 +41977,11 @@ export type UserUncheckedCreateWithoutWalletRequestHistoryInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -35529,6 +42002,11 @@ export type UserUncheckedCreateWithoutWalletRequestHistoryInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -35651,8 +42129,11 @@ export type UserUpdateWithoutWalletRequestHistoryInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -35673,6 +42154,11 @@ export type UserUpdateWithoutWalletRequestHistoryInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -35770,8 +42256,11 @@ export type UserUncheckedUpdateWithoutWalletRequestHistoryInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -35792,6 +42281,11 @@ export type UserUncheckedUpdateWithoutWalletRequestHistoryInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -35875,8 +42369,11 @@ export type UserCreateWithoutWalletSharingOwnedInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -35897,6 +42394,11 @@ export type UserCreateWithoutWalletSharingOwnedInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -35980,8 +42482,11 @@ export type UserUncheckedCreateWithoutWalletSharingOwnedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -36002,6 +42507,11 @@ export type UserUncheckedCreateWithoutWalletSharingOwnedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -36093,8 +42603,11 @@ export type UserCreateWithoutWalletSharingWithMeInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -36115,6 +42628,11 @@ export type UserCreateWithoutWalletSharingWithMeInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -36198,8 +42716,11 @@ export type UserUncheckedCreateWithoutWalletSharingWithMeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -36220,6 +42741,11 @@ export type UserUncheckedCreateWithoutWalletSharingWithMeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -36342,8 +42868,11 @@ export type UserUpdateWithoutWalletSharingOwnedInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -36364,6 +42893,11 @@ export type UserUpdateWithoutWalletSharingOwnedInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -36461,8 +42995,11 @@ export type UserUncheckedUpdateWithoutWalletSharingOwnedInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -36483,6 +43020,11 @@ export type UserUncheckedUpdateWithoutWalletSharingOwnedInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -36597,8 +43139,11 @@ export type UserUpdateWithoutWalletSharingWithMeInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -36619,6 +43164,11 @@ export type UserUpdateWithoutWalletSharingWithMeInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -36716,8 +43266,11 @@ export type UserUncheckedUpdateWithoutWalletSharingWithMeInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -36738,6 +43291,11 @@ export type UserUncheckedUpdateWithoutWalletSharingWithMeInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -36821,8 +43379,11 @@ export type UserCreateWithoutWalletNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -36843,6 +43404,11 @@ export type UserCreateWithoutWalletNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -36926,8 +43492,11 @@ export type UserUncheckedCreateWithoutWalletNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -36948,6 +43517,11 @@ export type UserUncheckedCreateWithoutWalletNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -37070,8 +43644,11 @@ export type UserUpdateWithoutWalletNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -37092,6 +43669,11 @@ export type UserUpdateWithoutWalletNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -37189,8 +43771,11 @@ export type UserUncheckedUpdateWithoutWalletNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -37211,6 +43796,11 @@ export type UserUncheckedUpdateWithoutWalletNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -37294,8 +43884,11 @@ export type UserCreateWithoutTransactionReceiptsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -37316,6 +43909,11 @@ export type UserCreateWithoutTransactionReceiptsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -37399,8 +43997,11 @@ export type UserUncheckedCreateWithoutTransactionReceiptsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -37421,6 +44022,11 @@ export type UserUncheckedCreateWithoutTransactionReceiptsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -37543,8 +44149,11 @@ export type UserUpdateWithoutTransactionReceiptsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -37565,6 +44174,11 @@ export type UserUpdateWithoutTransactionReceiptsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -37662,8 +44276,11 @@ export type UserUncheckedUpdateWithoutTransactionReceiptsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -37684,6 +44301,11 @@ export type UserUncheckedUpdateWithoutTransactionReceiptsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -37767,8 +44389,11 @@ export type UserCreateWithoutReceivedNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -37789,6 +44414,11 @@ export type UserCreateWithoutReceivedNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -37872,8 +44502,11 @@ export type UserUncheckedCreateWithoutReceivedNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -37894,6 +44527,11 @@ export type UserUncheckedCreateWithoutReceivedNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -37985,8 +44623,11 @@ export type UserCreateWithoutSentNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -38007,6 +44648,11 @@ export type UserCreateWithoutSentNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -38090,8 +44736,11 @@ export type UserUncheckedCreateWithoutSentNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -38112,6 +44761,11 @@ export type UserUncheckedCreateWithoutSentNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -38234,8 +44888,11 @@ export type UserUpdateWithoutReceivedNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -38256,6 +44913,11 @@ export type UserUpdateWithoutReceivedNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -38353,8 +45015,11 @@ export type UserUncheckedUpdateWithoutReceivedNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -38375,6 +45040,11 @@ export type UserUncheckedUpdateWithoutReceivedNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -38489,8 +45159,11 @@ export type UserUpdateWithoutSentNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -38511,6 +45184,11 @@ export type UserUpdateWithoutSentNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -38608,8 +45286,11 @@ export type UserUncheckedUpdateWithoutSentNotificationsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -38630,6 +45311,11 @@ export type UserUncheckedUpdateWithoutSentNotificationsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -38713,8 +45399,11 @@ export type UserCreateWithoutCustomRolesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -38735,6 +45424,11 @@ export type UserCreateWithoutCustomRolesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -38818,8 +45512,11 @@ export type UserUncheckedCreateWithoutCustomRolesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -38840,6 +45537,11 @@ export type UserUncheckedCreateWithoutCustomRolesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -38962,8 +45664,11 @@ export type UserUpdateWithoutCustomRolesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -38984,6 +45689,11 @@ export type UserUpdateWithoutCustomRolesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -39081,8 +45791,11 @@ export type UserUncheckedUpdateWithoutCustomRolesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -39103,6 +45816,11 @@ export type UserUncheckedUpdateWithoutCustomRolesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -39186,8 +45904,11 @@ export type UserCreateWithoutAuthorityBundleInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -39208,6 +45929,11 @@ export type UserCreateWithoutAuthorityBundleInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -39291,8 +46017,11 @@ export type UserUncheckedCreateWithoutAuthorityBundleInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -39313,6 +46042,11 @@ export type UserUncheckedCreateWithoutAuthorityBundleInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -39471,8 +46205,11 @@ export type UserCreateWithoutAddressesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -39493,6 +46230,11 @@ export type UserCreateWithoutAddressesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -39576,8 +46318,11 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -39598,6 +46343,11 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -39720,8 +46470,11 @@ export type UserUpdateWithoutAddressesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -39742,6 +46495,11 @@ export type UserUpdateWithoutAddressesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -39839,8 +46597,11 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -39861,6 +46622,11 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -39944,8 +46710,11 @@ export type UserCreateWithoutSecurityInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -39966,6 +46735,11 @@ export type UserCreateWithoutSecurityInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -40049,8 +46823,11 @@ export type UserUncheckedCreateWithoutSecurityInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -40071,6 +46848,11 @@ export type UserUncheckedCreateWithoutSecurityInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -40193,8 +46975,11 @@ export type UserUpdateWithoutSecurityInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -40215,6 +47000,11 @@ export type UserUpdateWithoutSecurityInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -40312,8 +47102,11 @@ export type UserUncheckedUpdateWithoutSecurityInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -40334,6 +47127,11 @@ export type UserUncheckedUpdateWithoutSecurityInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -40417,8 +47215,11 @@ export type UserCreateWithoutPreferencesInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -40439,6 +47240,11 @@ export type UserCreateWithoutPreferencesInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -40522,8 +47328,11 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -40544,6 +47353,11 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -40666,8 +47480,11 @@ export type UserUpdateWithoutPreferencesInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -40688,6 +47505,11 @@ export type UserUpdateWithoutPreferencesInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -40785,8 +47607,11 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -40807,6 +47632,11 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -40890,8 +47720,11 @@ export type UserCreateWithoutGroupsInput = {
   guardiansForMe?: Prisma.GuardianLinkCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingCreateNestedManyWithoutTrainerInput;
@@ -40912,6 +47745,11 @@ export type UserCreateWithoutGroupsInput = {
   roadTestsExamined?: Prisma.RoadTestCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogCreateNestedManyWithoutReviewedByInput;
@@ -40995,8 +47833,11 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedCreateNestedManyWithoutTraineeInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCreatedByInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutReviewedByInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutCreatedByInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutTraineeInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutUserInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedCreateNestedManyWithoutInviterInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutRequesterInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssigneeInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTrainerInput;
@@ -41017,6 +47858,11 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedCreateNestedManyWithoutExaminerInput;
   certificatesIssued?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput;
   certificatesRevoked?: Prisma.CertificateUncheckedCreateNestedManyWithoutRevokedByInput;
+  coursesCreated?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput;
+  lessonsCreated?: Prisma.LessonUncheckedCreateNestedManyWithoutCreatedByInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput;
+  examsCreated?: Prisma.ExamUncheckedCreateNestedManyWithoutCreatedByInput;
+  questionsCreated?: Prisma.QuestionUncheckedCreateNestedManyWithoutCreatedByInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutActorInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutTrainerInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutReviewedByInput;
@@ -41139,8 +47985,11 @@ export type UserUpdateWithoutGroupsInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -41161,6 +48010,11 @@ export type UserUpdateWithoutGroupsInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -41258,8 +48112,11 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -41280,6 +48137,11 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -41400,8 +48262,11 @@ export type UserUpdateWithoutAuthorityBundleInput = {
   guardiansForMe?: Prisma.GuardianLinkUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUpdateManyWithoutTrainerNestedInput;
@@ -41422,6 +48287,11 @@ export type UserUpdateWithoutAuthorityBundleInput = {
   roadTestsExamined?: Prisma.RoadTestUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUpdateManyWithoutReviewedByNestedInput;
@@ -41516,8 +48386,11 @@ export type UserUncheckedUpdateWithoutAuthorityBundleInput = {
   guardiansForMe?: Prisma.GuardianLinkUncheckedUpdateManyWithoutTraineeNestedInput;
   enrollmentsCreated?: Prisma.EnrollmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   enrollmentDocumentsReviewed?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutReviewedByNestedInput;
+  enrollmentStatusChanges?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
+  trainingClassesCreated?: Prisma.TrainingClassUncheckedUpdateManyWithoutCreatedByNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutUserNestedInput;
+  referralInvitesSent?: Prisma.ReferralInvitationUncheckedUpdateManyWithoutInviterNestedInput;
   supportTicketsRequested?: Prisma.SupportTicketUncheckedUpdateManyWithoutRequesterNestedInput;
   supportTicketsAssigned?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssigneeNestedInput;
   feedbackAsTrainer?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTrainerNestedInput;
@@ -41538,6 +48411,11 @@ export type UserUncheckedUpdateWithoutAuthorityBundleInput = {
   roadTestsExamined?: Prisma.RoadTestUncheckedUpdateManyWithoutExaminerNestedInput;
   certificatesIssued?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput;
   certificatesRevoked?: Prisma.CertificateUncheckedUpdateManyWithoutRevokedByNestedInput;
+  coursesCreated?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  lessonsCreated?: Prisma.LessonUncheckedUpdateManyWithoutCreatedByNestedInput;
+  resourcesCreated?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput;
+  examsCreated?: Prisma.ExamUncheckedUpdateManyWithoutCreatedByNestedInput;
+  questionsCreated?: Prisma.QuestionUncheckedUpdateManyWithoutCreatedByNestedInput;
   vehicleStatusChanges?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutActorNestedInput;
   odometerLogsAsTrainer?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutTrainerNestedInput;
   odometerLogsReviewed?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutReviewedByNestedInput;
@@ -41633,8 +48511,11 @@ export type UserCountOutputType = {
   guardiansForMe: number;
   enrollmentsCreated: number;
   enrollmentDocumentsReviewed: number;
+  enrollmentStatusChanges: number;
+  trainingClassesCreated: number;
   waitlistEntries: number;
   promoRedemptions: number;
+  referralInvitesSent: number;
   supportTicketsRequested: number;
   supportTicketsAssigned: number;
   feedbackAsTrainer: number;
@@ -41655,6 +48536,11 @@ export type UserCountOutputType = {
   roadTestsExamined: number;
   certificatesIssued: number;
   certificatesRevoked: number;
+  coursesCreated: number;
+  lessonsCreated: number;
+  resourcesCreated: number;
+  examsCreated: number;
+  questionsCreated: number;
   vehicleStatusChanges: number;
   odometerLogsAsTrainer: number;
   odometerLogsReviewed: number;
@@ -41742,8 +48628,17 @@ export type UserCountOutputTypeSelect<
   enrollmentDocumentsReviewed?:
     | boolean
     | UserCountOutputTypeCountEnrollmentDocumentsReviewedArgs;
+  enrollmentStatusChanges?:
+    | boolean
+    | UserCountOutputTypeCountEnrollmentStatusChangesArgs;
+  trainingClassesCreated?:
+    | boolean
+    | UserCountOutputTypeCountTrainingClassesCreatedArgs;
   waitlistEntries?: boolean | UserCountOutputTypeCountWaitlistEntriesArgs;
   promoRedemptions?: boolean | UserCountOutputTypeCountPromoRedemptionsArgs;
+  referralInvitesSent?:
+    | boolean
+    | UserCountOutputTypeCountReferralInvitesSentArgs;
   supportTicketsRequested?:
     | boolean
     | UserCountOutputTypeCountSupportTicketsRequestedArgs;
@@ -41784,6 +48679,11 @@ export type UserCountOutputTypeSelect<
   certificatesRevoked?:
     | boolean
     | UserCountOutputTypeCountCertificatesRevokedArgs;
+  coursesCreated?: boolean | UserCountOutputTypeCountCoursesCreatedArgs;
+  lessonsCreated?: boolean | UserCountOutputTypeCountLessonsCreatedArgs;
+  resourcesCreated?: boolean | UserCountOutputTypeCountResourcesCreatedArgs;
+  examsCreated?: boolean | UserCountOutputTypeCountExamsCreatedArgs;
+  questionsCreated?: boolean | UserCountOutputTypeCountQuestionsCreatedArgs;
   vehicleStatusChanges?:
     | boolean
     | UserCountOutputTypeCountVehicleStatusChangesArgs;
@@ -42184,6 +49084,26 @@ export type UserCountOutputTypeCountEnrollmentDocumentsReviewedArgs<
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountEnrollmentStatusChangesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.EnrollmentStatusHistoryWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTrainingClassesCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TrainingClassWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountWaitlistEntriesArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -42199,6 +49119,16 @@ export type UserCountOutputTypeCountPromoRedemptionsArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.PromoRedemptionWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReferralInvitesSentArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ReferralInvitationWhereInput;
 };
 
 /**
@@ -42399,6 +49329,56 @@ export type UserCountOutputTypeCountCertificatesRevokedArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.CertificateWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCoursesCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.CourseWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLessonsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.LessonWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResourcesCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ResourceLibraryItemWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExamsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ExamWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountQuestionsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.QuestionWhereInput;
 };
 
 /**
@@ -42662,8 +49642,17 @@ export type UserSelect<
     enrollmentDocumentsReviewed?:
       | boolean
       | Prisma.User$enrollmentDocumentsReviewedArgs<ExtArgs>;
+    enrollmentStatusChanges?:
+      | boolean
+      | Prisma.User$enrollmentStatusChangesArgs<ExtArgs>;
+    trainingClassesCreated?:
+      | boolean
+      | Prisma.User$trainingClassesCreatedArgs<ExtArgs>;
     waitlistEntries?: boolean | Prisma.User$waitlistEntriesArgs<ExtArgs>;
     promoRedemptions?: boolean | Prisma.User$promoRedemptionsArgs<ExtArgs>;
+    referralInvitesSent?:
+      | boolean
+      | Prisma.User$referralInvitesSentArgs<ExtArgs>;
     supportTicketsRequested?:
       | boolean
       | Prisma.User$supportTicketsRequestedArgs<ExtArgs>;
@@ -42704,6 +49693,11 @@ export type UserSelect<
     certificatesRevoked?:
       | boolean
       | Prisma.User$certificatesRevokedArgs<ExtArgs>;
+    coursesCreated?: boolean | Prisma.User$coursesCreatedArgs<ExtArgs>;
+    lessonsCreated?: boolean | Prisma.User$lessonsCreatedArgs<ExtArgs>;
+    resourcesCreated?: boolean | Prisma.User$resourcesCreatedArgs<ExtArgs>;
+    examsCreated?: boolean | Prisma.User$examsCreatedArgs<ExtArgs>;
+    questionsCreated?: boolean | Prisma.User$questionsCreatedArgs<ExtArgs>;
     vehicleStatusChanges?:
       | boolean
       | Prisma.User$vehicleStatusChangesArgs<ExtArgs>;
@@ -42934,8 +49928,15 @@ export type UserInclude<
   enrollmentDocumentsReviewed?:
     | boolean
     | Prisma.User$enrollmentDocumentsReviewedArgs<ExtArgs>;
+  enrollmentStatusChanges?:
+    | boolean
+    | Prisma.User$enrollmentStatusChangesArgs<ExtArgs>;
+  trainingClassesCreated?:
+    | boolean
+    | Prisma.User$trainingClassesCreatedArgs<ExtArgs>;
   waitlistEntries?: boolean | Prisma.User$waitlistEntriesArgs<ExtArgs>;
   promoRedemptions?: boolean | Prisma.User$promoRedemptionsArgs<ExtArgs>;
+  referralInvitesSent?: boolean | Prisma.User$referralInvitesSentArgs<ExtArgs>;
   supportTicketsRequested?:
     | boolean
     | Prisma.User$supportTicketsRequestedArgs<ExtArgs>;
@@ -42966,6 +49967,11 @@ export type UserInclude<
   roadTestsExamined?: boolean | Prisma.User$roadTestsExaminedArgs<ExtArgs>;
   certificatesIssued?: boolean | Prisma.User$certificatesIssuedArgs<ExtArgs>;
   certificatesRevoked?: boolean | Prisma.User$certificatesRevokedArgs<ExtArgs>;
+  coursesCreated?: boolean | Prisma.User$coursesCreatedArgs<ExtArgs>;
+  lessonsCreated?: boolean | Prisma.User$lessonsCreatedArgs<ExtArgs>;
+  resourcesCreated?: boolean | Prisma.User$resourcesCreatedArgs<ExtArgs>;
+  examsCreated?: boolean | Prisma.User$examsCreatedArgs<ExtArgs>;
+  questionsCreated?: boolean | Prisma.User$questionsCreatedArgs<ExtArgs>;
   vehicleStatusChanges?:
     | boolean
     | Prisma.User$vehicleStatusChangesArgs<ExtArgs>;
@@ -43059,8 +50065,11 @@ export type $UserPayload<
     guardiansForMe: Prisma.$GuardianLinkPayload<ExtArgs>[];
     enrollmentsCreated: Prisma.$EnrollmentPayload<ExtArgs>[];
     enrollmentDocumentsReviewed: Prisma.$EnrollmentDocumentPayload<ExtArgs>[];
+    enrollmentStatusChanges: Prisma.$EnrollmentStatusHistoryPayload<ExtArgs>[];
+    trainingClassesCreated: Prisma.$TrainingClassPayload<ExtArgs>[];
     waitlistEntries: Prisma.$WaitlistEntryPayload<ExtArgs>[];
     promoRedemptions: Prisma.$PromoRedemptionPayload<ExtArgs>[];
+    referralInvitesSent: Prisma.$ReferralInvitationPayload<ExtArgs>[];
     supportTicketsRequested: Prisma.$SupportTicketPayload<ExtArgs>[];
     supportTicketsAssigned: Prisma.$SupportTicketPayload<ExtArgs>[];
     feedbackAsTrainer: Prisma.$FeedbackRatingPayload<ExtArgs>[];
@@ -43081,6 +50090,11 @@ export type $UserPayload<
     roadTestsExamined: Prisma.$RoadTestPayload<ExtArgs>[];
     certificatesIssued: Prisma.$CertificatePayload<ExtArgs>[];
     certificatesRevoked: Prisma.$CertificatePayload<ExtArgs>[];
+    coursesCreated: Prisma.$CoursePayload<ExtArgs>[];
+    lessonsCreated: Prisma.$LessonPayload<ExtArgs>[];
+    resourcesCreated: Prisma.$ResourceLibraryItemPayload<ExtArgs>[];
+    examsCreated: Prisma.$ExamPayload<ExtArgs>[];
+    questionsCreated: Prisma.$QuestionPayload<ExtArgs>[];
     vehicleStatusChanges: Prisma.$VehicleStatusHistoryPayload<ExtArgs>[];
     odometerLogsAsTrainer: Prisma.$OdometerStatusLogPayload<ExtArgs>[];
     odometerLogsReviewed: Prisma.$OdometerStatusLogPayload<ExtArgs>[];
@@ -44198,6 +51212,32 @@ export interface Prisma__UserClient<
       >
     | Null
   >;
+  enrollmentStatusChanges<
+    T extends Prisma.User$enrollmentStatusChangesArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$enrollmentStatusChangesArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$EnrollmentStatusHistoryPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  trainingClassesCreated<
+    T extends Prisma.User$trainingClassesCreatedArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$trainingClassesCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TrainingClassPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   waitlistEntries<T extends Prisma.User$waitlistEntriesArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.User$waitlistEntriesArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
@@ -44214,6 +51254,19 @@ export interface Prisma__UserClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$PromoRedemptionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  referralInvitesSent<
+    T extends Prisma.User$referralInvitesSentArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.User$referralInvitesSentArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ReferralInvitationPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -44464,6 +51517,61 @@ export interface Prisma__UserClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$CertificatePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  coursesCreated<T extends Prisma.User$coursesCreatedArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$coursesCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$CoursePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  lessonsCreated<T extends Prisma.User$lessonsCreatedArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$lessonsCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$LessonPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  resourcesCreated<T extends Prisma.User$resourcesCreatedArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$resourcesCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ResourceLibraryItemPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  examsCreated<T extends Prisma.User$examsCreatedArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$examsCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ExamPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  questionsCreated<T extends Prisma.User$questionsCreatedArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$questionsCreatedArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$QuestionPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -46419,6 +53527,68 @@ export type User$enrollmentDocumentsReviewedArgs<
 };
 
 /**
+ * User.enrollmentStatusChanges
+ */
+export type User$enrollmentStatusChangesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentStatusHistory
+   */
+  select?: Prisma.EnrollmentStatusHistorySelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the EnrollmentStatusHistory
+   */
+  omit?: Prisma.EnrollmentStatusHistoryOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentStatusHistoryInclude<ExtArgs> | null;
+  where?: Prisma.EnrollmentStatusHistoryWhereInput;
+  orderBy?:
+    | Prisma.EnrollmentStatusHistoryOrderByWithRelationInput
+    | Prisma.EnrollmentStatusHistoryOrderByWithRelationInput[];
+  cursor?: Prisma.EnrollmentStatusHistoryWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.EnrollmentStatusHistoryScalarFieldEnum
+    | Prisma.EnrollmentStatusHistoryScalarFieldEnum[];
+};
+
+/**
+ * User.trainingClassesCreated
+ */
+export type User$trainingClassesCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainingClass
+   */
+  select?: Prisma.TrainingClassSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainingClass
+   */
+  omit?: Prisma.TrainingClassOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingClassInclude<ExtArgs> | null;
+  where?: Prisma.TrainingClassWhereInput;
+  orderBy?:
+    | Prisma.TrainingClassOrderByWithRelationInput
+    | Prisma.TrainingClassOrderByWithRelationInput[];
+  cursor?: Prisma.TrainingClassWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TrainingClassScalarFieldEnum
+    | Prisma.TrainingClassScalarFieldEnum[];
+};
+
+/**
  * User.waitlistEntries
  */
 export type User$waitlistEntriesArgs<
@@ -46478,6 +53648,37 @@ export type User$promoRedemptionsArgs<
   distinct?:
     | Prisma.PromoRedemptionScalarFieldEnum
     | Prisma.PromoRedemptionScalarFieldEnum[];
+};
+
+/**
+ * User.referralInvitesSent
+ */
+export type User$referralInvitesSentArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ReferralInvitation
+   */
+  select?: Prisma.ReferralInvitationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ReferralInvitation
+   */
+  omit?: Prisma.ReferralInvitationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReferralInvitationInclude<ExtArgs> | null;
+  where?: Prisma.ReferralInvitationWhereInput;
+  orderBy?:
+    | Prisma.ReferralInvitationOrderByWithRelationInput
+    | Prisma.ReferralInvitationOrderByWithRelationInput[];
+  cursor?: Prisma.ReferralInvitationWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ReferralInvitationScalarFieldEnum
+    | Prisma.ReferralInvitationScalarFieldEnum[];
 };
 
 /**
@@ -47094,6 +54295,153 @@ export type User$certificatesRevokedArgs<
   distinct?:
     | Prisma.CertificateScalarFieldEnum
     | Prisma.CertificateScalarFieldEnum[];
+};
+
+/**
+ * User.coursesCreated
+ */
+export type User$coursesCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Course
+   */
+  select?: Prisma.CourseSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Course
+   */
+  omit?: Prisma.CourseOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseInclude<ExtArgs> | null;
+  where?: Prisma.CourseWhereInput;
+  orderBy?:
+    | Prisma.CourseOrderByWithRelationInput
+    | Prisma.CourseOrderByWithRelationInput[];
+  cursor?: Prisma.CourseWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.CourseScalarFieldEnum | Prisma.CourseScalarFieldEnum[];
+};
+
+/**
+ * User.lessonsCreated
+ */
+export type User$lessonsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Lesson
+   */
+  select?: Prisma.LessonSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Lesson
+   */
+  omit?: Prisma.LessonOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonInclude<ExtArgs> | null;
+  where?: Prisma.LessonWhereInput;
+  orderBy?:
+    | Prisma.LessonOrderByWithRelationInput
+    | Prisma.LessonOrderByWithRelationInput[];
+  cursor?: Prisma.LessonWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.LessonScalarFieldEnum | Prisma.LessonScalarFieldEnum[];
+};
+
+/**
+ * User.resourcesCreated
+ */
+export type User$resourcesCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ResourceLibraryItem
+   */
+  select?: Prisma.ResourceLibraryItemSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ResourceLibraryItem
+   */
+  omit?: Prisma.ResourceLibraryItemOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResourceLibraryItemInclude<ExtArgs> | null;
+  where?: Prisma.ResourceLibraryItemWhereInput;
+  orderBy?:
+    | Prisma.ResourceLibraryItemOrderByWithRelationInput
+    | Prisma.ResourceLibraryItemOrderByWithRelationInput[];
+  cursor?: Prisma.ResourceLibraryItemWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ResourceLibraryItemScalarFieldEnum
+    | Prisma.ResourceLibraryItemScalarFieldEnum[];
+};
+
+/**
+ * User.examsCreated
+ */
+export type User$examsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Exam
+   */
+  select?: Prisma.ExamSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Exam
+   */
+  omit?: Prisma.ExamOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamInclude<ExtArgs> | null;
+  where?: Prisma.ExamWhereInput;
+  orderBy?:
+    | Prisma.ExamOrderByWithRelationInput
+    | Prisma.ExamOrderByWithRelationInput[];
+  cursor?: Prisma.ExamWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.ExamScalarFieldEnum | Prisma.ExamScalarFieldEnum[];
+};
+
+/**
+ * User.questionsCreated
+ */
+export type User$questionsCreatedArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Question
+   */
+  select?: Prisma.QuestionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Question
+   */
+  omit?: Prisma.QuestionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null;
+  where?: Prisma.QuestionWhereInput;
+  orderBy?:
+    | Prisma.QuestionOrderByWithRelationInput
+    | Prisma.QuestionOrderByWithRelationInput[];
+  cursor?: Prisma.QuestionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[];
 };
 
 /**

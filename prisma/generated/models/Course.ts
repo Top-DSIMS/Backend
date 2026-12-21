@@ -39,10 +39,13 @@ export type CourseMinAggregateOutputType = {
   referenceId: string | null;
   title: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   language: string | null;
   version: number | null;
   status: $Enums.ContentPublishStatus | null;
   description: string | null;
+  materialKind: $Enums.LearningMaterialKind | null;
+  createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
   deletedAt: Date | null;
@@ -53,10 +56,13 @@ export type CourseMaxAggregateOutputType = {
   referenceId: string | null;
   title: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   language: string | null;
   version: number | null;
   status: $Enums.ContentPublishStatus | null;
   description: string | null;
+  materialKind: $Enums.LearningMaterialKind | null;
+  createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
   deletedAt: Date | null;
@@ -67,10 +73,13 @@ export type CourseCountAggregateOutputType = {
   referenceId: number;
   title: number;
   licenseClass: number;
+  licenseCategory: number;
   language: number;
   version: number;
   status: number;
   description: number;
+  materialKind: number;
+  createdById: number;
   createdAt: number;
   updatedAt: number;
   deletedAt: number;
@@ -90,10 +99,13 @@ export type CourseMinAggregateInputType = {
   referenceId?: true;
   title?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   language?: true;
   version?: true;
   status?: true;
   description?: true;
+  materialKind?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
   deletedAt?: true;
@@ -104,10 +116,13 @@ export type CourseMaxAggregateInputType = {
   referenceId?: true;
   title?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   language?: true;
   version?: true;
   status?: true;
   description?: true;
+  materialKind?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
   deletedAt?: true;
@@ -118,10 +133,13 @@ export type CourseCountAggregateInputType = {
   referenceId?: true;
   title?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   language?: true;
   version?: true;
   status?: true;
   description?: true;
+  materialKind?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
   deletedAt?: true;
@@ -226,10 +244,13 @@ export type CourseGroupByOutputType = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory: $Enums.LicenseCategory;
   language: string;
   version: number;
   status: $Enums.ContentPublishStatus;
   description: string | null;
+  materialKind: $Enums.LearningMaterialKind;
+  createdById: string | null;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
@@ -261,15 +282,26 @@ export type CourseWhereInput = {
   referenceId?: Prisma.StringFilter<'Course'> | string;
   title?: Prisma.StringFilter<'Course'> | string;
   licenseClass?: Prisma.EnumLicenseClassFilter<'Course'> | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFilter<'Course'>
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFilter<'Course'> | string;
   version?: Prisma.IntFilter<'Course'> | number;
   status?:
     | Prisma.EnumContentPublishStatusFilter<'Course'>
     | $Enums.ContentPublishStatus;
   description?: Prisma.StringNullableFilter<'Course'> | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFilter<'Course'>
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.StringNullableFilter<'Course'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'Course'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Course'> | Date | string;
   deletedAt?: Prisma.DateTimeNullableFilter<'Course'> | Date | string | null;
+  createdBy?: Prisma.XOR<
+    Prisma.UserNullableScalarRelationFilter,
+    Prisma.UserWhereInput
+  > | null;
   modules?: Prisma.ModuleListRelationFilter;
   questions?: Prisma.QuestionListRelationFilter;
   exams?: Prisma.ExamListRelationFilter;
@@ -282,13 +314,17 @@ export type CourseOrderByWithRelationInput = {
   referenceId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   version?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  createdBy?: Prisma.UserOrderByWithRelationInput;
   modules?: Prisma.ModuleOrderByRelationAggregateInput;
   questions?: Prisma.QuestionOrderByRelationAggregateInput;
   exams?: Prisma.ExamOrderByRelationAggregateInput;
@@ -307,15 +343,26 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<
     licenseClass?:
       | Prisma.EnumLicenseClassFilter<'Course'>
       | $Enums.LicenseClass;
+    licenseCategory?:
+      | Prisma.EnumLicenseCategoryFilter<'Course'>
+      | $Enums.LicenseCategory;
     language?: Prisma.StringFilter<'Course'> | string;
     version?: Prisma.IntFilter<'Course'> | number;
     status?:
       | Prisma.EnumContentPublishStatusFilter<'Course'>
       | $Enums.ContentPublishStatus;
     description?: Prisma.StringNullableFilter<'Course'> | string | null;
+    materialKind?:
+      | Prisma.EnumLearningMaterialKindFilter<'Course'>
+      | $Enums.LearningMaterialKind;
+    createdById?: Prisma.StringNullableFilter<'Course'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'Course'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Course'> | Date | string;
     deletedAt?: Prisma.DateTimeNullableFilter<'Course'> | Date | string | null;
+    createdBy?: Prisma.XOR<
+      Prisma.UserNullableScalarRelationFilter,
+      Prisma.UserWhereInput
+    > | null;
     modules?: Prisma.ModuleListRelationFilter;
     questions?: Prisma.QuestionListRelationFilter;
     exams?: Prisma.ExamListRelationFilter;
@@ -330,10 +377,13 @@ export type CourseOrderByWithAggregationInput = {
   referenceId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   version?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -358,12 +408,22 @@ export type CourseScalarWhereWithAggregatesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassWithAggregatesFilter<'Course'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryWithAggregatesFilter<'Course'>
+    | $Enums.LicenseCategory;
   language?: Prisma.StringWithAggregatesFilter<'Course'> | string;
   version?: Prisma.IntWithAggregatesFilter<'Course'> | number;
   status?:
     | Prisma.EnumContentPublishStatusWithAggregatesFilter<'Course'>
     | $Enums.ContentPublishStatus;
   description?:
+    | Prisma.StringNullableWithAggregatesFilter<'Course'>
+    | string
+    | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindWithAggregatesFilter<'Course'>
+    | $Enums.LearningMaterialKind;
+  createdById?:
     | Prisma.StringNullableWithAggregatesFilter<'Course'>
     | string
     | null;
@@ -381,13 +441,16 @@ export type CourseCreateInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCoursesCreatedInput;
   modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput;
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput;
@@ -400,10 +463,13 @@ export type CourseUncheckedCreateInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -421,12 +487,18 @@ export type CourseUpdateInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -434,6 +506,7 @@ export type CourseUpdateInput = {
     | Date
     | string
     | null;
+  createdBy?: Prisma.UserUpdateOneWithoutCoursesCreatedNestedInput;
   modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput;
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput;
@@ -448,12 +521,19 @@ export type CourseUncheckedUpdateInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -473,10 +553,13 @@ export type CourseCreateManyInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -489,12 +572,18 @@ export type CourseUpdateManyMutationInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -511,12 +600,19 @@ export type CourseUncheckedUpdateManyInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -536,10 +632,13 @@ export type CourseCountOrderByAggregateInput = {
   referenceId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   version?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrder;
@@ -554,10 +653,13 @@ export type CourseMaxOrderByAggregateInput = {
   referenceId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   version?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrder;
@@ -568,10 +670,13 @@ export type CourseMinOrderByAggregateInput = {
   referenceId?: Prisma.SortOrder;
   title?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   version?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrder;
@@ -584,6 +689,16 @@ export type CourseSumOrderByAggregateInput = {
 export type CourseScalarRelationFilter = {
   is?: Prisma.CourseWhereInput;
   isNot?: Prisma.CourseWhereInput;
+};
+
+export type CourseListRelationFilter = {
+  every?: Prisma.CourseWhereInput;
+  some?: Prisma.CourseWhereInput;
+  none?: Prisma.CourseWhereInput;
+};
+
+export type CourseOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder;
 };
 
 export type CourseCreateNestedOneWithoutCertificatesInput = {
@@ -644,6 +759,10 @@ export type CourseUpdateOneWithoutFeedbackNestedInput = {
 
 export type EnumContentPublishStatusFieldUpdateOperationsInput = {
   set?: $Enums.ContentPublishStatus;
+};
+
+export type EnumLearningMaterialKindFieldUpdateOperationsInput = {
+  set?: $Enums.LearningMaterialKind;
 };
 
 export type CourseCreateNestedOneWithoutModulesInput = {
@@ -728,18 +847,107 @@ export type CourseUpdateOneWithoutExamsNestedInput = {
   >;
 };
 
+export type CourseCreateNestedManyWithoutCreatedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CourseCreateWithoutCreatedByInput,
+        Prisma.CourseUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.CourseCreateWithoutCreatedByInput[]
+    | Prisma.CourseUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput[];
+  createMany?: Prisma.CourseCreateManyCreatedByInputEnvelope;
+  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+};
+
+export type CourseUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CourseCreateWithoutCreatedByInput,
+        Prisma.CourseUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.CourseCreateWithoutCreatedByInput[]
+    | Prisma.CourseUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput[];
+  createMany?: Prisma.CourseCreateManyCreatedByInputEnvelope;
+  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+};
+
+export type CourseUpdateManyWithoutCreatedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CourseCreateWithoutCreatedByInput,
+        Prisma.CourseUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.CourseCreateWithoutCreatedByInput[]
+    | Prisma.CourseUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput[];
+  upsert?:
+    | Prisma.CourseUpsertWithWhereUniqueWithoutCreatedByInput
+    | Prisma.CourseUpsertWithWhereUniqueWithoutCreatedByInput[];
+  createMany?: Prisma.CourseCreateManyCreatedByInputEnvelope;
+  set?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  disconnect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  delete?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  update?:
+    | Prisma.CourseUpdateWithWhereUniqueWithoutCreatedByInput
+    | Prisma.CourseUpdateWithWhereUniqueWithoutCreatedByInput[];
+  updateMany?:
+    | Prisma.CourseUpdateManyWithWhereWithoutCreatedByInput
+    | Prisma.CourseUpdateManyWithWhereWithoutCreatedByInput[];
+  deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[];
+};
+
+export type CourseUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.CourseCreateWithoutCreatedByInput,
+        Prisma.CourseUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.CourseCreateWithoutCreatedByInput[]
+    | Prisma.CourseUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput
+    | Prisma.CourseCreateOrConnectWithoutCreatedByInput[];
+  upsert?:
+    | Prisma.CourseUpsertWithWhereUniqueWithoutCreatedByInput
+    | Prisma.CourseUpsertWithWhereUniqueWithoutCreatedByInput[];
+  createMany?: Prisma.CourseCreateManyCreatedByInputEnvelope;
+  set?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  disconnect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  delete?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[];
+  update?:
+    | Prisma.CourseUpdateWithWhereUniqueWithoutCreatedByInput
+    | Prisma.CourseUpdateWithWhereUniqueWithoutCreatedByInput[];
+  updateMany?:
+    | Prisma.CourseUpdateManyWithWhereWithoutCreatedByInput
+    | Prisma.CourseUpdateManyWithWhereWithoutCreatedByInput[];
+  deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[];
+};
+
 export type CourseCreateWithoutCertificatesInput = {
   id?: string;
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCoursesCreatedInput;
   modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput;
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput;
@@ -751,10 +959,13 @@ export type CourseUncheckedCreateWithoutCertificatesInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -799,12 +1010,18 @@ export type CourseUpdateWithoutCertificatesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -812,6 +1029,7 @@ export type CourseUpdateWithoutCertificatesInput = {
     | Date
     | string
     | null;
+  createdBy?: Prisma.UserUpdateOneWithoutCoursesCreatedNestedInput;
   modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput;
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput;
@@ -825,12 +1043,19 @@ export type CourseUncheckedUpdateWithoutCertificatesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -849,13 +1074,16 @@ export type CourseCreateWithoutFeedbackInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCoursesCreatedInput;
   modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput;
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput;
@@ -867,10 +1095,13 @@ export type CourseUncheckedCreateWithoutFeedbackInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -915,12 +1146,18 @@ export type CourseUpdateWithoutFeedbackInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -928,6 +1165,7 @@ export type CourseUpdateWithoutFeedbackInput = {
     | Date
     | string
     | null;
+  createdBy?: Prisma.UserUpdateOneWithoutCoursesCreatedNestedInput;
   modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput;
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput;
@@ -941,12 +1179,19 @@ export type CourseUncheckedUpdateWithoutFeedbackInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -965,13 +1210,16 @@ export type CourseCreateWithoutModulesInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCoursesCreatedInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput;
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput;
   feedback?: Prisma.FeedbackRatingCreateNestedManyWithoutCourseInput;
@@ -983,10 +1231,13 @@ export type CourseUncheckedCreateWithoutModulesInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -1031,12 +1282,18 @@ export type CourseUpdateWithoutModulesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -1044,6 +1301,7 @@ export type CourseUpdateWithoutModulesInput = {
     | Date
     | string
     | null;
+  createdBy?: Prisma.UserUpdateOneWithoutCoursesCreatedNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput;
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput;
   feedback?: Prisma.FeedbackRatingUpdateManyWithoutCourseNestedInput;
@@ -1057,12 +1315,19 @@ export type CourseUncheckedUpdateWithoutModulesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -1081,13 +1346,16 @@ export type CourseCreateWithoutQuestionsInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCoursesCreatedInput;
   modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput;
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput;
   feedback?: Prisma.FeedbackRatingCreateNestedManyWithoutCourseInput;
@@ -1099,10 +1367,13 @@ export type CourseUncheckedCreateWithoutQuestionsInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -1147,12 +1418,18 @@ export type CourseUpdateWithoutQuestionsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -1160,6 +1437,7 @@ export type CourseUpdateWithoutQuestionsInput = {
     | Date
     | string
     | null;
+  createdBy?: Prisma.UserUpdateOneWithoutCoursesCreatedNestedInput;
   modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput;
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput;
   feedback?: Prisma.FeedbackRatingUpdateManyWithoutCourseNestedInput;
@@ -1173,12 +1451,19 @@ export type CourseUncheckedUpdateWithoutQuestionsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -1197,13 +1482,16 @@ export type CourseCreateWithoutExamsInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutCoursesCreatedInput;
   modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput;
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput;
   feedback?: Prisma.FeedbackRatingCreateNestedManyWithoutCourseInput;
@@ -1215,10 +1503,13 @@ export type CourseUncheckedCreateWithoutExamsInput = {
   referenceId: string;
   title: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   language?: string;
   version?: number;
   status?: $Enums.ContentPublishStatus;
   description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
@@ -1263,12 +1554,18 @@ export type CourseUpdateWithoutExamsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -1276,6 +1573,7 @@ export type CourseUpdateWithoutExamsInput = {
     | Date
     | string
     | null;
+  createdBy?: Prisma.UserUpdateOneWithoutCoursesCreatedNestedInput;
   modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput;
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput;
   feedback?: Prisma.FeedbackRatingUpdateManyWithoutCourseNestedInput;
@@ -1289,12 +1587,19 @@ export type CourseUncheckedUpdateWithoutExamsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   version?: Prisma.IntFieldUpdateOperationsInput | number;
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   deletedAt?:
@@ -1306,6 +1611,227 @@ export type CourseUncheckedUpdateWithoutExamsInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput;
   feedback?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutCourseNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput;
+};
+
+export type CourseCreateWithoutCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  language?: string;
+  version?: number;
+  status?: $Enums.ContentPublishStatus;
+  description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput;
+  questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput;
+  exams?: Prisma.ExamCreateNestedManyWithoutCourseInput;
+  feedback?: Prisma.FeedbackRatingCreateNestedManyWithoutCourseInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput;
+};
+
+export type CourseUncheckedCreateWithoutCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  language?: string;
+  version?: number;
+  status?: $Enums.ContentPublishStatus;
+  description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  modules?: Prisma.ModuleUncheckedCreateNestedManyWithoutCourseInput;
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput;
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput;
+  feedback?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutCourseInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput;
+};
+
+export type CourseCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.CourseWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CourseCreateWithoutCreatedByInput,
+    Prisma.CourseUncheckedCreateWithoutCreatedByInput
+  >;
+};
+
+export type CourseCreateManyCreatedByInputEnvelope = {
+  data:
+    | Prisma.CourseCreateManyCreatedByInput
+    | Prisma.CourseCreateManyCreatedByInput[];
+  skipDuplicates?: boolean;
+};
+
+export type CourseUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.CourseWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.CourseUpdateWithoutCreatedByInput,
+    Prisma.CourseUncheckedUpdateWithoutCreatedByInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CourseCreateWithoutCreatedByInput,
+    Prisma.CourseUncheckedCreateWithoutCreatedByInput
+  >;
+};
+
+export type CourseUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.CourseWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.CourseUpdateWithoutCreatedByInput,
+    Prisma.CourseUncheckedUpdateWithoutCreatedByInput
+  >;
+};
+
+export type CourseUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.CourseScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.CourseUpdateManyMutationInput,
+    Prisma.CourseUncheckedUpdateManyWithoutCreatedByInput
+  >;
+};
+
+export type CourseScalarWhereInput = {
+  AND?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[];
+  OR?: Prisma.CourseScalarWhereInput[];
+  NOT?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[];
+  id?: Prisma.StringFilter<'Course'> | string;
+  referenceId?: Prisma.StringFilter<'Course'> | string;
+  title?: Prisma.StringFilter<'Course'> | string;
+  licenseClass?: Prisma.EnumLicenseClassFilter<'Course'> | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFilter<'Course'>
+    | $Enums.LicenseCategory;
+  language?: Prisma.StringFilter<'Course'> | string;
+  version?: Prisma.IntFilter<'Course'> | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFilter<'Course'>
+    | $Enums.ContentPublishStatus;
+  description?: Prisma.StringNullableFilter<'Course'> | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFilter<'Course'>
+    | $Enums.LearningMaterialKind;
+  createdById?: Prisma.StringNullableFilter<'Course'> | string | null;
+  createdAt?: Prisma.DateTimeFilter<'Course'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'Course'> | Date | string;
+  deletedAt?: Prisma.DateTimeNullableFilter<'Course'> | Date | string | null;
+};
+
+export type CourseCreateManyCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  language?: string;
+  version?: number;
+  status?: $Enums.ContentPublishStatus;
+  description?: string | null;
+  materialKind?: $Enums.LearningMaterialKind;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+};
+
+export type CourseUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput;
+  questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput;
+  exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput;
+  feedback?: Prisma.FeedbackRatingUpdateManyWithoutCourseNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput;
+};
+
+export type CourseUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  modules?: Prisma.ModuleUncheckedUpdateManyWithoutCourseNestedInput;
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput;
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput;
+  feedback?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutCourseNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput;
+};
+
+export type CourseUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  version?: Prisma.IntFieldUpdateOperationsInput | number;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
 };
 
 /**
@@ -1403,13 +1929,17 @@ export type CourseSelect<
     referenceId?: boolean;
     title?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     language?: boolean;
     version?: boolean;
     status?: boolean;
     description?: boolean;
+    materialKind?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     deletedAt?: boolean;
+    createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>;
     modules?: boolean | Prisma.Course$modulesArgs<ExtArgs>;
     questions?: boolean | Prisma.Course$questionsArgs<ExtArgs>;
     exams?: boolean | Prisma.Course$examsArgs<ExtArgs>;
@@ -1429,13 +1959,17 @@ export type CourseSelectCreateManyAndReturn<
     referenceId?: boolean;
     title?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     language?: boolean;
     version?: boolean;
     status?: boolean;
     description?: boolean;
+    materialKind?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     deletedAt?: boolean;
+    createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>;
   },
   ExtArgs['result']['course']
 >;
@@ -1449,13 +1983,17 @@ export type CourseSelectUpdateManyAndReturn<
     referenceId?: boolean;
     title?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     language?: boolean;
     version?: boolean;
     status?: boolean;
     description?: boolean;
+    materialKind?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     deletedAt?: boolean;
+    createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>;
   },
   ExtArgs['result']['course']
 >;
@@ -1465,10 +2003,13 @@ export type CourseSelectScalar = {
   referenceId?: boolean;
   title?: boolean;
   licenseClass?: boolean;
+  licenseCategory?: boolean;
   language?: boolean;
   version?: boolean;
   status?: boolean;
   description?: boolean;
+  materialKind?: boolean;
+  createdById?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
   deletedAt?: boolean;
@@ -1482,10 +2023,13 @@ export type CourseOmit<
   | 'referenceId'
   | 'title'
   | 'licenseClass'
+  | 'licenseCategory'
   | 'language'
   | 'version'
   | 'status'
   | 'description'
+  | 'materialKind'
+  | 'createdById'
   | 'createdAt'
   | 'updatedAt'
   | 'deletedAt',
@@ -1495,6 +2039,7 @@ export type CourseInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>;
   modules?: boolean | Prisma.Course$modulesArgs<ExtArgs>;
   questions?: boolean | Prisma.Course$questionsArgs<ExtArgs>;
   exams?: boolean | Prisma.Course$examsArgs<ExtArgs>;
@@ -1505,11 +2050,15 @@ export type CourseInclude<
 export type CourseIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = {};
+> = {
+  createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>;
+};
 export type CourseIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = {};
+> = {
+  createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>;
+};
 
 export type $CoursePayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -1517,6 +2066,7 @@ export type $CoursePayload<
 > = {
   name: 'Course';
   objects: {
+    createdBy: Prisma.$UserPayload<ExtArgs> | null;
     modules: Prisma.$ModulePayload<ExtArgs>[];
     questions: Prisma.$QuestionPayload<ExtArgs>[];
     exams: Prisma.$ExamPayload<ExtArgs>[];
@@ -1529,10 +2079,13 @@ export type $CoursePayload<
       referenceId: string;
       title: string;
       licenseClass: $Enums.LicenseClass;
+      licenseCategory: $Enums.LicenseCategory;
       language: string;
       version: number;
       status: $Enums.ContentPublishStatus;
       description: string | null;
+      materialKind: $Enums.LearningMaterialKind;
+      createdById: string | null;
       createdAt: Date;
       updatedAt: Date;
       deletedAt: Date | null;
@@ -2086,6 +2639,19 @@ export interface Prisma__CourseClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  createdBy<T extends Prisma.Course$createdByArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Course$createdByArgs<ExtArgs>>,
+  ): Prisma.Prisma__UserClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$UserPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   modules<T extends Prisma.Course$modulesArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.Course$modulesArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
@@ -2187,10 +2753,13 @@ export interface CourseFieldRefs {
   readonly referenceId: Prisma.FieldRef<'Course', 'String'>;
   readonly title: Prisma.FieldRef<'Course', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'Course', 'LicenseClass'>;
+  readonly licenseCategory: Prisma.FieldRef<'Course', 'LicenseCategory'>;
   readonly language: Prisma.FieldRef<'Course', 'String'>;
   readonly version: Prisma.FieldRef<'Course', 'Int'>;
   readonly status: Prisma.FieldRef<'Course', 'ContentPublishStatus'>;
   readonly description: Prisma.FieldRef<'Course', 'String'>;
+  readonly materialKind: Prisma.FieldRef<'Course', 'LearningMaterialKind'>;
+  readonly createdById: Prisma.FieldRef<'Course', 'String'>;
   readonly createdAt: Prisma.FieldRef<'Course', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'Course', 'DateTime'>;
   readonly deletedAt: Prisma.FieldRef<'Course', 'DateTime'>;
@@ -2472,6 +3041,10 @@ export type CourseCreateManyAndReturnArgs<
    */
   data: Prisma.CourseCreateManyInput | Prisma.CourseCreateManyInput[];
   skipDuplicates?: boolean;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -2557,6 +3130,10 @@ export type CourseUpdateManyAndReturnArgs<
    * Limit how many Courses to update.
    */
   limit?: number;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -2638,6 +3215,28 @@ export type CourseDeleteManyArgs<
    * Limit how many Courses to delete.
    */
   limit?: number;
+};
+
+/**
+ * Course.createdBy
+ */
+export type Course$createdByArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null;
+  where?: Prisma.UserWhereInput;
 };
 
 /**

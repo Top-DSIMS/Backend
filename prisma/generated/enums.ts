@@ -12,6 +12,7 @@ export const DsimsOperationalRole = {
   MANAGEMENT: 'MANAGEMENT',
   REGISTRAR: 'REGISTRAR',
   TRAINER: 'TRAINER',
+  THEORY_TEACHER: 'THEORY_TEACHER',
   TRAINEE: 'TRAINEE',
   ACCOUNTANT: 'ACCOUNTANT',
   MECHANIC: 'MECHANIC',
@@ -31,11 +32,21 @@ export const LicenseClass = {
 
 export type LicenseClass = (typeof LicenseClass)[keyof typeof LicenseClass];
 
+export const LicenseCategory = {
+  AUTO: 'AUTO',
+  HEZEB_ANDE: 'HEZEB_ANDE',
+} as const;
+
+export type LicenseCategory =
+  (typeof LicenseCategory)[keyof typeof LicenseCategory];
+
 export const EnrollmentStatus = {
-  PENDING: 'PENDING',
-  ACTIVE: 'ACTIVE',
-  SUSPENDED: 'SUSPENDED',
-  COMPLETED: 'COMPLETED',
+  REGISTERED: 'REGISTERED',
+  WAITING_FOR_CLASS: 'WAITING_FOR_CLASS',
+  ENROLLED: 'ENROLLED',
+  IN_TRAINING: 'IN_TRAINING',
+  TRAINING_COMPLETED: 'TRAINING_COMPLETED',
+  ELIGIBLE_FOR_NATIONAL_EXAM: 'ELIGIBLE_FOR_NATIONAL_EXAM',
   CANCELLED: 'CANCELLED',
 } as const;
 
@@ -63,6 +74,10 @@ export const EnrollmentDocumentType = {
   EYE_MEDICAL: 'EYE_MEDICAL',
   NATIONAL_ID: 'NATIONAL_ID',
   PASSPORT: 'PASSPORT',
+  FAYDA_ID: 'FAYDA_ID',
+  BIRTH_CERTIFICATE: 'BIRTH_CERTIFICATE',
+  PHOTOGRAPH: 'PHOTOGRAPH',
+  EDUCATION_CERTIFICATE: 'EDUCATION_CERTIFICATE',
   PRIOR_LICENSE: 'PRIOR_LICENSE',
   GUARDIAN_CONSENT: 'GUARDIAN_CONSENT',
   OTHER: 'OTHER',
@@ -70,6 +85,33 @@ export const EnrollmentDocumentType = {
 
 export type EnrollmentDocumentType =
   (typeof EnrollmentDocumentType)[keyof typeof EnrollmentDocumentType];
+
+export const EnrollmentPaymentOption = {
+  FULL: 'FULL',
+  INSTALLMENT: 'INSTALLMENT',
+} as const;
+
+export type EnrollmentPaymentOption =
+  (typeof EnrollmentPaymentOption)[keyof typeof EnrollmentPaymentOption];
+
+export const TrainingClassStatus = {
+  FORMING: 'FORMING',
+  STARTED: 'STARTED',
+  COMPLETED: 'COMPLETED',
+} as const;
+
+export type TrainingClassStatus =
+  (typeof TrainingClassStatus)[keyof typeof TrainingClassStatus];
+
+export const ReferralInvitationStatus = {
+  OPEN: 'OPEN',
+  REDEEMED: 'REDEEMED',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export type ReferralInvitationStatus =
+  (typeof ReferralInvitationStatus)[keyof typeof ReferralInvitationStatus];
 
 export const PackageType = {
   THEORY: 'THEORY',
@@ -319,6 +361,16 @@ export const ContentPublishStatus = {
 
 export type ContentPublishStatus =
   (typeof ContentPublishStatus)[keyof typeof ContentPublishStatus];
+
+export const LearningMaterialKind = {
+  INTRO_CARD: 'INTRO_CARD',
+  THEORY_TIP: 'THEORY_TIP',
+  OFFICIAL_THEORY: 'OFFICIAL_THEORY',
+  DOWNLOADABLE: 'DOWNLOADABLE',
+} as const;
+
+export type LearningMaterialKind =
+  (typeof LearningMaterialKind)[keyof typeof LearningMaterialKind];
 
 export const ExamAttemptStatus = {
   IN_PROGRESS: 'IN_PROGRESS',

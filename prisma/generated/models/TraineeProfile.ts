@@ -20,8 +20,18 @@ export type TraineeProfileModel =
 
 export type AggregateTraineeProfile = {
   _count: TraineeProfileCountAggregateOutputType | null;
+  _avg: TraineeProfileAvgAggregateOutputType | null;
+  _sum: TraineeProfileSumAggregateOutputType | null;
   _min: TraineeProfileMinAggregateOutputType | null;
   _max: TraineeProfileMaxAggregateOutputType | null;
+};
+
+export type TraineeProfileAvgAggregateOutputType = {
+  highestGrade: number | null;
+};
+
+export type TraineeProfileSumAggregateOutputType = {
+  highestGrade: number | null;
 };
 
 export type TraineeProfileMinAggregateOutputType = {
@@ -30,7 +40,10 @@ export type TraineeProfileMinAggregateOutputType = {
   userId: string | null;
   dateOfBirth: Date | null;
   nationalId: string | null;
+  faydaId: string | null;
   passportNumber: string | null;
+  birthCertificateNumber: string | null;
+  highestGrade: number | null;
   preferredLanguage: string | null;
   photoUrl: string | null;
   emergencyContactName: string | null;
@@ -46,7 +59,10 @@ export type TraineeProfileMaxAggregateOutputType = {
   userId: string | null;
   dateOfBirth: Date | null;
   nationalId: string | null;
+  faydaId: string | null;
   passportNumber: string | null;
+  birthCertificateNumber: string | null;
+  highestGrade: number | null;
   preferredLanguage: string | null;
   photoUrl: string | null;
   emergencyContactName: string | null;
@@ -62,7 +78,10 @@ export type TraineeProfileCountAggregateOutputType = {
   userId: number;
   dateOfBirth: number;
   nationalId: number;
+  faydaId: number;
   passportNumber: number;
+  birthCertificateNumber: number;
+  highestGrade: number;
   preferredLanguage: number;
   photoUrl: number;
   emergencyContactName: number;
@@ -73,13 +92,24 @@ export type TraineeProfileCountAggregateOutputType = {
   _all: number;
 };
 
+export type TraineeProfileAvgAggregateInputType = {
+  highestGrade?: true;
+};
+
+export type TraineeProfileSumAggregateInputType = {
+  highestGrade?: true;
+};
+
 export type TraineeProfileMinAggregateInputType = {
   id?: true;
   referenceId?: true;
   userId?: true;
   dateOfBirth?: true;
   nationalId?: true;
+  faydaId?: true;
   passportNumber?: true;
+  birthCertificateNumber?: true;
+  highestGrade?: true;
   preferredLanguage?: true;
   photoUrl?: true;
   emergencyContactName?: true;
@@ -95,7 +125,10 @@ export type TraineeProfileMaxAggregateInputType = {
   userId?: true;
   dateOfBirth?: true;
   nationalId?: true;
+  faydaId?: true;
   passportNumber?: true;
+  birthCertificateNumber?: true;
+  highestGrade?: true;
   preferredLanguage?: true;
   photoUrl?: true;
   emergencyContactName?: true;
@@ -111,7 +144,10 @@ export type TraineeProfileCountAggregateInputType = {
   userId?: true;
   dateOfBirth?: true;
   nationalId?: true;
+  faydaId?: true;
   passportNumber?: true;
+  birthCertificateNumber?: true;
+  highestGrade?: true;
   preferredLanguage?: true;
   photoUrl?: true;
   emergencyContactName?: true;
@@ -165,6 +201,18 @@ export type TraineeProfileAggregateArgs<
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    *
+   * Select which fields to average
+   **/
+  _avg?: TraineeProfileAvgAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+   **/
+  _sum?: TraineeProfileSumAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
    **/
   _min?: TraineeProfileMinAggregateInputType;
@@ -201,6 +249,8 @@ export type TraineeProfileGroupByArgs<
   take?: number;
   skip?: number;
   _count?: TraineeProfileCountAggregateInputType | true;
+  _avg?: TraineeProfileAvgAggregateInputType;
+  _sum?: TraineeProfileSumAggregateInputType;
   _min?: TraineeProfileMinAggregateInputType;
   _max?: TraineeProfileMaxAggregateInputType;
 };
@@ -211,7 +261,10 @@ export type TraineeProfileGroupByOutputType = {
   userId: string;
   dateOfBirth: Date | null;
   nationalId: string | null;
+  faydaId: string | null;
   passportNumber: string | null;
+  birthCertificateNumber: string | null;
+  highestGrade: number | null;
   preferredLanguage: string;
   photoUrl: string | null;
   emergencyContactName: string | null;
@@ -220,6 +273,8 @@ export type TraineeProfileGroupByOutputType = {
   updatedAt: Date;
   deletedAt: Date | null;
   _count: TraineeProfileCountAggregateOutputType | null;
+  _avg: TraineeProfileAvgAggregateOutputType | null;
+  _sum: TraineeProfileSumAggregateOutputType | null;
   _min: TraineeProfileMinAggregateOutputType | null;
   _max: TraineeProfileMaxAggregateOutputType | null;
 };
@@ -251,10 +306,16 @@ export type TraineeProfileWhereInput = {
     | string
     | null;
   nationalId?: Prisma.StringNullableFilter<'TraineeProfile'> | string | null;
+  faydaId?: Prisma.StringNullableFilter<'TraineeProfile'> | string | null;
   passportNumber?:
     | Prisma.StringNullableFilter<'TraineeProfile'>
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.StringNullableFilter<'TraineeProfile'>
+    | string
+    | null;
+  highestGrade?: Prisma.IntNullableFilter<'TraineeProfile'> | number | null;
   preferredLanguage?: Prisma.StringFilter<'TraineeProfile'> | string;
   photoUrl?: Prisma.StringNullableFilter<'TraineeProfile'> | string | null;
   emergencyContactName?:
@@ -289,7 +350,10 @@ export type TraineeProfileOrderByWithRelationInput = {
   userId?: Prisma.SortOrder;
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder;
   nationalId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  faydaId?: Prisma.SortOrderInput | Prisma.SortOrder;
   passportNumber?: Prisma.SortOrderInput | Prisma.SortOrder;
+  birthCertificateNumber?: Prisma.SortOrderInput | Prisma.SortOrder;
+  highestGrade?: Prisma.SortOrderInput | Prisma.SortOrder;
   preferredLanguage?: Prisma.SortOrder;
   photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   emergencyContactName?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -322,10 +386,16 @@ export type TraineeProfileWhereUniqueInput = Prisma.AtLeast<
       | string
       | null;
     nationalId?: Prisma.StringNullableFilter<'TraineeProfile'> | string | null;
+    faydaId?: Prisma.StringNullableFilter<'TraineeProfile'> | string | null;
     passportNumber?:
       | Prisma.StringNullableFilter<'TraineeProfile'>
       | string
       | null;
+    birthCertificateNumber?:
+      | Prisma.StringNullableFilter<'TraineeProfile'>
+      | string
+      | null;
+    highestGrade?: Prisma.IntNullableFilter<'TraineeProfile'> | number | null;
     preferredLanguage?: Prisma.StringFilter<'TraineeProfile'> | string;
     photoUrl?: Prisma.StringNullableFilter<'TraineeProfile'> | string | null;
     emergencyContactName?:
@@ -362,7 +432,10 @@ export type TraineeProfileOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder;
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder;
   nationalId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  faydaId?: Prisma.SortOrderInput | Prisma.SortOrder;
   passportNumber?: Prisma.SortOrderInput | Prisma.SortOrder;
+  birthCertificateNumber?: Prisma.SortOrderInput | Prisma.SortOrder;
+  highestGrade?: Prisma.SortOrderInput | Prisma.SortOrder;
   preferredLanguage?: Prisma.SortOrder;
   photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   emergencyContactName?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -371,8 +444,10 @@ export type TraineeProfileOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   _count?: Prisma.TraineeProfileCountOrderByAggregateInput;
+  _avg?: Prisma.TraineeProfileAvgOrderByAggregateInput;
   _max?: Prisma.TraineeProfileMaxOrderByAggregateInput;
   _min?: Prisma.TraineeProfileMinOrderByAggregateInput;
+  _sum?: Prisma.TraineeProfileSumOrderByAggregateInput;
 };
 
 export type TraineeProfileScalarWhereWithAggregatesInput = {
@@ -395,9 +470,21 @@ export type TraineeProfileScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'TraineeProfile'>
     | string
     | null;
+  faydaId?:
+    | Prisma.StringNullableWithAggregatesFilter<'TraineeProfile'>
+    | string
+    | null;
   passportNumber?:
     | Prisma.StringNullableWithAggregatesFilter<'TraineeProfile'>
     | string
+    | null;
+  birthCertificateNumber?:
+    | Prisma.StringNullableWithAggregatesFilter<'TraineeProfile'>
+    | string
+    | null;
+  highestGrade?:
+    | Prisma.IntNullableWithAggregatesFilter<'TraineeProfile'>
+    | number
     | null;
   preferredLanguage?:
     | Prisma.StringWithAggregatesFilter<'TraineeProfile'>
@@ -434,7 +521,10 @@ export type TraineeProfileCreateInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -459,7 +549,10 @@ export type TraineeProfileUncheckedCreateInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -486,10 +579,16 @@ export type TraineeProfileUpdateInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -528,10 +627,16 @@ export type TraineeProfileUncheckedUpdateInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -565,7 +670,10 @@ export type TraineeProfileCreateManyInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -584,10 +692,16 @@ export type TraineeProfileUpdateManyMutationInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -617,10 +731,16 @@ export type TraineeProfileUncheckedUpdateManyInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -651,7 +771,10 @@ export type TraineeProfileCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder;
   dateOfBirth?: Prisma.SortOrder;
   nationalId?: Prisma.SortOrder;
+  faydaId?: Prisma.SortOrder;
   passportNumber?: Prisma.SortOrder;
+  birthCertificateNumber?: Prisma.SortOrder;
+  highestGrade?: Prisma.SortOrder;
   preferredLanguage?: Prisma.SortOrder;
   photoUrl?: Prisma.SortOrder;
   emergencyContactName?: Prisma.SortOrder;
@@ -661,13 +784,20 @@ export type TraineeProfileCountOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder;
 };
 
+export type TraineeProfileAvgOrderByAggregateInput = {
+  highestGrade?: Prisma.SortOrder;
+};
+
 export type TraineeProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
   dateOfBirth?: Prisma.SortOrder;
   nationalId?: Prisma.SortOrder;
+  faydaId?: Prisma.SortOrder;
   passportNumber?: Prisma.SortOrder;
+  birthCertificateNumber?: Prisma.SortOrder;
+  highestGrade?: Prisma.SortOrder;
   preferredLanguage?: Prisma.SortOrder;
   photoUrl?: Prisma.SortOrder;
   emergencyContactName?: Prisma.SortOrder;
@@ -683,7 +813,10 @@ export type TraineeProfileMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder;
   dateOfBirth?: Prisma.SortOrder;
   nationalId?: Prisma.SortOrder;
+  faydaId?: Prisma.SortOrder;
   passportNumber?: Prisma.SortOrder;
+  birthCertificateNumber?: Prisma.SortOrder;
+  highestGrade?: Prisma.SortOrder;
   preferredLanguage?: Prisma.SortOrder;
   photoUrl?: Prisma.SortOrder;
   emergencyContactName?: Prisma.SortOrder;
@@ -691,6 +824,10 @@ export type TraineeProfileMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrder;
+};
+
+export type TraineeProfileSumOrderByAggregateInput = {
+  highestGrade?: Prisma.SortOrder;
 };
 
 export type TraineeProfileNullableScalarRelationFilter = {
@@ -968,7 +1105,10 @@ export type TraineeProfileCreateWithoutCertificatesInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -992,7 +1132,10 @@ export type TraineeProfileUncheckedCreateWithoutCertificatesInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1046,10 +1189,16 @@ export type TraineeProfileUpdateWithoutCertificatesInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1087,10 +1236,16 @@ export type TraineeProfileUncheckedUpdateWithoutCertificatesInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1122,7 +1277,10 @@ export type TraineeProfileCreateWithoutPracticalAssessmentsInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1146,7 +1304,10 @@ export type TraineeProfileUncheckedCreateWithoutPracticalAssessmentsInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1201,10 +1362,16 @@ export type TraineeProfileUpdateWithoutPracticalAssessmentsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1242,10 +1409,16 @@ export type TraineeProfileUncheckedUpdateWithoutPracticalAssessmentsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1277,7 +1450,10 @@ export type TraineeProfileCreateWithoutSkillScoresInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1301,7 +1477,10 @@ export type TraineeProfileUncheckedCreateWithoutSkillScoresInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1355,10 +1534,16 @@ export type TraineeProfileUpdateWithoutSkillScoresInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1396,10 +1581,16 @@ export type TraineeProfileUncheckedUpdateWithoutSkillScoresInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1431,7 +1622,10 @@ export type TraineeProfileCreateWithoutRoadTestsInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1455,7 +1649,10 @@ export type TraineeProfileUncheckedCreateWithoutRoadTestsInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1509,10 +1706,16 @@ export type TraineeProfileUpdateWithoutRoadTestsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1550,10 +1753,16 @@ export type TraineeProfileUncheckedUpdateWithoutRoadTestsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1585,7 +1794,10 @@ export type TraineeProfileCreateWithoutEnrollmentsInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1609,7 +1821,10 @@ export type TraineeProfileUncheckedCreateWithoutEnrollmentsInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1663,10 +1878,16 @@ export type TraineeProfileUpdateWithoutEnrollmentsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1704,10 +1925,16 @@ export type TraineeProfileUncheckedUpdateWithoutEnrollmentsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1739,7 +1966,10 @@ export type TraineeProfileCreateWithoutFeedbackGivenInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1763,7 +1993,10 @@ export type TraineeProfileUncheckedCreateWithoutFeedbackGivenInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1817,10 +2050,16 @@ export type TraineeProfileUpdateWithoutFeedbackGivenInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1858,10 +2097,16 @@ export type TraineeProfileUncheckedUpdateWithoutFeedbackGivenInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -1893,7 +2138,10 @@ export type TraineeProfileCreateWithoutLessonProgressInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1917,7 +2165,10 @@ export type TraineeProfileUncheckedCreateWithoutLessonProgressInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -1971,10 +2222,16 @@ export type TraineeProfileUpdateWithoutLessonProgressInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -2012,10 +2269,16 @@ export type TraineeProfileUncheckedUpdateWithoutLessonProgressInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -2047,7 +2310,10 @@ export type TraineeProfileCreateWithoutExamAttemptsInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -2071,7 +2337,10 @@ export type TraineeProfileUncheckedCreateWithoutExamAttemptsInput = {
   userId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -2125,10 +2394,16 @@ export type TraineeProfileUpdateWithoutExamAttemptsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -2166,10 +2441,16 @@ export type TraineeProfileUncheckedUpdateWithoutExamAttemptsInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -2201,7 +2482,10 @@ export type TraineeProfileCreateWithoutUserInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -2224,7 +2508,10 @@ export type TraineeProfileUncheckedCreateWithoutUserInput = {
   referenceId: string;
   dateOfBirth?: Date | string | null;
   nationalId?: string | null;
+  faydaId?: string | null;
   passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
   preferredLanguage?: string;
   photoUrl?: string | null;
   emergencyContactName?: string | null;
@@ -2279,10 +2566,16 @@ export type TraineeProfileUpdateWithoutUserInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -2319,10 +2612,16 @@ export type TraineeProfileUncheckedUpdateWithoutUserInput = {
     | string
     | null;
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   passportNumber?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   emergencyContactName?:
@@ -2486,7 +2785,10 @@ export type TraineeProfileSelect<
     userId?: boolean;
     dateOfBirth?: boolean;
     nationalId?: boolean;
+    faydaId?: boolean;
     passportNumber?: boolean;
+    birthCertificateNumber?: boolean;
+    highestGrade?: boolean;
     preferredLanguage?: boolean;
     photoUrl?: boolean;
     emergencyContactName?: boolean;
@@ -2522,7 +2824,10 @@ export type TraineeProfileSelectCreateManyAndReturn<
     userId?: boolean;
     dateOfBirth?: boolean;
     nationalId?: boolean;
+    faydaId?: boolean;
     passportNumber?: boolean;
+    birthCertificateNumber?: boolean;
+    highestGrade?: boolean;
     preferredLanguage?: boolean;
     photoUrl?: boolean;
     emergencyContactName?: boolean;
@@ -2545,7 +2850,10 @@ export type TraineeProfileSelectUpdateManyAndReturn<
     userId?: boolean;
     dateOfBirth?: boolean;
     nationalId?: boolean;
+    faydaId?: boolean;
     passportNumber?: boolean;
+    birthCertificateNumber?: boolean;
+    highestGrade?: boolean;
     preferredLanguage?: boolean;
     photoUrl?: boolean;
     emergencyContactName?: boolean;
@@ -2564,7 +2872,10 @@ export type TraineeProfileSelectScalar = {
   userId?: boolean;
   dateOfBirth?: boolean;
   nationalId?: boolean;
+  faydaId?: boolean;
   passportNumber?: boolean;
+  birthCertificateNumber?: boolean;
+  highestGrade?: boolean;
   preferredLanguage?: boolean;
   photoUrl?: boolean;
   emergencyContactName?: boolean;
@@ -2583,7 +2894,10 @@ export type TraineeProfileOmit<
   | 'userId'
   | 'dateOfBirth'
   | 'nationalId'
+  | 'faydaId'
   | 'passportNumber'
+  | 'birthCertificateNumber'
+  | 'highestGrade'
   | 'preferredLanguage'
   | 'photoUrl'
   | 'emergencyContactName'
@@ -2646,7 +2960,10 @@ export type $TraineeProfilePayload<
       userId: string;
       dateOfBirth: Date | null;
       nationalId: string | null;
+      faydaId: string | null;
       passportNumber: string | null;
+      birthCertificateNumber: string | null;
+      highestGrade: number | null;
       preferredLanguage: string;
       photoUrl: string | null;
       emergencyContactName: string | null;
@@ -3374,7 +3691,10 @@ export interface TraineeProfileFieldRefs {
   readonly userId: Prisma.FieldRef<'TraineeProfile', 'String'>;
   readonly dateOfBirth: Prisma.FieldRef<'TraineeProfile', 'DateTime'>;
   readonly nationalId: Prisma.FieldRef<'TraineeProfile', 'String'>;
+  readonly faydaId: Prisma.FieldRef<'TraineeProfile', 'String'>;
   readonly passportNumber: Prisma.FieldRef<'TraineeProfile', 'String'>;
+  readonly birthCertificateNumber: Prisma.FieldRef<'TraineeProfile', 'String'>;
+  readonly highestGrade: Prisma.FieldRef<'TraineeProfile', 'Int'>;
   readonly preferredLanguage: Prisma.FieldRef<'TraineeProfile', 'String'>;
   readonly photoUrl: Prisma.FieldRef<'TraineeProfile', 'String'>;
   readonly emergencyContactName: Prisma.FieldRef<'TraineeProfile', 'String'>;

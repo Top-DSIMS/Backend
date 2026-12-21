@@ -269,6 +269,26 @@ export type PromoCode = Prisma.PromoCodeModel;
  */
 export type PromoRedemption = Prisma.PromoRedemptionModel;
 /**
+ * Model EnrollmentStatusHistory
+ *
+ */
+export type EnrollmentStatusHistory = Prisma.EnrollmentStatusHistoryModel;
+/**
+ * Model TrainingClass
+ *
+ */
+export type TrainingClass = Prisma.TrainingClassModel;
+/**
+ * Model TrainingClassMember
+ *
+ */
+export type TrainingClassMember = Prisma.TrainingClassMemberModel;
+/**
+ * Model ReferralInvitation
+ *
+ */
+export type ReferralInvitation = Prisma.ReferralInvitationModel;
+/**
  * Model SupportTicket
  *
  */

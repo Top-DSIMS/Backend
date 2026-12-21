@@ -250,6 +250,7 @@ export type BranchWhereInput = {
   memberships?: Prisma.BranchMembershipListRelationFilter;
   packages?: Prisma.TrainingPackageListRelationFilter;
   enrollments?: Prisma.EnrollmentListRelationFilter;
+  trainingClasses?: Prisma.TrainingClassListRelationFilter;
   slots?: Prisma.SlotListRelationFilter;
   vehicles?: Prisma.VehicleListRelationFilter;
   employees?: Prisma.EmployeeProfileListRelationFilter;
@@ -278,6 +279,7 @@ export type BranchOrderByWithRelationInput = {
   memberships?: Prisma.BranchMembershipOrderByRelationAggregateInput;
   packages?: Prisma.TrainingPackageOrderByRelationAggregateInput;
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput;
+  trainingClasses?: Prisma.TrainingClassOrderByRelationAggregateInput;
   slots?: Prisma.SlotOrderByRelationAggregateInput;
   vehicles?: Prisma.VehicleOrderByRelationAggregateInput;
   employees?: Prisma.EmployeeProfileOrderByRelationAggregateInput;
@@ -313,6 +315,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<
     memberships?: Prisma.BranchMembershipListRelationFilter;
     packages?: Prisma.TrainingPackageListRelationFilter;
     enrollments?: Prisma.EnrollmentListRelationFilter;
+    trainingClasses?: Prisma.TrainingClassListRelationFilter;
     slots?: Prisma.SlotListRelationFilter;
     vehicles?: Prisma.VehicleListRelationFilter;
     employees?: Prisma.EmployeeProfileListRelationFilter;
@@ -389,6 +392,7 @@ export type BranchCreateInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -416,6 +420,7 @@ export type BranchUncheckedCreateInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -447,6 +452,7 @@ export type BranchUpdateInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -478,6 +484,7 @@ export type BranchUncheckedUpdateInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -545,6 +552,11 @@ export type BranchNullableScalarRelationFilter = {
   isNot?: Prisma.BranchWhereInput | null;
 };
 
+export type BranchScalarRelationFilter = {
+  is?: Prisma.BranchWhereInput;
+  isNot?: Prisma.BranchWhereInput;
+};
+
 export type BranchCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
@@ -588,11 +600,6 @@ export type BranchMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrder;
-};
-
-export type BranchScalarRelationFilter = {
-  is?: Prisma.BranchWhereInput;
-  isNot?: Prisma.BranchWhereInput;
 };
 
 export type BranchListRelationFilter = {
@@ -714,6 +721,32 @@ export type BranchUpdateOneWithoutEnrollmentsNestedInput = {
       Prisma.BranchUpdateWithoutEnrollmentsInput
     >,
     Prisma.BranchUncheckedUpdateWithoutEnrollmentsInput
+  >;
+};
+
+export type BranchCreateNestedOneWithoutTrainingClassesInput = {
+  create?: Prisma.XOR<
+    Prisma.BranchCreateWithoutTrainingClassesInput,
+    Prisma.BranchUncheckedCreateWithoutTrainingClassesInput
+  >;
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutTrainingClassesInput;
+  connect?: Prisma.BranchWhereUniqueInput;
+};
+
+export type BranchUpdateOneRequiredWithoutTrainingClassesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.BranchCreateWithoutTrainingClassesInput,
+    Prisma.BranchUncheckedCreateWithoutTrainingClassesInput
+  >;
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutTrainingClassesInput;
+  upsert?: Prisma.BranchUpsertWithoutTrainingClassesInput;
+  connect?: Prisma.BranchWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.BranchUpdateToOneWithWhereWithoutTrainingClassesInput,
+      Prisma.BranchUpdateWithoutTrainingClassesInput
+    >,
+    Prisma.BranchUncheckedUpdateWithoutTrainingClassesInput
   >;
 };
 
@@ -1038,6 +1071,7 @@ export type BranchCreateWithoutPayrollRunsInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -1064,6 +1098,7 @@ export type BranchUncheckedCreateWithoutPayrollRunsInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -1122,6 +1157,7 @@ export type BranchUpdateWithoutPayrollRunsInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -1152,6 +1188,7 @@ export type BranchUncheckedUpdateWithoutPayrollRunsInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -1178,6 +1215,7 @@ export type BranchCreateWithoutCertificatesInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -1204,6 +1242,7 @@ export type BranchUncheckedCreateWithoutCertificatesInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -1262,6 +1301,7 @@ export type BranchUpdateWithoutCertificatesInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -1292,6 +1332,7 @@ export type BranchUncheckedUpdateWithoutCertificatesInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -1317,6 +1358,7 @@ export type BranchCreateWithoutPackagesInput = {
   yards?: Prisma.YardCreateNestedManyWithoutBranchInput;
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -1343,6 +1385,7 @@ export type BranchUncheckedCreateWithoutPackagesInput = {
   yards?: Prisma.YardUncheckedCreateNestedManyWithoutBranchInput;
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -1401,6 +1444,7 @@ export type BranchUpdateWithoutPackagesInput = {
   yards?: Prisma.YardUpdateManyWithoutBranchNestedInput;
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -1431,6 +1475,7 @@ export type BranchUncheckedUpdateWithoutPackagesInput = {
   yards?: Prisma.YardUncheckedUpdateManyWithoutBranchNestedInput;
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -1457,6 +1502,7 @@ export type BranchCreateWithoutEnrollmentsInput = {
   yards?: Prisma.YardCreateNestedManyWithoutBranchInput;
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -1483,6 +1529,7 @@ export type BranchUncheckedCreateWithoutEnrollmentsInput = {
   yards?: Prisma.YardUncheckedCreateNestedManyWithoutBranchInput;
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -1541,6 +1588,7 @@ export type BranchUpdateWithoutEnrollmentsInput = {
   yards?: Prisma.YardUpdateManyWithoutBranchNestedInput;
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -1571,6 +1619,151 @@ export type BranchUncheckedUpdateWithoutEnrollmentsInput = {
   yards?: Prisma.YardUncheckedUpdateManyWithoutBranchNestedInput;
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
+  slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
+  vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
+  employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
+  geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
+  tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutBranchNestedInput;
+  pricingRules?: Prisma.PricingRuleUncheckedUpdateManyWithoutBranchNestedInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutBranchNestedInput;
+};
+
+export type BranchCreateWithoutTrainingClassesInput = {
+  id?: string;
+  referenceId: string;
+  name: string;
+  code: string;
+  address?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  createdBy?: Prisma.UserCreateNestedOneWithoutBranchesCreatedInput;
+  yards?: Prisma.YardCreateNestedManyWithoutBranchInput;
+  memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
+  packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
+  vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
+  employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
+  geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
+  tickets?: Prisma.SupportTicketCreateNestedManyWithoutBranchInput;
+  pricingRules?: Prisma.PricingRuleCreateNestedManyWithoutBranchInput;
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutBranchInput;
+};
+
+export type BranchUncheckedCreateWithoutTrainingClassesInput = {
+  id?: string;
+  referenceId: string;
+  name: string;
+  code: string;
+  address?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  isActive?: boolean;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  yards?: Prisma.YardUncheckedCreateNestedManyWithoutBranchInput;
+  memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
+  packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
+  vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
+  employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
+  geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
+  tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutBranchInput;
+  pricingRules?: Prisma.PricingRuleUncheckedCreateNestedManyWithoutBranchInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutBranchInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutBranchInput;
+};
+
+export type BranchCreateOrConnectWithoutTrainingClassesInput = {
+  where: Prisma.BranchWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.BranchCreateWithoutTrainingClassesInput,
+    Prisma.BranchUncheckedCreateWithoutTrainingClassesInput
+  >;
+};
+
+export type BranchUpsertWithoutTrainingClassesInput = {
+  update: Prisma.XOR<
+    Prisma.BranchUpdateWithoutTrainingClassesInput,
+    Prisma.BranchUncheckedUpdateWithoutTrainingClassesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.BranchCreateWithoutTrainingClassesInput,
+    Prisma.BranchUncheckedCreateWithoutTrainingClassesInput
+  >;
+  where?: Prisma.BranchWhereInput;
+};
+
+export type BranchUpdateToOneWithWhereWithoutTrainingClassesInput = {
+  where?: Prisma.BranchWhereInput;
+  data: Prisma.XOR<
+    Prisma.BranchUpdateWithoutTrainingClassesInput,
+    Prisma.BranchUncheckedUpdateWithoutTrainingClassesInput
+  >;
+};
+
+export type BranchUpdateWithoutTrainingClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  code?: Prisma.StringFieldUpdateOperationsInput | string;
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdBy?: Prisma.UserUpdateOneWithoutBranchesCreatedNestedInput;
+  yards?: Prisma.YardUpdateManyWithoutBranchNestedInput;
+  memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
+  packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
+  vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
+  employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
+  geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
+  tickets?: Prisma.SupportTicketUpdateManyWithoutBranchNestedInput;
+  pricingRules?: Prisma.PricingRuleUpdateManyWithoutBranchNestedInput;
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutBranchNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutBranchNestedInput;
+};
+
+export type BranchUncheckedUpdateWithoutTrainingClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  code?: Prisma.StringFieldUpdateOperationsInput | string;
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  yards?: Prisma.YardUncheckedUpdateManyWithoutBranchNestedInput;
+  memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
+  packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -1598,6 +1791,7 @@ export type BranchCreateWithoutTicketsInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -1624,6 +1818,7 @@ export type BranchUncheckedCreateWithoutTicketsInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -1682,6 +1877,7 @@ export type BranchUpdateWithoutTicketsInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -1712,6 +1908,7 @@ export type BranchUncheckedUpdateWithoutTicketsInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -1738,6 +1935,7 @@ export type BranchCreateWithoutVehiclesInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
   geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
@@ -1764,6 +1962,7 @@ export type BranchUncheckedCreateWithoutVehiclesInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
   geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
@@ -1822,6 +2021,7 @@ export type BranchUpdateWithoutVehiclesInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
   geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
@@ -1852,6 +2052,7 @@ export type BranchUncheckedUpdateWithoutVehiclesInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
   geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
@@ -1877,6 +2078,7 @@ export type BranchCreateWithoutYardsInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -1903,6 +2105,7 @@ export type BranchUncheckedCreateWithoutYardsInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -1961,6 +2164,7 @@ export type BranchUpdateWithoutYardsInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -1991,6 +2195,7 @@ export type BranchUncheckedUpdateWithoutYardsInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2017,6 +2222,7 @@ export type BranchCreateWithoutMembershipsInput = {
   yards?: Prisma.YardCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -2043,6 +2249,7 @@ export type BranchUncheckedCreateWithoutMembershipsInput = {
   yards?: Prisma.YardUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -2101,6 +2308,7 @@ export type BranchUpdateWithoutMembershipsInput = {
   yards?: Prisma.YardUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -2131,6 +2339,7 @@ export type BranchUncheckedUpdateWithoutMembershipsInput = {
   yards?: Prisma.YardUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2158,6 +2367,7 @@ export type BranchCreateWithoutEmployeesInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
@@ -2184,6 +2394,7 @@ export type BranchUncheckedCreateWithoutEmployeesInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
@@ -2242,6 +2453,7 @@ export type BranchUpdateWithoutEmployeesInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
@@ -2272,6 +2484,7 @@ export type BranchUncheckedUpdateWithoutEmployeesInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2298,6 +2511,7 @@ export type BranchCreateWithoutPricingRulesInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -2324,6 +2538,7 @@ export type BranchUncheckedCreateWithoutPricingRulesInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -2382,6 +2597,7 @@ export type BranchUpdateWithoutPricingRulesInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -2412,6 +2628,7 @@ export type BranchUncheckedUpdateWithoutPricingRulesInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2438,6 +2655,7 @@ export type BranchCreateWithoutSlotsInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
   geofences?: Prisma.GeofenceCreateNestedManyWithoutBranchInput;
@@ -2464,6 +2682,7 @@ export type BranchUncheckedCreateWithoutSlotsInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
   geofences?: Prisma.GeofenceUncheckedCreateNestedManyWithoutBranchInput;
@@ -2522,6 +2741,7 @@ export type BranchUpdateWithoutSlotsInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
   geofences?: Prisma.GeofenceUpdateManyWithoutBranchNestedInput;
@@ -2552,6 +2772,7 @@ export type BranchUncheckedUpdateWithoutSlotsInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
   geofences?: Prisma.GeofenceUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2578,6 +2799,7 @@ export type BranchCreateWithoutGeofencesInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -2604,6 +2826,7 @@ export type BranchUncheckedCreateWithoutGeofencesInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -2662,6 +2885,7 @@ export type BranchUpdateWithoutGeofencesInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -2692,6 +2916,7 @@ export type BranchUncheckedUpdateWithoutGeofencesInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2717,6 +2942,7 @@ export type BranchCreateWithoutCreatedByInput = {
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileCreateNestedManyWithoutBranchInput;
@@ -2743,6 +2969,7 @@ export type BranchUncheckedCreateWithoutCreatedByInput = {
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput;
   packages?: Prisma.TrainingPackageUncheckedCreateNestedManyWithoutBranchInput;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutBranchInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedCreateNestedManyWithoutBranchInput;
   slots?: Prisma.SlotUncheckedCreateNestedManyWithoutBranchInput;
   vehicles?: Prisma.VehicleUncheckedCreateNestedManyWithoutBranchInput;
   employees?: Prisma.EmployeeProfileUncheckedCreateNestedManyWithoutBranchInput;
@@ -2848,6 +3075,7 @@ export type BranchUpdateWithoutCreatedByInput = {
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUpdateManyWithoutBranchNestedInput;
@@ -2878,6 +3106,7 @@ export type BranchUncheckedUpdateWithoutCreatedByInput = {
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput;
   packages?: Prisma.TrainingPackageUncheckedUpdateManyWithoutBranchNestedInput;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutBranchNestedInput;
+  trainingClasses?: Prisma.TrainingClassUncheckedUpdateManyWithoutBranchNestedInput;
   slots?: Prisma.SlotUncheckedUpdateManyWithoutBranchNestedInput;
   vehicles?: Prisma.VehicleUncheckedUpdateManyWithoutBranchNestedInput;
   employees?: Prisma.EmployeeProfileUncheckedUpdateManyWithoutBranchNestedInput;
@@ -2915,6 +3144,7 @@ export type BranchCountOutputType = {
   memberships: number;
   packages: number;
   enrollments: number;
+  trainingClasses: number;
   slots: number;
   vehicles: number;
   employees: number;
@@ -2933,6 +3163,7 @@ export type BranchCountOutputTypeSelect<
   memberships?: boolean | BranchCountOutputTypeCountMembershipsArgs;
   packages?: boolean | BranchCountOutputTypeCountPackagesArgs;
   enrollments?: boolean | BranchCountOutputTypeCountEnrollmentsArgs;
+  trainingClasses?: boolean | BranchCountOutputTypeCountTrainingClassesArgs;
   slots?: boolean | BranchCountOutputTypeCountSlotsArgs;
   vehicles?: boolean | BranchCountOutputTypeCountVehiclesArgs;
   employees?: boolean | BranchCountOutputTypeCountEmployeesArgs;
@@ -2994,6 +3225,16 @@ export type BranchCountOutputTypeCountEnrollmentsArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.EnrollmentWhereInput;
+};
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountTrainingClassesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TrainingClassWhereInput;
 };
 
 /**
@@ -3098,6 +3339,7 @@ export type BranchSelect<
     memberships?: boolean | Prisma.Branch$membershipsArgs<ExtArgs>;
     packages?: boolean | Prisma.Branch$packagesArgs<ExtArgs>;
     enrollments?: boolean | Prisma.Branch$enrollmentsArgs<ExtArgs>;
+    trainingClasses?: boolean | Prisma.Branch$trainingClassesArgs<ExtArgs>;
     slots?: boolean | Prisma.Branch$slotsArgs<ExtArgs>;
     vehicles?: boolean | Prisma.Branch$vehiclesArgs<ExtArgs>;
     employees?: boolean | Prisma.Branch$employeesArgs<ExtArgs>;
@@ -3197,6 +3439,7 @@ export type BranchInclude<
   memberships?: boolean | Prisma.Branch$membershipsArgs<ExtArgs>;
   packages?: boolean | Prisma.Branch$packagesArgs<ExtArgs>;
   enrollments?: boolean | Prisma.Branch$enrollmentsArgs<ExtArgs>;
+  trainingClasses?: boolean | Prisma.Branch$trainingClassesArgs<ExtArgs>;
   slots?: boolean | Prisma.Branch$slotsArgs<ExtArgs>;
   vehicles?: boolean | Prisma.Branch$vehiclesArgs<ExtArgs>;
   employees?: boolean | Prisma.Branch$employeesArgs<ExtArgs>;
@@ -3231,6 +3474,7 @@ export type $BranchPayload<
     memberships: Prisma.$BranchMembershipPayload<ExtArgs>[];
     packages: Prisma.$TrainingPackagePayload<ExtArgs>[];
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[];
+    trainingClasses: Prisma.$TrainingClassPayload<ExtArgs>[];
     slots: Prisma.$SlotPayload<ExtArgs>[];
     vehicles: Prisma.$VehiclePayload<ExtArgs>[];
     employees: Prisma.$EmployeeProfilePayload<ExtArgs>[];
@@ -3855,6 +4099,17 @@ export interface Prisma__BranchClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$EnrollmentPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  trainingClasses<T extends Prisma.Branch$trainingClassesArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Branch$trainingClassesArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TrainingClassPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -4599,6 +4854,37 @@ export type Branch$enrollmentsArgs<
   distinct?:
     | Prisma.EnrollmentScalarFieldEnum
     | Prisma.EnrollmentScalarFieldEnum[];
+};
+
+/**
+ * Branch.trainingClasses
+ */
+export type Branch$trainingClassesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainingClass
+   */
+  select?: Prisma.TrainingClassSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainingClass
+   */
+  omit?: Prisma.TrainingClassOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingClassInclude<ExtArgs> | null;
+  where?: Prisma.TrainingClassWhereInput;
+  orderBy?:
+    | Prisma.TrainingClassOrderByWithRelationInput
+    | Prisma.TrainingClassOrderByWithRelationInput[];
+  cursor?: Prisma.TrainingClassWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TrainingClassScalarFieldEnum
+    | Prisma.TrainingClassScalarFieldEnum[];
 };
 
 /**

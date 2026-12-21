@@ -30,12 +30,18 @@ export type ResourceLibraryItemMinAggregateOutputType = {
   title: string | null;
   topic: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   language: string | null;
   fileUrl: string | null;
   documentId: string | null;
+  offlineFileUrl: string | null;
+  downloadable: boolean | null;
+  materialKind: $Enums.LearningMaterialKind | null;
+  availableFromStatus: $Enums.EnrollmentStatus | null;
   effectiveDate: Date | null;
   status: $Enums.ContentPublishStatus | null;
   supersededById: string | null;
+  createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -46,12 +52,18 @@ export type ResourceLibraryItemMaxAggregateOutputType = {
   title: string | null;
   topic: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   language: string | null;
   fileUrl: string | null;
   documentId: string | null;
+  offlineFileUrl: string | null;
+  downloadable: boolean | null;
+  materialKind: $Enums.LearningMaterialKind | null;
+  availableFromStatus: $Enums.EnrollmentStatus | null;
   effectiveDate: Date | null;
   status: $Enums.ContentPublishStatus | null;
   supersededById: string | null;
+  createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -62,12 +74,19 @@ export type ResourceLibraryItemCountAggregateOutputType = {
   title: number;
   topic: number;
   licenseClass: number;
+  licenseCategory: number;
   language: number;
   fileUrl: number;
   documentId: number;
+  offlineFileUrl: number;
+  downloadable: number;
+  materialKind: number;
+  availableFromStatus: number;
+  audienceStatuses: number;
   effectiveDate: number;
   status: number;
   supersededById: number;
+  createdById: number;
   createdAt: number;
   updatedAt: number;
   _all: number;
@@ -79,12 +98,18 @@ export type ResourceLibraryItemMinAggregateInputType = {
   title?: true;
   topic?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   language?: true;
   fileUrl?: true;
   documentId?: true;
+  offlineFileUrl?: true;
+  downloadable?: true;
+  materialKind?: true;
+  availableFromStatus?: true;
   effectiveDate?: true;
   status?: true;
   supersededById?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -95,12 +120,18 @@ export type ResourceLibraryItemMaxAggregateInputType = {
   title?: true;
   topic?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   language?: true;
   fileUrl?: true;
   documentId?: true;
+  offlineFileUrl?: true;
+  downloadable?: true;
+  materialKind?: true;
+  availableFromStatus?: true;
   effectiveDate?: true;
   status?: true;
   supersededById?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -111,12 +142,19 @@ export type ResourceLibraryItemCountAggregateInputType = {
   title?: true;
   topic?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   language?: true;
   fileUrl?: true;
   documentId?: true;
+  offlineFileUrl?: true;
+  downloadable?: true;
+  materialKind?: true;
+  availableFromStatus?: true;
+  audienceStatuses?: true;
   effectiveDate?: true;
   status?: true;
   supersededById?: true;
+  createdById?: true;
   createdAt?: true;
   updatedAt?: true;
   _all?: true;
@@ -213,12 +251,19 @@ export type ResourceLibraryItemGroupByOutputType = {
   title: string;
   topic: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   language: string;
   fileUrl: string | null;
   documentId: string | null;
+  offlineFileUrl: string | null;
+  downloadable: boolean;
+  materialKind: $Enums.LearningMaterialKind;
+  availableFromStatus: $Enums.EnrollmentStatus;
+  audienceStatuses: $Enums.EnrollmentStatus[];
   effectiveDate: Date | null;
   status: $Enums.ContentPublishStatus;
   supersededById: string | null;
+  createdById: string | null;
   createdAt: Date;
   updatedAt: Date;
   _count: ResourceLibraryItemCountAggregateOutputType | null;
@@ -257,12 +302,28 @@ export type ResourceLibraryItemWhereInput = {
     | Prisma.EnumLicenseClassNullableFilter<'ResourceLibraryItem'>
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryNullableFilter<'ResourceLibraryItem'>
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFilter<'ResourceLibraryItem'> | string;
   fileUrl?: Prisma.StringNullableFilter<'ResourceLibraryItem'> | string | null;
   documentId?:
     | Prisma.StringNullableFilter<'ResourceLibraryItem'>
     | string
     | null;
+  offlineFileUrl?:
+    | Prisma.StringNullableFilter<'ResourceLibraryItem'>
+    | string
+    | null;
+  downloadable?: Prisma.BoolFilter<'ResourceLibraryItem'> | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFilter<'ResourceLibraryItem'>
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFilter<'ResourceLibraryItem'>
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?: Prisma.EnumEnrollmentStatusNullableListFilter<'ResourceLibraryItem'>;
   effectiveDate?:
     | Prisma.DateTimeNullableFilter<'ResourceLibraryItem'>
     | Date
@@ -275,8 +336,16 @@ export type ResourceLibraryItemWhereInput = {
     | Prisma.StringNullableFilter<'ResourceLibraryItem'>
     | string
     | null;
+  createdById?:
+    | Prisma.StringNullableFilter<'ResourceLibraryItem'>
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
+  createdBy?: Prisma.XOR<
+    Prisma.UserNullableScalarRelationFilter,
+    Prisma.UserWhereInput
+  > | null;
   supersededBy?: Prisma.XOR<
     Prisma.ResourceLibraryItemNullableScalarRelationFilter,
     Prisma.ResourceLibraryItemWhereInput
@@ -290,14 +359,22 @@ export type ResourceLibraryItemOrderByWithRelationInput = {
   title?: Prisma.SortOrder;
   topic?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrderInput | Prisma.SortOrder;
   language?: Prisma.SortOrder;
   fileUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   documentId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  availableFromStatus?: Prisma.SortOrder;
+  audienceStatuses?: Prisma.SortOrder;
   effectiveDate?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   supersededById?: Prisma.SortOrderInput | Prisma.SortOrder;
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  createdBy?: Prisma.UserOrderByWithRelationInput;
   supersededBy?: Prisma.ResourceLibraryItemOrderByWithRelationInput;
   supersedes?: Prisma.ResourceLibraryItemOrderByRelationAggregateInput;
 };
@@ -319,6 +396,10 @@ export type ResourceLibraryItemWhereUniqueInput = Prisma.AtLeast<
       | Prisma.EnumLicenseClassNullableFilter<'ResourceLibraryItem'>
       | $Enums.LicenseClass
       | null;
+    licenseCategory?:
+      | Prisma.EnumLicenseCategoryNullableFilter<'ResourceLibraryItem'>
+      | $Enums.LicenseCategory
+      | null;
     language?: Prisma.StringFilter<'ResourceLibraryItem'> | string;
     fileUrl?:
       | Prisma.StringNullableFilter<'ResourceLibraryItem'>
@@ -328,6 +409,18 @@ export type ResourceLibraryItemWhereUniqueInput = Prisma.AtLeast<
       | Prisma.StringNullableFilter<'ResourceLibraryItem'>
       | string
       | null;
+    offlineFileUrl?:
+      | Prisma.StringNullableFilter<'ResourceLibraryItem'>
+      | string
+      | null;
+    downloadable?: Prisma.BoolFilter<'ResourceLibraryItem'> | boolean;
+    materialKind?:
+      | Prisma.EnumLearningMaterialKindFilter<'ResourceLibraryItem'>
+      | $Enums.LearningMaterialKind;
+    availableFromStatus?:
+      | Prisma.EnumEnrollmentStatusFilter<'ResourceLibraryItem'>
+      | $Enums.EnrollmentStatus;
+    audienceStatuses?: Prisma.EnumEnrollmentStatusNullableListFilter<'ResourceLibraryItem'>;
     effectiveDate?:
       | Prisma.DateTimeNullableFilter<'ResourceLibraryItem'>
       | Date
@@ -340,8 +433,16 @@ export type ResourceLibraryItemWhereUniqueInput = Prisma.AtLeast<
       | Prisma.StringNullableFilter<'ResourceLibraryItem'>
       | string
       | null;
+    createdById?:
+      | Prisma.StringNullableFilter<'ResourceLibraryItem'>
+      | string
+      | null;
     createdAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
+    createdBy?: Prisma.XOR<
+      Prisma.UserNullableScalarRelationFilter,
+      Prisma.UserWhereInput
+    > | null;
     supersededBy?: Prisma.XOR<
       Prisma.ResourceLibraryItemNullableScalarRelationFilter,
       Prisma.ResourceLibraryItemWhereInput
@@ -357,12 +458,19 @@ export type ResourceLibraryItemOrderByWithAggregationInput = {
   title?: Prisma.SortOrder;
   topic?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrderInput | Prisma.SortOrder;
   language?: Prisma.SortOrder;
   fileUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   documentId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  availableFromStatus?: Prisma.SortOrder;
+  audienceStatuses?: Prisma.SortOrder;
   effectiveDate?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   supersededById?: Prisma.SortOrderInput | Prisma.SortOrder;
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   _count?: Prisma.ResourceLibraryItemCountOrderByAggregateInput;
@@ -391,6 +499,10 @@ export type ResourceLibraryItemScalarWhereWithAggregatesInput = {
     | Prisma.EnumLicenseClassNullableWithAggregatesFilter<'ResourceLibraryItem'>
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryNullableWithAggregatesFilter<'ResourceLibraryItem'>
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringWithAggregatesFilter<'ResourceLibraryItem'> | string;
   fileUrl?:
     | Prisma.StringNullableWithAggregatesFilter<'ResourceLibraryItem'>
@@ -400,6 +512,20 @@ export type ResourceLibraryItemScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'ResourceLibraryItem'>
     | string
     | null;
+  offlineFileUrl?:
+    | Prisma.StringNullableWithAggregatesFilter<'ResourceLibraryItem'>
+    | string
+    | null;
+  downloadable?:
+    | Prisma.BoolWithAggregatesFilter<'ResourceLibraryItem'>
+    | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindWithAggregatesFilter<'ResourceLibraryItem'>
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusWithAggregatesFilter<'ResourceLibraryItem'>
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?: Prisma.EnumEnrollmentStatusNullableListFilter<'ResourceLibraryItem'>;
   effectiveDate?:
     | Prisma.DateTimeNullableWithAggregatesFilter<'ResourceLibraryItem'>
     | Date
@@ -409,6 +535,10 @@ export type ResourceLibraryItemScalarWhereWithAggregatesInput = {
     | Prisma.EnumContentPublishStatusWithAggregatesFilter<'ResourceLibraryItem'>
     | $Enums.ContentPublishStatus;
   supersededById?:
+    | Prisma.StringNullableWithAggregatesFilter<'ResourceLibraryItem'>
+    | string
+    | null;
+  createdById?:
     | Prisma.StringNullableWithAggregatesFilter<'ResourceLibraryItem'>
     | string
     | null;
@@ -428,13 +558,22 @@ export type ResourceLibraryItemCreateInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
   supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
   supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
 };
@@ -445,12 +584,21 @@ export type ResourceLibraryItemUncheckedCreateInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
   supersededById?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
@@ -465,9 +613,27 @@ export type ResourceLibraryItemUpdateInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -478,6 +644,7 @@ export type ResourceLibraryItemUpdateInput = {
     | $Enums.ContentPublishStatus;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
   supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
   supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
 };
@@ -491,9 +658,27 @@ export type ResourceLibraryItemUncheckedUpdateInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -506,6 +691,7 @@ export type ResourceLibraryItemUncheckedUpdateInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
@@ -517,12 +703,21 @@ export type ResourceLibraryItemCreateManyInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
   supersededById?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -536,9 +731,27 @@ export type ResourceLibraryItemUpdateManyMutationInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -560,9 +773,27 @@ export type ResourceLibraryItemUncheckedUpdateManyInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -575,8 +806,27 @@ export type ResourceLibraryItemUncheckedUpdateManyInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type EnumEnrollmentStatusNullableListFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.EnrollmentStatus[]
+    | Prisma.ListEnumEnrollmentStatusFieldRefInput<$PrismaModel>
+    | null;
+  has?:
+    | $Enums.EnrollmentStatus
+    | Prisma.EnumEnrollmentStatusFieldRefInput<$PrismaModel>
+    | null;
+  hasEvery?:
+    | $Enums.EnrollmentStatus[]
+    | Prisma.ListEnumEnrollmentStatusFieldRefInput<$PrismaModel>;
+  hasSome?:
+    | $Enums.EnrollmentStatus[]
+    | Prisma.ListEnumEnrollmentStatusFieldRefInput<$PrismaModel>;
+  isEmpty?: boolean;
 };
 
 export type ResourceLibraryItemNullableScalarRelationFilter = {
@@ -600,12 +850,19 @@ export type ResourceLibraryItemCountOrderByAggregateInput = {
   title?: Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   fileUrl?: Prisma.SortOrder;
   documentId?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  availableFromStatus?: Prisma.SortOrder;
+  audienceStatuses?: Prisma.SortOrder;
   effectiveDate?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   supersededById?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -616,12 +873,18 @@ export type ResourceLibraryItemMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   fileUrl?: Prisma.SortOrder;
   documentId?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  availableFromStatus?: Prisma.SortOrder;
   effectiveDate?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   supersededById?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -632,14 +895,24 @@ export type ResourceLibraryItemMinOrderByAggregateInput = {
   title?: Prisma.SortOrder;
   topic?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   language?: Prisma.SortOrder;
   fileUrl?: Prisma.SortOrder;
   documentId?: Prisma.SortOrder;
+  offlineFileUrl?: Prisma.SortOrder;
+  downloadable?: Prisma.SortOrder;
+  materialKind?: Prisma.SortOrder;
+  availableFromStatus?: Prisma.SortOrder;
   effectiveDate?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   supersededById?: Prisma.SortOrder;
+  createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+};
+
+export type ResourceLibraryItemCreateaudienceStatusesInput = {
+  set: $Enums.EnrollmentStatus[];
 };
 
 export type ResourceLibraryItemCreateNestedOneWithoutSupersedesInput = {
@@ -685,6 +958,15 @@ export type ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput
       | Prisma.ResourceLibraryItemWhereUniqueInput
       | Prisma.ResourceLibraryItemWhereUniqueInput[];
   };
+
+export type NullableEnumLicenseCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.LicenseCategory | null;
+};
+
+export type ResourceLibraryItemUpdateaudienceStatusesInput = {
+  set?: $Enums.EnrollmentStatus[];
+  push?: $Enums.EnrollmentStatus | $Enums.EnrollmentStatus[];
+};
 
 export type ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput = {
   create?: Prisma.XOR<
@@ -782,19 +1064,140 @@ export type ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput
       | Prisma.ResourceLibraryItemScalarWhereInput[];
   };
 
+export type ResourceLibraryItemCreateNestedManyWithoutCreatedByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ResourceLibraryItemCreateWithoutCreatedByInput,
+        Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.ResourceLibraryItemCreateWithoutCreatedByInput[]
+    | Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput
+    | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput[];
+  createMany?: Prisma.ResourceLibraryItemCreateManyCreatedByInputEnvelope;
+  connect?:
+    | Prisma.ResourceLibraryItemWhereUniqueInput
+    | Prisma.ResourceLibraryItemWhereUniqueInput[];
+};
+
+export type ResourceLibraryItemUncheckedCreateNestedManyWithoutCreatedByInput =
+  {
+    create?:
+      | Prisma.XOR<
+          Prisma.ResourceLibraryItemCreateWithoutCreatedByInput,
+          Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput
+        >
+      | Prisma.ResourceLibraryItemCreateWithoutCreatedByInput[]
+      | Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput[];
+    connectOrCreate?:
+      | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput
+      | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput[];
+    createMany?: Prisma.ResourceLibraryItemCreateManyCreatedByInputEnvelope;
+    connect?:
+      | Prisma.ResourceLibraryItemWhereUniqueInput
+      | Prisma.ResourceLibraryItemWhereUniqueInput[];
+  };
+
+export type ResourceLibraryItemUpdateManyWithoutCreatedByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ResourceLibraryItemCreateWithoutCreatedByInput,
+        Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput
+      >
+    | Prisma.ResourceLibraryItemCreateWithoutCreatedByInput[]
+    | Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput[];
+  connectOrCreate?:
+    | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput
+    | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput[];
+  upsert?:
+    | Prisma.ResourceLibraryItemUpsertWithWhereUniqueWithoutCreatedByInput
+    | Prisma.ResourceLibraryItemUpsertWithWhereUniqueWithoutCreatedByInput[];
+  createMany?: Prisma.ResourceLibraryItemCreateManyCreatedByInputEnvelope;
+  set?:
+    | Prisma.ResourceLibraryItemWhereUniqueInput
+    | Prisma.ResourceLibraryItemWhereUniqueInput[];
+  disconnect?:
+    | Prisma.ResourceLibraryItemWhereUniqueInput
+    | Prisma.ResourceLibraryItemWhereUniqueInput[];
+  delete?:
+    | Prisma.ResourceLibraryItemWhereUniqueInput
+    | Prisma.ResourceLibraryItemWhereUniqueInput[];
+  connect?:
+    | Prisma.ResourceLibraryItemWhereUniqueInput
+    | Prisma.ResourceLibraryItemWhereUniqueInput[];
+  update?:
+    | Prisma.ResourceLibraryItemUpdateWithWhereUniqueWithoutCreatedByInput
+    | Prisma.ResourceLibraryItemUpdateWithWhereUniqueWithoutCreatedByInput[];
+  updateMany?:
+    | Prisma.ResourceLibraryItemUpdateManyWithWhereWithoutCreatedByInput
+    | Prisma.ResourceLibraryItemUpdateManyWithWhereWithoutCreatedByInput[];
+  deleteMany?:
+    | Prisma.ResourceLibraryItemScalarWhereInput
+    | Prisma.ResourceLibraryItemScalarWhereInput[];
+};
+
+export type ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByNestedInput =
+  {
+    create?:
+      | Prisma.XOR<
+          Prisma.ResourceLibraryItemCreateWithoutCreatedByInput,
+          Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput
+        >
+      | Prisma.ResourceLibraryItemCreateWithoutCreatedByInput[]
+      | Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput[];
+    connectOrCreate?:
+      | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput
+      | Prisma.ResourceLibraryItemCreateOrConnectWithoutCreatedByInput[];
+    upsert?:
+      | Prisma.ResourceLibraryItemUpsertWithWhereUniqueWithoutCreatedByInput
+      | Prisma.ResourceLibraryItemUpsertWithWhereUniqueWithoutCreatedByInput[];
+    createMany?: Prisma.ResourceLibraryItemCreateManyCreatedByInputEnvelope;
+    set?:
+      | Prisma.ResourceLibraryItemWhereUniqueInput
+      | Prisma.ResourceLibraryItemWhereUniqueInput[];
+    disconnect?:
+      | Prisma.ResourceLibraryItemWhereUniqueInput
+      | Prisma.ResourceLibraryItemWhereUniqueInput[];
+    delete?:
+      | Prisma.ResourceLibraryItemWhereUniqueInput
+      | Prisma.ResourceLibraryItemWhereUniqueInput[];
+    connect?:
+      | Prisma.ResourceLibraryItemWhereUniqueInput
+      | Prisma.ResourceLibraryItemWhereUniqueInput[];
+    update?:
+      | Prisma.ResourceLibraryItemUpdateWithWhereUniqueWithoutCreatedByInput
+      | Prisma.ResourceLibraryItemUpdateWithWhereUniqueWithoutCreatedByInput[];
+    updateMany?:
+      | Prisma.ResourceLibraryItemUpdateManyWithWhereWithoutCreatedByInput
+      | Prisma.ResourceLibraryItemUpdateManyWithWhereWithoutCreatedByInput[];
+    deleteMany?:
+      | Prisma.ResourceLibraryItemScalarWhereInput
+      | Prisma.ResourceLibraryItemScalarWhereInput[];
+  };
+
 export type ResourceLibraryItemCreateWithoutSupersedesInput = {
   id?: string;
   referenceId: string;
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
   supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
 };
 
@@ -804,12 +1207,21 @@ export type ResourceLibraryItemUncheckedCreateWithoutSupersedesInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
   supersededById?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -828,13 +1240,22 @@ export type ResourceLibraryItemCreateWithoutSupersededByInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
   supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
 };
 
@@ -844,11 +1265,20 @@ export type ResourceLibraryItemUncheckedCreateWithoutSupersededByInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
@@ -898,9 +1328,27 @@ export type ResourceLibraryItemUpdateWithoutSupersedesInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -911,6 +1359,7 @@ export type ResourceLibraryItemUpdateWithoutSupersedesInput = {
     | $Enums.ContentPublishStatus;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
   supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
 };
 
@@ -923,9 +1372,27 @@ export type ResourceLibraryItemUncheckedUpdateWithoutSupersedesInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -938,6 +1405,7 @@ export type ResourceLibraryItemUncheckedUpdateWithoutSupersedesInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -986,12 +1454,28 @@ export type ResourceLibraryItemScalarWhereInput = {
     | Prisma.EnumLicenseClassNullableFilter<'ResourceLibraryItem'>
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryNullableFilter<'ResourceLibraryItem'>
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFilter<'ResourceLibraryItem'> | string;
   fileUrl?: Prisma.StringNullableFilter<'ResourceLibraryItem'> | string | null;
   documentId?:
     | Prisma.StringNullableFilter<'ResourceLibraryItem'>
     | string
     | null;
+  offlineFileUrl?:
+    | Prisma.StringNullableFilter<'ResourceLibraryItem'>
+    | string
+    | null;
+  downloadable?: Prisma.BoolFilter<'ResourceLibraryItem'> | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFilter<'ResourceLibraryItem'>
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFilter<'ResourceLibraryItem'>
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?: Prisma.EnumEnrollmentStatusNullableListFilter<'ResourceLibraryItem'>;
   effectiveDate?:
     | Prisma.DateTimeNullableFilter<'ResourceLibraryItem'>
     | Date
@@ -1004,8 +1488,105 @@ export type ResourceLibraryItemScalarWhereInput = {
     | Prisma.StringNullableFilter<'ResourceLibraryItem'>
     | string
     | null;
+  createdById?:
+    | Prisma.StringNullableFilter<'ResourceLibraryItem'>
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
+};
+
+export type ResourceLibraryItemCreateWithoutCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  topic?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  language?: string;
+  fileUrl?: string | null;
+  documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?: Date | string | null;
+  status?: $Enums.ContentPublishStatus;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
+  supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
+};
+
+export type ResourceLibraryItemUncheckedCreateWithoutCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  topic?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  language?: string;
+  fileUrl?: string | null;
+  documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?: Date | string | null;
+  status?: $Enums.ContentPublishStatus;
+  supersededById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
+};
+
+export type ResourceLibraryItemCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.ResourceLibraryItemWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ResourceLibraryItemCreateWithoutCreatedByInput,
+    Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput
+  >;
+};
+
+export type ResourceLibraryItemCreateManyCreatedByInputEnvelope = {
+  data:
+    | Prisma.ResourceLibraryItemCreateManyCreatedByInput
+    | Prisma.ResourceLibraryItemCreateManyCreatedByInput[];
+  skipDuplicates?: boolean;
+};
+
+export type ResourceLibraryItemUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ResourceLibraryItemWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.ResourceLibraryItemUpdateWithoutCreatedByInput,
+    Prisma.ResourceLibraryItemUncheckedUpdateWithoutCreatedByInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ResourceLibraryItemCreateWithoutCreatedByInput,
+    Prisma.ResourceLibraryItemUncheckedCreateWithoutCreatedByInput
+  >;
+};
+
+export type ResourceLibraryItemUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ResourceLibraryItemWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.ResourceLibraryItemUpdateWithoutCreatedByInput,
+    Prisma.ResourceLibraryItemUncheckedUpdateWithoutCreatedByInput
+  >;
+};
+
+export type ResourceLibraryItemUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.ResourceLibraryItemScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.ResourceLibraryItemUpdateManyMutationInput,
+    Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByInput
+  >;
 };
 
 export type ResourceLibraryItemCreateManySupersededByInput = {
@@ -1014,11 +1595,20 @@ export type ResourceLibraryItemCreateManySupersededByInput = {
   title: string;
   topic?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
   language?: string;
   fileUrl?: string | null;
   documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?: Date | string | null;
   status?: $Enums.ContentPublishStatus;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -1032,9 +1622,27 @@ export type ResourceLibraryItemUpdateWithoutSupersededByInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1045,6 +1653,7 @@ export type ResourceLibraryItemUpdateWithoutSupersededByInput = {
     | $Enums.ContentPublishStatus;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
   supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
 };
 
@@ -1057,9 +1666,27 @@ export type ResourceLibraryItemUncheckedUpdateWithoutSupersededByInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1068,6 +1695,7 @@ export type ResourceLibraryItemUncheckedUpdateWithoutSupersededByInput = {
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
@@ -1082,9 +1710,27 @@ export type ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
   language?: Prisma.StringFieldUpdateOperationsInput | string;
   fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
   effectiveDate?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1093,6 +1739,168 @@ export type ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByInput = {
   status?:
     | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
     | $Enums.ContentPublishStatus;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type ResourceLibraryItemCreateManyCreatedByInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  topic?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  language?: string;
+  fileUrl?: string | null;
+  documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?: Date | string | null;
+  status?: $Enums.ContentPublishStatus;
+  supersededById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type ResourceLibraryItemUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
+  supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
+};
+
+export type ResourceLibraryItemUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  supersededById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
+};
+
+export type ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  supersededById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -1145,14 +1953,22 @@ export type ResourceLibraryItemSelect<
     title?: boolean;
     topic?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     language?: boolean;
     fileUrl?: boolean;
     documentId?: boolean;
+    offlineFileUrl?: boolean;
+    downloadable?: boolean;
+    materialKind?: boolean;
+    availableFromStatus?: boolean;
+    audienceStatuses?: boolean;
     effectiveDate?: boolean;
     status?: boolean;
     supersededById?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
     supersededBy?:
       | boolean
       | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
@@ -1174,14 +1990,22 @@ export type ResourceLibraryItemSelectCreateManyAndReturn<
     title?: boolean;
     topic?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     language?: boolean;
     fileUrl?: boolean;
     documentId?: boolean;
+    offlineFileUrl?: boolean;
+    downloadable?: boolean;
+    materialKind?: boolean;
+    availableFromStatus?: boolean;
+    audienceStatuses?: boolean;
     effectiveDate?: boolean;
     status?: boolean;
     supersededById?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
     supersededBy?:
       | boolean
       | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
@@ -1199,14 +2023,22 @@ export type ResourceLibraryItemSelectUpdateManyAndReturn<
     title?: boolean;
     topic?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     language?: boolean;
     fileUrl?: boolean;
     documentId?: boolean;
+    offlineFileUrl?: boolean;
+    downloadable?: boolean;
+    materialKind?: boolean;
+    availableFromStatus?: boolean;
+    audienceStatuses?: boolean;
     effectiveDate?: boolean;
     status?: boolean;
     supersededById?: boolean;
+    createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
     supersededBy?:
       | boolean
       | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
@@ -1220,12 +2052,19 @@ export type ResourceLibraryItemSelectScalar = {
   title?: boolean;
   topic?: boolean;
   licenseClass?: boolean;
+  licenseCategory?: boolean;
   language?: boolean;
   fileUrl?: boolean;
   documentId?: boolean;
+  offlineFileUrl?: boolean;
+  downloadable?: boolean;
+  materialKind?: boolean;
+  availableFromStatus?: boolean;
+  audienceStatuses?: boolean;
   effectiveDate?: boolean;
   status?: boolean;
   supersededById?: boolean;
+  createdById?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
 };
@@ -1239,12 +2078,19 @@ export type ResourceLibraryItemOmit<
   | 'title'
   | 'topic'
   | 'licenseClass'
+  | 'licenseCategory'
   | 'language'
   | 'fileUrl'
   | 'documentId'
+  | 'offlineFileUrl'
+  | 'downloadable'
+  | 'materialKind'
+  | 'availableFromStatus'
+  | 'audienceStatuses'
   | 'effectiveDate'
   | 'status'
   | 'supersededById'
+  | 'createdById'
   | 'createdAt'
   | 'updatedAt',
   ExtArgs['result']['resourceLibraryItem']
@@ -1253,6 +2099,7 @@ export type ResourceLibraryItemInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
   supersededBy?: boolean | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
   supersedes?: boolean | Prisma.ResourceLibraryItem$supersedesArgs<ExtArgs>;
   _count?:
@@ -1263,12 +2110,14 @@ export type ResourceLibraryItemIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
   supersededBy?: boolean | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
 };
 export type ResourceLibraryItemIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
   supersededBy?: boolean | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
 };
 
@@ -1278,6 +2127,7 @@ export type $ResourceLibraryItemPayload<
 > = {
   name: 'ResourceLibraryItem';
   objects: {
+    createdBy: Prisma.$UserPayload<ExtArgs> | null;
     supersededBy: Prisma.$ResourceLibraryItemPayload<ExtArgs> | null;
     supersedes: Prisma.$ResourceLibraryItemPayload<ExtArgs>[];
   };
@@ -1288,12 +2138,19 @@ export type $ResourceLibraryItemPayload<
       title: string;
       topic: string | null;
       licenseClass: $Enums.LicenseClass | null;
+      licenseCategory: $Enums.LicenseCategory | null;
       language: string;
       fileUrl: string | null;
       documentId: string | null;
+      offlineFileUrl: string | null;
+      downloadable: boolean;
+      materialKind: $Enums.LearningMaterialKind;
+      availableFromStatus: $Enums.EnrollmentStatus;
+      audienceStatuses: $Enums.EnrollmentStatus[];
       effectiveDate: Date | null;
       status: $Enums.ContentPublishStatus;
       supersededById: string | null;
+      createdById: string | null;
       createdAt: Date;
       updatedAt: Date;
     },
@@ -1868,6 +2725,19 @@ export interface Prisma__ResourceLibraryItemClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  createdBy<T extends Prisma.ResourceLibraryItem$createdByArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>>,
+  ): Prisma.Prisma__UserClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$UserPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   supersededBy<
     T extends Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs> = {},
   >(
@@ -1944,15 +2814,34 @@ export interface ResourceLibraryItemFieldRefs {
   readonly title: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
   readonly topic: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'ResourceLibraryItem', 'LicenseClass'>;
+  readonly licenseCategory: Prisma.FieldRef<
+    'ResourceLibraryItem',
+    'LicenseCategory'
+  >;
   readonly language: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
   readonly fileUrl: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
   readonly documentId: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
+  readonly offlineFileUrl: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
+  readonly downloadable: Prisma.FieldRef<'ResourceLibraryItem', 'Boolean'>;
+  readonly materialKind: Prisma.FieldRef<
+    'ResourceLibraryItem',
+    'LearningMaterialKind'
+  >;
+  readonly availableFromStatus: Prisma.FieldRef<
+    'ResourceLibraryItem',
+    'EnrollmentStatus'
+  >;
+  readonly audienceStatuses: Prisma.FieldRef<
+    'ResourceLibraryItem',
+    'EnrollmentStatus[]'
+  >;
   readonly effectiveDate: Prisma.FieldRef<'ResourceLibraryItem', 'DateTime'>;
   readonly status: Prisma.FieldRef<
     'ResourceLibraryItem',
     'ContentPublishStatus'
   >;
   readonly supersededById: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
+  readonly createdById: Prisma.FieldRef<'ResourceLibraryItem', 'String'>;
   readonly createdAt: Prisma.FieldRef<'ResourceLibraryItem', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'ResourceLibraryItem', 'DateTime'>;
 }
@@ -2423,6 +3312,28 @@ export type ResourceLibraryItemDeleteManyArgs<
    * Limit how many ResourceLibraryItems to delete.
    */
   limit?: number;
+};
+
+/**
+ * ResourceLibraryItem.createdBy
+ */
+export type ResourceLibraryItem$createdByArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null;
+  where?: Prisma.UserWhereInput;
 };
 
 /**

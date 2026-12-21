@@ -20,8 +20,20 @@ export type EnrollmentModel =
 
 export type AggregateEnrollment = {
   _count: EnrollmentCountAggregateOutputType | null;
+  _avg: EnrollmentAvgAggregateOutputType | null;
+  _sum: EnrollmentSumAggregateOutputType | null;
   _min: EnrollmentMinAggregateOutputType | null;
   _max: EnrollmentMaxAggregateOutputType | null;
+};
+
+export type EnrollmentAvgAggregateOutputType = {
+  lockedPrice: runtime.Decimal | null;
+  discountTotal: runtime.Decimal | null;
+};
+
+export type EnrollmentSumAggregateOutputType = {
+  lockedPrice: runtime.Decimal | null;
+  discountTotal: runtime.Decimal | null;
 };
 
 export type EnrollmentMinAggregateOutputType = {
@@ -31,7 +43,12 @@ export type EnrollmentMinAggregateOutputType = {
   packageId: string | null;
   branchId: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   registrationChannel: $Enums.RegistrationChannel | null;
+  paymentOption: $Enums.EnrollmentPaymentOption | null;
+  lockedPrice: runtime.Decimal | null;
+  discountTotal: runtime.Decimal | null;
+  theoryCompletedAt: Date | null;
   status: $Enums.EnrollmentStatus | null;
   documentsStatus: $Enums.DocumentVerificationStatus | null;
   activatedAt: Date | null;
@@ -48,7 +65,12 @@ export type EnrollmentMaxAggregateOutputType = {
   packageId: string | null;
   branchId: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   registrationChannel: $Enums.RegistrationChannel | null;
+  paymentOption: $Enums.EnrollmentPaymentOption | null;
+  lockedPrice: runtime.Decimal | null;
+  discountTotal: runtime.Decimal | null;
+  theoryCompletedAt: Date | null;
   status: $Enums.EnrollmentStatus | null;
   documentsStatus: $Enums.DocumentVerificationStatus | null;
   activatedAt: Date | null;
@@ -65,7 +87,12 @@ export type EnrollmentCountAggregateOutputType = {
   packageId: number;
   branchId: number;
   licenseClass: number;
+  licenseCategory: number;
   registrationChannel: number;
+  paymentOption: number;
+  lockedPrice: number;
+  discountTotal: number;
+  theoryCompletedAt: number;
   status: number;
   documentsStatus: number;
   activatedAt: number;
@@ -76,6 +103,16 @@ export type EnrollmentCountAggregateOutputType = {
   _all: number;
 };
 
+export type EnrollmentAvgAggregateInputType = {
+  lockedPrice?: true;
+  discountTotal?: true;
+};
+
+export type EnrollmentSumAggregateInputType = {
+  lockedPrice?: true;
+  discountTotal?: true;
+};
+
 export type EnrollmentMinAggregateInputType = {
   id?: true;
   referenceId?: true;
@@ -83,7 +120,12 @@ export type EnrollmentMinAggregateInputType = {
   packageId?: true;
   branchId?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   registrationChannel?: true;
+  paymentOption?: true;
+  lockedPrice?: true;
+  discountTotal?: true;
+  theoryCompletedAt?: true;
   status?: true;
   documentsStatus?: true;
   activatedAt?: true;
@@ -100,7 +142,12 @@ export type EnrollmentMaxAggregateInputType = {
   packageId?: true;
   branchId?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   registrationChannel?: true;
+  paymentOption?: true;
+  lockedPrice?: true;
+  discountTotal?: true;
+  theoryCompletedAt?: true;
   status?: true;
   documentsStatus?: true;
   activatedAt?: true;
@@ -117,7 +164,12 @@ export type EnrollmentCountAggregateInputType = {
   packageId?: true;
   branchId?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   registrationChannel?: true;
+  paymentOption?: true;
+  lockedPrice?: true;
+  discountTotal?: true;
+  theoryCompletedAt?: true;
   status?: true;
   documentsStatus?: true;
   activatedAt?: true;
@@ -171,6 +223,18 @@ export type EnrollmentAggregateArgs<
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    *
+   * Select which fields to average
+   **/
+  _avg?: EnrollmentAvgAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+   **/
+  _sum?: EnrollmentSumAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
    **/
   _min?: EnrollmentMinAggregateInputType;
@@ -203,6 +267,8 @@ export type EnrollmentGroupByArgs<
   take?: number;
   skip?: number;
   _count?: EnrollmentCountAggregateInputType | true;
+  _avg?: EnrollmentAvgAggregateInputType;
+  _sum?: EnrollmentSumAggregateInputType;
   _min?: EnrollmentMinAggregateInputType;
   _max?: EnrollmentMaxAggregateInputType;
 };
@@ -214,7 +280,12 @@ export type EnrollmentGroupByOutputType = {
   packageId: string;
   branchId: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory: $Enums.LicenseCategory;
   registrationChannel: $Enums.RegistrationChannel;
+  paymentOption: $Enums.EnrollmentPaymentOption;
+  lockedPrice: runtime.Decimal;
+  discountTotal: runtime.Decimal;
+  theoryCompletedAt: Date | null;
   status: $Enums.EnrollmentStatus;
   documentsStatus: $Enums.DocumentVerificationStatus;
   activatedAt: Date | null;
@@ -223,6 +294,8 @@ export type EnrollmentGroupByOutputType = {
   updatedAt: Date;
   deletedAt: Date | null;
   _count: EnrollmentCountAggregateOutputType | null;
+  _avg: EnrollmentAvgAggregateOutputType | null;
+  _sum: EnrollmentSumAggregateOutputType | null;
   _min: EnrollmentMinAggregateOutputType | null;
   _max: EnrollmentMaxAggregateOutputType | null;
 };
@@ -252,9 +325,32 @@ export type EnrollmentWhereInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFilter<'Enrollment'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFilter<'Enrollment'>
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFilter<'Enrollment'>
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFilter<'Enrollment'>
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFilter<'Enrollment'>
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFilter<'Enrollment'>
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.DateTimeNullableFilter<'Enrollment'>
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFilter<'Enrollment'>
     | $Enums.EnrollmentStatus;
@@ -295,6 +391,15 @@ export type EnrollmentWhereInput = {
   bookings?: Prisma.BookingListRelationFilter;
   waitlistEntries?: Prisma.WaitlistEntryListRelationFilter;
   promoRedemptions?: Prisma.PromoRedemptionListRelationFilter;
+  statusHistory?: Prisma.EnrollmentStatusHistoryListRelationFilter;
+  classMembership?: Prisma.XOR<
+    Prisma.TrainingClassMemberNullableScalarRelationFilter,
+    Prisma.TrainingClassMemberWhereInput
+  > | null;
+  referralRedemption?: Prisma.XOR<
+    Prisma.ReferralInvitationNullableScalarRelationFilter,
+    Prisma.ReferralInvitationWhereInput
+  > | null;
 };
 
 export type EnrollmentOrderByWithRelationInput = {
@@ -304,7 +409,12 @@ export type EnrollmentOrderByWithRelationInput = {
   packageId?: Prisma.SortOrder;
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   registrationChannel?: Prisma.SortOrder;
+  paymentOption?: Prisma.SortOrder;
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
+  theoryCompletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   documentsStatus?: Prisma.SortOrder;
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -321,6 +431,9 @@ export type EnrollmentOrderByWithRelationInput = {
   bookings?: Prisma.BookingOrderByRelationAggregateInput;
   waitlistEntries?: Prisma.WaitlistEntryOrderByRelationAggregateInput;
   promoRedemptions?: Prisma.PromoRedemptionOrderByRelationAggregateInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryOrderByRelationAggregateInput;
+  classMembership?: Prisma.TrainingClassMemberOrderByWithRelationInput;
+  referralRedemption?: Prisma.ReferralInvitationOrderByWithRelationInput;
 };
 
 export type EnrollmentWhereUniqueInput = Prisma.AtLeast<
@@ -336,9 +449,32 @@ export type EnrollmentWhereUniqueInput = Prisma.AtLeast<
     licenseClass?:
       | Prisma.EnumLicenseClassFilter<'Enrollment'>
       | $Enums.LicenseClass;
+    licenseCategory?:
+      | Prisma.EnumLicenseCategoryFilter<'Enrollment'>
+      | $Enums.LicenseCategory;
     registrationChannel?:
       | Prisma.EnumRegistrationChannelFilter<'Enrollment'>
       | $Enums.RegistrationChannel;
+    paymentOption?:
+      | Prisma.EnumEnrollmentPaymentOptionFilter<'Enrollment'>
+      | $Enums.EnrollmentPaymentOption;
+    lockedPrice?:
+      | Prisma.DecimalFilter<'Enrollment'>
+      | runtime.Decimal
+      | runtime.DecimalJsLike
+      | number
+      | string;
+    discountTotal?:
+      | Prisma.DecimalFilter<'Enrollment'>
+      | runtime.Decimal
+      | runtime.DecimalJsLike
+      | number
+      | string;
+    theoryCompletedAt?:
+      | Prisma.DateTimeNullableFilter<'Enrollment'>
+      | Date
+      | string
+      | null;
     status?:
       | Prisma.EnumEnrollmentStatusFilter<'Enrollment'>
       | $Enums.EnrollmentStatus;
@@ -379,6 +515,15 @@ export type EnrollmentWhereUniqueInput = Prisma.AtLeast<
     bookings?: Prisma.BookingListRelationFilter;
     waitlistEntries?: Prisma.WaitlistEntryListRelationFilter;
     promoRedemptions?: Prisma.PromoRedemptionListRelationFilter;
+    statusHistory?: Prisma.EnrollmentStatusHistoryListRelationFilter;
+    classMembership?: Prisma.XOR<
+      Prisma.TrainingClassMemberNullableScalarRelationFilter,
+      Prisma.TrainingClassMemberWhereInput
+    > | null;
+    referralRedemption?: Prisma.XOR<
+      Prisma.ReferralInvitationNullableScalarRelationFilter,
+      Prisma.ReferralInvitationWhereInput
+    > | null;
   },
   'id' | 'referenceId'
 >;
@@ -390,7 +535,12 @@ export type EnrollmentOrderByWithAggregationInput = {
   packageId?: Prisma.SortOrder;
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   registrationChannel?: Prisma.SortOrder;
+  paymentOption?: Prisma.SortOrder;
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
+  theoryCompletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   documentsStatus?: Prisma.SortOrder;
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -399,8 +549,10 @@ export type EnrollmentOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   _count?: Prisma.EnrollmentCountOrderByAggregateInput;
+  _avg?: Prisma.EnrollmentAvgOrderByAggregateInput;
   _max?: Prisma.EnrollmentMaxOrderByAggregateInput;
   _min?: Prisma.EnrollmentMinOrderByAggregateInput;
+  _sum?: Prisma.EnrollmentSumOrderByAggregateInput;
 };
 
 export type EnrollmentScalarWhereWithAggregatesInput = {
@@ -422,9 +574,32 @@ export type EnrollmentScalarWhereWithAggregatesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassWithAggregatesFilter<'Enrollment'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryWithAggregatesFilter<'Enrollment'>
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelWithAggregatesFilter<'Enrollment'>
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionWithAggregatesFilter<'Enrollment'>
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalWithAggregatesFilter<'Enrollment'>
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalWithAggregatesFilter<'Enrollment'>
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'Enrollment'>
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusWithAggregatesFilter<'Enrollment'>
     | $Enums.EnrollmentStatus;
@@ -453,7 +628,12 @@ export type EnrollmentCreateInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -469,6 +649,9 @@ export type EnrollmentCreateInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateInput = {
@@ -478,7 +661,12 @@ export type EnrollmentUncheckedCreateInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -491,6 +679,9 @@ export type EnrollmentUncheckedCreateInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUpdateInput = {
@@ -499,9 +690,32 @@ export type EnrollmentUpdateInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -529,6 +743,9 @@ export type EnrollmentUpdateInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateInput = {
@@ -540,9 +757,32 @@ export type EnrollmentUncheckedUpdateInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -567,6 +807,9 @@ export type EnrollmentUncheckedUpdateInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentCreateManyInput = {
@@ -576,7 +819,12 @@ export type EnrollmentCreateManyInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -592,9 +840,32 @@ export type EnrollmentUpdateManyMutationInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -624,9 +895,32 @@ export type EnrollmentUncheckedUpdateManyInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -665,7 +959,12 @@ export type EnrollmentCountOrderByAggregateInput = {
   packageId?: Prisma.SortOrder;
   branchId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   registrationChannel?: Prisma.SortOrder;
+  paymentOption?: Prisma.SortOrder;
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
+  theoryCompletedAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   documentsStatus?: Prisma.SortOrder;
   activatedAt?: Prisma.SortOrder;
@@ -675,6 +974,11 @@ export type EnrollmentCountOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder;
 };
 
+export type EnrollmentAvgOrderByAggregateInput = {
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
+};
+
 export type EnrollmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
@@ -682,7 +986,12 @@ export type EnrollmentMaxOrderByAggregateInput = {
   packageId?: Prisma.SortOrder;
   branchId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   registrationChannel?: Prisma.SortOrder;
+  paymentOption?: Prisma.SortOrder;
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
+  theoryCompletedAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   documentsStatus?: Prisma.SortOrder;
   activatedAt?: Prisma.SortOrder;
@@ -699,7 +1008,12 @@ export type EnrollmentMinOrderByAggregateInput = {
   packageId?: Prisma.SortOrder;
   branchId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   registrationChannel?: Prisma.SortOrder;
+  paymentOption?: Prisma.SortOrder;
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
+  theoryCompletedAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   documentsStatus?: Prisma.SortOrder;
   activatedAt?: Prisma.SortOrder;
@@ -707,6 +1021,11 @@ export type EnrollmentMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrder;
+};
+
+export type EnrollmentSumOrderByAggregateInput = {
+  lockedPrice?: Prisma.SortOrder;
+  discountTotal?: Prisma.SortOrder;
 };
 
 export type EnrollmentScalarRelationFilter = {
@@ -829,6 +1148,10 @@ export type EnumRegistrationChannelFieldUpdateOperationsInput = {
   set?: $Enums.RegistrationChannel;
 };
 
+export type EnumEnrollmentPaymentOptionFieldUpdateOperationsInput = {
+  set?: $Enums.EnrollmentPaymentOption;
+};
+
 export type EnumEnrollmentStatusFieldUpdateOperationsInput = {
   set?: $Enums.EnrollmentStatus;
 };
@@ -940,6 +1263,86 @@ export type EnrollmentUpdateOneRequiredWithoutPromoRedemptionsNestedInput = {
       Prisma.EnrollmentUpdateWithoutPromoRedemptionsInput
     >,
     Prisma.EnrollmentUncheckedUpdateWithoutPromoRedemptionsInput
+  >;
+};
+
+export type EnrollmentCreateNestedOneWithoutStatusHistoryInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutStatusHistoryInput,
+    Prisma.EnrollmentUncheckedCreateWithoutStatusHistoryInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutStatusHistoryInput;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+};
+
+export type EnrollmentUpdateOneRequiredWithoutStatusHistoryNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutStatusHistoryInput,
+    Prisma.EnrollmentUncheckedCreateWithoutStatusHistoryInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutStatusHistoryInput;
+  upsert?: Prisma.EnrollmentUpsertWithoutStatusHistoryInput;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.EnrollmentUpdateToOneWithWhereWithoutStatusHistoryInput,
+      Prisma.EnrollmentUpdateWithoutStatusHistoryInput
+    >,
+    Prisma.EnrollmentUncheckedUpdateWithoutStatusHistoryInput
+  >;
+};
+
+export type EnrollmentCreateNestedOneWithoutClassMembershipInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutClassMembershipInput,
+    Prisma.EnrollmentUncheckedCreateWithoutClassMembershipInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutClassMembershipInput;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+};
+
+export type EnrollmentUpdateOneRequiredWithoutClassMembershipNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutClassMembershipInput,
+    Prisma.EnrollmentUncheckedCreateWithoutClassMembershipInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutClassMembershipInput;
+  upsert?: Prisma.EnrollmentUpsertWithoutClassMembershipInput;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.EnrollmentUpdateToOneWithWhereWithoutClassMembershipInput,
+      Prisma.EnrollmentUpdateWithoutClassMembershipInput
+    >,
+    Prisma.EnrollmentUncheckedUpdateWithoutClassMembershipInput
+  >;
+};
+
+export type EnrollmentCreateNestedOneWithoutReferralRedemptionInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutReferralRedemptionInput,
+    Prisma.EnrollmentUncheckedCreateWithoutReferralRedemptionInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutReferralRedemptionInput;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+};
+
+export type EnrollmentUpdateOneWithoutReferralRedemptionNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutReferralRedemptionInput,
+    Prisma.EnrollmentUncheckedCreateWithoutReferralRedemptionInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutReferralRedemptionInput;
+  upsert?: Prisma.EnrollmentUpsertWithoutReferralRedemptionInput;
+  disconnect?: Prisma.EnrollmentWhereInput | boolean;
+  delete?: Prisma.EnrollmentWhereInput | boolean;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.EnrollmentUpdateToOneWithWhereWithoutReferralRedemptionInput,
+      Prisma.EnrollmentUpdateWithoutReferralRedemptionInput
+    >,
+    Prisma.EnrollmentUncheckedUpdateWithoutReferralRedemptionInput
   >;
 };
 
@@ -1291,7 +1694,12 @@ export type EnrollmentCreateWithoutPackageInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1306,6 +1714,9 @@ export type EnrollmentCreateWithoutPackageInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutPackageInput = {
@@ -1314,7 +1725,12 @@ export type EnrollmentUncheckedCreateWithoutPackageInput = {
   traineeProfileId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1327,6 +1743,9 @@ export type EnrollmentUncheckedCreateWithoutPackageInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutPackageInput = {
@@ -1384,9 +1803,32 @@ export type EnrollmentScalarWhereInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFilter<'Enrollment'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFilter<'Enrollment'>
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFilter<'Enrollment'>
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFilter<'Enrollment'>
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFilter<'Enrollment'>
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFilter<'Enrollment'>
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.DateTimeNullableFilter<'Enrollment'>
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFilter<'Enrollment'>
     | $Enums.EnrollmentStatus;
@@ -1412,7 +1854,12 @@ export type EnrollmentCreateWithoutDocumentsInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1427,6 +1874,9 @@ export type EnrollmentCreateWithoutDocumentsInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutDocumentsInput = {
@@ -1436,7 +1886,12 @@ export type EnrollmentUncheckedCreateWithoutDocumentsInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1448,6 +1903,9 @@ export type EnrollmentUncheckedCreateWithoutDocumentsInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutDocumentsInput = {
@@ -1484,9 +1942,32 @@ export type EnrollmentUpdateWithoutDocumentsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1513,6 +1994,9 @@ export type EnrollmentUpdateWithoutDocumentsInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutDocumentsInput = {
@@ -1524,9 +2008,32 @@ export type EnrollmentUncheckedUpdateWithoutDocumentsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1550,13 +2057,21 @@ export type EnrollmentUncheckedUpdateWithoutDocumentsInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentCreateWithoutInstallmentPlansInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1571,6 +2086,9 @@ export type EnrollmentCreateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutInstallmentPlansInput = {
@@ -1580,7 +2098,12 @@ export type EnrollmentUncheckedCreateWithoutInstallmentPlansInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1592,6 +2115,9 @@ export type EnrollmentUncheckedCreateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutInstallmentPlansInput = {
@@ -1628,9 +2154,32 @@ export type EnrollmentUpdateWithoutInstallmentPlansInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1657,6 +2206,9 @@ export type EnrollmentUpdateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutInstallmentPlansInput = {
@@ -1668,9 +2220,32 @@ export type EnrollmentUncheckedUpdateWithoutInstallmentPlansInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1694,13 +2269,21 @@ export type EnrollmentUncheckedUpdateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentCreateWithoutWaitlistEntriesInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1715,6 +2298,9 @@ export type EnrollmentCreateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutWaitlistEntriesInput = {
@@ -1724,7 +2310,12 @@ export type EnrollmentUncheckedCreateWithoutWaitlistEntriesInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1736,6 +2327,9 @@ export type EnrollmentUncheckedCreateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutWaitlistEntriesInput = {
@@ -1772,9 +2366,32 @@ export type EnrollmentUpdateWithoutWaitlistEntriesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1801,6 +2418,9 @@ export type EnrollmentUpdateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutWaitlistEntriesInput = {
@@ -1812,9 +2432,32 @@ export type EnrollmentUncheckedUpdateWithoutWaitlistEntriesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1838,13 +2481,21 @@ export type EnrollmentUncheckedUpdateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentCreateWithoutPromoRedemptionsInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1859,6 +2510,9 @@ export type EnrollmentCreateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutPromoRedemptionsInput = {
@@ -1868,7 +2522,12 @@ export type EnrollmentUncheckedCreateWithoutPromoRedemptionsInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -1880,6 +2539,9 @@ export type EnrollmentUncheckedCreateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutPromoRedemptionsInput = {
@@ -1916,9 +2578,32 @@ export type EnrollmentUpdateWithoutPromoRedemptionsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1945,6 +2630,9 @@ export type EnrollmentUpdateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutPromoRedemptionsInput = {
@@ -1956,9 +2644,32 @@ export type EnrollmentUncheckedUpdateWithoutPromoRedemptionsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -1982,13 +2693,657 @@ export type EnrollmentUncheckedUpdateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentCreateWithoutStatusHistoryInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutEnrollmentsInput;
+  package: Prisma.TrainingPackageCreateNestedOneWithoutEnrollmentsInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutEnrollmentsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutEnrollmentsCreatedInput;
+  documents?: Prisma.EnrollmentDocumentCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
+};
+
+export type EnrollmentUncheckedCreateWithoutStatusHistoryInput = {
+  id?: string;
+  referenceId: string;
+  traineeProfileId: string;
+  packageId: string;
+  branchId?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
+};
+
+export type EnrollmentCreateOrConnectWithoutStatusHistoryInput = {
+  where: Prisma.EnrollmentWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutStatusHistoryInput,
+    Prisma.EnrollmentUncheckedCreateWithoutStatusHistoryInput
+  >;
+};
+
+export type EnrollmentUpsertWithoutStatusHistoryInput = {
+  update: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutStatusHistoryInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutStatusHistoryInput
+  >;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutStatusHistoryInput,
+    Prisma.EnrollmentUncheckedCreateWithoutStatusHistoryInput
+  >;
+  where?: Prisma.EnrollmentWhereInput;
+};
+
+export type EnrollmentUpdateToOneWithWhereWithoutStatusHistoryInput = {
+  where?: Prisma.EnrollmentWhereInput;
+  data: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutStatusHistoryInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutStatusHistoryInput
+  >;
+};
+
+export type EnrollmentUpdateWithoutStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  package?: Prisma.TrainingPackageUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutEnrollmentsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutEnrollmentsCreatedNestedInput;
+  documents?: Prisma.EnrollmentDocumentUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentUncheckedUpdateWithoutStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  packageId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentCreateWithoutClassMembershipInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutEnrollmentsInput;
+  package: Prisma.TrainingPackageCreateNestedOneWithoutEnrollmentsInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutEnrollmentsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutEnrollmentsCreatedInput;
+  documents?: Prisma.EnrollmentDocumentCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
+};
+
+export type EnrollmentUncheckedCreateWithoutClassMembershipInput = {
+  id?: string;
+  referenceId: string;
+  traineeProfileId: string;
+  packageId: string;
+  branchId?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
+};
+
+export type EnrollmentCreateOrConnectWithoutClassMembershipInput = {
+  where: Prisma.EnrollmentWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutClassMembershipInput,
+    Prisma.EnrollmentUncheckedCreateWithoutClassMembershipInput
+  >;
+};
+
+export type EnrollmentUpsertWithoutClassMembershipInput = {
+  update: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutClassMembershipInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutClassMembershipInput
+  >;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutClassMembershipInput,
+    Prisma.EnrollmentUncheckedCreateWithoutClassMembershipInput
+  >;
+  where?: Prisma.EnrollmentWhereInput;
+};
+
+export type EnrollmentUpdateToOneWithWhereWithoutClassMembershipInput = {
+  where?: Prisma.EnrollmentWhereInput;
+  data: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutClassMembershipInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutClassMembershipInput
+  >;
+};
+
+export type EnrollmentUpdateWithoutClassMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  package?: Prisma.TrainingPackageUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutEnrollmentsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutEnrollmentsCreatedNestedInput;
+  documents?: Prisma.EnrollmentDocumentUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentUncheckedUpdateWithoutClassMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  packageId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentCreateWithoutReferralRedemptionInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutEnrollmentsInput;
+  package: Prisma.TrainingPackageCreateNestedOneWithoutEnrollmentsInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutEnrollmentsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutEnrollmentsCreatedInput;
+  documents?: Prisma.EnrollmentDocumentCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+};
+
+export type EnrollmentUncheckedCreateWithoutReferralRedemptionInput = {
+  id?: string;
+  referenceId: string;
+  traineeProfileId: string;
+  packageId: string;
+  branchId?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+};
+
+export type EnrollmentCreateOrConnectWithoutReferralRedemptionInput = {
+  where: Prisma.EnrollmentWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutReferralRedemptionInput,
+    Prisma.EnrollmentUncheckedCreateWithoutReferralRedemptionInput
+  >;
+};
+
+export type EnrollmentUpsertWithoutReferralRedemptionInput = {
+  update: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutReferralRedemptionInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutReferralRedemptionInput
+  >;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutReferralRedemptionInput,
+    Prisma.EnrollmentUncheckedCreateWithoutReferralRedemptionInput
+  >;
+  where?: Prisma.EnrollmentWhereInput;
+};
+
+export type EnrollmentUpdateToOneWithWhereWithoutReferralRedemptionInput = {
+  where?: Prisma.EnrollmentWhereInput;
+  data: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutReferralRedemptionInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutReferralRedemptionInput
+  >;
+};
+
+export type EnrollmentUpdateWithoutReferralRedemptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  package?: Prisma.TrainingPackageUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutEnrollmentsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutEnrollmentsCreatedNestedInput;
+  documents?: Prisma.EnrollmentDocumentUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+};
+
+export type EnrollmentUncheckedUpdateWithoutReferralRedemptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  packageId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
 };
 
 export type EnrollmentCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2003,6 +3358,9 @@ export type EnrollmentCreateWithoutBranchInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutBranchInput = {
@@ -2011,7 +3369,12 @@ export type EnrollmentUncheckedCreateWithoutBranchInput = {
   traineeProfileId: string;
   packageId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2024,6 +3387,9 @@ export type EnrollmentUncheckedCreateWithoutBranchInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutBranchInput = {
@@ -2073,7 +3439,12 @@ export type EnrollmentCreateWithoutTraineeProfileInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2088,6 +3459,9 @@ export type EnrollmentCreateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutTraineeProfileInput = {
@@ -2096,7 +3470,12 @@ export type EnrollmentUncheckedCreateWithoutTraineeProfileInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2109,6 +3488,9 @@ export type EnrollmentUncheckedCreateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutTraineeProfileInput = {
@@ -2158,7 +3540,12 @@ export type EnrollmentCreateWithoutBookingsInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2173,6 +3560,9 @@ export type EnrollmentCreateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutBookingsInput = {
@@ -2182,7 +3572,12 @@ export type EnrollmentUncheckedCreateWithoutBookingsInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2194,6 +3589,9 @@ export type EnrollmentUncheckedCreateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutBookingsInput = {
@@ -2230,9 +3628,32 @@ export type EnrollmentUpdateWithoutBookingsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2259,6 +3680,9 @@ export type EnrollmentUpdateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutBookingsInput = {
@@ -2270,9 +3694,32 @@ export type EnrollmentUncheckedUpdateWithoutBookingsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2296,13 +3743,21 @@ export type EnrollmentUncheckedUpdateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentCreateWithoutCreatedByInput = {
   id?: string;
   referenceId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2317,6 +3772,9 @@ export type EnrollmentCreateWithoutCreatedByInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentUncheckedCreateWithoutCreatedByInput = {
@@ -2326,7 +3784,12 @@ export type EnrollmentUncheckedCreateWithoutCreatedByInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2338,6 +3801,9 @@ export type EnrollmentUncheckedCreateWithoutCreatedByInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
 
 export type EnrollmentCreateOrConnectWithoutCreatedByInput = {
@@ -2389,7 +3855,12 @@ export type EnrollmentCreateManyPackageInput = {
   traineeProfileId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2405,9 +3876,32 @@ export type EnrollmentUpdateWithoutPackageInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2434,6 +3928,9 @@ export type EnrollmentUpdateWithoutPackageInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutPackageInput = {
@@ -2444,9 +3941,32 @@ export type EnrollmentUncheckedUpdateWithoutPackageInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2471,6 +3991,9 @@ export type EnrollmentUncheckedUpdateWithoutPackageInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateManyWithoutPackageInput = {
@@ -2481,9 +4004,32 @@ export type EnrollmentUncheckedUpdateManyWithoutPackageInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2511,7 +4057,12 @@ export type EnrollmentCreateManyBranchInput = {
   traineeProfileId: string;
   packageId: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2527,9 +4078,32 @@ export type EnrollmentUpdateWithoutBranchInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2556,6 +4130,9 @@ export type EnrollmentUpdateWithoutBranchInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutBranchInput = {
@@ -2566,9 +4143,32 @@ export type EnrollmentUncheckedUpdateWithoutBranchInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2593,6 +4193,9 @@ export type EnrollmentUncheckedUpdateWithoutBranchInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateManyWithoutBranchInput = {
@@ -2603,9 +4206,32 @@ export type EnrollmentUncheckedUpdateManyWithoutBranchInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2633,7 +4259,12 @@ export type EnrollmentCreateManyTraineeProfileInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2649,9 +4280,32 @@ export type EnrollmentUpdateWithoutTraineeProfileInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2678,6 +4332,9 @@ export type EnrollmentUpdateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutTraineeProfileInput = {
@@ -2688,9 +4345,32 @@ export type EnrollmentUncheckedUpdateWithoutTraineeProfileInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2715,6 +4395,9 @@ export type EnrollmentUncheckedUpdateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateManyWithoutTraineeProfileInput = {
@@ -2725,9 +4408,32 @@ export type EnrollmentUncheckedUpdateManyWithoutTraineeProfileInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2756,7 +4462,12 @@ export type EnrollmentCreateManyCreatedByInput = {
   packageId: string;
   branchId?: string | null;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
   status?: $Enums.EnrollmentStatus;
   documentsStatus?: $Enums.DocumentVerificationStatus;
   activatedAt?: Date | string | null;
@@ -2771,9 +4482,32 @@ export type EnrollmentUpdateWithoutCreatedByInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2800,6 +4534,9 @@ export type EnrollmentUpdateWithoutCreatedByInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateWithoutCreatedByInput = {
@@ -2811,9 +4548,32 @@ export type EnrollmentUncheckedUpdateWithoutCreatedByInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2837,6 +4597,9 @@ export type EnrollmentUncheckedUpdateWithoutCreatedByInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
 
 export type EnrollmentUncheckedUpdateManyWithoutCreatedByInput = {
@@ -2848,9 +4611,32 @@ export type EnrollmentUncheckedUpdateManyWithoutCreatedByInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   registrationChannel?:
     | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
     | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   status?:
     | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
     | $Enums.EnrollmentStatus;
@@ -2881,6 +4667,7 @@ export type EnrollmentCountOutputType = {
   bookings: number;
   waitlistEntries: number;
   promoRedemptions: number;
+  statusHistory: number;
 };
 
 export type EnrollmentCountOutputTypeSelect<
@@ -2896,6 +4683,7 @@ export type EnrollmentCountOutputTypeSelect<
   promoRedemptions?:
     | boolean
     | EnrollmentCountOutputTypeCountPromoRedemptionsArgs;
+  statusHistory?: boolean | EnrollmentCountOutputTypeCountStatusHistoryArgs;
 };
 
 /**
@@ -2961,6 +4749,16 @@ export type EnrollmentCountOutputTypeCountPromoRedemptionsArgs<
   where?: Prisma.PromoRedemptionWhereInput;
 };
 
+/**
+ * EnrollmentCountOutputType without action
+ */
+export type EnrollmentCountOutputTypeCountStatusHistoryArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.EnrollmentStatusHistoryWhereInput;
+};
+
 export type EnrollmentSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -2972,7 +4770,12 @@ export type EnrollmentSelect<
     packageId?: boolean;
     branchId?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     registrationChannel?: boolean;
+    paymentOption?: boolean;
+    lockedPrice?: boolean;
+    discountTotal?: boolean;
+    theoryCompletedAt?: boolean;
     status?: boolean;
     documentsStatus?: boolean;
     activatedAt?: boolean;
@@ -2993,6 +4796,11 @@ export type EnrollmentSelect<
     promoRedemptions?:
       | boolean
       | Prisma.Enrollment$promoRedemptionsArgs<ExtArgs>;
+    statusHistory?: boolean | Prisma.Enrollment$statusHistoryArgs<ExtArgs>;
+    classMembership?: boolean | Prisma.Enrollment$classMembershipArgs<ExtArgs>;
+    referralRedemption?:
+      | boolean
+      | Prisma.Enrollment$referralRedemptionArgs<ExtArgs>;
     _count?: boolean | Prisma.EnrollmentCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['enrollment']
@@ -3009,7 +4817,12 @@ export type EnrollmentSelectCreateManyAndReturn<
     packageId?: boolean;
     branchId?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     registrationChannel?: boolean;
+    paymentOption?: boolean;
+    lockedPrice?: boolean;
+    discountTotal?: boolean;
+    theoryCompletedAt?: boolean;
     status?: boolean;
     documentsStatus?: boolean;
     activatedAt?: boolean;
@@ -3036,7 +4849,12 @@ export type EnrollmentSelectUpdateManyAndReturn<
     packageId?: boolean;
     branchId?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     registrationChannel?: boolean;
+    paymentOption?: boolean;
+    lockedPrice?: boolean;
+    discountTotal?: boolean;
+    theoryCompletedAt?: boolean;
     status?: boolean;
     documentsStatus?: boolean;
     activatedAt?: boolean;
@@ -3059,7 +4877,12 @@ export type EnrollmentSelectScalar = {
   packageId?: boolean;
   branchId?: boolean;
   licenseClass?: boolean;
+  licenseCategory?: boolean;
   registrationChannel?: boolean;
+  paymentOption?: boolean;
+  lockedPrice?: boolean;
+  discountTotal?: boolean;
+  theoryCompletedAt?: boolean;
   status?: boolean;
   documentsStatus?: boolean;
   activatedAt?: boolean;
@@ -3079,7 +4902,12 @@ export type EnrollmentOmit<
   | 'packageId'
   | 'branchId'
   | 'licenseClass'
+  | 'licenseCategory'
   | 'registrationChannel'
+  | 'paymentOption'
+  | 'lockedPrice'
+  | 'discountTotal'
+  | 'theoryCompletedAt'
   | 'status'
   | 'documentsStatus'
   | 'activatedAt'
@@ -3102,6 +4930,11 @@ export type EnrollmentInclude<
   bookings?: boolean | Prisma.Enrollment$bookingsArgs<ExtArgs>;
   waitlistEntries?: boolean | Prisma.Enrollment$waitlistEntriesArgs<ExtArgs>;
   promoRedemptions?: boolean | Prisma.Enrollment$promoRedemptionsArgs<ExtArgs>;
+  statusHistory?: boolean | Prisma.Enrollment$statusHistoryArgs<ExtArgs>;
+  classMembership?: boolean | Prisma.Enrollment$classMembershipArgs<ExtArgs>;
+  referralRedemption?:
+    | boolean
+    | Prisma.Enrollment$referralRedemptionArgs<ExtArgs>;
   _count?: boolean | Prisma.EnrollmentCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type EnrollmentIncludeCreateManyAndReturn<
@@ -3138,6 +4971,9 @@ export type $EnrollmentPayload<
     bookings: Prisma.$BookingPayload<ExtArgs>[];
     waitlistEntries: Prisma.$WaitlistEntryPayload<ExtArgs>[];
     promoRedemptions: Prisma.$PromoRedemptionPayload<ExtArgs>[];
+    statusHistory: Prisma.$EnrollmentStatusHistoryPayload<ExtArgs>[];
+    classMembership: Prisma.$TrainingClassMemberPayload<ExtArgs> | null;
+    referralRedemption: Prisma.$ReferralInvitationPayload<ExtArgs> | null;
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -3147,7 +4983,12 @@ export type $EnrollmentPayload<
       packageId: string;
       branchId: string | null;
       licenseClass: $Enums.LicenseClass;
+      licenseCategory: $Enums.LicenseCategory;
       registrationChannel: $Enums.RegistrationChannel;
+      paymentOption: $Enums.EnrollmentPaymentOption;
+      lockedPrice: runtime.Decimal;
+      discountTotal: runtime.Decimal;
+      theoryCompletedAt: Date | null;
       status: $Enums.EnrollmentStatus;
       documentsStatus: $Enums.DocumentVerificationStatus;
       activatedAt: Date | null;
@@ -3820,6 +5661,47 @@ export interface Prisma__EnrollmentClient<
       >
     | Null
   >;
+  statusHistory<T extends Prisma.Enrollment$statusHistoryArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Enrollment$statusHistoryArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$EnrollmentStatusHistoryPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  classMembership<
+    T extends Prisma.Enrollment$classMembershipArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.Enrollment$classMembershipArgs<ExtArgs>>,
+  ): Prisma.Prisma__TrainingClassMemberClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$TrainingClassMemberPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  referralRedemption<
+    T extends Prisma.Enrollment$referralRedemptionArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.Enrollment$referralRedemptionArgs<ExtArgs>>,
+  ): Prisma.Prisma__ReferralInvitationClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$ReferralInvitationPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3868,10 +5750,18 @@ export interface EnrollmentFieldRefs {
   readonly packageId: Prisma.FieldRef<'Enrollment', 'String'>;
   readonly branchId: Prisma.FieldRef<'Enrollment', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'Enrollment', 'LicenseClass'>;
+  readonly licenseCategory: Prisma.FieldRef<'Enrollment', 'LicenseCategory'>;
   readonly registrationChannel: Prisma.FieldRef<
     'Enrollment',
     'RegistrationChannel'
   >;
+  readonly paymentOption: Prisma.FieldRef<
+    'Enrollment',
+    'EnrollmentPaymentOption'
+  >;
+  readonly lockedPrice: Prisma.FieldRef<'Enrollment', 'Decimal'>;
+  readonly discountTotal: Prisma.FieldRef<'Enrollment', 'Decimal'>;
+  readonly theoryCompletedAt: Prisma.FieldRef<'Enrollment', 'DateTime'>;
   readonly status: Prisma.FieldRef<'Enrollment', 'EnrollmentStatus'>;
   readonly documentsStatus: Prisma.FieldRef<
     'Enrollment',
@@ -4543,6 +6433,81 @@ export type Enrollment$promoRedemptionsArgs<
   distinct?:
     | Prisma.PromoRedemptionScalarFieldEnum
     | Prisma.PromoRedemptionScalarFieldEnum[];
+};
+
+/**
+ * Enrollment.statusHistory
+ */
+export type Enrollment$statusHistoryArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentStatusHistory
+   */
+  select?: Prisma.EnrollmentStatusHistorySelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the EnrollmentStatusHistory
+   */
+  omit?: Prisma.EnrollmentStatusHistoryOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentStatusHistoryInclude<ExtArgs> | null;
+  where?: Prisma.EnrollmentStatusHistoryWhereInput;
+  orderBy?:
+    | Prisma.EnrollmentStatusHistoryOrderByWithRelationInput
+    | Prisma.EnrollmentStatusHistoryOrderByWithRelationInput[];
+  cursor?: Prisma.EnrollmentStatusHistoryWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.EnrollmentStatusHistoryScalarFieldEnum
+    | Prisma.EnrollmentStatusHistoryScalarFieldEnum[];
+};
+
+/**
+ * Enrollment.classMembership
+ */
+export type Enrollment$classMembershipArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainingClassMember
+   */
+  select?: Prisma.TrainingClassMemberSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainingClassMember
+   */
+  omit?: Prisma.TrainingClassMemberOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingClassMemberInclude<ExtArgs> | null;
+  where?: Prisma.TrainingClassMemberWhereInput;
+};
+
+/**
+ * Enrollment.referralRedemption
+ */
+export type Enrollment$referralRedemptionArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ReferralInvitation
+   */
+  select?: Prisma.ReferralInvitationSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ReferralInvitation
+   */
+  omit?: Prisma.ReferralInvitationOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReferralInvitationInclude<ExtArgs> | null;
+  where?: Prisma.ReferralInvitationWhereInput;
 };
 
 /**
