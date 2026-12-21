@@ -11,6 +11,8 @@ import {
 } from 'class-validator';
 import {
   ContentPublishStatus,
+  LearningMaterialKind,
+  LicenseCategory,
   LicenseClass,
 } from '../../../../../prisma/generated/client';
 
@@ -24,10 +26,20 @@ export class ListCoursesQueryDto {
   @IsEnum(ContentPublishStatus)
   status?: ContentPublishStatus;
 
+  @ApiPropertyOptional({ enum: LicenseCategory })
+  @IsOptional()
+  @IsEnum(LicenseCategory)
+  licenseCategory?: LicenseCategory;
+
   @ApiPropertyOptional({ enum: LicenseClass })
   @IsOptional()
   @IsEnum(LicenseClass)
   licenseClass?: LicenseClass;
+
+  @ApiPropertyOptional({ enum: LearningMaterialKind })
+  @IsOptional()
+  @IsEnum(LearningMaterialKind)
+  materialKind?: LearningMaterialKind;
 
   @ApiPropertyOptional()
   @IsOptional()
