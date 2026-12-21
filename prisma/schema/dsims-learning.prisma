@@ -1,18 +1,22 @@
 //* TOP DSIMS — LMS courses, exams, progress (§7, §17.2)
 
 model Course {
-  id           String               @id @default(uuid())
-  referenceId  String               @unique
-  title        String
-  licenseClass LicenseClass
-  language     String               @default("en")
-  version      Int                  @default(1)
-  status       ContentPublishStatus @default(DRAFT)
-  description  String?              @db.Text
-  createdAt    DateTime             @default(now())
-  updatedAt    DateTime             @updatedAt
-  deletedAt    DateTime?
+  id              String               @id @default(uuid())
+  referenceId     String               @unique
+  title           String
+  licenseClass    LicenseClass
+  licenseCategory LicenseCategory      @default(AUTO)
+  language        String               @default("en")
+  version         Int                  @default(1)
+  status          ContentPublishStatus @default(DRAFT)
+  description     String?              @db.Text
+  materialKind    LearningMaterialKind @default(OFFICIAL_THEORY)
+  createdById     String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  deletedAt       DateTime?
 
+  createdBy    User?              @relation("CourseCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   modules      Module[]
   questions    Question[]
   exams        Exam[]
@@ -20,6 +24,7 @@ model Course {
   certificates Certificate[]
 
   @@index([licenseClass, status])
+  @@index([licenseCategory, status])
   @@map("courses")
 }
 
@@ -42,21 +47,25 @@ model Module {
 }
 
 model Lesson {
-  id          String               @id @default(uuid())
-  referenceId String               @unique
-  moduleId    String
-  title       String
-  contentType String? // video, text, pdf, quiz
-  contentUrl  String?
-  body        String?              @db.Text
-  language    String               @default("en")
-  version     Int                  @default(1)
-  sortOrder   Int                  @default(0)
-  status      ContentPublishStatus @default(DRAFT)
-  durationMin Int?
-  createdAt   DateTime             @default(now())
-  updatedAt   DateTime             @updatedAt
+  id             String               @id @default(uuid())
+  referenceId    String               @unique
+  moduleId       String
+  title          String
+  contentType    String? // video, text, pdf, quiz
+  contentUrl     String?
+  body           String?              @db.Text
+  language       String               @default("en")
+  version        Int                  @default(1)
+  sortOrder      Int                  @default(0)
+  status         ContentPublishStatus @default(DRAFT)
+  durationMin    Int?
+  downloadable   Boolean              @default(false)
+  offlineFileUrl String?
+  createdById    String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
 
+  createdBy User?            @relation("LessonCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   module    Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   progress  LessonProgress[]
   questions Question[]
@@ -85,45 +94,58 @@ model LessonProgress {
 }
 
 model ResourceLibraryItem {
-  id            String               @id @default(uuid())
-  referenceId   String               @unique
-  title         String
-  topic         String?
-  licenseClass  LicenseClass?
-  language      String               @default("en")
-  fileUrl       String?
-  documentId    String?
-  effectiveDate DateTime?
-  status        ContentPublishStatus @default(PUBLISHED)
-  supersededById String?
-  createdAt     DateTime             @default(now())
-  updatedAt     DateTime             @updatedAt
+  id                String                @id @default(uuid())
+  referenceId       String                @unique
+  title             String
+  topic             String?
+  licenseClass      LicenseClass?
+  licenseCategory   LicenseCategory?
+  language          String                @default("en")
+  fileUrl           String?
+  documentId        String?
+  offlineFileUrl    String?
+  downloadable      Boolean               @default(true)
+  materialKind      LearningMaterialKind  @default(INTRO_CARD)
+  availableFromStatus EnrollmentStatus    @default(REGISTERED)
+  audienceStatuses  EnrollmentStatus[]
+  effectiveDate     DateTime?
+  status            ContentPublishStatus  @default(PUBLISHED)
+  supersededById    String?
+  createdById       String?
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
 
+  createdBy    User?                 @relation("ResourceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   supersededBy ResourceLibraryItem?  @relation("ResourceSupersede", fields: [supersededById], references: [id], onDelete: SetNull)
   supersedes   ResourceLibraryItem[] @relation("ResourceSupersede")
 
   @@index([licenseClass, language, status])
+  @@index([licenseCategory, status])
+  @@index([materialKind, status])
   @@map("resource_library_items")
 }
 
 model Question {
-  id           String             @id @default(uuid())
-  referenceId  String             @unique
-  courseId     String?
-  moduleId     String?
-  lessonId     String?
-  topic        String
-  difficulty   QuestionDifficulty @default(MEDIUM)
-  licenseClass LicenseClass?
-  language     String             @default("en")
-  prompt       String             @db.Text
-  explanation  String?            @db.Text
-  imageUrl     String?
-  choicesJson  Json? // Legacy column; options and correct answers live in question_options
-  isActive     Boolean            @default(true)
-  createdAt    DateTime           @default(now())
-  updatedAt    DateTime           @updatedAt
+  id              String             @id @default(uuid())
+  referenceId     String             @unique
+  courseId        String?
+  moduleId        String?
+  lessonId        String?
+  topic           String
+  difficulty      QuestionDifficulty @default(MEDIUM)
+  licenseClass    LicenseClass?
+  licenseCategory LicenseCategory?
+  language        String             @default("en")
+  prompt          String             @db.Text
+  explanation     String?            @db.Text
+  imageUrl        String?
+  choicesJson     Json? // Legacy column; options and correct answers live in question_options
+  isActive        Boolean            @default(true)
+  createdById     String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
 
+  createdBy        User?                 @relation("QuestionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   course           Course?               @relation(fields: [courseId], references: [id], onDelete: SetNull)
   module           Module?               @relation(fields: [moduleId], references: [id], onDelete: SetNull)
   lesson           Lesson?               @relation(fields: [lessonId], references: [id], onDelete: SetNull)
@@ -162,18 +184,22 @@ model Exam {
   courseId        String?
   title           String
   licenseClass    LicenseClass?
+  licenseCategory LicenseCategory?
   language        String               @default("en")
   passThreshold   Int                  @default(70)
   durationMin     Int?
   questionCount   Int?
   status          ContentPublishStatus @default(DRAFT)
+  createdById     String?
   createdAt       DateTime             @default(now())
   updatedAt       DateTime             @updatedAt
 
-  course   Course?       @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  attempts ExamAttempt[]
+  createdBy User?         @relation("ExamCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  course    Course?       @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  attempts  ExamAttempt[]
 
   @@index([licenseClass, status])
+  @@index([licenseCategory, status])
   @@map("exams")
 }
 
