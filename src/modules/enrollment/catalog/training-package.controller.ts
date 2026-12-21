@@ -7,7 +7,10 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
-import { LicenseClass } from '../../../../prisma/generated/client';
+import {
+  LicenseCategory,
+  LicenseClass,
+} from '../../../../prisma/generated/client';
 import { RequirePermission } from '../../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../../common/guards/permission.guard';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
@@ -25,6 +28,7 @@ export class TrainingPackageController {
   @ApiOperation({ summary: 'List active training packages' })
   @ApiQuery({ name: 'branchId', required: false })
   @ApiQuery({ name: 'licenseClass', required: false, enum: LicenseClass })
+  @ApiQuery({ name: 'licenseCategory', required: false, enum: LicenseCategory })
   @ApiQuery({ name: 'limit', required: false, type: Number })
   @ApiQuery({ name: 'offset', required: false, type: Number })
   @ApiOkResponse({ description: 'Paginated packages' })
@@ -32,12 +36,14 @@ export class TrainingPackageController {
   list(
     @Query('branchId') branchId?: string,
     @Query('licenseClass') licenseClass?: LicenseClass,
+    @Query('licenseCategory') licenseCategory?: LicenseCategory,
     @Query('limit') limit?: number,
     @Query('offset') offset?: number,
   ) {
     return this.packages.list({
       branchId,
       licenseClass,
+      licenseCategory,
       limit: limit ? Number(limit) : undefined,
       offset: offset ? Number(offset) : undefined,
     });

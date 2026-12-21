@@ -4,16 +4,20 @@ import {
   IsArray,
   IsEmail,
   IsEnum,
+  IsInt,
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
+  Min,
   MinLength,
   ValidateNested,
 } from 'class-validator';
 import {
   EnrollmentDocumentType,
-  LicenseClass,
+  EnrollmentPaymentOption,
+  LicenseCategory,
 } from '../../../../../prisma/generated/client';
 
 class WalkInDocumentDto {
@@ -68,21 +72,62 @@ export class CreateWalkInEnrollmentDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(64)
+  faydaId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  passportNumber?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  birthCertificateNumber?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(12)
+  highestGrade?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
   dateOfBirth?: string;
 
   @ApiProperty()
   @IsUUID()
   packageId: string;
 
+  @ApiProperty({ enum: LicenseCategory })
+  @IsEnum(LicenseCategory)
+  licenseCategory: LicenseCategory;
+
+  @ApiProperty({ enum: EnrollmentPaymentOption })
+  @IsEnum(EnrollmentPaymentOption)
+  paymentOption: EnrollmentPaymentOption;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()
   branchId?: string;
 
-  @ApiPropertyOptional({ enum: LicenseClass })
+  @ApiPropertyOptional()
   @IsOptional()
-  @IsEnum(LicenseClass)
-  licenseClass?: LicenseClass;
+  @IsString()
+  @MaxLength(32)
+  promoCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(32)
+  referralCode?: string;
 
   @ApiPropertyOptional({ type: [WalkInDocumentDto] })
   @IsOptional()

@@ -1,22 +1,43 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsUUID } from 'class-validator';
-import { LicenseClass } from '../../../../../prisma/generated/client';
+import {
+  IsEnum,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+} from 'class-validator';
+import {
+  EnrollmentPaymentOption,
+  LicenseCategory,
+} from '../../../../../prisma/generated/client';
 
 export class CreateOnlineEnrollmentDto {
   @ApiProperty()
   @IsUUID()
   packageId: string;
 
-  @ApiPropertyOptional({
-    description: 'Defaults to package.licenseClass when omitted',
-    enum: LicenseClass,
-  })
-  @IsOptional()
-  @IsEnum(LicenseClass)
-  licenseClass?: LicenseClass;
+  @ApiProperty({ enum: LicenseCategory })
+  @IsEnum(LicenseCategory)
+  licenseCategory: LicenseCategory;
+
+  @ApiProperty({ enum: EnrollmentPaymentOption })
+  @IsEnum(EnrollmentPaymentOption)
+  paymentOption: EnrollmentPaymentOption;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()
   branchId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(32)
+  promoCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(32)
+  referralCode?: string;
 }

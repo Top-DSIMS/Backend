@@ -1,5 +1,14 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsDateString, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  IsDateString,
+  IsInt,
+  IsOptional,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+} from 'class-validator';
 
 export class UpdateTraineeProfileDto {
   @ApiPropertyOptional()
@@ -17,7 +26,27 @@ export class UpdateTraineeProfileDto {
   @IsOptional()
   @IsString()
   @MaxLength(64)
+  faydaId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
   passportNumber?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  birthCertificateNumber?: string;
+
+  @ApiPropertyOptional({ description: 'Highest completed school grade' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(12)
+  highestGrade?: number;
 
   @ApiPropertyOptional({ example: 'en' })
   @IsOptional()
