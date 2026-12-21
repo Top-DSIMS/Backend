@@ -6,6 +6,7 @@ model TrainingPackage {
   branchId        String?
   name            String
   licenseClass    LicenseClass
+  licenseCategory LicenseCategory @default(AUTO)
   packageType     PackageType @default(FULL)
   theoryLessonCount    Int    @default(0)
   practicalLessonCount Int    @default(0)
@@ -21,6 +22,7 @@ model TrainingPackage {
   enrollments Enrollment[]
 
   @@index([licenseClass, isActive])
+  @@index([licenseCategory, isActive])
   @@index([branchId])
   @@map("training_packages")
 }
@@ -32,8 +34,13 @@ model Enrollment {
   packageId            String
   branchId             String?
   licenseClass         LicenseClass
+  licenseCategory      LicenseCategory             @default(AUTO)
   registrationChannel  RegistrationChannel         @default(ONLINE)
-  status               EnrollmentStatus            @default(PENDING)
+  paymentOption        EnrollmentPaymentOption     @default(FULL)
+  lockedPrice          Decimal                     @default(0) @db.Decimal(20, 4)
+  discountTotal        Decimal                     @default(0) @db.Decimal(20, 4)
+  theoryCompletedAt    DateTime?
+  status               EnrollmentStatus            @default(REGISTERED)
   documentsStatus      DocumentVerificationStatus  @default(PENDING)
   activatedAt          DateTime?
   createdById          String?
@@ -50,12 +57,16 @@ model Enrollment {
   bookings         Booking[]
   waitlistEntries  WaitlistEntry[]
   promoRedemptions PromoRedemption[]
+  statusHistory    EnrollmentStatusHistory[]
+  classMembership  TrainingClassMember?
+  referralRedemption ReferralInvitation? @relation("ReferralInviteeEnrollment")
 
   @@index([traineeProfileId, status])
   @@index([packageId])
   @@index([branchId])
   @@index([status])
   @@index([registrationChannel])
+  @@index([licenseCategory])
   @@map("enrollments")
 }
 
@@ -146,7 +157,7 @@ model PromoCode {
   usedCount       Int               @default(0)
   validFrom       DateTime          @default(now())
   validUntil      DateTime?
-  eligibleClasses LicenseClass[]
+  eligibleCategories LicenseCategory[]
   isActive        Boolean           @default(true)
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
@@ -171,6 +182,78 @@ model PromoRedemption {
   @@unique([promoCodeId, enrollmentId])
   @@index([userId])
   @@map("promo_redemptions")
+}
+
+model EnrollmentStatusHistory {
+  id           String            @id @default(uuid())
+  enrollmentId String
+  fromStatus   EnrollmentStatus?
+  toStatus     EnrollmentStatus
+  reason       String?           @db.Text
+  actorUserId  String?
+  createdAt    DateTime          @default(now())
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  actor      User?      @relation("EnrollmentStatusActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([enrollmentId, createdAt])
+  @@map("enrollment_status_history")
+}
+
+model TrainingClass {
+  id              String              @id @default(uuid())
+  referenceId     String              @unique
+  branchId        String
+  licenseCategory LicenseCategory
+  name            String
+  capacity        Int                 @default(25)
+  status          TrainingClassStatus @default(FORMING)
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdById     String?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  deletedAt       DateTime?
+
+  branch    Branch                 @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  createdBy User?                  @relation("TrainingClassCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  members   TrainingClassMember[]
+
+  @@index([branchId, licenseCategory, status])
+  @@map("training_classes")
+}
+
+model TrainingClassMember {
+  id              String   @id @default(uuid())
+  trainingClassId String
+  enrollmentId    String   @unique
+  assignedAt      DateTime @default(now())
+
+  trainingClass TrainingClass @relation(fields: [trainingClassId], references: [id], onDelete: Cascade)
+  enrollment    Enrollment    @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@index([trainingClassId])
+  @@map("training_class_members")
+}
+
+model ReferralInvitation {
+  id                  String                    @id @default(uuid())
+  referenceId         String                    @unique
+  code                String                    @unique
+  inviterUserId       String
+  inviteeEnrollmentId String?                   @unique
+  discountType        PromoDiscountType         @default(PERCENT)
+  discountValue       Decimal                   @db.Decimal(20, 4)
+  status              ReferralInvitationStatus  @default(OPEN)
+  redeemedAt          DateTime?
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
+
+  inviter            User        @relation("ReferralInviter", fields: [inviterUserId], references: [id], onDelete: Cascade)
+  inviteeEnrollment  Enrollment? @relation("ReferralInviteeEnrollment", fields: [inviteeEnrollmentId], references: [id], onDelete: SetNull)
+
+  @@index([inviterUserId, status])
+  @@map("referral_invitations")
 }
 
 model SupportTicket {

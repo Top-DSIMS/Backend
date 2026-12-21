@@ -6,7 +6,10 @@ model TraineeProfile {
   userId                String    @unique
   dateOfBirth           DateTime?
   nationalId            String?
+  faydaId               String?
   passportNumber        String?
+  birthCertificateNumber String?
+  highestGrade          Int?
   preferredLanguage     String    @default("en")
   photoUrl              String?
   emergencyContactName  String?
@@ -26,6 +29,7 @@ model TraineeProfile {
   feedbackGiven  FeedbackRating[] @relation("TraineeFeedback")
 
   @@index([nationalId])
+  @@index([faydaId])
   @@index([deletedAt])
   @@map("trainee_profiles")
 }
