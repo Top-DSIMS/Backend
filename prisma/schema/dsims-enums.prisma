@@ -18,6 +18,11 @@ enum LicenseClass {
   E
 }
 
+enum LicenseCategory {
+  AUTO
+  HEZEB_ANDE
+}
+
 enum EnrollmentStatus {
   PENDING
   ACTIVE
@@ -293,4 +298,62 @@ enum CertificateStatus {
   ISSUED
   REVOKED
   EXPIRED
+}
+
+enum PracticalAttendanceStatus {
+  PENDING
+  PRESENT
+  LATE
+  ABSENT
+  EARLY_TERMINATION
+  INCOMPLETE
+  COMPLETED
+}
+
+enum LocationVerificationStatus {
+  VERIFIED
+  OUT_OF_RANGE
+  UNAVAILABLE
+  DENIED
+}
+
+enum RescheduleRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum AttendanceCorrectionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TrainerDocumentType {
+  DRIVING_LICENSE
+  INSTRUCTOR_PERMIT
+  QUALIFICATION
+  MEDICAL
+  OTHER
+}
+
+enum TrainerUnavailabilityType {
+  BREAK
+  UNAVAILABLE
+  LEAVE
+}
+
+enum SchedulingHistoryAction {
+  CREATED
+  ASSIGNED
+  REASSIGNED
+  RESCHEDULE_REQUESTED
+  RESCHEDULE_APPROVED
+  RESCHEDULE_REJECTED
+  CANCELLED
+  VEHICLE_REPLACED
+  EARLY_TERMINATED
+  CHECKED_IN
+  COMPLETED
 }

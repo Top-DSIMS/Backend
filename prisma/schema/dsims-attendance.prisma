@@ -91,3 +91,93 @@ model InspectionItem {
   @@index([postTripInspectionId])
   @@map("inspection_items")
 }
+
+model QrCodeToken {
+  id                String    @id @default(uuid())
+  tokenHash         String    @unique
+  sessionId         String
+  traineeUserId     String
+  trainerUserId     String
+  expiresAt         DateTime
+  usedForCheckInAt  DateTime?
+  usedForCheckOutAt DateTime?
+  revokedAt         DateTime?
+  createdById       String
+  createdAt         DateTime  @default(now())
+
+  session   TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  trainee   User            @relation("QrTokenTrainee", fields: [traineeUserId], references: [id], onDelete: Restrict)
+  trainer   User            @relation("QrTokenTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  createdBy User            @relation("QrTokenCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([sessionId, traineeUserId])
+  @@index([expiresAt])
+  @@map("qr_code_tokens")
+}
+
+model AttendanceRecord {
+  id                     String                      @id @default(uuid())
+  referenceId            String                      @unique
+  sessionId              String                      @unique
+  traineeUserId          String
+  trainerUserId          String
+  scheduledStartAt       DateTime
+  scheduledEndAt         DateTime
+  checkInAt              DateTime?
+  checkOutAt             DateTime?
+  actualDurationMin      Int?
+  lateMinutes            Int                         @default(0)
+  status                 PracticalAttendanceStatus   @default(PENDING)
+  studentCheckInLat      Decimal?                    @db.Decimal(10, 7)
+  studentCheckInLng      Decimal?                    @db.Decimal(10, 7)
+  studentCheckOutLat     Decimal?                    @db.Decimal(10, 7)
+  studentCheckOutLng     Decimal?                    @db.Decimal(10, 7)
+  studentLocationStatus  LocationVerificationStatus?
+  trainerCheckInLat      Decimal?                    @db.Decimal(10, 7)
+  trainerCheckInLng      Decimal?                    @db.Decimal(10, 7)
+  trainerLocationStatus  LocationVerificationStatus?
+  isEarlyTermination     Boolean                     @default(false)
+  earlyTerminationReason String?                     @db.Text
+  earlyTerminatedAt      DateTime?
+  earlyTerminatedById    String?
+  remarks                String?                     @db.Text
+  createdAt              DateTime                    @default(now())
+  updatedAt              DateTime                    @updatedAt
+
+  session            TrainingSession             @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  trainee            User                        @relation("AttendanceRecordTrainee", fields: [traineeUserId], references: [id], onDelete: Restrict)
+  trainer            User                        @relation("AttendanceRecordTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  correctionRequests AttendanceCorrectionRequest[]
+
+  @@index([traineeUserId, scheduledStartAt])
+  @@index([trainerUserId, scheduledStartAt])
+  @@index([status])
+  @@map("attendance_records")
+}
+
+model AttendanceCorrectionRequest {
+  id                   String                     @id @default(uuid())
+  referenceId          String                     @unique
+  attendanceRecordId   String
+  requestedById        String
+  reason               String                     @db.Text
+  requestedStatus      PracticalAttendanceStatus?
+  requestedCheckInAt   DateTime?
+  requestedCheckOutAt  DateTime?
+  requestedRemarks     String?                    @db.Text
+  originalSnapshotJson Json
+  status               AttendanceCorrectionStatus @default(PENDING)
+  reviewedById         String?
+  reviewedAt           DateTime?
+  reviewNotes          String?                    @db.Text
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  attendanceRecord AttendanceRecord @relation(fields: [attendanceRecordId], references: [id], onDelete: Cascade)
+  requestedBy      User             @relation("AttendanceCorrectionRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  reviewedBy       User?            @relation("AttendanceCorrectionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([attendanceRecordId, status])
+  @@index([status])
+  @@map("attendance_correction_requests")
+}

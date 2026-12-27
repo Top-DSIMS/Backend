@@ -27,6 +27,9 @@ export type AggregateTrainingSession = {
 export type TrainingSessionMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  branchId: string | null;
+  enrollmentId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   trainerUserId: string | null;
   traineeUserId: string | null;
   vehicleId: string | null;
@@ -35,6 +38,13 @@ export type TrainingSessionMinAggregateOutputType = {
   endAt: Date | null;
   status: $Enums.SessionStatus | null;
   overrideReason: string | null;
+  notes: string | null;
+  cancellationReason: string | null;
+  cancelledAt: Date | null;
+  cancelledById: string | null;
+  terminatedEarlyAt: Date | null;
+  terminationReason: string | null;
+  terminatedById: string | null;
   createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
@@ -43,6 +53,9 @@ export type TrainingSessionMinAggregateOutputType = {
 export type TrainingSessionMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
+  branchId: string | null;
+  enrollmentId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   trainerUserId: string | null;
   traineeUserId: string | null;
   vehicleId: string | null;
@@ -51,6 +64,13 @@ export type TrainingSessionMaxAggregateOutputType = {
   endAt: Date | null;
   status: $Enums.SessionStatus | null;
   overrideReason: string | null;
+  notes: string | null;
+  cancellationReason: string | null;
+  cancelledAt: Date | null;
+  cancelledById: string | null;
+  terminatedEarlyAt: Date | null;
+  terminationReason: string | null;
+  terminatedById: string | null;
   createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
@@ -59,6 +79,9 @@ export type TrainingSessionMaxAggregateOutputType = {
 export type TrainingSessionCountAggregateOutputType = {
   id: number;
   referenceId: number;
+  branchId: number;
+  enrollmentId: number;
+  licenseClass: number;
   trainerUserId: number;
   traineeUserId: number;
   vehicleId: number;
@@ -67,6 +90,13 @@ export type TrainingSessionCountAggregateOutputType = {
   endAt: number;
   status: number;
   overrideReason: number;
+  notes: number;
+  cancellationReason: number;
+  cancelledAt: number;
+  cancelledById: number;
+  terminatedEarlyAt: number;
+  terminationReason: number;
+  terminatedById: number;
   createdById: number;
   createdAt: number;
   updatedAt: number;
@@ -76,6 +106,9 @@ export type TrainingSessionCountAggregateOutputType = {
 export type TrainingSessionMinAggregateInputType = {
   id?: true;
   referenceId?: true;
+  branchId?: true;
+  enrollmentId?: true;
+  licenseClass?: true;
   trainerUserId?: true;
   traineeUserId?: true;
   vehicleId?: true;
@@ -84,6 +117,13 @@ export type TrainingSessionMinAggregateInputType = {
   endAt?: true;
   status?: true;
   overrideReason?: true;
+  notes?: true;
+  cancellationReason?: true;
+  cancelledAt?: true;
+  cancelledById?: true;
+  terminatedEarlyAt?: true;
+  terminationReason?: true;
+  terminatedById?: true;
   createdById?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -92,6 +132,9 @@ export type TrainingSessionMinAggregateInputType = {
 export type TrainingSessionMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
+  branchId?: true;
+  enrollmentId?: true;
+  licenseClass?: true;
   trainerUserId?: true;
   traineeUserId?: true;
   vehicleId?: true;
@@ -100,6 +143,13 @@ export type TrainingSessionMaxAggregateInputType = {
   endAt?: true;
   status?: true;
   overrideReason?: true;
+  notes?: true;
+  cancellationReason?: true;
+  cancelledAt?: true;
+  cancelledById?: true;
+  terminatedEarlyAt?: true;
+  terminationReason?: true;
+  terminatedById?: true;
   createdById?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -108,6 +158,9 @@ export type TrainingSessionMaxAggregateInputType = {
 export type TrainingSessionCountAggregateInputType = {
   id?: true;
   referenceId?: true;
+  branchId?: true;
+  enrollmentId?: true;
+  licenseClass?: true;
   trainerUserId?: true;
   traineeUserId?: true;
   vehicleId?: true;
@@ -116,6 +169,13 @@ export type TrainingSessionCountAggregateInputType = {
   endAt?: true;
   status?: true;
   overrideReason?: true;
+  notes?: true;
+  cancellationReason?: true;
+  cancelledAt?: true;
+  cancelledById?: true;
+  terminatedEarlyAt?: true;
+  terminationReason?: true;
+  terminatedById?: true;
   createdById?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -208,6 +268,9 @@ export type TrainingSessionGroupByArgs<
 export type TrainingSessionGroupByOutputType = {
   id: string;
   referenceId: string;
+  branchId: string | null;
+  enrollmentId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -216,6 +279,13 @@ export type TrainingSessionGroupByOutputType = {
   endAt: Date;
   status: $Enums.SessionStatus;
   overrideReason: string | null;
+  notes: string | null;
+  cancellationReason: string | null;
+  cancelledAt: Date | null;
+  cancelledById: string | null;
+  terminatedEarlyAt: Date | null;
+  terminationReason: string | null;
+  terminatedById: string | null;
   createdById: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -244,6 +314,12 @@ export type TrainingSessionWhereInput = {
   NOT?: Prisma.TrainingSessionWhereInput | Prisma.TrainingSessionWhereInput[];
   id?: Prisma.StringFilter<'TrainingSession'> | string;
   referenceId?: Prisma.StringFilter<'TrainingSession'> | string;
+  branchId?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  enrollmentId?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'TrainingSession'>
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFilter<'TrainingSession'> | string;
   traineeUserId?: Prisma.StringFilter<'TrainingSession'> | string;
   vehicleId?: Prisma.StringFilter<'TrainingSession'> | string;
@@ -257,9 +333,44 @@ export type TrainingSessionWhereInput = {
     | Prisma.StringNullableFilter<'TrainingSession'>
     | string
     | null;
+  notes?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  cancellationReason?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.DateTimeNullableFilter<'TrainingSession'>
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.DateTimeNullableFilter<'TrainingSession'>
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
   createdById?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
+  branch?: Prisma.XOR<
+    Prisma.BranchNullableScalarRelationFilter,
+    Prisma.BranchWhereInput
+  > | null;
+  enrollment?: Prisma.XOR<
+    Prisma.EnrollmentNullableScalarRelationFilter,
+    Prisma.EnrollmentWhereInput
+  > | null;
   trainer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
   trainee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
   vehicle?: Prisma.XOR<
@@ -271,10 +382,19 @@ export type TrainingSessionWhereInput = {
     Prisma.UserNullableScalarRelationFilter,
     Prisma.UserWhereInput
   > | null;
+  cancelledBy?: Prisma.XOR<
+    Prisma.UserNullableScalarRelationFilter,
+    Prisma.UserWhereInput
+  > | null;
   booking?: Prisma.XOR<
     Prisma.BookingNullableScalarRelationFilter,
     Prisma.BookingWhereInput
   > | null;
+  attendanceRecord?: Prisma.XOR<
+    Prisma.AttendanceRecordNullableScalarRelationFilter,
+    Prisma.AttendanceRecordWhereInput
+  > | null;
+  qrTokens?: Prisma.QrCodeTokenListRelationFilter;
   attendanceLogs?: Prisma.QrAttendanceLogListRelationFilter;
   odometerLogs?: Prisma.OdometerStatusLogListRelationFilter;
   skillScores?: Prisma.SkillScoreListRelationFilter;
@@ -285,6 +405,9 @@ export type TrainingSessionWhereInput = {
   overrideLogs?: Prisma.SessionOverrideLogListRelationFilter;
   substitutionsFrom?: Prisma.SessionSubstitutionListRelationFilter;
   substitutionsTo?: Prisma.SessionSubstitutionListRelationFilter;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestListRelationFilter;
+  schedulingHistory?: Prisma.SchedulingHistoryListRelationFilter;
+  waitlistAssignments?: Prisma.WaitlistEntryListRelationFilter;
   feedbackRatings?: Prisma.FeedbackRatingListRelationFilter;
   tripLogs?: Prisma.TripLogListRelationFilter;
 };
@@ -292,6 +415,9 @@ export type TrainingSessionWhereInput = {
 export type TrainingSessionOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  enrollmentId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
   vehicleId?: Prisma.SortOrder;
@@ -300,15 +426,27 @@ export type TrainingSessionOrderByWithRelationInput = {
   endAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   overrideReason?: Prisma.SortOrderInput | Prisma.SortOrder;
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  cancellationReason?: Prisma.SortOrderInput | Prisma.SortOrder;
+  cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  cancelledById?: Prisma.SortOrderInput | Prisma.SortOrder;
+  terminatedEarlyAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  terminationReason?: Prisma.SortOrderInput | Prisma.SortOrder;
+  terminatedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  branch?: Prisma.BranchOrderByWithRelationInput;
+  enrollment?: Prisma.EnrollmentOrderByWithRelationInput;
   trainer?: Prisma.UserOrderByWithRelationInput;
   trainee?: Prisma.UserOrderByWithRelationInput;
   vehicle?: Prisma.VehicleOrderByWithRelationInput;
   yard?: Prisma.YardOrderByWithRelationInput;
   createdBy?: Prisma.UserOrderByWithRelationInput;
+  cancelledBy?: Prisma.UserOrderByWithRelationInput;
   booking?: Prisma.BookingOrderByWithRelationInput;
+  attendanceRecord?: Prisma.AttendanceRecordOrderByWithRelationInput;
+  qrTokens?: Prisma.QrCodeTokenOrderByRelationAggregateInput;
   attendanceLogs?: Prisma.QrAttendanceLogOrderByRelationAggregateInput;
   odometerLogs?: Prisma.OdometerStatusLogOrderByRelationAggregateInput;
   skillScores?: Prisma.SkillScoreOrderByRelationAggregateInput;
@@ -319,6 +457,9 @@ export type TrainingSessionOrderByWithRelationInput = {
   overrideLogs?: Prisma.SessionOverrideLogOrderByRelationAggregateInput;
   substitutionsFrom?: Prisma.SessionSubstitutionOrderByRelationAggregateInput;
   substitutionsTo?: Prisma.SessionSubstitutionOrderByRelationAggregateInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestOrderByRelationAggregateInput;
+  schedulingHistory?: Prisma.SchedulingHistoryOrderByRelationAggregateInput;
+  waitlistAssignments?: Prisma.WaitlistEntryOrderByRelationAggregateInput;
   feedbackRatings?: Prisma.FeedbackRatingOrderByRelationAggregateInput;
   tripLogs?: Prisma.TripLogOrderByRelationAggregateInput;
 };
@@ -330,6 +471,15 @@ export type TrainingSessionWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.TrainingSessionWhereInput | Prisma.TrainingSessionWhereInput[];
     OR?: Prisma.TrainingSessionWhereInput[];
     NOT?: Prisma.TrainingSessionWhereInput | Prisma.TrainingSessionWhereInput[];
+    branchId?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+    enrollmentId?:
+      | Prisma.StringNullableFilter<'TrainingSession'>
+      | string
+      | null;
+    licenseClass?:
+      | Prisma.EnumLicenseClassNullableFilter<'TrainingSession'>
+      | $Enums.LicenseClass
+      | null;
     trainerUserId?: Prisma.StringFilter<'TrainingSession'> | string;
     traineeUserId?: Prisma.StringFilter<'TrainingSession'> | string;
     vehicleId?: Prisma.StringFilter<'TrainingSession'> | string;
@@ -343,12 +493,47 @@ export type TrainingSessionWhereUniqueInput = Prisma.AtLeast<
       | Prisma.StringNullableFilter<'TrainingSession'>
       | string
       | null;
+    notes?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+    cancellationReason?:
+      | Prisma.StringNullableFilter<'TrainingSession'>
+      | string
+      | null;
+    cancelledAt?:
+      | Prisma.DateTimeNullableFilter<'TrainingSession'>
+      | Date
+      | string
+      | null;
+    cancelledById?:
+      | Prisma.StringNullableFilter<'TrainingSession'>
+      | string
+      | null;
+    terminatedEarlyAt?:
+      | Prisma.DateTimeNullableFilter<'TrainingSession'>
+      | Date
+      | string
+      | null;
+    terminationReason?:
+      | Prisma.StringNullableFilter<'TrainingSession'>
+      | string
+      | null;
+    terminatedById?:
+      | Prisma.StringNullableFilter<'TrainingSession'>
+      | string
+      | null;
     createdById?:
       | Prisma.StringNullableFilter<'TrainingSession'>
       | string
       | null;
     createdAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
+    branch?: Prisma.XOR<
+      Prisma.BranchNullableScalarRelationFilter,
+      Prisma.BranchWhereInput
+    > | null;
+    enrollment?: Prisma.XOR<
+      Prisma.EnrollmentNullableScalarRelationFilter,
+      Prisma.EnrollmentWhereInput
+    > | null;
     trainer?: Prisma.XOR<
       Prisma.UserScalarRelationFilter,
       Prisma.UserWhereInput
@@ -366,10 +551,19 @@ export type TrainingSessionWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserNullableScalarRelationFilter,
       Prisma.UserWhereInput
     > | null;
+    cancelledBy?: Prisma.XOR<
+      Prisma.UserNullableScalarRelationFilter,
+      Prisma.UserWhereInput
+    > | null;
     booking?: Prisma.XOR<
       Prisma.BookingNullableScalarRelationFilter,
       Prisma.BookingWhereInput
     > | null;
+    attendanceRecord?: Prisma.XOR<
+      Prisma.AttendanceRecordNullableScalarRelationFilter,
+      Prisma.AttendanceRecordWhereInput
+    > | null;
+    qrTokens?: Prisma.QrCodeTokenListRelationFilter;
     attendanceLogs?: Prisma.QrAttendanceLogListRelationFilter;
     odometerLogs?: Prisma.OdometerStatusLogListRelationFilter;
     skillScores?: Prisma.SkillScoreListRelationFilter;
@@ -380,6 +574,9 @@ export type TrainingSessionWhereUniqueInput = Prisma.AtLeast<
     overrideLogs?: Prisma.SessionOverrideLogListRelationFilter;
     substitutionsFrom?: Prisma.SessionSubstitutionListRelationFilter;
     substitutionsTo?: Prisma.SessionSubstitutionListRelationFilter;
+    rescheduleRequests?: Prisma.SessionRescheduleRequestListRelationFilter;
+    schedulingHistory?: Prisma.SchedulingHistoryListRelationFilter;
+    waitlistAssignments?: Prisma.WaitlistEntryListRelationFilter;
     feedbackRatings?: Prisma.FeedbackRatingListRelationFilter;
     tripLogs?: Prisma.TripLogListRelationFilter;
   },
@@ -389,6 +586,9 @@ export type TrainingSessionWhereUniqueInput = Prisma.AtLeast<
 export type TrainingSessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  enrollmentId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
   vehicleId?: Prisma.SortOrder;
@@ -397,6 +597,13 @@ export type TrainingSessionOrderByWithAggregationInput = {
   endAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   overrideReason?: Prisma.SortOrderInput | Prisma.SortOrder;
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  cancellationReason?: Prisma.SortOrderInput | Prisma.SortOrder;
+  cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  cancelledById?: Prisma.SortOrderInput | Prisma.SortOrder;
+  terminatedEarlyAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  terminationReason?: Prisma.SortOrderInput | Prisma.SortOrder;
+  terminatedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -415,6 +622,18 @@ export type TrainingSessionScalarWhereWithAggregatesInput = {
     | Prisma.TrainingSessionScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'TrainingSession'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'TrainingSession'> | string;
+  branchId?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  enrollmentId?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableWithAggregatesFilter<'TrainingSession'>
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringWithAggregatesFilter<'TrainingSession'> | string;
   traineeUserId?: Prisma.StringWithAggregatesFilter<'TrainingSession'> | string;
   vehicleId?: Prisma.StringWithAggregatesFilter<'TrainingSession'> | string;
@@ -431,6 +650,36 @@ export type TrainingSessionScalarWhereWithAggregatesInput = {
     | Prisma.EnumSessionStatusWithAggregatesFilter<'TrainingSession'>
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  notes?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  cancellationReason?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'TrainingSession'>
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'TrainingSession'>
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
+    | string
+    | null;
+  terminatedById?:
     | Prisma.StringNullableWithAggregatesFilter<'TrainingSession'>
     | string
     | null;
@@ -451,18 +700,30 @@ export type TrainingSessionScalarWhereWithAggregatesInput = {
 export type TrainingSessionCreateInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -473,6 +734,9 @@ export type TrainingSessionCreateInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -480,6 +744,9 @@ export type TrainingSessionCreateInput = {
 export type TrainingSessionUncheckedCreateInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -488,10 +755,19 @@ export type TrainingSessionUncheckedCreateInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -502,6 +778,9 @@ export type TrainingSessionUncheckedCreateInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -509,6 +788,10 @@ export type TrainingSessionUncheckedCreateInput = {
 export type TrainingSessionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -518,14 +801,42 @@ export type TrainingSessionUpdateInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -536,6 +847,9 @@ export type TrainingSessionUpdateInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -543,6 +857,15 @@ export type TrainingSessionUpdateInput = {
 export type TrainingSessionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -556,10 +879,39 @@ export type TrainingSessionUncheckedUpdateInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -570,6 +922,9 @@ export type TrainingSessionUncheckedUpdateInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -577,6 +932,9 @@ export type TrainingSessionUncheckedUpdateInput = {
 export type TrainingSessionCreateManyInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -585,6 +943,13 @@ export type TrainingSessionCreateManyInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -593,12 +958,39 @@ export type TrainingSessionCreateManyInput = {
 export type TrainingSessionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
     | Prisma.EnumSessionStatusFieldUpdateOperationsInput
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -609,6 +1001,15 @@ export type TrainingSessionUpdateManyMutationInput = {
 export type TrainingSessionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -619,6 +1020,33 @@ export type TrainingSessionUncheckedUpdateManyInput = {
     | Prisma.EnumSessionStatusFieldUpdateOperationsInput
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -632,11 +1060,6 @@ export type TrainingSessionScalarRelationFilter = {
   isNot?: Prisma.TrainingSessionWhereInput;
 };
 
-export type TrainingSessionNullableScalarRelationFilter = {
-  is?: Prisma.TrainingSessionWhereInput | null;
-  isNot?: Prisma.TrainingSessionWhereInput | null;
-};
-
 export type TrainingSessionListRelationFilter = {
   every?: Prisma.TrainingSessionWhereInput;
   some?: Prisma.TrainingSessionWhereInput;
@@ -647,9 +1070,17 @@ export type TrainingSessionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
 };
 
+export type TrainingSessionNullableScalarRelationFilter = {
+  is?: Prisma.TrainingSessionWhereInput | null;
+  isNot?: Prisma.TrainingSessionWhereInput | null;
+};
+
 export type TrainingSessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
+  enrollmentId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
   vehicleId?: Prisma.SortOrder;
@@ -658,6 +1089,13 @@ export type TrainingSessionCountOrderByAggregateInput = {
   endAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   overrideReason?: Prisma.SortOrder;
+  notes?: Prisma.SortOrder;
+  cancellationReason?: Prisma.SortOrder;
+  cancelledAt?: Prisma.SortOrder;
+  cancelledById?: Prisma.SortOrder;
+  terminatedEarlyAt?: Prisma.SortOrder;
+  terminationReason?: Prisma.SortOrder;
+  terminatedById?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -666,6 +1104,9 @@ export type TrainingSessionCountOrderByAggregateInput = {
 export type TrainingSessionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
+  enrollmentId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
   vehicleId?: Prisma.SortOrder;
@@ -674,6 +1115,13 @@ export type TrainingSessionMaxOrderByAggregateInput = {
   endAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   overrideReason?: Prisma.SortOrder;
+  notes?: Prisma.SortOrder;
+  cancellationReason?: Prisma.SortOrder;
+  cancelledAt?: Prisma.SortOrder;
+  cancelledById?: Prisma.SortOrder;
+  terminatedEarlyAt?: Prisma.SortOrder;
+  terminationReason?: Prisma.SortOrder;
+  terminatedById?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -682,6 +1130,9 @@ export type TrainingSessionMaxOrderByAggregateInput = {
 export type TrainingSessionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
+  enrollmentId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
   vehicleId?: Prisma.SortOrder;
@@ -690,6 +1141,13 @@ export type TrainingSessionMinOrderByAggregateInput = {
   endAt?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   overrideReason?: Prisma.SortOrder;
+  notes?: Prisma.SortOrder;
+  cancellationReason?: Prisma.SortOrder;
+  cancelledAt?: Prisma.SortOrder;
+  cancelledById?: Prisma.SortOrder;
+  terminatedEarlyAt?: Prisma.SortOrder;
+  terminationReason?: Prisma.SortOrder;
+  terminatedById?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -775,6 +1233,59 @@ export type TrainingSessionUpdateOneRequiredWithoutPostTripInspectionsNestedInpu
     >;
   };
 
+export type TrainingSessionCreateNestedOneWithoutQrTokensInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutQrTokensInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutQrTokensInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutQrTokensInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+};
+
+export type TrainingSessionUpdateOneRequiredWithoutQrTokensNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutQrTokensInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutQrTokensInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutQrTokensInput;
+  upsert?: Prisma.TrainingSessionUpsertWithoutQrTokensInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TrainingSessionUpdateToOneWithWhereWithoutQrTokensInput,
+      Prisma.TrainingSessionUpdateWithoutQrTokensInput
+    >,
+    Prisma.TrainingSessionUncheckedUpdateWithoutQrTokensInput
+  >;
+};
+
+export type TrainingSessionCreateNestedOneWithoutAttendanceRecordInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutAttendanceRecordInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutAttendanceRecordInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutAttendanceRecordInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+};
+
+export type TrainingSessionUpdateOneRequiredWithoutAttendanceRecordNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TrainingSessionCreateWithoutAttendanceRecordInput,
+      Prisma.TrainingSessionUncheckedCreateWithoutAttendanceRecordInput
+    >;
+    connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutAttendanceRecordInput;
+    upsert?: Prisma.TrainingSessionUpsertWithoutAttendanceRecordInput;
+    connect?: Prisma.TrainingSessionWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TrainingSessionUpdateToOneWithWhereWithoutAttendanceRecordInput,
+        Prisma.TrainingSessionUpdateWithoutAttendanceRecordInput
+      >,
+      Prisma.TrainingSessionUncheckedUpdateWithoutAttendanceRecordInput
+    >;
+  };
+
 export type TrainingSessionCreateNestedOneWithoutPracticalAssessmentsInput = {
   create?: Prisma.XOR<
     Prisma.TrainingSessionCreateWithoutPracticalAssessmentsInput,
@@ -825,6 +1336,144 @@ export type TrainingSessionUpdateOneRequiredWithoutSkillScoresNestedInput = {
       Prisma.TrainingSessionUpdateWithoutSkillScoresInput
     >,
     Prisma.TrainingSessionUncheckedUpdateWithoutSkillScoresInput
+  >;
+};
+
+export type TrainingSessionCreateNestedManyWithoutEnrollmentInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutEnrollmentInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput
+      >
+    | Prisma.TrainingSessionCreateWithoutEnrollmentInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput[];
+  createMany?: Prisma.TrainingSessionCreateManyEnrollmentInputEnvelope;
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+};
+
+export type TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutEnrollmentInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput
+      >
+    | Prisma.TrainingSessionCreateWithoutEnrollmentInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput[];
+  createMany?: Prisma.TrainingSessionCreateManyEnrollmentInputEnvelope;
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+};
+
+export type TrainingSessionUpdateManyWithoutEnrollmentNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutEnrollmentInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput
+      >
+    | Prisma.TrainingSessionCreateWithoutEnrollmentInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput[];
+  upsert?:
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutEnrollmentInput
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutEnrollmentInput[];
+  createMany?: Prisma.TrainingSessionCreateManyEnrollmentInputEnvelope;
+  set?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  update?:
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutEnrollmentInput
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutEnrollmentInput[];
+  updateMany?:
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutEnrollmentInput
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutEnrollmentInput[];
+  deleteMany?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+};
+
+export type TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutEnrollmentInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput
+      >
+    | Prisma.TrainingSessionCreateWithoutEnrollmentInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutEnrollmentInput[];
+  upsert?:
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutEnrollmentInput
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutEnrollmentInput[];
+  createMany?: Prisma.TrainingSessionCreateManyEnrollmentInputEnvelope;
+  set?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  update?:
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutEnrollmentInput
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutEnrollmentInput[];
+  updateMany?:
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutEnrollmentInput
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutEnrollmentInput[];
+  deleteMany?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+};
+
+export type TrainingSessionCreateNestedOneWithoutWaitlistAssignmentsInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutWaitlistAssignmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutWaitlistAssignmentsInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutWaitlistAssignmentsInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+};
+
+export type TrainingSessionUpdateOneWithoutWaitlistAssignmentsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutWaitlistAssignmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutWaitlistAssignmentsInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutWaitlistAssignmentsInput;
+  upsert?: Prisma.TrainingSessionUpsertWithoutWaitlistAssignmentsInput;
+  disconnect?: Prisma.TrainingSessionWhereInput | boolean;
+  delete?: Prisma.TrainingSessionWhereInput | boolean;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TrainingSessionUpdateToOneWithWhereWithoutWaitlistAssignmentsInput,
+      Prisma.TrainingSessionUpdateWithoutWaitlistAssignmentsInput
+    >,
+    Prisma.TrainingSessionUncheckedUpdateWithoutWaitlistAssignmentsInput
   >;
 };
 
@@ -992,6 +1641,116 @@ export type TrainingSessionUpdateOneWithoutOdometerLogsNestedInput = {
     >,
     Prisma.TrainingSessionUncheckedUpdateWithoutOdometerLogsInput
   >;
+};
+
+export type TrainingSessionCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutBranchInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainingSessionCreateWithoutBranchInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.TrainingSessionCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+};
+
+export type TrainingSessionUncheckedCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutBranchInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainingSessionCreateWithoutBranchInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.TrainingSessionCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+};
+
+export type TrainingSessionUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutBranchInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainingSessionCreateWithoutBranchInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.TrainingSessionCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  update?:
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutBranchInput
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+};
+
+export type TrainingSessionUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutBranchInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainingSessionCreateWithoutBranchInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.TrainingSessionCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  update?:
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutBranchInput
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
 };
 
 export type TrainingSessionCreateNestedManyWithoutYardInput = {
@@ -1245,6 +2004,60 @@ export type TrainingSessionUpdateOneWithoutSubstitutionsToNestedInput = {
   >;
 };
 
+export type TrainingSessionCreateNestedOneWithoutRescheduleRequestsInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutRescheduleRequestsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutRescheduleRequestsInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutRescheduleRequestsInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+};
+
+export type TrainingSessionUpdateOneRequiredWithoutRescheduleRequestsNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TrainingSessionCreateWithoutRescheduleRequestsInput,
+      Prisma.TrainingSessionUncheckedCreateWithoutRescheduleRequestsInput
+    >;
+    connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutRescheduleRequestsInput;
+    upsert?: Prisma.TrainingSessionUpsertWithoutRescheduleRequestsInput;
+    connect?: Prisma.TrainingSessionWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TrainingSessionUpdateToOneWithWhereWithoutRescheduleRequestsInput,
+        Prisma.TrainingSessionUpdateWithoutRescheduleRequestsInput
+      >,
+      Prisma.TrainingSessionUncheckedUpdateWithoutRescheduleRequestsInput
+    >;
+  };
+
+export type TrainingSessionCreateNestedOneWithoutSchedulingHistoryInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutSchedulingHistoryInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutSchedulingHistoryInput
+  >;
+  connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutSchedulingHistoryInput;
+  connect?: Prisma.TrainingSessionWhereUniqueInput;
+};
+
+export type TrainingSessionUpdateOneRequiredWithoutSchedulingHistoryNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TrainingSessionCreateWithoutSchedulingHistoryInput,
+      Prisma.TrainingSessionUncheckedCreateWithoutSchedulingHistoryInput
+    >;
+    connectOrCreate?: Prisma.TrainingSessionCreateOrConnectWithoutSchedulingHistoryInput;
+    upsert?: Prisma.TrainingSessionUpsertWithoutSchedulingHistoryInput;
+    connect?: Prisma.TrainingSessionWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TrainingSessionUpdateToOneWithWhereWithoutSchedulingHistoryInput,
+        Prisma.TrainingSessionUpdateWithoutSchedulingHistoryInput
+      >,
+      Prisma.TrainingSessionUncheckedUpdateWithoutSchedulingHistoryInput
+    >;
+  };
+
 export type TrainingSessionCreateNestedOneWithoutTripLogsInput = {
   create?: Prisma.XOR<
     Prisma.TrainingSessionCreateWithoutTripLogsInput,
@@ -1324,6 +2137,23 @@ export type TrainingSessionCreateNestedManyWithoutCreatedByInput = {
     | Prisma.TrainingSessionWhereUniqueInput[];
 };
 
+export type TrainingSessionCreateNestedManyWithoutCancelledByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutCancelledByInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput
+      >
+    | Prisma.TrainingSessionCreateWithoutCancelledByInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput[];
+  createMany?: Prisma.TrainingSessionCreateManyCancelledByInputEnvelope;
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+};
+
 export type TrainingSessionUncheckedCreateNestedManyWithoutTrainerInput = {
   create?:
     | Prisma.XOR<
@@ -1370,6 +2200,23 @@ export type TrainingSessionUncheckedCreateNestedManyWithoutCreatedByInput = {
     | Prisma.TrainingSessionCreateOrConnectWithoutCreatedByInput
     | Prisma.TrainingSessionCreateOrConnectWithoutCreatedByInput[];
   createMany?: Prisma.TrainingSessionCreateManyCreatedByInputEnvelope;
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+};
+
+export type TrainingSessionUncheckedCreateNestedManyWithoutCancelledByInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutCancelledByInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput
+      >
+    | Prisma.TrainingSessionCreateWithoutCancelledByInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput[];
+  createMany?: Prisma.TrainingSessionCreateManyCancelledByInputEnvelope;
   connect?:
     | Prisma.TrainingSessionWhereUniqueInput
     | Prisma.TrainingSessionWhereUniqueInput[];
@@ -1489,6 +2336,44 @@ export type TrainingSessionUpdateManyWithoutCreatedByNestedInput = {
     | Prisma.TrainingSessionScalarWhereInput[];
 };
 
+export type TrainingSessionUpdateManyWithoutCancelledByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutCancelledByInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput
+      >
+    | Prisma.TrainingSessionCreateWithoutCancelledByInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput[];
+  upsert?:
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutCancelledByInput
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutCancelledByInput[];
+  createMany?: Prisma.TrainingSessionCreateManyCancelledByInputEnvelope;
+  set?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  update?:
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutCancelledByInput
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutCancelledByInput[];
+  updateMany?:
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutCancelledByInput
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutCancelledByInput[];
+  deleteMany?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+};
+
 export type TrainingSessionUncheckedUpdateManyWithoutTrainerNestedInput = {
   create?:
     | Prisma.XOR<
@@ -1603,21 +2488,71 @@ export type TrainingSessionUncheckedUpdateManyWithoutCreatedByNestedInput = {
     | Prisma.TrainingSessionScalarWhereInput[];
 };
 
+export type TrainingSessionUncheckedUpdateManyWithoutCancelledByNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainingSessionCreateWithoutCancelledByInput,
+        Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput
+      >
+    | Prisma.TrainingSessionCreateWithoutCancelledByInput[]
+    | Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput[];
+  connectOrCreate?:
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput
+    | Prisma.TrainingSessionCreateOrConnectWithoutCancelledByInput[];
+  upsert?:
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutCancelledByInput
+    | Prisma.TrainingSessionUpsertWithWhereUniqueWithoutCancelledByInput[];
+  createMany?: Prisma.TrainingSessionCreateManyCancelledByInputEnvelope;
+  set?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainingSessionWhereUniqueInput
+    | Prisma.TrainingSessionWhereUniqueInput[];
+  update?:
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutCancelledByInput
+    | Prisma.TrainingSessionUpdateWithWhereUniqueWithoutCancelledByInput[];
+  updateMany?:
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutCancelledByInput
+    | Prisma.TrainingSessionUpdateManyWithWhereWithoutCancelledByInput[];
+  deleteMany?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+};
+
 export type TrainingSessionCreateWithoutAttendanceLogsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
@@ -1627,6 +2562,9 @@ export type TrainingSessionCreateWithoutAttendanceLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -1634,6 +2572,9 @@ export type TrainingSessionCreateWithoutAttendanceLogsInput = {
 export type TrainingSessionUncheckedCreateWithoutAttendanceLogsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -1642,10 +2583,19 @@ export type TrainingSessionUncheckedCreateWithoutAttendanceLogsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
@@ -1655,6 +2605,9 @@ export type TrainingSessionUncheckedCreateWithoutAttendanceLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -1690,6 +2643,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutAttendanceLogsInput = {
 export type TrainingSessionUpdateWithoutAttendanceLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -1699,14 +2656,42 @@ export type TrainingSessionUpdateWithoutAttendanceLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
@@ -1716,6 +2701,9 @@ export type TrainingSessionUpdateWithoutAttendanceLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -1723,6 +2711,15 @@ export type TrainingSessionUpdateWithoutAttendanceLogsInput = {
 export type TrainingSessionUncheckedUpdateWithoutAttendanceLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1736,10 +2733,39 @@ export type TrainingSessionUncheckedUpdateWithoutAttendanceLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
@@ -1749,6 +2775,9 @@ export type TrainingSessionUncheckedUpdateWithoutAttendanceLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -1756,18 +2785,30 @@ export type TrainingSessionUncheckedUpdateWithoutAttendanceLogsInput = {
 export type TrainingSessionCreateWithoutPreTripInspectionsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -1777,6 +2818,9 @@ export type TrainingSessionCreateWithoutPreTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -1784,6 +2828,9 @@ export type TrainingSessionCreateWithoutPreTripInspectionsInput = {
 export type TrainingSessionUncheckedCreateWithoutPreTripInspectionsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -1792,10 +2839,19 @@ export type TrainingSessionUncheckedCreateWithoutPreTripInspectionsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -1805,6 +2861,9 @@ export type TrainingSessionUncheckedCreateWithoutPreTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -1841,6 +2900,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutPreTripInspectionsInput =
 export type TrainingSessionUpdateWithoutPreTripInspectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -1850,14 +2913,42 @@ export type TrainingSessionUpdateWithoutPreTripInspectionsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -1867,6 +2958,9 @@ export type TrainingSessionUpdateWithoutPreTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -1874,6 +2968,15 @@ export type TrainingSessionUpdateWithoutPreTripInspectionsInput = {
 export type TrainingSessionUncheckedUpdateWithoutPreTripInspectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1887,10 +2990,39 @@ export type TrainingSessionUncheckedUpdateWithoutPreTripInspectionsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -1900,6 +3032,9 @@ export type TrainingSessionUncheckedUpdateWithoutPreTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -1907,18 +3042,30 @@ export type TrainingSessionUncheckedUpdateWithoutPreTripInspectionsInput = {
 export type TrainingSessionCreateWithoutPostTripInspectionsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -1928,6 +3075,9 @@ export type TrainingSessionCreateWithoutPostTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -1935,6 +3085,9 @@ export type TrainingSessionCreateWithoutPostTripInspectionsInput = {
 export type TrainingSessionUncheckedCreateWithoutPostTripInspectionsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -1943,10 +3096,19 @@ export type TrainingSessionUncheckedCreateWithoutPostTripInspectionsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -1956,6 +3118,9 @@ export type TrainingSessionUncheckedCreateWithoutPostTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -1992,6 +3157,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutPostTripInspectionsInput =
 export type TrainingSessionUpdateWithoutPostTripInspectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -2001,14 +3170,42 @@ export type TrainingSessionUpdateWithoutPostTripInspectionsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -2018,6 +3215,9 @@ export type TrainingSessionUpdateWithoutPostTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -2025,6 +3225,15 @@ export type TrainingSessionUpdateWithoutPostTripInspectionsInput = {
 export type TrainingSessionUncheckedUpdateWithoutPostTripInspectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2038,10 +3247,39 @@ export type TrainingSessionUncheckedUpdateWithoutPostTripInspectionsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2051,6 +3289,521 @@ export type TrainingSessionUncheckedUpdateWithoutPostTripInspectionsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionCreateWithoutQrTokensInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutQrTokensInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutQrTokensInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutQrTokensInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutQrTokensInput
+  >;
+};
+
+export type TrainingSessionUpsertWithoutQrTokensInput = {
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutQrTokensInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutQrTokensInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutQrTokensInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutQrTokensInput
+  >;
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+export type TrainingSessionUpdateToOneWithWhereWithoutQrTokensInput = {
+  where?: Prisma.TrainingSessionWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutQrTokensInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutQrTokensInput
+  >;
+};
+
+export type TrainingSessionUpdateWithoutQrTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutQrTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionCreateWithoutAttendanceRecordInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutAttendanceRecordInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutAttendanceRecordInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutAttendanceRecordInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutAttendanceRecordInput
+  >;
+};
+
+export type TrainingSessionUpsertWithoutAttendanceRecordInput = {
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutAttendanceRecordInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutAttendanceRecordInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutAttendanceRecordInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutAttendanceRecordInput
+  >;
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+export type TrainingSessionUpdateToOneWithWhereWithoutAttendanceRecordInput = {
+  where?: Prisma.TrainingSessionWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutAttendanceRecordInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutAttendanceRecordInput
+  >;
+};
+
+export type TrainingSessionUpdateWithoutAttendanceRecordInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutAttendanceRecordInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -2058,18 +3811,30 @@ export type TrainingSessionUncheckedUpdateWithoutPostTripInspectionsInput = {
 export type TrainingSessionCreateWithoutPracticalAssessmentsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -2079,6 +3844,9 @@ export type TrainingSessionCreateWithoutPracticalAssessmentsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -2086,6 +3854,9 @@ export type TrainingSessionCreateWithoutPracticalAssessmentsInput = {
 export type TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -2094,10 +3865,19 @@ export type TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -2107,6 +3887,9 @@ export type TrainingSessionUncheckedCreateWithoutPracticalAssessmentsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -2143,6 +3926,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutPracticalAssessmentsInput 
 export type TrainingSessionUpdateWithoutPracticalAssessmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -2152,14 +3939,42 @@ export type TrainingSessionUpdateWithoutPracticalAssessmentsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -2169,6 +3984,9 @@ export type TrainingSessionUpdateWithoutPracticalAssessmentsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -2176,6 +3994,15 @@ export type TrainingSessionUpdateWithoutPracticalAssessmentsInput = {
 export type TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2189,10 +4016,39 @@ export type TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2202,6 +4058,9 @@ export type TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -2209,18 +4068,30 @@ export type TrainingSessionUncheckedUpdateWithoutPracticalAssessmentsInput = {
 export type TrainingSessionCreateWithoutSkillScoresInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
@@ -2230,6 +4101,9 @@ export type TrainingSessionCreateWithoutSkillScoresInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -2237,6 +4111,9 @@ export type TrainingSessionCreateWithoutSkillScoresInput = {
 export type TrainingSessionUncheckedCreateWithoutSkillScoresInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -2245,10 +4122,19 @@ export type TrainingSessionUncheckedCreateWithoutSkillScoresInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
@@ -2258,6 +4144,9 @@ export type TrainingSessionUncheckedCreateWithoutSkillScoresInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -2293,6 +4182,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutSkillScoresInput = {
 export type TrainingSessionUpdateWithoutSkillScoresInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -2302,14 +4195,42 @@ export type TrainingSessionUpdateWithoutSkillScoresInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
@@ -2319,6 +4240,9 @@ export type TrainingSessionUpdateWithoutSkillScoresInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -2326,6 +4250,15 @@ export type TrainingSessionUpdateWithoutSkillScoresInput = {
 export type TrainingSessionUncheckedUpdateWithoutSkillScoresInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2339,10 +4272,39 @@ export type TrainingSessionUncheckedUpdateWithoutSkillScoresInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2352,25 +4314,39 @@ export type TrainingSessionUncheckedUpdateWithoutSkillScoresInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
-export type TrainingSessionCreateWithoutFeedbackRatingsInput = {
+export type TrainingSessionCreateWithoutEnrollmentInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -2381,12 +4357,18 @@ export type TrainingSessionCreateWithoutFeedbackRatingsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
 
-export type TrainingSessionUncheckedCreateWithoutFeedbackRatingsInput = {
+export type TrainingSessionUncheckedCreateWithoutEnrollmentInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -2395,10 +4377,19 @@ export type TrainingSessionUncheckedCreateWithoutFeedbackRatingsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -2409,6 +4400,457 @@ export type TrainingSessionUncheckedCreateWithoutFeedbackRatingsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutEnrollmentInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutEnrollmentInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput
+  >;
+};
+
+export type TrainingSessionCreateManyEnrollmentInputEnvelope = {
+  data:
+    | Prisma.TrainingSessionCreateManyEnrollmentInput
+    | Prisma.TrainingSessionCreateManyEnrollmentInput[];
+  skipDuplicates?: boolean;
+};
+
+export type TrainingSessionUpsertWithWhereUniqueWithoutEnrollmentInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutEnrollmentInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutEnrollmentInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutEnrollmentInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutEnrollmentInput
+  >;
+};
+
+export type TrainingSessionUpdateWithWhereUniqueWithoutEnrollmentInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutEnrollmentInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutEnrollmentInput
+  >;
+};
+
+export type TrainingSessionUpdateManyWithWhereWithoutEnrollmentInput = {
+  where: Prisma.TrainingSessionScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateManyMutationInput,
+    Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentInput
+  >;
+};
+
+export type TrainingSessionScalarWhereInput = {
+  AND?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+  OR?: Prisma.TrainingSessionScalarWhereInput[];
+  NOT?:
+    | Prisma.TrainingSessionScalarWhereInput
+    | Prisma.TrainingSessionScalarWhereInput[];
+  id?: Prisma.StringFilter<'TrainingSession'> | string;
+  referenceId?: Prisma.StringFilter<'TrainingSession'> | string;
+  branchId?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  enrollmentId?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'TrainingSession'>
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFilter<'TrainingSession'> | string;
+  traineeUserId?: Prisma.StringFilter<'TrainingSession'> | string;
+  vehicleId?: Prisma.StringFilter<'TrainingSession'> | string;
+  yardId?: Prisma.StringFilter<'TrainingSession'> | string;
+  startAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
+  endAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFilter<'TrainingSession'>
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  notes?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  cancellationReason?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.DateTimeNullableFilter<'TrainingSession'>
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.DateTimeNullableFilter<'TrainingSession'>
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.StringNullableFilter<'TrainingSession'>
+    | string
+    | null;
+  createdById?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
+  createdAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
+};
+
+export type TrainingSessionCreateWithoutWaitlistAssignmentsInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutWaitlistAssignmentsInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutWaitlistAssignmentsInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutWaitlistAssignmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutWaitlistAssignmentsInput
+  >;
+};
+
+export type TrainingSessionUpsertWithoutWaitlistAssignmentsInput = {
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutWaitlistAssignmentsInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutWaitlistAssignmentsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutWaitlistAssignmentsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutWaitlistAssignmentsInput
+  >;
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+export type TrainingSessionUpdateToOneWithWhereWithoutWaitlistAssignmentsInput =
+  {
+    where?: Prisma.TrainingSessionWhereInput;
+    data: Prisma.XOR<
+      Prisma.TrainingSessionUpdateWithoutWaitlistAssignmentsInput,
+      Prisma.TrainingSessionUncheckedUpdateWithoutWaitlistAssignmentsInput
+    >;
+  };
+
+export type TrainingSessionUpdateWithoutWaitlistAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutWaitlistAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionCreateWithoutFeedbackRatingsInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutFeedbackRatingsInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
 
@@ -2443,6 +4885,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutFeedbackRatingsInput = {
 export type TrainingSessionUpdateWithoutFeedbackRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -2452,14 +4898,42 @@ export type TrainingSessionUpdateWithoutFeedbackRatingsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -2470,12 +4944,24 @@ export type TrainingSessionUpdateWithoutFeedbackRatingsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
 
 export type TrainingSessionUncheckedUpdateWithoutFeedbackRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2489,10 +4975,39 @@ export type TrainingSessionUncheckedUpdateWithoutFeedbackRatingsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2503,23 +5018,38 @@ export type TrainingSessionUncheckedUpdateWithoutFeedbackRatingsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type TrainingSessionCreateWithoutVehicleInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -2530,6 +5060,9 @@ export type TrainingSessionCreateWithoutVehicleInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -2537,6 +5070,9 @@ export type TrainingSessionCreateWithoutVehicleInput = {
 export type TrainingSessionUncheckedCreateWithoutVehicleInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   yardId: string;
@@ -2544,10 +5080,19 @@ export type TrainingSessionUncheckedCreateWithoutVehicleInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -2558,6 +5103,9 @@ export type TrainingSessionUncheckedCreateWithoutVehicleInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -2605,49 +5153,33 @@ export type TrainingSessionUpdateManyWithWhereWithoutVehicleInput = {
   >;
 };
 
-export type TrainingSessionScalarWhereInput = {
-  AND?:
-    | Prisma.TrainingSessionScalarWhereInput
-    | Prisma.TrainingSessionScalarWhereInput[];
-  OR?: Prisma.TrainingSessionScalarWhereInput[];
-  NOT?:
-    | Prisma.TrainingSessionScalarWhereInput
-    | Prisma.TrainingSessionScalarWhereInput[];
-  id?: Prisma.StringFilter<'TrainingSession'> | string;
-  referenceId?: Prisma.StringFilter<'TrainingSession'> | string;
-  trainerUserId?: Prisma.StringFilter<'TrainingSession'> | string;
-  traineeUserId?: Prisma.StringFilter<'TrainingSession'> | string;
-  vehicleId?: Prisma.StringFilter<'TrainingSession'> | string;
-  yardId?: Prisma.StringFilter<'TrainingSession'> | string;
-  startAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
-  endAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
-  status?:
-    | Prisma.EnumSessionStatusFilter<'TrainingSession'>
-    | $Enums.SessionStatus;
-  overrideReason?:
-    | Prisma.StringNullableFilter<'TrainingSession'>
-    | string
-    | null;
-  createdById?: Prisma.StringNullableFilter<'TrainingSession'> | string | null;
-  createdAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
-  updatedAt?: Prisma.DateTimeFilter<'TrainingSession'> | Date | string;
-};
-
 export type TrainingSessionCreateWithoutOdometerLogsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
@@ -2657,6 +5189,9 @@ export type TrainingSessionCreateWithoutOdometerLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -2664,6 +5199,9 @@ export type TrainingSessionCreateWithoutOdometerLogsInput = {
 export type TrainingSessionUncheckedCreateWithoutOdometerLogsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -2672,10 +5210,19 @@ export type TrainingSessionUncheckedCreateWithoutOdometerLogsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
@@ -2685,6 +5232,9 @@ export type TrainingSessionUncheckedCreateWithoutOdometerLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -2720,6 +5270,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutOdometerLogsInput = {
 export type TrainingSessionUpdateWithoutOdometerLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -2729,14 +5283,42 @@ export type TrainingSessionUpdateWithoutOdometerLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
@@ -2746,6 +5328,9 @@ export type TrainingSessionUpdateWithoutOdometerLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -2753,6 +5338,15 @@ export type TrainingSessionUpdateWithoutOdometerLogsInput = {
 export type TrainingSessionUncheckedUpdateWithoutOdometerLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2766,10 +5360,39 @@ export type TrainingSessionUncheckedUpdateWithoutOdometerLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
@@ -2779,24 +5402,39 @@ export type TrainingSessionUncheckedUpdateWithoutOdometerLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
-export type TrainingSessionCreateWithoutYardInput = {
+export type TrainingSessionCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -2807,24 +5445,39 @@ export type TrainingSessionCreateWithoutYardInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
 
-export type TrainingSessionUncheckedCreateWithoutYardInput = {
+export type TrainingSessionUncheckedCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
+  yardId: string;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -2835,6 +5488,138 @@ export type TrainingSessionUncheckedCreateWithoutYardInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutBranchInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutBranchInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type TrainingSessionCreateManyBranchInputEnvelope = {
+  data:
+    | Prisma.TrainingSessionCreateManyBranchInput
+    | Prisma.TrainingSessionCreateManyBranchInput[];
+  skipDuplicates?: boolean;
+};
+
+export type TrainingSessionUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutBranchInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutBranchInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutBranchInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type TrainingSessionUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutBranchInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutBranchInput
+  >;
+};
+
+export type TrainingSessionUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.TrainingSessionScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateManyMutationInput,
+    Prisma.TrainingSessionUncheckedUpdateManyWithoutBranchInput
+  >;
+};
+
+export type TrainingSessionCreateWithoutYardInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutYardInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -2885,18 +5670,30 @@ export type TrainingSessionUpdateManyWithWhereWithoutYardInput = {
 export type TrainingSessionCreateWithoutAccidentReportsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -2906,6 +5703,9 @@ export type TrainingSessionCreateWithoutAccidentReportsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -2913,6 +5713,9 @@ export type TrainingSessionCreateWithoutAccidentReportsInput = {
 export type TrainingSessionUncheckedCreateWithoutAccidentReportsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -2921,10 +5724,19 @@ export type TrainingSessionUncheckedCreateWithoutAccidentReportsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -2934,6 +5746,9 @@ export type TrainingSessionUncheckedCreateWithoutAccidentReportsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -2969,6 +5784,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutAccidentReportsInput = {
 export type TrainingSessionUpdateWithoutAccidentReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -2978,14 +5797,42 @@ export type TrainingSessionUpdateWithoutAccidentReportsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -2995,6 +5842,9 @@ export type TrainingSessionUpdateWithoutAccidentReportsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -3002,6 +5852,15 @@ export type TrainingSessionUpdateWithoutAccidentReportsInput = {
 export type TrainingSessionUncheckedUpdateWithoutAccidentReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3015,10 +5874,39 @@ export type TrainingSessionUncheckedUpdateWithoutAccidentReportsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3028,6 +5916,9 @@ export type TrainingSessionUncheckedUpdateWithoutAccidentReportsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -3035,17 +5926,29 @@ export type TrainingSessionUncheckedUpdateWithoutAccidentReportsInput = {
 export type TrainingSessionCreateWithoutBookingInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3056,6 +5959,9 @@ export type TrainingSessionCreateWithoutBookingInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3063,6 +5969,9 @@ export type TrainingSessionCreateWithoutBookingInput = {
 export type TrainingSessionUncheckedCreateWithoutBookingInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -3071,9 +5980,18 @@ export type TrainingSessionUncheckedCreateWithoutBookingInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3084,6 +6002,9 @@ export type TrainingSessionUncheckedCreateWithoutBookingInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3119,6 +6040,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutBookingInput = {
 export type TrainingSessionUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -3128,13 +6053,41 @@ export type TrainingSessionUpdateWithoutBookingInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -3145,6 +6098,9 @@ export type TrainingSessionUpdateWithoutBookingInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -3152,6 +6108,15 @@ export type TrainingSessionUpdateWithoutBookingInput = {
 export type TrainingSessionUncheckedUpdateWithoutBookingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3165,9 +6130,38 @@ export type TrainingSessionUncheckedUpdateWithoutBookingInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3178,6 +6172,9 @@ export type TrainingSessionUncheckedUpdateWithoutBookingInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -3185,18 +6182,30 @@ export type TrainingSessionUncheckedUpdateWithoutBookingInput = {
 export type TrainingSessionCreateWithoutOverrideLogsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3206,6 +6215,9 @@ export type TrainingSessionCreateWithoutOverrideLogsInput = {
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3213,6 +6225,9 @@ export type TrainingSessionCreateWithoutOverrideLogsInput = {
 export type TrainingSessionUncheckedCreateWithoutOverrideLogsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -3221,10 +6236,19 @@ export type TrainingSessionUncheckedCreateWithoutOverrideLogsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3234,6 +6258,9 @@ export type TrainingSessionUncheckedCreateWithoutOverrideLogsInput = {
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3269,6 +6296,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutOverrideLogsInput = {
 export type TrainingSessionUpdateWithoutOverrideLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -3278,14 +6309,42 @@ export type TrainingSessionUpdateWithoutOverrideLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -3295,6 +6354,9 @@ export type TrainingSessionUpdateWithoutOverrideLogsInput = {
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -3302,6 +6364,15 @@ export type TrainingSessionUpdateWithoutOverrideLogsInput = {
 export type TrainingSessionUncheckedUpdateWithoutOverrideLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3315,10 +6386,39 @@ export type TrainingSessionUncheckedUpdateWithoutOverrideLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3328,6 +6428,9 @@ export type TrainingSessionUncheckedUpdateWithoutOverrideLogsInput = {
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -3335,18 +6438,30 @@ export type TrainingSessionUncheckedUpdateWithoutOverrideLogsInput = {
 export type TrainingSessionCreateWithoutSubstitutionsFromInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3356,6 +6471,9 @@ export type TrainingSessionCreateWithoutSubstitutionsFromInput = {
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3363,6 +6481,9 @@ export type TrainingSessionCreateWithoutSubstitutionsFromInput = {
 export type TrainingSessionUncheckedCreateWithoutSubstitutionsFromInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -3371,10 +6492,19 @@ export type TrainingSessionUncheckedCreateWithoutSubstitutionsFromInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3384,6 +6514,9 @@ export type TrainingSessionUncheckedCreateWithoutSubstitutionsFromInput = {
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3399,18 +6532,30 @@ export type TrainingSessionCreateOrConnectWithoutSubstitutionsFromInput = {
 export type TrainingSessionCreateWithoutSubstitutionsToInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3420,6 +6565,9 @@ export type TrainingSessionCreateWithoutSubstitutionsToInput = {
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3427,6 +6575,9 @@ export type TrainingSessionCreateWithoutSubstitutionsToInput = {
 export type TrainingSessionUncheckedCreateWithoutSubstitutionsToInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -3435,10 +6586,19 @@ export type TrainingSessionUncheckedCreateWithoutSubstitutionsToInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3448,6 +6608,9 @@ export type TrainingSessionUncheckedCreateWithoutSubstitutionsToInput = {
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3483,6 +6646,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutSubstitutionsFromInput = {
 export type TrainingSessionUpdateWithoutSubstitutionsFromInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -3492,14 +6659,42 @@ export type TrainingSessionUpdateWithoutSubstitutionsFromInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -3509,6 +6704,9 @@ export type TrainingSessionUpdateWithoutSubstitutionsFromInput = {
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -3516,6 +6714,15 @@ export type TrainingSessionUpdateWithoutSubstitutionsFromInput = {
 export type TrainingSessionUncheckedUpdateWithoutSubstitutionsFromInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3529,10 +6736,39 @@ export type TrainingSessionUncheckedUpdateWithoutSubstitutionsFromInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3542,6 +6778,9 @@ export type TrainingSessionUncheckedUpdateWithoutSubstitutionsFromInput = {
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -3569,6 +6808,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutSubstitutionsToInput = {
 export type TrainingSessionUpdateWithoutSubstitutionsToInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -3578,14 +6821,42 @@ export type TrainingSessionUpdateWithoutSubstitutionsToInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -3595,6 +6866,9 @@ export type TrainingSessionUpdateWithoutSubstitutionsToInput = {
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -3602,6 +6876,15 @@ export type TrainingSessionUpdateWithoutSubstitutionsToInput = {
 export type TrainingSessionUncheckedUpdateWithoutSubstitutionsToInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3615,10 +6898,39 @@ export type TrainingSessionUncheckedUpdateWithoutSubstitutionsToInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3628,25 +6940,40 @@ export type TrainingSessionUncheckedUpdateWithoutSubstitutionsToInput = {
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
-export type TrainingSessionCreateWithoutTripLogsInput = {
+export type TrainingSessionCreateWithoutRescheduleRequestsInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3657,12 +6984,18 @@ export type TrainingSessionCreateWithoutTripLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
 
-export type TrainingSessionUncheckedCreateWithoutTripLogsInput = {
+export type TrainingSessionUncheckedCreateWithoutRescheduleRequestsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -3671,10 +7004,19 @@ export type TrainingSessionUncheckedCreateWithoutTripLogsInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3685,6 +7027,522 @@ export type TrainingSessionUncheckedCreateWithoutTripLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutRescheduleRequestsInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutRescheduleRequestsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutRescheduleRequestsInput
+  >;
+};
+
+export type TrainingSessionUpsertWithoutRescheduleRequestsInput = {
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutRescheduleRequestsInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutRescheduleRequestsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutRescheduleRequestsInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutRescheduleRequestsInput
+  >;
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+export type TrainingSessionUpdateToOneWithWhereWithoutRescheduleRequestsInput =
+  {
+    where?: Prisma.TrainingSessionWhereInput;
+    data: Prisma.XOR<
+      Prisma.TrainingSessionUpdateWithoutRescheduleRequestsInput,
+      Prisma.TrainingSessionUncheckedUpdateWithoutRescheduleRequestsInput
+    >;
+  };
+
+export type TrainingSessionUpdateWithoutRescheduleRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutRescheduleRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionCreateWithoutSchedulingHistoryInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutSchedulingHistoryInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutSchedulingHistoryInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutSchedulingHistoryInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutSchedulingHistoryInput
+  >;
+};
+
+export type TrainingSessionUpsertWithoutSchedulingHistoryInput = {
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutSchedulingHistoryInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutSchedulingHistoryInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutSchedulingHistoryInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutSchedulingHistoryInput
+  >;
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+export type TrainingSessionUpdateToOneWithWhereWithoutSchedulingHistoryInput = {
+  where?: Prisma.TrainingSessionWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutSchedulingHistoryInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutSchedulingHistoryInput
+  >;
+};
+
+export type TrainingSessionUpdateWithoutSchedulingHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutSchedulingHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionCreateWithoutTripLogsInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutTripLogsInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
 };
 
@@ -3719,6 +7577,10 @@ export type TrainingSessionUpdateToOneWithWhereWithoutTripLogsInput = {
 export type TrainingSessionUpdateWithoutTripLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -3728,14 +7590,42 @@ export type TrainingSessionUpdateWithoutTripLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -3746,12 +7636,24 @@ export type TrainingSessionUpdateWithoutTripLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
 };
 
 export type TrainingSessionUncheckedUpdateWithoutTripLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3765,10 +7667,39 @@ export type TrainingSessionUncheckedUpdateWithoutTripLogsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -3779,23 +7710,38 @@ export type TrainingSessionUncheckedUpdateWithoutTripLogsInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
 };
 
 export type TrainingSessionCreateWithoutTrainerInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3806,6 +7752,9 @@ export type TrainingSessionCreateWithoutTrainerInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3813,6 +7762,9 @@ export type TrainingSessionCreateWithoutTrainerInput = {
 export type TrainingSessionUncheckedCreateWithoutTrainerInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   traineeUserId: string;
   vehicleId: string;
   yardId: string;
@@ -3820,10 +7772,19 @@ export type TrainingSessionUncheckedCreateWithoutTrainerInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3834,6 +7795,9 @@ export type TrainingSessionUncheckedCreateWithoutTrainerInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3856,17 +7820,29 @@ export type TrainingSessionCreateManyTrainerInputEnvelope = {
 export type TrainingSessionCreateWithoutTraineeInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
   createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3877,6 +7853,9 @@ export type TrainingSessionCreateWithoutTraineeInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3884,6 +7863,9 @@ export type TrainingSessionCreateWithoutTraineeInput = {
 export type TrainingSessionUncheckedCreateWithoutTraineeInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   vehicleId: string;
   yardId: string;
@@ -3891,10 +7873,19 @@ export type TrainingSessionUncheckedCreateWithoutTraineeInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3905,6 +7896,9 @@ export type TrainingSessionUncheckedCreateWithoutTraineeInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3927,17 +7921,29 @@ export type TrainingSessionCreateManyTraineeInputEnvelope = {
 export type TrainingSessionCreateWithoutCreatedByInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
   trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
   trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
   vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
   yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSessionsCancelledInput;
   booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
@@ -3948,6 +7954,9 @@ export type TrainingSessionCreateWithoutCreatedByInput = {
   overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
 };
@@ -3955,6 +7964,9 @@ export type TrainingSessionCreateWithoutCreatedByInput = {
 export type TrainingSessionUncheckedCreateWithoutCreatedByInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -3963,9 +7975,18 @@ export type TrainingSessionUncheckedCreateWithoutCreatedByInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
@@ -3976,6 +7997,9 @@ export type TrainingSessionUncheckedCreateWithoutCreatedByInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
   tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
 };
@@ -3992,6 +8016,107 @@ export type TrainingSessionCreateManyCreatedByInputEnvelope = {
   data:
     | Prisma.TrainingSessionCreateManyCreatedByInput
     | Prisma.TrainingSessionCreateManyCreatedByInput[];
+  skipDuplicates?: boolean;
+};
+
+export type TrainingSessionCreateWithoutCancelledByInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainingSessionsInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutTrainingSessionsInput;
+  trainer: Prisma.UserCreateNestedOneWithoutSessionsAsTrainerInput;
+  trainee: Prisma.UserCreateNestedOneWithoutSessionsAsTraineeInput;
+  vehicle: Prisma.VehicleCreateNestedOneWithoutSessionsInput;
+  yard: Prisma.YardCreateNestedOneWithoutSessionsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutSessionsCreatedInput;
+  booking?: Prisma.BookingCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionUncheckedCreateWithoutCancelledByInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  booking?: Prisma.BookingUncheckedCreateNestedOneWithoutSessionInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedCreateNestedOneWithoutSessionInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedCreateNestedManyWithoutSessionInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedCreateNestedManyWithoutSessionInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutSessionInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutSessionInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutSessionInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutSessionInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutSessionInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedCreateNestedManyWithoutSessionInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalSessionInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementSessionInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedCreateNestedManyWithoutSessionInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedCreateNestedManyWithoutSessionInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutSessionInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutSessionInput;
+};
+
+export type TrainingSessionCreateOrConnectWithoutCancelledByInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutCancelledByInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput
+  >;
+};
+
+export type TrainingSessionCreateManyCancelledByInputEnvelope = {
+  data:
+    | Prisma.TrainingSessionCreateManyCancelledByInput
+    | Prisma.TrainingSessionCreateManyCancelledByInput[];
   skipDuplicates?: boolean;
 };
 
@@ -4079,24 +8204,66 @@ export type TrainingSessionUpdateManyWithWhereWithoutCreatedByInput = {
   >;
 };
 
-export type TrainingSessionCreateManyVehicleInput = {
+export type TrainingSessionUpsertWithWhereUniqueWithoutCancelledByInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutCancelledByInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutCancelledByInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainingSessionCreateWithoutCancelledByInput,
+    Prisma.TrainingSessionUncheckedCreateWithoutCancelledByInput
+  >;
+};
+
+export type TrainingSessionUpdateWithWhereUniqueWithoutCancelledByInput = {
+  where: Prisma.TrainingSessionWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateWithoutCancelledByInput,
+    Prisma.TrainingSessionUncheckedUpdateWithoutCancelledByInput
+  >;
+};
+
+export type TrainingSessionUpdateManyWithWhereWithoutCancelledByInput = {
+  where: Prisma.TrainingSessionScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainingSessionUpdateManyMutationInput,
+    Prisma.TrainingSessionUncheckedUpdateManyWithoutCancelledByInput
+  >;
+};
+
+export type TrainingSessionCreateManyEnrollmentInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
+  vehicleId: string;
   yardId: string;
   startAt: Date | string;
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
 
-export type TrainingSessionUpdateWithoutVehicleInput = {
+export type TrainingSessionUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -4106,13 +8273,41 @@ export type TrainingSessionUpdateWithoutVehicleInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -4123,6 +8318,226 @@ export type TrainingSessionUpdateWithoutVehicleInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutEnrollmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateManyWithoutEnrollmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type TrainingSessionCreateManyVehicleInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type TrainingSessionUpdateWithoutVehicleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -4130,6 +8545,15 @@ export type TrainingSessionUpdateWithoutVehicleInput = {
 export type TrainingSessionUncheckedUpdateWithoutVehicleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   yardId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4142,10 +8566,39 @@ export type TrainingSessionUncheckedUpdateWithoutVehicleInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4156,6 +8609,9 @@ export type TrainingSessionUncheckedUpdateWithoutVehicleInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -4163,6 +8619,15 @@ export type TrainingSessionUncheckedUpdateWithoutVehicleInput = {
 export type TrainingSessionUncheckedUpdateManyWithoutVehicleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   yardId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4172,6 +8637,256 @@ export type TrainingSessionUncheckedUpdateManyWithoutVehicleInput = {
     | Prisma.EnumSessionStatusFieldUpdateOperationsInput
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type TrainingSessionCreateManyBranchInput = {
+  id?: string;
+  referenceId: string;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type TrainingSessionUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -4183,6 +8898,9 @@ export type TrainingSessionUncheckedUpdateManyWithoutVehicleInput = {
 export type TrainingSessionCreateManyYardInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -4190,6 +8908,13 @@ export type TrainingSessionCreateManyYardInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -4198,6 +8923,10 @@ export type TrainingSessionCreateManyYardInput = {
 export type TrainingSessionUpdateWithoutYardInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -4207,13 +8936,41 @@ export type TrainingSessionUpdateWithoutYardInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -4224,6 +8981,9 @@ export type TrainingSessionUpdateWithoutYardInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -4231,6 +8991,15 @@ export type TrainingSessionUpdateWithoutYardInput = {
 export type TrainingSessionUncheckedUpdateWithoutYardInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4243,10 +9012,39 @@ export type TrainingSessionUncheckedUpdateWithoutYardInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4257,6 +9055,9 @@ export type TrainingSessionUncheckedUpdateWithoutYardInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -4264,6 +9065,15 @@ export type TrainingSessionUncheckedUpdateWithoutYardInput = {
 export type TrainingSessionUncheckedUpdateManyWithoutYardInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4273,6 +9083,33 @@ export type TrainingSessionUncheckedUpdateManyWithoutYardInput = {
     | Prisma.EnumSessionStatusFieldUpdateOperationsInput
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -4284,6 +9121,9 @@ export type TrainingSessionUncheckedUpdateManyWithoutYardInput = {
 export type TrainingSessionCreateManyTrainerInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   traineeUserId: string;
   vehicleId: string;
   yardId: string;
@@ -4291,6 +9131,13 @@ export type TrainingSessionCreateManyTrainerInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -4299,6 +9146,9 @@ export type TrainingSessionCreateManyTrainerInput = {
 export type TrainingSessionCreateManyTraineeInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   vehicleId: string;
   yardId: string;
@@ -4306,6 +9156,13 @@ export type TrainingSessionCreateManyTraineeInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -4314,6 +9171,9 @@ export type TrainingSessionCreateManyTraineeInput = {
 export type TrainingSessionCreateManyCreatedByInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   trainerUserId: string;
   traineeUserId: string;
   vehicleId: string;
@@ -4322,6 +9182,38 @@ export type TrainingSessionCreateManyCreatedByInput = {
   endAt: Date | string;
   status?: $Enums.SessionStatus;
   overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  cancelledById?: string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type TrainingSessionCreateManyCancelledByInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  enrollmentId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  trainerUserId: string;
+  traineeUserId: string;
+  vehicleId: string;
+  yardId: string;
+  startAt: Date | string;
+  endAt: Date | string;
+  status?: $Enums.SessionStatus;
+  overrideReason?: string | null;
+  notes?: string | null;
+  cancellationReason?: string | null;
+  cancelledAt?: Date | string | null;
+  terminatedEarlyAt?: Date | string | null;
+  terminationReason?: string | null;
+  terminatedById?: string | null;
+  createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -4329,6 +9221,10 @@ export type TrainingSessionCreateManyCreatedByInput = {
 export type TrainingSessionUpdateWithoutTrainerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -4338,13 +9234,41 @@ export type TrainingSessionUpdateWithoutTrainerInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -4355,6 +9279,9 @@ export type TrainingSessionUpdateWithoutTrainerInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -4362,6 +9289,15 @@ export type TrainingSessionUpdateWithoutTrainerInput = {
 export type TrainingSessionUncheckedUpdateWithoutTrainerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
   yardId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4374,10 +9310,39 @@ export type TrainingSessionUncheckedUpdateWithoutTrainerInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4388,6 +9353,9 @@ export type TrainingSessionUncheckedUpdateWithoutTrainerInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -4395,6 +9363,15 @@ export type TrainingSessionUncheckedUpdateWithoutTrainerInput = {
 export type TrainingSessionUncheckedUpdateManyWithoutTrainerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
   yardId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4404,6 +9381,33 @@ export type TrainingSessionUncheckedUpdateManyWithoutTrainerInput = {
     | Prisma.EnumSessionStatusFieldUpdateOperationsInput
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -4415,6 +9419,10 @@ export type TrainingSessionUncheckedUpdateManyWithoutTrainerInput = {
 export type TrainingSessionUpdateWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -4424,13 +9432,41 @@ export type TrainingSessionUpdateWithoutTraineeInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
   createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -4441,6 +9477,9 @@ export type TrainingSessionUpdateWithoutTraineeInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -4448,6 +9487,15 @@ export type TrainingSessionUpdateWithoutTraineeInput = {
 export type TrainingSessionUncheckedUpdateWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
   yardId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4460,10 +9508,39 @@ export type TrainingSessionUncheckedUpdateWithoutTraineeInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4474,6 +9551,9 @@ export type TrainingSessionUncheckedUpdateWithoutTraineeInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -4481,6 +9561,15 @@ export type TrainingSessionUncheckedUpdateWithoutTraineeInput = {
 export type TrainingSessionUncheckedUpdateManyWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
   yardId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4490,6 +9579,33 @@ export type TrainingSessionUncheckedUpdateManyWithoutTraineeInput = {
     | Prisma.EnumSessionStatusFieldUpdateOperationsInput
     | $Enums.SessionStatus;
   overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -4501,6 +9617,10 @@ export type TrainingSessionUncheckedUpdateManyWithoutTraineeInput = {
 export type TrainingSessionUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   status?:
@@ -4510,13 +9630,41 @@ export type TrainingSessionUpdateWithoutCreatedByInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
   trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
   yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  cancelledBy?: Prisma.UserUpdateOneWithoutSessionsCancelledNestedInput;
   booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
@@ -4527,6 +9675,9 @@ export type TrainingSessionUpdateWithoutCreatedByInput = {
   overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
 };
@@ -4534,6 +9685,15 @@ export type TrainingSessionUpdateWithoutCreatedByInput = {
 export type TrainingSessionUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4547,9 +9707,38 @@ export type TrainingSessionUncheckedUpdateWithoutCreatedByInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
   attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
@@ -4560,6 +9749,9 @@ export type TrainingSessionUncheckedUpdateWithoutCreatedByInput = {
   overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
   substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
   substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
   feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
   tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
 };
@@ -4567,6 +9759,15 @@ export type TrainingSessionUncheckedUpdateWithoutCreatedByInput = {
 export type TrainingSessionUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -4580,6 +9781,225 @@ export type TrainingSessionUncheckedUpdateManyWithoutCreatedByInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  cancelledById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type TrainingSessionUpdateWithoutCancelledByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutTrainingSessionsNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutTrainingSessionsNestedInput;
+  trainer?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTrainerNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutSessionsAsTraineeNestedInput;
+  vehicle?: Prisma.VehicleUpdateOneRequiredWithoutSessionsNestedInput;
+  yard?: Prisma.YardUpdateOneRequiredWithoutSessionsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutSessionsCreatedNestedInput;
+  booking?: Prisma.BookingUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateWithoutCancelledByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  booking?: Prisma.BookingUncheckedUpdateOneWithoutSessionNestedInput;
+  attendanceRecord?: Prisma.AttendanceRecordUncheckedUpdateOneWithoutSessionNestedInput;
+  qrTokens?: Prisma.QrCodeTokenUncheckedUpdateManyWithoutSessionNestedInput;
+  attendanceLogs?: Prisma.QrAttendanceLogUncheckedUpdateManyWithoutSessionNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutSessionNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutSessionNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutSessionNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutSessionNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutSessionNestedInput;
+  overrideLogs?: Prisma.SessionOverrideLogUncheckedUpdateManyWithoutSessionNestedInput;
+  substitutionsFrom?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalSessionNestedInput;
+  substitutionsTo?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementSessionNestedInput;
+  rescheduleRequests?: Prisma.SessionRescheduleRequestUncheckedUpdateManyWithoutSessionNestedInput;
+  schedulingHistory?: Prisma.SchedulingHistoryUncheckedUpdateManyWithoutSessionNestedInput;
+  waitlistAssignments?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput;
+  feedbackRatings?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutSessionNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutSessionNestedInput;
+};
+
+export type TrainingSessionUncheckedUpdateManyWithoutCancelledByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  vehicleId?: Prisma.StringFieldUpdateOperationsInput | string;
+  yardId?: Prisma.StringFieldUpdateOperationsInput | string;
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  status?:
+    | Prisma.EnumSessionStatusFieldUpdateOperationsInput
+    | $Enums.SessionStatus;
+  overrideReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  cancellationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  cancelledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminatedEarlyAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  terminationReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  terminatedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -4589,6 +10009,7 @@ export type TrainingSessionUncheckedUpdateManyWithoutCreatedByInput = {
  */
 
 export type TrainingSessionCountOutputType = {
+  qrTokens: number;
   attendanceLogs: number;
   odometerLogs: number;
   skillScores: number;
@@ -4599,6 +10020,9 @@ export type TrainingSessionCountOutputType = {
   overrideLogs: number;
   substitutionsFrom: number;
   substitutionsTo: number;
+  rescheduleRequests: number;
+  schedulingHistory: number;
+  waitlistAssignments: number;
   feedbackRatings: number;
   tripLogs: number;
 };
@@ -4607,6 +10031,7 @@ export type TrainingSessionCountOutputTypeSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  qrTokens?: boolean | TrainingSessionCountOutputTypeCountQrTokensArgs;
   attendanceLogs?:
     | boolean
     | TrainingSessionCountOutputTypeCountAttendanceLogsArgs;
@@ -4631,6 +10056,15 @@ export type TrainingSessionCountOutputTypeSelect<
   substitutionsTo?:
     | boolean
     | TrainingSessionCountOutputTypeCountSubstitutionsToArgs;
+  rescheduleRequests?:
+    | boolean
+    | TrainingSessionCountOutputTypeCountRescheduleRequestsArgs;
+  schedulingHistory?:
+    | boolean
+    | TrainingSessionCountOutputTypeCountSchedulingHistoryArgs;
+  waitlistAssignments?:
+    | boolean
+    | TrainingSessionCountOutputTypeCountWaitlistAssignmentsArgs;
   feedbackRatings?:
     | boolean
     | TrainingSessionCountOutputTypeCountFeedbackRatingsArgs;
@@ -4648,6 +10082,16 @@ export type TrainingSessionCountOutputTypeDefaultArgs<
    * Select specific fields to fetch from the TrainingSessionCountOutputType
    */
   select?: Prisma.TrainingSessionCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * TrainingSessionCountOutputType without action
+ */
+export type TrainingSessionCountOutputTypeCountQrTokensArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.QrCodeTokenWhereInput;
 };
 
 /**
@@ -4753,6 +10197,36 @@ export type TrainingSessionCountOutputTypeCountSubstitutionsToArgs<
 /**
  * TrainingSessionCountOutputType without action
  */
+export type TrainingSessionCountOutputTypeCountRescheduleRequestsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.SessionRescheduleRequestWhereInput;
+};
+
+/**
+ * TrainingSessionCountOutputType without action
+ */
+export type TrainingSessionCountOutputTypeCountSchedulingHistoryArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.SchedulingHistoryWhereInput;
+};
+
+/**
+ * TrainingSessionCountOutputType without action
+ */
+export type TrainingSessionCountOutputTypeCountWaitlistAssignmentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.WaitlistEntryWhereInput;
+};
+
+/**
+ * TrainingSessionCountOutputType without action
+ */
 export type TrainingSessionCountOutputTypeCountFeedbackRatingsArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -4777,6 +10251,9 @@ export type TrainingSessionSelect<
   {
     id?: boolean;
     referenceId?: boolean;
+    branchId?: boolean;
+    enrollmentId?: boolean;
+    licenseClass?: boolean;
     trainerUserId?: boolean;
     traineeUserId?: boolean;
     vehicleId?: boolean;
@@ -4785,15 +10262,29 @@ export type TrainingSessionSelect<
     endAt?: boolean;
     status?: boolean;
     overrideReason?: boolean;
+    notes?: boolean;
+    cancellationReason?: boolean;
+    cancelledAt?: boolean;
+    cancelledById?: boolean;
+    terminatedEarlyAt?: boolean;
+    terminationReason?: boolean;
+    terminatedById?: boolean;
     createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    branch?: boolean | Prisma.TrainingSession$branchArgs<ExtArgs>;
+    enrollment?: boolean | Prisma.TrainingSession$enrollmentArgs<ExtArgs>;
     trainer?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
     yard?: boolean | Prisma.YardDefaultArgs<ExtArgs>;
     createdBy?: boolean | Prisma.TrainingSession$createdByArgs<ExtArgs>;
+    cancelledBy?: boolean | Prisma.TrainingSession$cancelledByArgs<ExtArgs>;
     booking?: boolean | Prisma.TrainingSession$bookingArgs<ExtArgs>;
+    attendanceRecord?:
+      | boolean
+      | Prisma.TrainingSession$attendanceRecordArgs<ExtArgs>;
+    qrTokens?: boolean | Prisma.TrainingSession$qrTokensArgs<ExtArgs>;
     attendanceLogs?:
       | boolean
       | Prisma.TrainingSession$attendanceLogsArgs<ExtArgs>;
@@ -4818,6 +10309,15 @@ export type TrainingSessionSelect<
     substitutionsTo?:
       | boolean
       | Prisma.TrainingSession$substitutionsToArgs<ExtArgs>;
+    rescheduleRequests?:
+      | boolean
+      | Prisma.TrainingSession$rescheduleRequestsArgs<ExtArgs>;
+    schedulingHistory?:
+      | boolean
+      | Prisma.TrainingSession$schedulingHistoryArgs<ExtArgs>;
+    waitlistAssignments?:
+      | boolean
+      | Prisma.TrainingSession$waitlistAssignmentsArgs<ExtArgs>;
     feedbackRatings?:
       | boolean
       | Prisma.TrainingSession$feedbackRatingsArgs<ExtArgs>;
@@ -4836,6 +10336,9 @@ export type TrainingSessionSelectCreateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    branchId?: boolean;
+    enrollmentId?: boolean;
+    licenseClass?: boolean;
     trainerUserId?: boolean;
     traineeUserId?: boolean;
     vehicleId?: boolean;
@@ -4844,14 +10347,24 @@ export type TrainingSessionSelectCreateManyAndReturn<
     endAt?: boolean;
     status?: boolean;
     overrideReason?: boolean;
+    notes?: boolean;
+    cancellationReason?: boolean;
+    cancelledAt?: boolean;
+    cancelledById?: boolean;
+    terminatedEarlyAt?: boolean;
+    terminationReason?: boolean;
+    terminatedById?: boolean;
     createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    branch?: boolean | Prisma.TrainingSession$branchArgs<ExtArgs>;
+    enrollment?: boolean | Prisma.TrainingSession$enrollmentArgs<ExtArgs>;
     trainer?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
     yard?: boolean | Prisma.YardDefaultArgs<ExtArgs>;
     createdBy?: boolean | Prisma.TrainingSession$createdByArgs<ExtArgs>;
+    cancelledBy?: boolean | Prisma.TrainingSession$cancelledByArgs<ExtArgs>;
   },
   ExtArgs['result']['trainingSession']
 >;
@@ -4863,6 +10376,9 @@ export type TrainingSessionSelectUpdateManyAndReturn<
   {
     id?: boolean;
     referenceId?: boolean;
+    branchId?: boolean;
+    enrollmentId?: boolean;
+    licenseClass?: boolean;
     trainerUserId?: boolean;
     traineeUserId?: boolean;
     vehicleId?: boolean;
@@ -4871,14 +10387,24 @@ export type TrainingSessionSelectUpdateManyAndReturn<
     endAt?: boolean;
     status?: boolean;
     overrideReason?: boolean;
+    notes?: boolean;
+    cancellationReason?: boolean;
+    cancelledAt?: boolean;
+    cancelledById?: boolean;
+    terminatedEarlyAt?: boolean;
+    terminationReason?: boolean;
+    terminatedById?: boolean;
     createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    branch?: boolean | Prisma.TrainingSession$branchArgs<ExtArgs>;
+    enrollment?: boolean | Prisma.TrainingSession$enrollmentArgs<ExtArgs>;
     trainer?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
     yard?: boolean | Prisma.YardDefaultArgs<ExtArgs>;
     createdBy?: boolean | Prisma.TrainingSession$createdByArgs<ExtArgs>;
+    cancelledBy?: boolean | Prisma.TrainingSession$cancelledByArgs<ExtArgs>;
   },
   ExtArgs['result']['trainingSession']
 >;
@@ -4886,6 +10412,9 @@ export type TrainingSessionSelectUpdateManyAndReturn<
 export type TrainingSessionSelectScalar = {
   id?: boolean;
   referenceId?: boolean;
+  branchId?: boolean;
+  enrollmentId?: boolean;
+  licenseClass?: boolean;
   trainerUserId?: boolean;
   traineeUserId?: boolean;
   vehicleId?: boolean;
@@ -4894,6 +10423,13 @@ export type TrainingSessionSelectScalar = {
   endAt?: boolean;
   status?: boolean;
   overrideReason?: boolean;
+  notes?: boolean;
+  cancellationReason?: boolean;
+  cancelledAt?: boolean;
+  cancelledById?: boolean;
+  terminatedEarlyAt?: boolean;
+  terminationReason?: boolean;
+  terminatedById?: boolean;
   createdById?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
@@ -4905,6 +10441,9 @@ export type TrainingSessionOmit<
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
   | 'referenceId'
+  | 'branchId'
+  | 'enrollmentId'
+  | 'licenseClass'
   | 'trainerUserId'
   | 'traineeUserId'
   | 'vehicleId'
@@ -4913,6 +10452,13 @@ export type TrainingSessionOmit<
   | 'endAt'
   | 'status'
   | 'overrideReason'
+  | 'notes'
+  | 'cancellationReason'
+  | 'cancelledAt'
+  | 'cancelledById'
+  | 'terminatedEarlyAt'
+  | 'terminationReason'
+  | 'terminatedById'
   | 'createdById'
   | 'createdAt'
   | 'updatedAt',
@@ -4922,12 +10468,19 @@ export type TrainingSessionInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  branch?: boolean | Prisma.TrainingSession$branchArgs<ExtArgs>;
+  enrollment?: boolean | Prisma.TrainingSession$enrollmentArgs<ExtArgs>;
   trainer?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
   yard?: boolean | Prisma.YardDefaultArgs<ExtArgs>;
   createdBy?: boolean | Prisma.TrainingSession$createdByArgs<ExtArgs>;
+  cancelledBy?: boolean | Prisma.TrainingSession$cancelledByArgs<ExtArgs>;
   booking?: boolean | Prisma.TrainingSession$bookingArgs<ExtArgs>;
+  attendanceRecord?:
+    | boolean
+    | Prisma.TrainingSession$attendanceRecordArgs<ExtArgs>;
+  qrTokens?: boolean | Prisma.TrainingSession$qrTokensArgs<ExtArgs>;
   attendanceLogs?: boolean | Prisma.TrainingSession$attendanceLogsArgs<ExtArgs>;
   odometerLogs?: boolean | Prisma.TrainingSession$odometerLogsArgs<ExtArgs>;
   skillScores?: boolean | Prisma.TrainingSession$skillScoresArgs<ExtArgs>;
@@ -4950,6 +10503,15 @@ export type TrainingSessionInclude<
   substitutionsTo?:
     | boolean
     | Prisma.TrainingSession$substitutionsToArgs<ExtArgs>;
+  rescheduleRequests?:
+    | boolean
+    | Prisma.TrainingSession$rescheduleRequestsArgs<ExtArgs>;
+  schedulingHistory?:
+    | boolean
+    | Prisma.TrainingSession$schedulingHistoryArgs<ExtArgs>;
+  waitlistAssignments?:
+    | boolean
+    | Prisma.TrainingSession$waitlistAssignmentsArgs<ExtArgs>;
   feedbackRatings?:
     | boolean
     | Prisma.TrainingSession$feedbackRatingsArgs<ExtArgs>;
@@ -4960,21 +10522,27 @@ export type TrainingSessionIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  branch?: boolean | Prisma.TrainingSession$branchArgs<ExtArgs>;
+  enrollment?: boolean | Prisma.TrainingSession$enrollmentArgs<ExtArgs>;
   trainer?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
   yard?: boolean | Prisma.YardDefaultArgs<ExtArgs>;
   createdBy?: boolean | Prisma.TrainingSession$createdByArgs<ExtArgs>;
+  cancelledBy?: boolean | Prisma.TrainingSession$cancelledByArgs<ExtArgs>;
 };
 export type TrainingSessionIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
+  branch?: boolean | Prisma.TrainingSession$branchArgs<ExtArgs>;
+  enrollment?: boolean | Prisma.TrainingSession$enrollmentArgs<ExtArgs>;
   trainer?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
   yard?: boolean | Prisma.YardDefaultArgs<ExtArgs>;
   createdBy?: boolean | Prisma.TrainingSession$createdByArgs<ExtArgs>;
+  cancelledBy?: boolean | Prisma.TrainingSession$cancelledByArgs<ExtArgs>;
 };
 
 export type $TrainingSessionPayload<
@@ -4983,12 +10551,17 @@ export type $TrainingSessionPayload<
 > = {
   name: 'TrainingSession';
   objects: {
+    branch: Prisma.$BranchPayload<ExtArgs> | null;
+    enrollment: Prisma.$EnrollmentPayload<ExtArgs> | null;
     trainer: Prisma.$UserPayload<ExtArgs>;
     trainee: Prisma.$UserPayload<ExtArgs>;
     vehicle: Prisma.$VehiclePayload<ExtArgs>;
     yard: Prisma.$YardPayload<ExtArgs>;
     createdBy: Prisma.$UserPayload<ExtArgs> | null;
+    cancelledBy: Prisma.$UserPayload<ExtArgs> | null;
     booking: Prisma.$BookingPayload<ExtArgs> | null;
+    attendanceRecord: Prisma.$AttendanceRecordPayload<ExtArgs> | null;
+    qrTokens: Prisma.$QrCodeTokenPayload<ExtArgs>[];
     attendanceLogs: Prisma.$QrAttendanceLogPayload<ExtArgs>[];
     odometerLogs: Prisma.$OdometerStatusLogPayload<ExtArgs>[];
     skillScores: Prisma.$SkillScorePayload<ExtArgs>[];
@@ -4999,6 +10572,9 @@ export type $TrainingSessionPayload<
     overrideLogs: Prisma.$SessionOverrideLogPayload<ExtArgs>[];
     substitutionsFrom: Prisma.$SessionSubstitutionPayload<ExtArgs>[];
     substitutionsTo: Prisma.$SessionSubstitutionPayload<ExtArgs>[];
+    rescheduleRequests: Prisma.$SessionRescheduleRequestPayload<ExtArgs>[];
+    schedulingHistory: Prisma.$SchedulingHistoryPayload<ExtArgs>[];
+    waitlistAssignments: Prisma.$WaitlistEntryPayload<ExtArgs>[];
     feedbackRatings: Prisma.$FeedbackRatingPayload<ExtArgs>[];
     tripLogs: Prisma.$TripLogPayload<ExtArgs>[];
   };
@@ -5006,6 +10582,9 @@ export type $TrainingSessionPayload<
     {
       id: string;
       referenceId: string;
+      branchId: string | null;
+      enrollmentId: string | null;
+      licenseClass: $Enums.LicenseClass | null;
       trainerUserId: string;
       traineeUserId: string;
       vehicleId: string;
@@ -5014,6 +10593,13 @@ export type $TrainingSessionPayload<
       endAt: Date;
       status: $Enums.SessionStatus;
       overrideReason: string | null;
+      notes: string | null;
+      cancellationReason: string | null;
+      cancelledAt: Date | null;
+      cancelledById: string | null;
+      terminatedEarlyAt: Date | null;
+      terminationReason: string | null;
+      terminatedById: string | null;
       createdById: string | null;
       createdAt: Date;
       updatedAt: Date;
@@ -5579,6 +11165,32 @@ export interface Prisma__TrainingSessionClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  branch<T extends Prisma.TrainingSession$branchArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.TrainingSession$branchArgs<ExtArgs>>,
+  ): Prisma.Prisma__BranchClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$BranchPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  enrollment<T extends Prisma.TrainingSession$enrollmentArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.TrainingSession$enrollmentArgs<ExtArgs>>,
+  ): Prisma.Prisma__EnrollmentClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$EnrollmentPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   trainer<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__UserClient<
@@ -5648,6 +11260,19 @@ export interface Prisma__TrainingSessionClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  cancelledBy<T extends Prisma.TrainingSession$cancelledByArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.TrainingSession$cancelledByArgs<ExtArgs>>,
+  ): Prisma.Prisma__UserClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$UserPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   booking<T extends Prisma.TrainingSession$bookingArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.TrainingSession$bookingArgs<ExtArgs>>,
   ): Prisma.Prisma__BookingClient<
@@ -5660,6 +11285,35 @@ export interface Prisma__TrainingSessionClient<
     null,
     ExtArgs,
     GlobalOmitOptions
+  >;
+  attendanceRecord<
+    T extends Prisma.TrainingSession$attendanceRecordArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TrainingSession$attendanceRecordArgs<ExtArgs>
+    >,
+  ): Prisma.Prisma__AttendanceRecordClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$AttendanceRecordPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  qrTokens<T extends Prisma.TrainingSession$qrTokensArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.TrainingSession$qrTokensArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$QrCodeTokenPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
   >;
   attendanceLogs<
     T extends Prisma.TrainingSession$attendanceLogsArgs<ExtArgs> = {},
@@ -5803,6 +11457,54 @@ export interface Prisma__TrainingSessionClient<
       >
     | Null
   >;
+  rescheduleRequests<
+    T extends Prisma.TrainingSession$rescheduleRequestsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TrainingSession$rescheduleRequestsArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$SessionRescheduleRequestPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  schedulingHistory<
+    T extends Prisma.TrainingSession$schedulingHistoryArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TrainingSession$schedulingHistoryArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$SchedulingHistoryPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  waitlistAssignments<
+    T extends Prisma.TrainingSession$waitlistAssignmentsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TrainingSession$waitlistAssignmentsArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$WaitlistEntryPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   feedbackRatings<
     T extends Prisma.TrainingSession$feedbackRatingsArgs<ExtArgs> = {},
   >(
@@ -5874,6 +11576,9 @@ export interface Prisma__TrainingSessionClient<
 export interface TrainingSessionFieldRefs {
   readonly id: Prisma.FieldRef<'TrainingSession', 'String'>;
   readonly referenceId: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly branchId: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly enrollmentId: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly licenseClass: Prisma.FieldRef<'TrainingSession', 'LicenseClass'>;
   readonly trainerUserId: Prisma.FieldRef<'TrainingSession', 'String'>;
   readonly traineeUserId: Prisma.FieldRef<'TrainingSession', 'String'>;
   readonly vehicleId: Prisma.FieldRef<'TrainingSession', 'String'>;
@@ -5882,6 +11587,13 @@ export interface TrainingSessionFieldRefs {
   readonly endAt: Prisma.FieldRef<'TrainingSession', 'DateTime'>;
   readonly status: Prisma.FieldRef<'TrainingSession', 'SessionStatus'>;
   readonly overrideReason: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly notes: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly cancellationReason: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly cancelledAt: Prisma.FieldRef<'TrainingSession', 'DateTime'>;
+  readonly cancelledById: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly terminatedEarlyAt: Prisma.FieldRef<'TrainingSession', 'DateTime'>;
+  readonly terminationReason: Prisma.FieldRef<'TrainingSession', 'String'>;
+  readonly terminatedById: Prisma.FieldRef<'TrainingSession', 'String'>;
   readonly createdById: Prisma.FieldRef<'TrainingSession', 'String'>;
   readonly createdAt: Prisma.FieldRef<'TrainingSession', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'TrainingSession', 'DateTime'>;
@@ -6356,9 +12068,75 @@ export type TrainingSessionDeleteManyArgs<
 };
 
 /**
+ * TrainingSession.branch
+ */
+export type TrainingSession$branchArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null;
+  where?: Prisma.BranchWhereInput;
+};
+
+/**
+ * TrainingSession.enrollment
+ */
+export type TrainingSession$enrollmentArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Enrollment
+   */
+  select?: Prisma.EnrollmentSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Enrollment
+   */
+  omit?: Prisma.EnrollmentOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentInclude<ExtArgs> | null;
+  where?: Prisma.EnrollmentWhereInput;
+};
+
+/**
  * TrainingSession.createdBy
  */
 export type TrainingSession$createdByArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null;
+  where?: Prisma.UserWhereInput;
+};
+
+/**
+ * TrainingSession.cancelledBy
+ */
+export type TrainingSession$cancelledByArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
@@ -6397,6 +12175,59 @@ export type TrainingSession$bookingArgs<
    */
   include?: Prisma.BookingInclude<ExtArgs> | null;
   where?: Prisma.BookingWhereInput;
+};
+
+/**
+ * TrainingSession.attendanceRecord
+ */
+export type TrainingSession$attendanceRecordArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the AttendanceRecord
+   */
+  select?: Prisma.AttendanceRecordSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the AttendanceRecord
+   */
+  omit?: Prisma.AttendanceRecordOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttendanceRecordInclude<ExtArgs> | null;
+  where?: Prisma.AttendanceRecordWhereInput;
+};
+
+/**
+ * TrainingSession.qrTokens
+ */
+export type TrainingSession$qrTokensArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the QrCodeToken
+   */
+  select?: Prisma.QrCodeTokenSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the QrCodeToken
+   */
+  omit?: Prisma.QrCodeTokenOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QrCodeTokenInclude<ExtArgs> | null;
+  where?: Prisma.QrCodeTokenWhereInput;
+  orderBy?:
+    | Prisma.QrCodeTokenOrderByWithRelationInput
+    | Prisma.QrCodeTokenOrderByWithRelationInput[];
+  cursor?: Prisma.QrCodeTokenWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.QrCodeTokenScalarFieldEnum
+    | Prisma.QrCodeTokenScalarFieldEnum[];
 };
 
 /**
@@ -6707,6 +12538,99 @@ export type TrainingSession$substitutionsToArgs<
   distinct?:
     | Prisma.SessionSubstitutionScalarFieldEnum
     | Prisma.SessionSubstitutionScalarFieldEnum[];
+};
+
+/**
+ * TrainingSession.rescheduleRequests
+ */
+export type TrainingSession$rescheduleRequestsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the SessionRescheduleRequest
+   */
+  select?: Prisma.SessionRescheduleRequestSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the SessionRescheduleRequest
+   */
+  omit?: Prisma.SessionRescheduleRequestOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionRescheduleRequestInclude<ExtArgs> | null;
+  where?: Prisma.SessionRescheduleRequestWhereInput;
+  orderBy?:
+    | Prisma.SessionRescheduleRequestOrderByWithRelationInput
+    | Prisma.SessionRescheduleRequestOrderByWithRelationInput[];
+  cursor?: Prisma.SessionRescheduleRequestWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.SessionRescheduleRequestScalarFieldEnum
+    | Prisma.SessionRescheduleRequestScalarFieldEnum[];
+};
+
+/**
+ * TrainingSession.schedulingHistory
+ */
+export type TrainingSession$schedulingHistoryArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the SchedulingHistory
+   */
+  select?: Prisma.SchedulingHistorySelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the SchedulingHistory
+   */
+  omit?: Prisma.SchedulingHistoryOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SchedulingHistoryInclude<ExtArgs> | null;
+  where?: Prisma.SchedulingHistoryWhereInput;
+  orderBy?:
+    | Prisma.SchedulingHistoryOrderByWithRelationInput
+    | Prisma.SchedulingHistoryOrderByWithRelationInput[];
+  cursor?: Prisma.SchedulingHistoryWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.SchedulingHistoryScalarFieldEnum
+    | Prisma.SchedulingHistoryScalarFieldEnum[];
+};
+
+/**
+ * TrainingSession.waitlistAssignments
+ */
+export type TrainingSession$waitlistAssignmentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the WaitlistEntry
+   */
+  select?: Prisma.WaitlistEntrySelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the WaitlistEntry
+   */
+  omit?: Prisma.WaitlistEntryOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WaitlistEntryInclude<ExtArgs> | null;
+  where?: Prisma.WaitlistEntryWhereInput;
+  orderBy?:
+    | Prisma.WaitlistEntryOrderByWithRelationInput
+    | Prisma.WaitlistEntryOrderByWithRelationInput[];
+  cursor?: Prisma.WaitlistEntryWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.WaitlistEntryScalarFieldEnum
+    | Prisma.WaitlistEntryScalarFieldEnum[];
 };
 
 /**

@@ -28,8 +28,14 @@ export type WaitlistEntryMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
   slotId: string | null;
+  branchId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   enrollmentId: string | null;
   traineeUserId: string | null;
+  preferredStartAt: Date | null;
+  preferredEndAt: Date | null;
+  notes: string | null;
+  assignedSessionId: string | null;
   status: $Enums.WaitlistOfferStatus | null;
   offeredAt: Date | null;
   expiresAt: Date | null;
@@ -41,8 +47,14 @@ export type WaitlistEntryMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
   slotId: string | null;
+  branchId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   enrollmentId: string | null;
   traineeUserId: string | null;
+  preferredStartAt: Date | null;
+  preferredEndAt: Date | null;
+  notes: string | null;
+  assignedSessionId: string | null;
   status: $Enums.WaitlistOfferStatus | null;
   offeredAt: Date | null;
   expiresAt: Date | null;
@@ -54,8 +66,14 @@ export type WaitlistEntryCountAggregateOutputType = {
   id: number;
   referenceId: number;
   slotId: number;
+  branchId: number;
+  licenseClass: number;
   enrollmentId: number;
   traineeUserId: number;
+  preferredStartAt: number;
+  preferredEndAt: number;
+  notes: number;
+  assignedSessionId: number;
   status: number;
   offeredAt: number;
   expiresAt: number;
@@ -68,8 +86,14 @@ export type WaitlistEntryMinAggregateInputType = {
   id?: true;
   referenceId?: true;
   slotId?: true;
+  branchId?: true;
+  licenseClass?: true;
   enrollmentId?: true;
   traineeUserId?: true;
+  preferredStartAt?: true;
+  preferredEndAt?: true;
+  notes?: true;
+  assignedSessionId?: true;
   status?: true;
   offeredAt?: true;
   expiresAt?: true;
@@ -81,8 +105,14 @@ export type WaitlistEntryMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
   slotId?: true;
+  branchId?: true;
+  licenseClass?: true;
   enrollmentId?: true;
   traineeUserId?: true;
+  preferredStartAt?: true;
+  preferredEndAt?: true;
+  notes?: true;
+  assignedSessionId?: true;
   status?: true;
   offeredAt?: true;
   expiresAt?: true;
@@ -94,8 +124,14 @@ export type WaitlistEntryCountAggregateInputType = {
   id?: true;
   referenceId?: true;
   slotId?: true;
+  branchId?: true;
+  licenseClass?: true;
   enrollmentId?: true;
   traineeUserId?: true;
+  preferredStartAt?: true;
+  preferredEndAt?: true;
+  notes?: true;
+  assignedSessionId?: true;
   status?: true;
   offeredAt?: true;
   expiresAt?: true;
@@ -190,9 +226,15 @@ export type WaitlistEntryGroupByArgs<
 export type WaitlistEntryGroupByOutputType = {
   id: string;
   referenceId: string;
-  slotId: string;
+  slotId: string | null;
+  branchId: string | null;
+  licenseClass: $Enums.LicenseClass | null;
   enrollmentId: string | null;
   traineeUserId: string;
+  preferredStartAt: Date | null;
+  preferredEndAt: Date | null;
+  notes: string | null;
+  assignedSessionId: string | null;
   status: $Enums.WaitlistOfferStatus;
   offeredAt: Date | null;
   expiresAt: Date | null;
@@ -223,9 +265,29 @@ export type WaitlistEntryWhereInput = {
   NOT?: Prisma.WaitlistEntryWhereInput | Prisma.WaitlistEntryWhereInput[];
   id?: Prisma.StringFilter<'WaitlistEntry'> | string;
   referenceId?: Prisma.StringFilter<'WaitlistEntry'> | string;
-  slotId?: Prisma.StringFilter<'WaitlistEntry'> | string;
+  slotId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+  branchId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'WaitlistEntry'>
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
   traineeUserId?: Prisma.StringFilter<'WaitlistEntry'> | string;
+  preferredStartAt?:
+    | Prisma.DateTimeNullableFilter<'WaitlistEntry'>
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.DateTimeNullableFilter<'WaitlistEntry'>
+    | Date
+    | string
+    | null;
+  notes?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+  assignedSessionId?:
+    | Prisma.StringNullableFilter<'WaitlistEntry'>
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFilter<'WaitlistEntry'>
     | $Enums.WaitlistOfferStatus;
@@ -241,28 +303,47 @@ export type WaitlistEntryWhereInput = {
     | null;
   createdAt?: Prisma.DateTimeFilter<'WaitlistEntry'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'WaitlistEntry'> | Date | string;
-  slot?: Prisma.XOR<Prisma.SlotScalarRelationFilter, Prisma.SlotWhereInput>;
+  slot?: Prisma.XOR<
+    Prisma.SlotNullableScalarRelationFilter,
+    Prisma.SlotWhereInput
+  > | null;
+  branch?: Prisma.XOR<
+    Prisma.BranchNullableScalarRelationFilter,
+    Prisma.BranchWhereInput
+  > | null;
   enrollment?: Prisma.XOR<
     Prisma.EnrollmentNullableScalarRelationFilter,
     Prisma.EnrollmentWhereInput
   > | null;
   trainee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+  assignedSession?: Prisma.XOR<
+    Prisma.TrainingSessionNullableScalarRelationFilter,
+    Prisma.TrainingSessionWhereInput
+  > | null;
 };
 
 export type WaitlistEntryOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
-  slotId?: Prisma.SortOrder;
+  slotId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
   enrollmentId?: Prisma.SortOrderInput | Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
+  preferredStartAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  preferredEndAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  assignedSessionId?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   offeredAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   slot?: Prisma.SlotOrderByWithRelationInput;
+  branch?: Prisma.BranchOrderByWithRelationInput;
   enrollment?: Prisma.EnrollmentOrderByWithRelationInput;
   trainee?: Prisma.UserOrderByWithRelationInput;
+  assignedSession?: Prisma.TrainingSessionOrderByWithRelationInput;
 };
 
 export type WaitlistEntryWhereUniqueInput = Prisma.AtLeast<
@@ -272,9 +353,29 @@ export type WaitlistEntryWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.WaitlistEntryWhereInput | Prisma.WaitlistEntryWhereInput[];
     OR?: Prisma.WaitlistEntryWhereInput[];
     NOT?: Prisma.WaitlistEntryWhereInput | Prisma.WaitlistEntryWhereInput[];
-    slotId?: Prisma.StringFilter<'WaitlistEntry'> | string;
+    slotId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+    branchId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+    licenseClass?:
+      | Prisma.EnumLicenseClassNullableFilter<'WaitlistEntry'>
+      | $Enums.LicenseClass
+      | null;
     enrollmentId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
     traineeUserId?: Prisma.StringFilter<'WaitlistEntry'> | string;
+    preferredStartAt?:
+      | Prisma.DateTimeNullableFilter<'WaitlistEntry'>
+      | Date
+      | string
+      | null;
+    preferredEndAt?:
+      | Prisma.DateTimeNullableFilter<'WaitlistEntry'>
+      | Date
+      | string
+      | null;
+    notes?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+    assignedSessionId?:
+      | Prisma.StringNullableFilter<'WaitlistEntry'>
+      | string
+      | null;
     status?:
       | Prisma.EnumWaitlistOfferStatusFilter<'WaitlistEntry'>
       | $Enums.WaitlistOfferStatus;
@@ -290,7 +391,14 @@ export type WaitlistEntryWhereUniqueInput = Prisma.AtLeast<
       | null;
     createdAt?: Prisma.DateTimeFilter<'WaitlistEntry'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'WaitlistEntry'> | Date | string;
-    slot?: Prisma.XOR<Prisma.SlotScalarRelationFilter, Prisma.SlotWhereInput>;
+    slot?: Prisma.XOR<
+      Prisma.SlotNullableScalarRelationFilter,
+      Prisma.SlotWhereInput
+    > | null;
+    branch?: Prisma.XOR<
+      Prisma.BranchNullableScalarRelationFilter,
+      Prisma.BranchWhereInput
+    > | null;
     enrollment?: Prisma.XOR<
       Prisma.EnrollmentNullableScalarRelationFilter,
       Prisma.EnrollmentWhereInput
@@ -299,6 +407,10 @@ export type WaitlistEntryWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserScalarRelationFilter,
       Prisma.UserWhereInput
     >;
+    assignedSession?: Prisma.XOR<
+      Prisma.TrainingSessionNullableScalarRelationFilter,
+      Prisma.TrainingSessionWhereInput
+    > | null;
   },
   'id' | 'referenceId'
 >;
@@ -306,9 +418,15 @@ export type WaitlistEntryWhereUniqueInput = Prisma.AtLeast<
 export type WaitlistEntryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
-  slotId?: Prisma.SortOrder;
+  slotId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
   enrollmentId?: Prisma.SortOrderInput | Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
+  preferredStartAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  preferredEndAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  assignedSessionId?: Prisma.SortOrderInput | Prisma.SortOrder;
   status?: Prisma.SortOrder;
   offeredAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -329,12 +447,41 @@ export type WaitlistEntryScalarWhereWithAggregatesInput = {
     | Prisma.WaitlistEntryScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'WaitlistEntry'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'WaitlistEntry'> | string;
-  slotId?: Prisma.StringWithAggregatesFilter<'WaitlistEntry'> | string;
+  slotId?:
+    | Prisma.StringNullableWithAggregatesFilter<'WaitlistEntry'>
+    | string
+    | null;
+  branchId?:
+    | Prisma.StringNullableWithAggregatesFilter<'WaitlistEntry'>
+    | string
+    | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableWithAggregatesFilter<'WaitlistEntry'>
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
     | Prisma.StringNullableWithAggregatesFilter<'WaitlistEntry'>
     | string
     | null;
   traineeUserId?: Prisma.StringWithAggregatesFilter<'WaitlistEntry'> | string;
+  preferredStartAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'WaitlistEntry'>
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'WaitlistEntry'>
+    | Date
+    | string
+    | null;
+  notes?:
+    | Prisma.StringNullableWithAggregatesFilter<'WaitlistEntry'>
+    | string
+    | null;
+  assignedSessionId?:
+    | Prisma.StringNullableWithAggregatesFilter<'WaitlistEntry'>
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusWithAggregatesFilter<'WaitlistEntry'>
     | $Enums.WaitlistOfferStatus;
@@ -361,22 +508,34 @@ export type WaitlistEntryScalarWhereWithAggregatesInput = {
 export type WaitlistEntryCreateInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  slot: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  slot?: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutWaitlistEntriesInput;
   enrollment?: Prisma.EnrollmentCreateNestedOneWithoutWaitlistEntriesInput;
   trainee: Prisma.UserCreateNestedOneWithoutWaitlistEntriesInput;
+  assignedSession?: Prisma.TrainingSessionCreateNestedOneWithoutWaitlistAssignmentsInput;
 };
 
 export type WaitlistEntryUncheckedCreateInput = {
   id?: string;
   referenceId: string;
-  slotId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   enrollmentId?: string | null;
   traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -387,6 +546,21 @@ export type WaitlistEntryUncheckedCreateInput = {
 export type WaitlistEntryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -402,20 +576,42 @@ export type WaitlistEntryUpdateInput = {
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  slot?: Prisma.SlotUpdateOneRequiredWithoutWaitlistNestedInput;
+  slot?: Prisma.SlotUpdateOneWithoutWaitlistNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutWaitlistEntriesNestedInput;
   enrollment?: Prisma.EnrollmentUpdateOneWithoutWaitlistEntriesNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutWaitlistEntriesNestedInput;
+  assignedSession?: Prisma.TrainingSessionUpdateOneWithoutWaitlistAssignmentsNestedInput;
 };
 
 export type WaitlistEntryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
-  slotId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -436,9 +632,15 @@ export type WaitlistEntryUncheckedUpdateInput = {
 export type WaitlistEntryCreateManyInput = {
   id?: string;
   referenceId: string;
-  slotId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   enrollmentId?: string | null;
   traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -449,6 +651,21 @@ export type WaitlistEntryCreateManyInput = {
 export type WaitlistEntryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -469,12 +686,32 @@ export type WaitlistEntryUpdateManyMutationInput = {
 export type WaitlistEntryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
-  slotId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -506,8 +743,14 @@ export type WaitlistEntryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   slotId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   enrollmentId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
+  preferredStartAt?: Prisma.SortOrder;
+  preferredEndAt?: Prisma.SortOrder;
+  notes?: Prisma.SortOrder;
+  assignedSessionId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   offeredAt?: Prisma.SortOrder;
   expiresAt?: Prisma.SortOrder;
@@ -519,8 +762,14 @@ export type WaitlistEntryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   slotId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   enrollmentId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
+  preferredStartAt?: Prisma.SortOrder;
+  preferredEndAt?: Prisma.SortOrder;
+  notes?: Prisma.SortOrder;
+  assignedSessionId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   offeredAt?: Prisma.SortOrder;
   expiresAt?: Prisma.SortOrder;
@@ -532,8 +781,14 @@ export type WaitlistEntryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   slotId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
+  licenseClass?: Prisma.SortOrder;
   enrollmentId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrder;
+  preferredStartAt?: Prisma.SortOrder;
+  preferredEndAt?: Prisma.SortOrder;
+  notes?: Prisma.SortOrder;
+  assignedSessionId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   offeredAt?: Prisma.SortOrder;
   expiresAt?: Prisma.SortOrder;
@@ -655,6 +910,116 @@ export type EnumWaitlistOfferStatusFieldUpdateOperationsInput = {
   set?: $Enums.WaitlistOfferStatus;
 };
 
+export type WaitlistEntryCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.WaitlistEntryCreateWithoutBranchInput,
+        Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.WaitlistEntryCreateWithoutBranchInput[]
+    | Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.WaitlistEntryCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+};
+
+export type WaitlistEntryUncheckedCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.WaitlistEntryCreateWithoutBranchInput,
+        Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.WaitlistEntryCreateWithoutBranchInput[]
+    | Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.WaitlistEntryCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+};
+
+export type WaitlistEntryUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.WaitlistEntryCreateWithoutBranchInput,
+        Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.WaitlistEntryCreateWithoutBranchInput[]
+    | Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.WaitlistEntryCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  disconnect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  delete?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  connect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  update?:
+    | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.WaitlistEntryUpdateManyWithWhereWithoutBranchInput
+    | Prisma.WaitlistEntryUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.WaitlistEntryScalarWhereInput
+    | Prisma.WaitlistEntryScalarWhereInput[];
+};
+
+export type WaitlistEntryUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.WaitlistEntryCreateWithoutBranchInput,
+        Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.WaitlistEntryCreateWithoutBranchInput[]
+    | Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput
+    | Prisma.WaitlistEntryCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.WaitlistEntryCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  disconnect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  delete?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  connect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  update?:
+    | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.WaitlistEntryUpdateManyWithWhereWithoutBranchInput
+    | Prisma.WaitlistEntryUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.WaitlistEntryScalarWhereInput
+    | Prisma.WaitlistEntryScalarWhereInput[];
+};
+
 export type WaitlistEntryCreateNestedManyWithoutSlotInput = {
   create?:
     | Prisma.XOR<
@@ -764,6 +1129,118 @@ export type WaitlistEntryUncheckedUpdateManyWithoutSlotNestedInput = {
     | Prisma.WaitlistEntryScalarWhereInput
     | Prisma.WaitlistEntryScalarWhereInput[];
 };
+
+export type WaitlistEntryCreateNestedManyWithoutAssignedSessionInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.WaitlistEntryCreateWithoutAssignedSessionInput,
+        Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput
+      >
+    | Prisma.WaitlistEntryCreateWithoutAssignedSessionInput[]
+    | Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput[];
+  connectOrCreate?:
+    | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput
+    | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput[];
+  createMany?: Prisma.WaitlistEntryCreateManyAssignedSessionInputEnvelope;
+  connect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+};
+
+export type WaitlistEntryUncheckedCreateNestedManyWithoutAssignedSessionInput =
+  {
+    create?:
+      | Prisma.XOR<
+          Prisma.WaitlistEntryCreateWithoutAssignedSessionInput,
+          Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput
+        >
+      | Prisma.WaitlistEntryCreateWithoutAssignedSessionInput[]
+      | Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput[];
+    connectOrCreate?:
+      | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput
+      | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput[];
+    createMany?: Prisma.WaitlistEntryCreateManyAssignedSessionInputEnvelope;
+    connect?:
+      | Prisma.WaitlistEntryWhereUniqueInput
+      | Prisma.WaitlistEntryWhereUniqueInput[];
+  };
+
+export type WaitlistEntryUpdateManyWithoutAssignedSessionNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.WaitlistEntryCreateWithoutAssignedSessionInput,
+        Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput
+      >
+    | Prisma.WaitlistEntryCreateWithoutAssignedSessionInput[]
+    | Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput[];
+  connectOrCreate?:
+    | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput
+    | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput[];
+  upsert?:
+    | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutAssignedSessionInput
+    | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutAssignedSessionInput[];
+  createMany?: Prisma.WaitlistEntryCreateManyAssignedSessionInputEnvelope;
+  set?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  disconnect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  delete?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  connect?:
+    | Prisma.WaitlistEntryWhereUniqueInput
+    | Prisma.WaitlistEntryWhereUniqueInput[];
+  update?:
+    | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutAssignedSessionInput
+    | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutAssignedSessionInput[];
+  updateMany?:
+    | Prisma.WaitlistEntryUpdateManyWithWhereWithoutAssignedSessionInput
+    | Prisma.WaitlistEntryUpdateManyWithWhereWithoutAssignedSessionInput[];
+  deleteMany?:
+    | Prisma.WaitlistEntryScalarWhereInput
+    | Prisma.WaitlistEntryScalarWhereInput[];
+};
+
+export type WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionNestedInput =
+  {
+    create?:
+      | Prisma.XOR<
+          Prisma.WaitlistEntryCreateWithoutAssignedSessionInput,
+          Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput
+        >
+      | Prisma.WaitlistEntryCreateWithoutAssignedSessionInput[]
+      | Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput[];
+    connectOrCreate?:
+      | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput
+      | Prisma.WaitlistEntryCreateOrConnectWithoutAssignedSessionInput[];
+    upsert?:
+      | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutAssignedSessionInput
+      | Prisma.WaitlistEntryUpsertWithWhereUniqueWithoutAssignedSessionInput[];
+    createMany?: Prisma.WaitlistEntryCreateManyAssignedSessionInputEnvelope;
+    set?:
+      | Prisma.WaitlistEntryWhereUniqueInput
+      | Prisma.WaitlistEntryWhereUniqueInput[];
+    disconnect?:
+      | Prisma.WaitlistEntryWhereUniqueInput
+      | Prisma.WaitlistEntryWhereUniqueInput[];
+    delete?:
+      | Prisma.WaitlistEntryWhereUniqueInput
+      | Prisma.WaitlistEntryWhereUniqueInput[];
+    connect?:
+      | Prisma.WaitlistEntryWhereUniqueInput
+      | Prisma.WaitlistEntryWhereUniqueInput[];
+    update?:
+      | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutAssignedSessionInput
+      | Prisma.WaitlistEntryUpdateWithWhereUniqueWithoutAssignedSessionInput[];
+    updateMany?:
+      | Prisma.WaitlistEntryUpdateManyWithWhereWithoutAssignedSessionInput
+      | Prisma.WaitlistEntryUpdateManyWithWhereWithoutAssignedSessionInput[];
+    deleteMany?:
+      | Prisma.WaitlistEntryScalarWhereInput
+      | Prisma.WaitlistEntryScalarWhereInput[];
+  };
 
 export type WaitlistEntryCreateNestedManyWithoutTraineeInput = {
   create?:
@@ -878,20 +1355,32 @@ export type WaitlistEntryUncheckedUpdateManyWithoutTraineeNestedInput = {
 export type WaitlistEntryCreateWithoutEnrollmentInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  slot: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  slot?: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutWaitlistEntriesInput;
   trainee: Prisma.UserCreateNestedOneWithoutWaitlistEntriesInput;
+  assignedSession?: Prisma.TrainingSessionCreateNestedOneWithoutWaitlistAssignmentsInput;
 };
 
 export type WaitlistEntryUncheckedCreateWithoutEnrollmentInput = {
   id?: string;
   referenceId: string;
-  slotId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -952,9 +1441,29 @@ export type WaitlistEntryScalarWhereInput = {
     | Prisma.WaitlistEntryScalarWhereInput[];
   id?: Prisma.StringFilter<'WaitlistEntry'> | string;
   referenceId?: Prisma.StringFilter<'WaitlistEntry'> | string;
-  slotId?: Prisma.StringFilter<'WaitlistEntry'> | string;
+  slotId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+  branchId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'WaitlistEntry'>
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
   traineeUserId?: Prisma.StringFilter<'WaitlistEntry'> | string;
+  preferredStartAt?:
+    | Prisma.DateTimeNullableFilter<'WaitlistEntry'>
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.DateTimeNullableFilter<'WaitlistEntry'>
+    | Date
+    | string
+    | null;
+  notes?: Prisma.StringNullableFilter<'WaitlistEntry'> | string | null;
+  assignedSessionId?:
+    | Prisma.StringNullableFilter<'WaitlistEntry'>
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFilter<'WaitlistEntry'>
     | $Enums.WaitlistOfferStatus;
@@ -972,23 +1481,114 @@ export type WaitlistEntryScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<'WaitlistEntry'> | Date | string;
 };
 
-export type WaitlistEntryCreateWithoutSlotInput = {
+export type WaitlistEntryCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  slot?: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
   enrollment?: Prisma.EnrollmentCreateNestedOneWithoutWaitlistEntriesInput;
   trainee: Prisma.UserCreateNestedOneWithoutWaitlistEntriesInput;
+  assignedSession?: Prisma.TrainingSessionCreateNestedOneWithoutWaitlistAssignmentsInput;
+};
+
+export type WaitlistEntryUncheckedCreateWithoutBranchInput = {
+  id?: string;
+  referenceId: string;
+  slotId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  enrollmentId?: string | null;
+  traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
+  status?: $Enums.WaitlistOfferStatus;
+  offeredAt?: Date | string | null;
+  expiresAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type WaitlistEntryCreateOrConnectWithoutBranchInput = {
+  where: Prisma.WaitlistEntryWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.WaitlistEntryCreateWithoutBranchInput,
+    Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type WaitlistEntryCreateManyBranchInputEnvelope = {
+  data:
+    | Prisma.WaitlistEntryCreateManyBranchInput
+    | Prisma.WaitlistEntryCreateManyBranchInput[];
+  skipDuplicates?: boolean;
+};
+
+export type WaitlistEntryUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.WaitlistEntryWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.WaitlistEntryUpdateWithoutBranchInput,
+    Prisma.WaitlistEntryUncheckedUpdateWithoutBranchInput
+  >;
+  create: Prisma.XOR<
+    Prisma.WaitlistEntryCreateWithoutBranchInput,
+    Prisma.WaitlistEntryUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type WaitlistEntryUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.WaitlistEntryWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.WaitlistEntryUpdateWithoutBranchInput,
+    Prisma.WaitlistEntryUncheckedUpdateWithoutBranchInput
+  >;
+};
+
+export type WaitlistEntryUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.WaitlistEntryScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.WaitlistEntryUpdateManyMutationInput,
+    Prisma.WaitlistEntryUncheckedUpdateManyWithoutBranchInput
+  >;
+};
+
+export type WaitlistEntryCreateWithoutSlotInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  status?: $Enums.WaitlistOfferStatus;
+  offeredAt?: Date | string | null;
+  expiresAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  branch?: Prisma.BranchCreateNestedOneWithoutWaitlistEntriesInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutWaitlistEntriesInput;
+  trainee: Prisma.UserCreateNestedOneWithoutWaitlistEntriesInput;
+  assignedSession?: Prisma.TrainingSessionCreateNestedOneWithoutWaitlistAssignmentsInput;
 };
 
 export type WaitlistEntryUncheckedCreateWithoutSlotInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   enrollmentId?: string | null;
   traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -1039,23 +1639,114 @@ export type WaitlistEntryUpdateManyWithWhereWithoutSlotInput = {
   >;
 };
 
-export type WaitlistEntryCreateWithoutTraineeInput = {
+export type WaitlistEntryCreateWithoutAssignedSessionInput = {
   id?: string;
   referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  slot: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  slot?: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutWaitlistEntriesInput;
   enrollment?: Prisma.EnrollmentCreateNestedOneWithoutWaitlistEntriesInput;
+  trainee: Prisma.UserCreateNestedOneWithoutWaitlistEntriesInput;
+};
+
+export type WaitlistEntryUncheckedCreateWithoutAssignedSessionInput = {
+  id?: string;
+  referenceId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  enrollmentId?: string | null;
+  traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  status?: $Enums.WaitlistOfferStatus;
+  offeredAt?: Date | string | null;
+  expiresAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type WaitlistEntryCreateOrConnectWithoutAssignedSessionInput = {
+  where: Prisma.WaitlistEntryWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.WaitlistEntryCreateWithoutAssignedSessionInput,
+    Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput
+  >;
+};
+
+export type WaitlistEntryCreateManyAssignedSessionInputEnvelope = {
+  data:
+    | Prisma.WaitlistEntryCreateManyAssignedSessionInput
+    | Prisma.WaitlistEntryCreateManyAssignedSessionInput[];
+  skipDuplicates?: boolean;
+};
+
+export type WaitlistEntryUpsertWithWhereUniqueWithoutAssignedSessionInput = {
+  where: Prisma.WaitlistEntryWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.WaitlistEntryUpdateWithoutAssignedSessionInput,
+    Prisma.WaitlistEntryUncheckedUpdateWithoutAssignedSessionInput
+  >;
+  create: Prisma.XOR<
+    Prisma.WaitlistEntryCreateWithoutAssignedSessionInput,
+    Prisma.WaitlistEntryUncheckedCreateWithoutAssignedSessionInput
+  >;
+};
+
+export type WaitlistEntryUpdateWithWhereUniqueWithoutAssignedSessionInput = {
+  where: Prisma.WaitlistEntryWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.WaitlistEntryUpdateWithoutAssignedSessionInput,
+    Prisma.WaitlistEntryUncheckedUpdateWithoutAssignedSessionInput
+  >;
+};
+
+export type WaitlistEntryUpdateManyWithWhereWithoutAssignedSessionInput = {
+  where: Prisma.WaitlistEntryScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.WaitlistEntryUpdateManyMutationInput,
+    Prisma.WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionInput
+  >;
+};
+
+export type WaitlistEntryCreateWithoutTraineeInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  status?: $Enums.WaitlistOfferStatus;
+  offeredAt?: Date | string | null;
+  expiresAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  slot?: Prisma.SlotCreateNestedOneWithoutWaitlistInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutWaitlistEntriesInput;
+  enrollment?: Prisma.EnrollmentCreateNestedOneWithoutWaitlistEntriesInput;
+  assignedSession?: Prisma.TrainingSessionCreateNestedOneWithoutWaitlistAssignmentsInput;
 };
 
 export type WaitlistEntryUncheckedCreateWithoutTraineeInput = {
   id?: string;
   referenceId: string;
-  slotId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   enrollmentId?: string | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -1109,8 +1800,14 @@ export type WaitlistEntryUpdateManyWithWhereWithoutTraineeInput = {
 export type WaitlistEntryCreateManyEnrollmentInput = {
   id?: string;
   referenceId: string;
-  slotId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -1121,6 +1818,21 @@ export type WaitlistEntryCreateManyEnrollmentInput = {
 export type WaitlistEntryUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1136,15 +1848,37 @@ export type WaitlistEntryUpdateWithoutEnrollmentInput = {
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  slot?: Prisma.SlotUpdateOneRequiredWithoutWaitlistNestedInput;
+  slot?: Prisma.SlotUpdateOneWithoutWaitlistNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutWaitlistEntriesNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutWaitlistEntriesNestedInput;
+  assignedSession?: Prisma.TrainingSessionUpdateOneWithoutWaitlistAssignmentsNestedInput;
 };
 
 export type WaitlistEntryUncheckedUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
-  slotId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1165,8 +1899,175 @@ export type WaitlistEntryUncheckedUpdateWithoutEnrollmentInput = {
 export type WaitlistEntryUncheckedUpdateManyWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
-  slotId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  status?:
+    | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
+    | $Enums.WaitlistOfferStatus;
+  offeredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type WaitlistEntryCreateManyBranchInput = {
+  id?: string;
+  referenceId: string;
+  slotId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  enrollmentId?: string | null;
+  traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
+  status?: $Enums.WaitlistOfferStatus;
+  offeredAt?: Date | string | null;
+  expiresAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type WaitlistEntryUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?:
+    | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
+    | $Enums.WaitlistOfferStatus;
+  offeredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  slot?: Prisma.SlotUpdateOneWithoutWaitlistNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutWaitlistEntriesNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutWaitlistEntriesNestedInput;
+  assignedSession?: Prisma.TrainingSessionUpdateOneWithoutWaitlistAssignmentsNestedInput;
+};
+
+export type WaitlistEntryUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  status?:
+    | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
+    | $Enums.WaitlistOfferStatus;
+  offeredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type WaitlistEntryUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1187,8 +2088,14 @@ export type WaitlistEntryUncheckedUpdateManyWithoutEnrollmentInput = {
 export type WaitlistEntryCreateManySlotInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   enrollmentId?: string | null;
   traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -1199,6 +2106,21 @@ export type WaitlistEntryCreateManySlotInput = {
 export type WaitlistEntryUpdateWithoutSlotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1214,18 +2136,40 @@ export type WaitlistEntryUpdateWithoutSlotInput = {
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  branch?: Prisma.BranchUpdateOneWithoutWaitlistEntriesNestedInput;
   enrollment?: Prisma.EnrollmentUpdateOneWithoutWaitlistEntriesNestedInput;
   trainee?: Prisma.UserUpdateOneRequiredWithoutWaitlistEntriesNestedInput;
+  assignedSession?: Prisma.TrainingSessionUpdateOneWithoutWaitlistAssignmentsNestedInput;
 };
 
 export type WaitlistEntryUncheckedUpdateWithoutSlotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1246,11 +2190,172 @@ export type WaitlistEntryUncheckedUpdateWithoutSlotInput = {
 export type WaitlistEntryUncheckedUpdateManyWithoutSlotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  status?:
+    | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
+    | $Enums.WaitlistOfferStatus;
+  offeredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type WaitlistEntryCreateManyAssignedSessionInput = {
+  id?: string;
+  referenceId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  enrollmentId?: string | null;
+  traineeUserId: string;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  status?: $Enums.WaitlistOfferStatus;
+  offeredAt?: Date | string | null;
+  expiresAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type WaitlistEntryUpdateWithoutAssignedSessionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?:
+    | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
+    | $Enums.WaitlistOfferStatus;
+  offeredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  slot?: Prisma.SlotUpdateOneWithoutWaitlistNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutWaitlistEntriesNestedInput;
+  enrollment?: Prisma.EnrollmentUpdateOneWithoutWaitlistEntriesNestedInput;
+  trainee?: Prisma.UserUpdateOneRequiredWithoutWaitlistEntriesNestedInput;
+};
+
+export type WaitlistEntryUncheckedUpdateWithoutAssignedSessionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?:
+    | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
+    | $Enums.WaitlistOfferStatus;
+  offeredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  expiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type WaitlistEntryUncheckedUpdateManyWithoutAssignedSessionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  traineeUserId?: Prisma.StringFieldUpdateOperationsInput | string;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1271,8 +2376,14 @@ export type WaitlistEntryUncheckedUpdateManyWithoutSlotInput = {
 export type WaitlistEntryCreateManyTraineeInput = {
   id?: string;
   referenceId: string;
-  slotId: string;
+  slotId?: string | null;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
   enrollmentId?: string | null;
+  preferredStartAt?: Date | string | null;
+  preferredEndAt?: Date | string | null;
+  notes?: string | null;
+  assignedSessionId?: string | null;
   status?: $Enums.WaitlistOfferStatus;
   offeredAt?: Date | string | null;
   expiresAt?: Date | string | null;
@@ -1283,6 +2394,21 @@ export type WaitlistEntryCreateManyTraineeInput = {
 export type WaitlistEntryUpdateWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   status?:
     | Prisma.EnumWaitlistOfferStatusFieldUpdateOperationsInput
     | $Enums.WaitlistOfferStatus;
@@ -1298,15 +2424,37 @@ export type WaitlistEntryUpdateWithoutTraineeInput = {
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  slot?: Prisma.SlotUpdateOneRequiredWithoutWaitlistNestedInput;
+  slot?: Prisma.SlotUpdateOneWithoutWaitlistNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutWaitlistEntriesNestedInput;
   enrollment?: Prisma.EnrollmentUpdateOneWithoutWaitlistEntriesNestedInput;
+  assignedSession?: Prisma.TrainingSessionUpdateOneWithoutWaitlistAssignmentsNestedInput;
 };
 
 export type WaitlistEntryUncheckedUpdateWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
-  slotId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -1330,8 +2478,28 @@ export type WaitlistEntryUncheckedUpdateWithoutTraineeInput = {
 export type WaitlistEntryUncheckedUpdateManyWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
-  slotId?: Prisma.StringFieldUpdateOperationsInput | string;
+  slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
   enrollmentId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  preferredStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredEndAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  assignedSessionId?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -1360,16 +2528,26 @@ export type WaitlistEntrySelect<
     id?: boolean;
     referenceId?: boolean;
     slotId?: boolean;
+    branchId?: boolean;
+    licenseClass?: boolean;
     enrollmentId?: boolean;
     traineeUserId?: boolean;
+    preferredStartAt?: boolean;
+    preferredEndAt?: boolean;
+    notes?: boolean;
+    assignedSessionId?: boolean;
     status?: boolean;
     offeredAt?: boolean;
     expiresAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    slot?: boolean | Prisma.SlotDefaultArgs<ExtArgs>;
+    slot?: boolean | Prisma.WaitlistEntry$slotArgs<ExtArgs>;
+    branch?: boolean | Prisma.WaitlistEntry$branchArgs<ExtArgs>;
     enrollment?: boolean | Prisma.WaitlistEntry$enrollmentArgs<ExtArgs>;
     trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    assignedSession?:
+      | boolean
+      | Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>;
   },
   ExtArgs['result']['waitlistEntry']
 >;
@@ -1382,16 +2560,26 @@ export type WaitlistEntrySelectCreateManyAndReturn<
     id?: boolean;
     referenceId?: boolean;
     slotId?: boolean;
+    branchId?: boolean;
+    licenseClass?: boolean;
     enrollmentId?: boolean;
     traineeUserId?: boolean;
+    preferredStartAt?: boolean;
+    preferredEndAt?: boolean;
+    notes?: boolean;
+    assignedSessionId?: boolean;
     status?: boolean;
     offeredAt?: boolean;
     expiresAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    slot?: boolean | Prisma.SlotDefaultArgs<ExtArgs>;
+    slot?: boolean | Prisma.WaitlistEntry$slotArgs<ExtArgs>;
+    branch?: boolean | Prisma.WaitlistEntry$branchArgs<ExtArgs>;
     enrollment?: boolean | Prisma.WaitlistEntry$enrollmentArgs<ExtArgs>;
     trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    assignedSession?:
+      | boolean
+      | Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>;
   },
   ExtArgs['result']['waitlistEntry']
 >;
@@ -1404,16 +2592,26 @@ export type WaitlistEntrySelectUpdateManyAndReturn<
     id?: boolean;
     referenceId?: boolean;
     slotId?: boolean;
+    branchId?: boolean;
+    licenseClass?: boolean;
     enrollmentId?: boolean;
     traineeUserId?: boolean;
+    preferredStartAt?: boolean;
+    preferredEndAt?: boolean;
+    notes?: boolean;
+    assignedSessionId?: boolean;
     status?: boolean;
     offeredAt?: boolean;
     expiresAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    slot?: boolean | Prisma.SlotDefaultArgs<ExtArgs>;
+    slot?: boolean | Prisma.WaitlistEntry$slotArgs<ExtArgs>;
+    branch?: boolean | Prisma.WaitlistEntry$branchArgs<ExtArgs>;
     enrollment?: boolean | Prisma.WaitlistEntry$enrollmentArgs<ExtArgs>;
     trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    assignedSession?:
+      | boolean
+      | Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>;
   },
   ExtArgs['result']['waitlistEntry']
 >;
@@ -1422,8 +2620,14 @@ export type WaitlistEntrySelectScalar = {
   id?: boolean;
   referenceId?: boolean;
   slotId?: boolean;
+  branchId?: boolean;
+  licenseClass?: boolean;
   enrollmentId?: boolean;
   traineeUserId?: boolean;
+  preferredStartAt?: boolean;
+  preferredEndAt?: boolean;
+  notes?: boolean;
+  assignedSessionId?: boolean;
   status?: boolean;
   offeredAt?: boolean;
   expiresAt?: boolean;
@@ -1438,8 +2642,14 @@ export type WaitlistEntryOmit<
   | 'id'
   | 'referenceId'
   | 'slotId'
+  | 'branchId'
+  | 'licenseClass'
   | 'enrollmentId'
   | 'traineeUserId'
+  | 'preferredStartAt'
+  | 'preferredEndAt'
+  | 'notes'
+  | 'assignedSessionId'
   | 'status'
   | 'offeredAt'
   | 'expiresAt'
@@ -1451,25 +2661,31 @@ export type WaitlistEntryInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  slot?: boolean | Prisma.SlotDefaultArgs<ExtArgs>;
+  slot?: boolean | Prisma.WaitlistEntry$slotArgs<ExtArgs>;
+  branch?: boolean | Prisma.WaitlistEntry$branchArgs<ExtArgs>;
   enrollment?: boolean | Prisma.WaitlistEntry$enrollmentArgs<ExtArgs>;
   trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  assignedSession?: boolean | Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>;
 };
 export type WaitlistEntryIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  slot?: boolean | Prisma.SlotDefaultArgs<ExtArgs>;
+  slot?: boolean | Prisma.WaitlistEntry$slotArgs<ExtArgs>;
+  branch?: boolean | Prisma.WaitlistEntry$branchArgs<ExtArgs>;
   enrollment?: boolean | Prisma.WaitlistEntry$enrollmentArgs<ExtArgs>;
   trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  assignedSession?: boolean | Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>;
 };
 export type WaitlistEntryIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  slot?: boolean | Prisma.SlotDefaultArgs<ExtArgs>;
+  slot?: boolean | Prisma.WaitlistEntry$slotArgs<ExtArgs>;
+  branch?: boolean | Prisma.WaitlistEntry$branchArgs<ExtArgs>;
   enrollment?: boolean | Prisma.WaitlistEntry$enrollmentArgs<ExtArgs>;
   trainee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  assignedSession?: boolean | Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>;
 };
 
 export type $WaitlistEntryPayload<
@@ -1478,17 +2694,25 @@ export type $WaitlistEntryPayload<
 > = {
   name: 'WaitlistEntry';
   objects: {
-    slot: Prisma.$SlotPayload<ExtArgs>;
+    slot: Prisma.$SlotPayload<ExtArgs> | null;
+    branch: Prisma.$BranchPayload<ExtArgs> | null;
     enrollment: Prisma.$EnrollmentPayload<ExtArgs> | null;
     trainee: Prisma.$UserPayload<ExtArgs>;
+    assignedSession: Prisma.$TrainingSessionPayload<ExtArgs> | null;
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
       referenceId: string;
-      slotId: string;
+      slotId: string | null;
+      branchId: string | null;
+      licenseClass: $Enums.LicenseClass | null;
       enrollmentId: string | null;
       traineeUserId: string;
+      preferredStartAt: Date | null;
+      preferredEndAt: Date | null;
+      notes: string | null;
+      assignedSessionId: string | null;
       status: $Enums.WaitlistOfferStatus;
       offeredAt: Date | null;
       expiresAt: Date | null;
@@ -2053,17 +3277,29 @@ export interface Prisma__WaitlistEntryClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
-  slot<T extends Prisma.SlotDefaultArgs<ExtArgs> = {}>(
-    args?: Prisma.Subset<T, Prisma.SlotDefaultArgs<ExtArgs>>,
+  slot<T extends Prisma.WaitlistEntry$slotArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.WaitlistEntry$slotArgs<ExtArgs>>,
   ): Prisma.Prisma__SlotClient<
-    | runtime.Types.Result.GetResult<
-        Prisma.$SlotPayload<ExtArgs>,
-        T,
-        'findUniqueOrThrow',
-        GlobalOmitOptions
-      >
-    | Null,
-    Null,
+    runtime.Types.Result.GetResult<
+      Prisma.$SlotPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  branch<T extends Prisma.WaitlistEntry$branchArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.WaitlistEntry$branchArgs<ExtArgs>>,
+  ): Prisma.Prisma__BranchClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$BranchPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
     ExtArgs,
     GlobalOmitOptions
   >;
@@ -2091,6 +3327,21 @@ export interface Prisma__WaitlistEntryClient<
       >
     | Null,
     Null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
+  assignedSession<
+    T extends Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.WaitlistEntry$assignedSessionArgs<ExtArgs>>,
+  ): Prisma.Prisma__TrainingSessionClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$TrainingSessionPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
     ExtArgs,
     GlobalOmitOptions
   >;
@@ -2139,8 +3390,14 @@ export interface WaitlistEntryFieldRefs {
   readonly id: Prisma.FieldRef<'WaitlistEntry', 'String'>;
   readonly referenceId: Prisma.FieldRef<'WaitlistEntry', 'String'>;
   readonly slotId: Prisma.FieldRef<'WaitlistEntry', 'String'>;
+  readonly branchId: Prisma.FieldRef<'WaitlistEntry', 'String'>;
+  readonly licenseClass: Prisma.FieldRef<'WaitlistEntry', 'LicenseClass'>;
   readonly enrollmentId: Prisma.FieldRef<'WaitlistEntry', 'String'>;
   readonly traineeUserId: Prisma.FieldRef<'WaitlistEntry', 'String'>;
+  readonly preferredStartAt: Prisma.FieldRef<'WaitlistEntry', 'DateTime'>;
+  readonly preferredEndAt: Prisma.FieldRef<'WaitlistEntry', 'DateTime'>;
+  readonly notes: Prisma.FieldRef<'WaitlistEntry', 'String'>;
+  readonly assignedSessionId: Prisma.FieldRef<'WaitlistEntry', 'String'>;
   readonly status: Prisma.FieldRef<'WaitlistEntry', 'WaitlistOfferStatus'>;
   readonly offeredAt: Prisma.FieldRef<'WaitlistEntry', 'DateTime'>;
   readonly expiresAt: Prisma.FieldRef<'WaitlistEntry', 'DateTime'>;
@@ -2617,6 +3874,50 @@ export type WaitlistEntryDeleteManyArgs<
 };
 
 /**
+ * WaitlistEntry.slot
+ */
+export type WaitlistEntry$slotArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Slot
+   */
+  select?: Prisma.SlotSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Slot
+   */
+  omit?: Prisma.SlotOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SlotInclude<ExtArgs> | null;
+  where?: Prisma.SlotWhereInput;
+};
+
+/**
+ * WaitlistEntry.branch
+ */
+export type WaitlistEntry$branchArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null;
+  where?: Prisma.BranchWhereInput;
+};
+
+/**
  * WaitlistEntry.enrollment
  */
 export type WaitlistEntry$enrollmentArgs<
@@ -2636,6 +3937,28 @@ export type WaitlistEntry$enrollmentArgs<
    */
   include?: Prisma.EnrollmentInclude<ExtArgs> | null;
   where?: Prisma.EnrollmentWhereInput;
+};
+
+/**
+ * WaitlistEntry.assignedSession
+ */
+export type WaitlistEntry$assignedSessionArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainingSession
+   */
+  select?: Prisma.TrainingSessionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainingSession
+   */
+  omit?: Prisma.TrainingSessionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingSessionInclude<ExtArgs> | null;
+  where?: Prisma.TrainingSessionWhereInput;
 };
 
 /**

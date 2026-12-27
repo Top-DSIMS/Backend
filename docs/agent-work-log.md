@@ -465,3 +465,68 @@ Additive only; no existing endpoint changed. New endpoints under `/api/v1/learni
 
 - **Frontend:** Public QR verification calls `GET /api/v1/learning/certificates/verify/:token` without auth and receives `{ valid, verificationResult, certificate: { number, status, licenseClass, issuedAt, expiresAt, revokedAt, traineeName, issuingSchool, course } }`. Fetch QR images via `GET /api/v1/learning/certificates/:id/qr?format=dataUrl|svg`.
 - **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` to apply `20261220170000_digital_certificates` and seed `learning:certificates`.
+
+---
+
+## 2026-12-27 — Practical Training Management (Scheduling, Attendance, Trainer Management)
+
+- **Team/module:** Practical Training — `src/modules/practical-training`
+- **Developer:** Antigravity (agent)
+- **Jira:** N/A (FR-026 – FR-058)
+- **Agent/task:** Implement Practical Training Management backend: Trainer Management (FR-049–FR-058), Training Scheduling & Booking (FR-026–FR-036), and QR/GPS Attendance Management (FR-037–FR-048).
+
+### Summary of changes
+
+- Extended existing Prisma DSIMS models (`TrainerProfile`, `TrainingSession`, `WaitlistEntry`, `Branch`, `TraineeProfile`, `Enrollment`, `User`) and added normalized tables `trainer_documents`, `trainee_availability`, `trainer_unavailable_periods`, `session_reschedule_requests`, `scheduling_history`, `qr_code_tokens`, `attendance_records`, and `attendance_correction_requests` via migration `20261227172000_practical_training_management`.
+- Added permission resources `training:trainers`, `training:schedules`, and `training:attendance` plus the `MANAGEMENT` authority bundle and permission grants across `SUPER_ADMIN`, `PLATFORM_ADMIN`, `MANAGEMENT`, `REGISTRAR`, `TRAINER`, and `TRAINEE` (kept `THEORY_TEACHER` strictly separate).
+- Implemented `TrainerService` & `TrainerController` (`src/modules/practical-training/trainers/`): trainer registration, profile updates with role-based field restrictions, license/qualification document upload & verification, expiring credential tracking, recurring availability & unavailable periods, vehicle custody assignment (`AssetDriverAssignment`) with double-booking prevention, trainer dashboard, and date-filtered performance reports.
+- Implemented `SchedulingService` & `SchedulingController` (`src/modules/practical-training/scheduling/`): transactional session assignment with `pg_advisory_xact_lock` concurrency protection and overlap/availability/maintenance checks, trainee availability, auto-matching recommendations, alternative slot lookup, reschedule requests & approvals preserving original booking data in `SchedulingHistory`, session cancellations with waitlist notifications & waitlist assignment, vehicle replacement suggestions & `SessionSubstitution` history, and utilization reports.
+- Implemented `AttendanceService` & `AttendanceController` (`src/modules/practical-training/attendance/`): SHA-256 hashed expiring student-specific QR tokens, QR check-in/check-out with replay & wrong-student prevention, server-side timestamps, 1-hour session duration tracking (late detection, incomplete vs completed), Haversine yard geofence GPS verification (handling denied/unavailable GPS and protecting raw coordinates), early termination recording, non-destructive attendance correction requests preserving `originalSnapshotJson`, and role-specific dashboards (Registrar, Management, Trainer, Student).
+- Note: This repository is Backend-only (`TopDS/Backend`); frontend UI screens are not present in this workspace.
+
+### Files created or modified
+
+- Modified `prisma/schema/dsims-enums.prisma`, `prisma/schema/dsims-profile.prisma`, `prisma/schema/dsims-scheduling.prisma`, `prisma/schema/dsims-attendance.prisma`, `prisma/schema/dsims-enrollment.prisma`, `prisma/schema/dsims-organization.prisma`, `prisma/schema/user.prisma`
+- Created `prisma/schema/migrations/20261227172000_practical_training_management/migration.sql`
+- Modified `prisma/seed/permissions.seed.ts`, `prisma/seed/authority-bundle.seed.ts`
+- Modified `src/app.module.ts`
+- Created `src/modules/practical-training/practical-training.module.ts`
+- Created `src/modules/practical-training/shared/practical-training.constants.ts`, `geo.util.ts`, `availability.helper.ts`
+- Created `src/modules/practical-training/trainers/*` (controller, service, DTOs)
+- Created `src/modules/practical-training/scheduling/*` (controller, service, DTOs)
+- Created `src/modules/practical-training/attendance/*` (controller, service, DTOs)
+- Created `test/unit/modules/practical-training/*.spec.ts` (3 suites) and `test/e2e/practical-training.e2e-spec.ts`
+- Modified `docs/agent-work-log.md` (this entry)
+
+### API / interface changes
+
+Additive only under `/api/v1/practical-training`:
+
+- Trainers: `POST|GET /trainers`, `GET /trainers/me/profile`, `GET /trainers/me/dashboard`, `GET /trainers/documents/expiring`, `GET /trainers/reports/performance`, `GET|PATCH /trainers/:id`, `POST|GET /trainers/:id/documents`, `PATCH /trainers/documents/:documentId/verify`, `PUT|GET /trainers/:id/availability`, `POST /trainers/:id/unavailability`, `DELETE /trainers/unavailability/:periodId`, `POST|GET /trainers/:id/vehicles`, `PATCH /trainers/vehicle-assignments/:assignmentId/return`, `GET /trainers/:id/performance`
+- Schedules: `POST|GET /schedules/sessions`, `POST /schedules/auto-match`, `GET /schedules/reports/utilization`, `GET /schedules/reschedule-requests`, `PATCH /schedules/reschedule-requests/:requestId/decide`, `POST|GET /schedules/waitlist`, `POST /schedules/waitlist/:entryId/assign`, `PUT|GET /schedules/trainees/:traineeProfileId/availability`, `GET|PATCH /schedules/sessions/:id`, `GET /schedules/sessions/:id/alternative-slots`, `POST /schedules/sessions/:id/reschedule-requests`, `POST /schedules/sessions/:id/cancel`, `GET /schedules/sessions/:id/replacement-vehicles`, `POST /schedules/sessions/:id/replace-vehicle`, `GET /schedules/sessions/:id/history`
+- Attendance: `POST /attendance/sessions/:sessionId/qr`, `POST /attendance/check-in`, `POST /attendance/check-out`, `POST /attendance/sessions/:sessionId/trainer-verify`, `POST /attendance/sessions/:sessionId/early-termination`, `POST /attendance/records/:recordId/corrections`, `GET /attendance/corrections`, `PATCH /attendance/corrections/:correctionId/decide`, `GET /attendance/records`, `GET /attendance/dashboards/{registrar,management,trainer,student}`
+
+### Database changes
+
+- Applied migration `20261227172000_practical_training_management` to local PostgreSQL (`localhost:5434/top_ds_ims`) and ran `pnpm prisma:seed` (56 resources, 9 authority bundles including `MANAGEMENT`).
+
+### Tests executed and results
+
+- `npx prisma validate --schema=./prisma/schema` — **PASS**
+- `pnpm prisma:generate` — **PASS**
+- `npx prisma migrate deploy --schema=./prisma/schema` — **PASS** (`20261227172000_practical_training_management` applied)
+- `pnpm prisma:seed` — **PASS**
+- `pnpm check:permission-metadata` — **PASS** (`ok`)
+- `node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit --skipLibCheck --incremental false` — **PASS** (0 errors)
+- `NODE_OPTIONS="--max-old-space-size=4096" pnpm lint:check` — **PASS** (0 errors; 89 warnings, 0 in new `src/modules/practical-training` files)
+- `npx jest --config ./test/jest-unit.json practical-training --runInBand` — **PASS** (3 suites, 23 tests)
+- `npx jest --config ./test/jest-e2e.json practical-training --runInBand` — **PASS** (1 suite, 3 tests)
+
+### Outstanding issues / blockers
+
+- Frontend UI screens are out of scope for this Backend-only repository (`TopDS/Backend`).
+
+### Integration notes for other teams
+
+- **Frontend:** Consume `/api/v1/practical-training/{trainers,schedules,attendance}` endpoints; use `qrDataUrl` from `POST /attendance/sessions/:sessionId/qr` to display QR codes and submit `{ token, latitude, longitude, permissionDenied }` to `POST /attendance/check-in`.
+- **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` in each environment.

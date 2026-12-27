@@ -151,6 +151,47 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'learning:certificates',
         actions: ['create', 'read', 'update', 'list'],
       },
+      {
+        resource: 'training:trainers',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'delete',
+          'list',
+          'approve',
+          'reject',
+          'assign',
+          'export',
+        ],
+      },
+      {
+        resource: 'training:schedules',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'delete',
+          'list',
+          'approve',
+          'reject',
+          'assign',
+          'export',
+        ],
+      },
+      {
+        resource: 'training:attendance',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'delete',
+          'list',
+          'approve',
+          'reject',
+          'export',
+        ],
+      },
     ],
   },
   {
@@ -297,6 +338,14 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'learning:certificates',
         actions: ['read', 'list'],
       },
+      {
+        resource: 'training:schedules',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'training:attendance',
+        actions: ['create', 'read', 'list'],
+      },
     ],
   },
   {
@@ -341,6 +390,18 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'learning:practical-assessments',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'training:trainers',
+        actions: ['read', 'update', 'list', 'upload'],
+      },
+      {
+        resource: 'training:schedules',
+        actions: ['read', 'update', 'list'],
+      },
+      {
+        resource: 'training:attendance',
         actions: ['create', 'read', 'update', 'list'],
       },
     ],
@@ -399,6 +460,75 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       {
         resource: 'system:users',
         actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'training:trainers',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'list',
+          'approve',
+          'reject',
+          'assign',
+          'upload',
+          'export',
+        ],
+      },
+      {
+        resource: 'training:schedules',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'list',
+          'approve',
+          'reject',
+          'assign',
+          'export',
+        ],
+      },
+      {
+        resource: 'training:attendance',
+        actions: ['read', 'update', 'list', 'approve', 'reject', 'export'],
+      },
+    ],
+  },
+  {
+    name: 'MANAGEMENT',
+    slug: 'management',
+    description:
+      'School management: monitor trainers, schedules, attendance, utilization, and performance reports.',
+    scopeType: AuthorityBundleScope.GLOBAL,
+    isSystem: true,
+    permissions: [
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'update'],
+      },
+      {
+        resource: 'document:files',
+        actions: ['read', 'list', 'download'],
+      },
+      {
+        resource: 'training:trainers',
+        actions: ['read', 'list', 'export'],
+      },
+      {
+        resource: 'training:schedules',
+        actions: ['read', 'list', 'export'],
+      },
+      {
+        resource: 'training:attendance',
+        actions: ['read', 'list', 'export'],
+      },
+      {
+        resource: 'learning:progress',
+        actions: ['read', 'list'],
+      },
+      {
+        resource: 'learning:practical-assessments',
+        actions: ['read', 'list'],
       },
     ],
   },

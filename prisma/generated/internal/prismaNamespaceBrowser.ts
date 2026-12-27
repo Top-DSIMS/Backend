@@ -83,6 +83,9 @@ export const ModelName = {
   PreTripInspection: 'PreTripInspection',
   PostTripInspection: 'PostTripInspection',
   InspectionItem: 'InspectionItem',
+  QrCodeToken: 'QrCodeToken',
+  AttendanceRecord: 'AttendanceRecord',
+  AttendanceCorrectionRequest: 'AttendanceCorrectionRequest',
   Certificate: 'Certificate',
   CertificateVerificationLog: 'CertificateVerificationLog',
   CompetencyChecklist: 'CompetencyChecklist',
@@ -129,6 +132,8 @@ export const ModelName = {
   BranchMembership: 'BranchMembership',
   TraineeProfile: 'TraineeProfile',
   TrainerProfile: 'TrainerProfile',
+  TrainerDocument: 'TrainerDocument',
+  TraineeAvailability: 'TraineeAvailability',
   EmployeeProfile: 'EmployeeProfile',
   GuardianLink: 'GuardianLink',
   AccidentReport: 'AccidentReport',
@@ -143,6 +148,9 @@ export const ModelName = {
   SessionOverrideLog: 'SessionOverrideLog',
   SessionSubstitution: 'SessionSubstitution',
   TrainerAvailability: 'TrainerAvailability',
+  TrainerUnavailablePeriod: 'TrainerUnavailablePeriod',
+  SessionRescheduleRequest: 'SessionRescheduleRequest',
+  SchedulingHistory: 'SchedulingHistory',
   TripLog: 'TripLog',
   Geofence: 'Geofence',
   GeofenceBreach: 'GeofenceBreach',
@@ -656,6 +664,78 @@ export const InspectionItemScalarFieldEnum = {
 export type InspectionItemScalarFieldEnum =
   (typeof InspectionItemScalarFieldEnum)[keyof typeof InspectionItemScalarFieldEnum];
 
+export const QrCodeTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  sessionId: 'sessionId',
+  traineeUserId: 'traineeUserId',
+  trainerUserId: 'trainerUserId',
+  expiresAt: 'expiresAt',
+  usedForCheckInAt: 'usedForCheckInAt',
+  usedForCheckOutAt: 'usedForCheckOutAt',
+  revokedAt: 'revokedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+} as const;
+
+export type QrCodeTokenScalarFieldEnum =
+  (typeof QrCodeTokenScalarFieldEnum)[keyof typeof QrCodeTokenScalarFieldEnum];
+
+export const AttendanceRecordScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  sessionId: 'sessionId',
+  traineeUserId: 'traineeUserId',
+  trainerUserId: 'trainerUserId',
+  scheduledStartAt: 'scheduledStartAt',
+  scheduledEndAt: 'scheduledEndAt',
+  checkInAt: 'checkInAt',
+  checkOutAt: 'checkOutAt',
+  actualDurationMin: 'actualDurationMin',
+  lateMinutes: 'lateMinutes',
+  status: 'status',
+  studentCheckInLat: 'studentCheckInLat',
+  studentCheckInLng: 'studentCheckInLng',
+  studentCheckOutLat: 'studentCheckOutLat',
+  studentCheckOutLng: 'studentCheckOutLng',
+  studentLocationStatus: 'studentLocationStatus',
+  trainerCheckInLat: 'trainerCheckInLat',
+  trainerCheckInLng: 'trainerCheckInLng',
+  trainerLocationStatus: 'trainerLocationStatus',
+  isEarlyTermination: 'isEarlyTermination',
+  earlyTerminationReason: 'earlyTerminationReason',
+  earlyTerminatedAt: 'earlyTerminatedAt',
+  earlyTerminatedById: 'earlyTerminatedById',
+  remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type AttendanceRecordScalarFieldEnum =
+  (typeof AttendanceRecordScalarFieldEnum)[keyof typeof AttendanceRecordScalarFieldEnum];
+
+export const AttendanceCorrectionRequestScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  attendanceRecordId: 'attendanceRecordId',
+  requestedById: 'requestedById',
+  reason: 'reason',
+  requestedStatus: 'requestedStatus',
+  requestedCheckInAt: 'requestedCheckInAt',
+  requestedCheckOutAt: 'requestedCheckOutAt',
+  requestedRemarks: 'requestedRemarks',
+  originalSnapshotJson: 'originalSnapshotJson',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNotes: 'reviewNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type AttendanceCorrectionRequestScalarFieldEnum =
+  (typeof AttendanceCorrectionRequestScalarFieldEnum)[keyof typeof AttendanceCorrectionRequestScalarFieldEnum];
+
 export const CertificateScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
@@ -895,8 +975,14 @@ export const WaitlistEntryScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
   slotId: 'slotId',
+  branchId: 'branchId',
+  licenseClass: 'licenseClass',
   enrollmentId: 'enrollmentId',
   traineeUserId: 'traineeUserId',
+  preferredStartAt: 'preferredStartAt',
+  preferredEndAt: 'preferredEndAt',
+  notes: 'notes',
+  assignedSessionId: 'assignedSessionId',
   status: 'status',
   offeredAt: 'offeredAt',
   expiresAt: 'expiresAt',
@@ -1475,9 +1561,17 @@ export const TrainerProfileScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
   userId: 'userId',
+  branchId: 'branchId',
   licenseClass: 'licenseClass',
+  licenseNumber: 'licenseNumber',
+  licenseCategory: 'licenseCategory',
+  licenseExpiresAt: 'licenseExpiresAt',
   instructorPermitNo: 'instructorPermitNo',
   permitExpiresAt: 'permitExpiresAt',
+  qualifications: 'qualifications',
+  employmentType: 'employmentType',
+  hireDate: 'hireDate',
+  isActive: 'isActive',
   isSafetyFlagged: 'isSafetyFlagged',
   accidentCount: 'accidentCount',
   safetyFlagReason: 'safetyFlagReason',
@@ -1490,6 +1584,46 @@ export const TrainerProfileScalarFieldEnum = {
 
 export type TrainerProfileScalarFieldEnum =
   (typeof TrainerProfileScalarFieldEnum)[keyof typeof TrainerProfileScalarFieldEnum];
+
+export const TrainerDocumentScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  trainerProfileId: 'trainerProfileId',
+  documentId: 'documentId',
+  documentType: 'documentType',
+  title: 'title',
+  number: 'number',
+  issuedAt: 'issuedAt',
+  expiresAt: 'expiresAt',
+  fileUrl: 'fileUrl',
+  verificationStatus: 'verificationStatus',
+  verifiedById: 'verifiedById',
+  verifiedAt: 'verifiedAt',
+  rejectionReason: 'rejectionReason',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+} as const;
+
+export type TrainerDocumentScalarFieldEnum =
+  (typeof TrainerDocumentScalarFieldEnum)[keyof typeof TrainerDocumentScalarFieldEnum];
+
+export const TraineeAvailabilityScalarFieldEnum = {
+  id: 'id',
+  traineeProfileId: 'traineeProfileId',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  isAvailable: 'isAvailable',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TraineeAvailabilityScalarFieldEnum =
+  (typeof TraineeAvailabilityScalarFieldEnum)[keyof typeof TraineeAvailabilityScalarFieldEnum];
 
 export const EmployeeProfileScalarFieldEnum = {
   id: 'id',
@@ -1668,6 +1802,9 @@ export type BookingScalarFieldEnum =
 export const TrainingSessionScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  branchId: 'branchId',
+  enrollmentId: 'enrollmentId',
+  licenseClass: 'licenseClass',
   trainerUserId: 'trainerUserId',
   traineeUserId: 'traineeUserId',
   vehicleId: 'vehicleId',
@@ -1676,6 +1813,13 @@ export const TrainingSessionScalarFieldEnum = {
   endAt: 'endAt',
   status: 'status',
   overrideReason: 'overrideReason',
+  notes: 'notes',
+  cancellationReason: 'cancellationReason',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  terminatedEarlyAt: 'terminatedEarlyAt',
+  terminationReason: 'terminationReason',
+  terminatedById: 'terminatedById',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1725,6 +1869,57 @@ export const TrainerAvailabilityScalarFieldEnum = {
 
 export type TrainerAvailabilityScalarFieldEnum =
   (typeof TrainerAvailabilityScalarFieldEnum)[keyof typeof TrainerAvailabilityScalarFieldEnum];
+
+export const TrainerUnavailablePeriodScalarFieldEnum = {
+  id: 'id',
+  trainerProfileId: 'trainerProfileId',
+  type: 'type',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  reason: 'reason',
+  isApproved: 'isApproved',
+  approvedById: 'approvedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TrainerUnavailablePeriodScalarFieldEnum =
+  (typeof TrainerUnavailablePeriodScalarFieldEnum)[keyof typeof TrainerUnavailablePeriodScalarFieldEnum];
+
+export const SessionRescheduleRequestScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  sessionId: 'sessionId',
+  requestedById: 'requestedById',
+  requestedStartAt: 'requestedStartAt',
+  requestedEndAt: 'requestedEndAt',
+  requestedTrainerUserId: 'requestedTrainerUserId',
+  requestedVehicleId: 'requestedVehicleId',
+  reason: 'reason',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNotes: 'reviewNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type SessionRescheduleRequestScalarFieldEnum =
+  (typeof SessionRescheduleRequestScalarFieldEnum)[keyof typeof SessionRescheduleRequestScalarFieldEnum];
+
+export const SchedulingHistoryScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  action: 'action',
+  actorUserId: 'actorUserId',
+  previousDataJson: 'previousDataJson',
+  newDataJson: 'newDataJson',
+  reason: 'reason',
+  createdAt: 'createdAt',
+} as const;
+
+export type SchedulingHistoryScalarFieldEnum =
+  (typeof SchedulingHistoryScalarFieldEnum)[keyof typeof SchedulingHistoryScalarFieldEnum];
 
 export const TripLogScalarFieldEnum = {
   id: 'id',

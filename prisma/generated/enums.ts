@@ -31,6 +31,14 @@ export const LicenseClass = {
 
 export type LicenseClass = (typeof LicenseClass)[keyof typeof LicenseClass];
 
+export const LicenseCategory = {
+  AUTO: 'AUTO',
+  HEZEB_ANDE: 'HEZEB_ANDE',
+} as const;
+
+export type LicenseCategory =
+  (typeof LicenseCategory)[keyof typeof LicenseCategory];
+
 export const EnrollmentStatus = {
   PENDING: 'PENDING',
   ACTIVE: 'ACTIVE',
@@ -417,6 +425,85 @@ export const CertificateStatus = {
 
 export type CertificateStatus =
   (typeof CertificateStatus)[keyof typeof CertificateStatus];
+
+export const PracticalAttendanceStatus = {
+  PENDING: 'PENDING',
+  PRESENT: 'PRESENT',
+  LATE: 'LATE',
+  ABSENT: 'ABSENT',
+  EARLY_TERMINATION: 'EARLY_TERMINATION',
+  INCOMPLETE: 'INCOMPLETE',
+  COMPLETED: 'COMPLETED',
+} as const;
+
+export type PracticalAttendanceStatus =
+  (typeof PracticalAttendanceStatus)[keyof typeof PracticalAttendanceStatus];
+
+export const LocationVerificationStatus = {
+  VERIFIED: 'VERIFIED',
+  OUT_OF_RANGE: 'OUT_OF_RANGE',
+  UNAVAILABLE: 'UNAVAILABLE',
+  DENIED: 'DENIED',
+} as const;
+
+export type LocationVerificationStatus =
+  (typeof LocationVerificationStatus)[keyof typeof LocationVerificationStatus];
+
+export const RescheduleRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export type RescheduleRequestStatus =
+  (typeof RescheduleRequestStatus)[keyof typeof RescheduleRequestStatus];
+
+export const AttendanceCorrectionStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type AttendanceCorrectionStatus =
+  (typeof AttendanceCorrectionStatus)[keyof typeof AttendanceCorrectionStatus];
+
+export const TrainerDocumentType = {
+  DRIVING_LICENSE: 'DRIVING_LICENSE',
+  INSTRUCTOR_PERMIT: 'INSTRUCTOR_PERMIT',
+  QUALIFICATION: 'QUALIFICATION',
+  MEDICAL: 'MEDICAL',
+  OTHER: 'OTHER',
+} as const;
+
+export type TrainerDocumentType =
+  (typeof TrainerDocumentType)[keyof typeof TrainerDocumentType];
+
+export const TrainerUnavailabilityType = {
+  BREAK: 'BREAK',
+  UNAVAILABLE: 'UNAVAILABLE',
+  LEAVE: 'LEAVE',
+} as const;
+
+export type TrainerUnavailabilityType =
+  (typeof TrainerUnavailabilityType)[keyof typeof TrainerUnavailabilityType];
+
+export const SchedulingHistoryAction = {
+  CREATED: 'CREATED',
+  ASSIGNED: 'ASSIGNED',
+  REASSIGNED: 'REASSIGNED',
+  RESCHEDULE_REQUESTED: 'RESCHEDULE_REQUESTED',
+  RESCHEDULE_APPROVED: 'RESCHEDULE_APPROVED',
+  RESCHEDULE_REJECTED: 'RESCHEDULE_REJECTED',
+  CANCELLED: 'CANCELLED',
+  VEHICLE_REPLACED: 'VEHICLE_REPLACED',
+  EARLY_TERMINATED: 'EARLY_TERMINATED',
+  CHECKED_IN: 'CHECKED_IN',
+  COMPLETED: 'COMPLETED',
+} as const;
+
+export type SchedulingHistoryAction =
+  (typeof SchedulingHistoryAction)[keyof typeof SchedulingHistoryAction];
 
 export const Role = {
   USER: 'USER',

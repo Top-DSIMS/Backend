@@ -38,9 +38,17 @@ export type TrainerProfileMinAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
   userId: string | null;
+  branchId: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseNumber: string | null;
+  licenseCategory: $Enums.LicenseCategory | null;
+  licenseExpiresAt: Date | null;
   instructorPermitNo: string | null;
   permitExpiresAt: Date | null;
+  qualifications: string | null;
+  employmentType: string | null;
+  hireDate: Date | null;
+  isActive: boolean | null;
   isSafetyFlagged: boolean | null;
   accidentCount: number | null;
   safetyFlagReason: string | null;
@@ -55,9 +63,17 @@ export type TrainerProfileMaxAggregateOutputType = {
   id: string | null;
   referenceId: string | null;
   userId: string | null;
+  branchId: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseNumber: string | null;
+  licenseCategory: $Enums.LicenseCategory | null;
+  licenseExpiresAt: Date | null;
   instructorPermitNo: string | null;
   permitExpiresAt: Date | null;
+  qualifications: string | null;
+  employmentType: string | null;
+  hireDate: Date | null;
+  isActive: boolean | null;
   isSafetyFlagged: boolean | null;
   accidentCount: number | null;
   safetyFlagReason: string | null;
@@ -72,9 +88,17 @@ export type TrainerProfileCountAggregateOutputType = {
   id: number;
   referenceId: number;
   userId: number;
+  branchId: number;
   licenseClass: number;
+  licenseNumber: number;
+  licenseCategory: number;
+  licenseExpiresAt: number;
   instructorPermitNo: number;
   permitExpiresAt: number;
+  qualifications: number;
+  employmentType: number;
+  hireDate: number;
+  isActive: number;
   isSafetyFlagged: number;
   accidentCount: number;
   safetyFlagReason: number;
@@ -98,9 +122,17 @@ export type TrainerProfileMinAggregateInputType = {
   id?: true;
   referenceId?: true;
   userId?: true;
+  branchId?: true;
   licenseClass?: true;
+  licenseNumber?: true;
+  licenseCategory?: true;
+  licenseExpiresAt?: true;
   instructorPermitNo?: true;
   permitExpiresAt?: true;
+  qualifications?: true;
+  employmentType?: true;
+  hireDate?: true;
+  isActive?: true;
   isSafetyFlagged?: true;
   accidentCount?: true;
   safetyFlagReason?: true;
@@ -115,9 +147,17 @@ export type TrainerProfileMaxAggregateInputType = {
   id?: true;
   referenceId?: true;
   userId?: true;
+  branchId?: true;
   licenseClass?: true;
+  licenseNumber?: true;
+  licenseCategory?: true;
+  licenseExpiresAt?: true;
   instructorPermitNo?: true;
   permitExpiresAt?: true;
+  qualifications?: true;
+  employmentType?: true;
+  hireDate?: true;
+  isActive?: true;
   isSafetyFlagged?: true;
   accidentCount?: true;
   safetyFlagReason?: true;
@@ -132,9 +172,17 @@ export type TrainerProfileCountAggregateInputType = {
   id?: true;
   referenceId?: true;
   userId?: true;
+  branchId?: true;
   licenseClass?: true;
+  licenseNumber?: true;
+  licenseCategory?: true;
+  licenseExpiresAt?: true;
   instructorPermitNo?: true;
   permitExpiresAt?: true;
+  qualifications?: true;
+  employmentType?: true;
+  hireDate?: true;
+  isActive?: true;
   isSafetyFlagged?: true;
   accidentCount?: true;
   safetyFlagReason?: true;
@@ -247,9 +295,17 @@ export type TrainerProfileGroupByOutputType = {
   id: string;
   referenceId: string;
   userId: string;
+  branchId: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseNumber: string | null;
+  licenseCategory: $Enums.LicenseCategory | null;
+  licenseExpiresAt: Date | null;
   instructorPermitNo: string | null;
   permitExpiresAt: Date | null;
+  qualifications: string | null;
+  employmentType: string | null;
+  hireDate: Date | null;
+  isActive: boolean;
   isSafetyFlagged: boolean;
   accidentCount: number;
   safetyFlagReason: string | null;
@@ -286,9 +342,20 @@ export type TrainerProfileWhereInput = {
   id?: Prisma.StringFilter<'TrainerProfile'> | string;
   referenceId?: Prisma.StringFilter<'TrainerProfile'> | string;
   userId?: Prisma.StringFilter<'TrainerProfile'> | string;
+  branchId?: Prisma.StringNullableFilter<'TrainerProfile'> | string | null;
   licenseClass?:
     | Prisma.EnumLicenseClassNullableFilter<'TrainerProfile'>
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?: Prisma.StringNullableFilter<'TrainerProfile'> | string | null;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryNullableFilter<'TrainerProfile'>
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.StringNullableFilter<'TrainerProfile'>
@@ -299,6 +366,20 @@ export type TrainerProfileWhereInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.StringNullableFilter<'TrainerProfile'>
+    | string
+    | null;
+  employmentType?:
+    | Prisma.StringNullableFilter<'TrainerProfile'>
+    | string
+    | null;
+  hireDate?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFilter<'TrainerProfile'> | boolean;
   isSafetyFlagged?: Prisma.BoolFilter<'TrainerProfile'> | boolean;
   accidentCount?: Prisma.IntFilter<'TrainerProfile'> | number;
   safetyFlagReason?:
@@ -319,9 +400,15 @@ export type TrainerProfileWhereInput = {
     | string
     | null;
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+  branch?: Prisma.XOR<
+    Prisma.BranchNullableScalarRelationFilter,
+    Prisma.BranchWhereInput
+  > | null;
   assignments?: Prisma.AssetDriverAssignmentListRelationFilter;
   safetyReviews?: Prisma.SafetyReviewListRelationFilter;
   availability?: Prisma.TrainerAvailabilityListRelationFilter;
+  unavailability?: Prisma.TrainerUnavailablePeriodListRelationFilter;
+  documents?: Prisma.TrainerDocumentListRelationFilter;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogListRelationFilter;
   nearMissReports?: Prisma.NearMissReportListRelationFilter;
 };
@@ -330,9 +417,17 @@ export type TrainerProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseNumber?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   instructorPermitNo?: Prisma.SortOrderInput | Prisma.SortOrder;
   permitExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  qualifications?: Prisma.SortOrderInput | Prisma.SortOrder;
+  employmentType?: Prisma.SortOrderInput | Prisma.SortOrder;
+  hireDate?: Prisma.SortOrderInput | Prisma.SortOrder;
+  isActive?: Prisma.SortOrder;
   isSafetyFlagged?: Prisma.SortOrder;
   accidentCount?: Prisma.SortOrder;
   safetyFlagReason?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -342,9 +437,12 @@ export type TrainerProfileOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder;
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   user?: Prisma.UserOrderByWithRelationInput;
+  branch?: Prisma.BranchOrderByWithRelationInput;
   assignments?: Prisma.AssetDriverAssignmentOrderByRelationAggregateInput;
   safetyReviews?: Prisma.SafetyReviewOrderByRelationAggregateInput;
   availability?: Prisma.TrainerAvailabilityOrderByRelationAggregateInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodOrderByRelationAggregateInput;
+  documents?: Prisma.TrainerDocumentOrderByRelationAggregateInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogOrderByRelationAggregateInput;
   nearMissReports?: Prisma.NearMissReportOrderByRelationAggregateInput;
 };
@@ -357,9 +455,23 @@ export type TrainerProfileWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.TrainerProfileWhereInput | Prisma.TrainerProfileWhereInput[];
     OR?: Prisma.TrainerProfileWhereInput[];
     NOT?: Prisma.TrainerProfileWhereInput | Prisma.TrainerProfileWhereInput[];
+    branchId?: Prisma.StringNullableFilter<'TrainerProfile'> | string | null;
     licenseClass?:
       | Prisma.EnumLicenseClassNullableFilter<'TrainerProfile'>
       | $Enums.LicenseClass
+      | null;
+    licenseNumber?:
+      | Prisma.StringNullableFilter<'TrainerProfile'>
+      | string
+      | null;
+    licenseCategory?:
+      | Prisma.EnumLicenseCategoryNullableFilter<'TrainerProfile'>
+      | $Enums.LicenseCategory
+      | null;
+    licenseExpiresAt?:
+      | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+      | Date
+      | string
       | null;
     instructorPermitNo?:
       | Prisma.StringNullableFilter<'TrainerProfile'>
@@ -370,6 +482,20 @@ export type TrainerProfileWhereUniqueInput = Prisma.AtLeast<
       | Date
       | string
       | null;
+    qualifications?:
+      | Prisma.StringNullableFilter<'TrainerProfile'>
+      | string
+      | null;
+    employmentType?:
+      | Prisma.StringNullableFilter<'TrainerProfile'>
+      | string
+      | null;
+    hireDate?:
+      | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+      | Date
+      | string
+      | null;
+    isActive?: Prisma.BoolFilter<'TrainerProfile'> | boolean;
     isSafetyFlagged?: Prisma.BoolFilter<'TrainerProfile'> | boolean;
     accidentCount?: Prisma.IntFilter<'TrainerProfile'> | number;
     safetyFlagReason?:
@@ -390,9 +516,15 @@ export type TrainerProfileWhereUniqueInput = Prisma.AtLeast<
       | string
       | null;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+    branch?: Prisma.XOR<
+      Prisma.BranchNullableScalarRelationFilter,
+      Prisma.BranchWhereInput
+    > | null;
     assignments?: Prisma.AssetDriverAssignmentListRelationFilter;
     safetyReviews?: Prisma.SafetyReviewListRelationFilter;
     availability?: Prisma.TrainerAvailabilityListRelationFilter;
+    unavailability?: Prisma.TrainerUnavailablePeriodListRelationFilter;
+    documents?: Prisma.TrainerDocumentListRelationFilter;
     vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogListRelationFilter;
     nearMissReports?: Prisma.NearMissReportListRelationFilter;
   },
@@ -403,9 +535,17 @@ export type TrainerProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseNumber?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrderInput | Prisma.SortOrder;
+  licenseExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   instructorPermitNo?: Prisma.SortOrderInput | Prisma.SortOrder;
   permitExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  qualifications?: Prisma.SortOrderInput | Prisma.SortOrder;
+  employmentType?: Prisma.SortOrderInput | Prisma.SortOrder;
+  hireDate?: Prisma.SortOrderInput | Prisma.SortOrder;
+  isActive?: Prisma.SortOrder;
   isSafetyFlagged?: Prisma.SortOrder;
   accidentCount?: Prisma.SortOrder;
   safetyFlagReason?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -432,9 +572,26 @@ export type TrainerProfileScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<'TrainerProfile'> | string;
   referenceId?: Prisma.StringWithAggregatesFilter<'TrainerProfile'> | string;
   userId?: Prisma.StringWithAggregatesFilter<'TrainerProfile'> | string;
+  branchId?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainerProfile'>
+    | string
+    | null;
   licenseClass?:
     | Prisma.EnumLicenseClassNullableWithAggregatesFilter<'TrainerProfile'>
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainerProfile'>
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryNullableWithAggregatesFilter<'TrainerProfile'>
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'TrainerProfile'>
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.StringNullableWithAggregatesFilter<'TrainerProfile'>
@@ -445,6 +602,20 @@ export type TrainerProfileScalarWhereWithAggregatesInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainerProfile'>
+    | string
+    | null;
+  employmentType?:
+    | Prisma.StringNullableWithAggregatesFilter<'TrainerProfile'>
+    | string
+    | null;
+  hireDate?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolWithAggregatesFilter<'TrainerProfile'> | boolean;
   isSafetyFlagged?: Prisma.BoolWithAggregatesFilter<'TrainerProfile'> | boolean;
   accidentCount?: Prisma.IntWithAggregatesFilter<'TrainerProfile'> | number;
   safetyFlagReason?:
@@ -478,8 +649,15 @@ export type TrainerProfileCreateInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -489,9 +667,12 @@ export type TrainerProfileCreateInput = {
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
   user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -500,9 +681,17 @@ export type TrainerProfileUncheckedCreateInput = {
   id?: string;
   referenceId: string;
   userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -514,6 +703,8 @@ export type TrainerProfileUncheckedCreateInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -525,6 +716,19 @@ export type TrainerProfileUpdateInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -534,6 +738,20 @@ export type TrainerProfileUpdateInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -554,9 +772,12 @@ export type TrainerProfileUpdateInput = {
     | string
     | null;
   user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -565,9 +786,23 @@ export type TrainerProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -578,6 +813,20 @@ export type TrainerProfileUncheckedUpdateInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -600,6 +849,8 @@ export type TrainerProfileUncheckedUpdateInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -608,9 +859,17 @@ export type TrainerProfileCreateManyInput = {
   id?: string;
   referenceId: string;
   userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -628,6 +887,19 @@ export type TrainerProfileUpdateManyMutationInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -637,6 +909,20 @@ export type TrainerProfileUpdateManyMutationInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -662,9 +948,23 @@ export type TrainerProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -675,6 +975,20 @@ export type TrainerProfileUncheckedUpdateManyInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -701,13 +1015,31 @@ export type TrainerProfileScalarRelationFilter = {
   isNot?: Prisma.TrainerProfileWhereInput;
 };
 
+export type TrainerProfileListRelationFilter = {
+  every?: Prisma.TrainerProfileWhereInput;
+  some?: Prisma.TrainerProfileWhereInput;
+  none?: Prisma.TrainerProfileWhereInput;
+};
+
+export type TrainerProfileOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder;
+};
+
 export type TrainerProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseNumber?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
+  licenseExpiresAt?: Prisma.SortOrder;
   instructorPermitNo?: Prisma.SortOrder;
   permitExpiresAt?: Prisma.SortOrder;
+  qualifications?: Prisma.SortOrder;
+  employmentType?: Prisma.SortOrder;
+  hireDate?: Prisma.SortOrder;
+  isActive?: Prisma.SortOrder;
   isSafetyFlagged?: Prisma.SortOrder;
   accidentCount?: Prisma.SortOrder;
   safetyFlagReason?: Prisma.SortOrder;
@@ -726,9 +1058,17 @@ export type TrainerProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseNumber?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
+  licenseExpiresAt?: Prisma.SortOrder;
   instructorPermitNo?: Prisma.SortOrder;
   permitExpiresAt?: Prisma.SortOrder;
+  qualifications?: Prisma.SortOrder;
+  employmentType?: Prisma.SortOrder;
+  hireDate?: Prisma.SortOrder;
+  isActive?: Prisma.SortOrder;
   isSafetyFlagged?: Prisma.SortOrder;
   accidentCount?: Prisma.SortOrder;
   safetyFlagReason?: Prisma.SortOrder;
@@ -743,9 +1083,17 @@ export type TrainerProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   referenceId?: Prisma.SortOrder;
   userId?: Prisma.SortOrder;
+  branchId?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseNumber?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
+  licenseExpiresAt?: Prisma.SortOrder;
   instructorPermitNo?: Prisma.SortOrder;
   permitExpiresAt?: Prisma.SortOrder;
+  qualifications?: Prisma.SortOrder;
+  employmentType?: Prisma.SortOrder;
+  hireDate?: Prisma.SortOrder;
+  isActive?: Prisma.SortOrder;
   isSafetyFlagged?: Prisma.SortOrder;
   accidentCount?: Prisma.SortOrder;
   safetyFlagReason?: Prisma.SortOrder;
@@ -817,6 +1165,146 @@ export type TrainerProfileUpdateOneRequiredWithoutVehicleStatusLogsNestedInput =
       Prisma.TrainerProfileUncheckedUpdateWithoutVehicleStatusLogsInput
     >;
   };
+
+export type TrainerProfileCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainerProfileCreateWithoutBranchInput,
+        Prisma.TrainerProfileUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainerProfileCreateWithoutBranchInput[]
+    | Prisma.TrainerProfileUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.TrainerProfileCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+};
+
+export type TrainerProfileUncheckedCreateNestedManyWithoutBranchInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainerProfileCreateWithoutBranchInput,
+        Prisma.TrainerProfileUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainerProfileCreateWithoutBranchInput[]
+    | Prisma.TrainerProfileUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput[];
+  createMany?: Prisma.TrainerProfileCreateManyBranchInputEnvelope;
+  connect?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+};
+
+export type TrainerProfileUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainerProfileCreateWithoutBranchInput,
+        Prisma.TrainerProfileUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainerProfileCreateWithoutBranchInput[]
+    | Prisma.TrainerProfileUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.TrainerProfileUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainerProfileUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.TrainerProfileCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  update?:
+    | Prisma.TrainerProfileUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainerProfileUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.TrainerProfileUpdateManyWithWhereWithoutBranchInput
+    | Prisma.TrainerProfileUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.TrainerProfileScalarWhereInput
+    | Prisma.TrainerProfileScalarWhereInput[];
+};
+
+export type TrainerProfileUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.TrainerProfileCreateWithoutBranchInput,
+        Prisma.TrainerProfileUncheckedCreateWithoutBranchInput
+      >
+    | Prisma.TrainerProfileCreateWithoutBranchInput[]
+    | Prisma.TrainerProfileUncheckedCreateWithoutBranchInput[];
+  connectOrCreate?:
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput
+    | Prisma.TrainerProfileCreateOrConnectWithoutBranchInput[];
+  upsert?:
+    | Prisma.TrainerProfileUpsertWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainerProfileUpsertWithWhereUniqueWithoutBranchInput[];
+  createMany?: Prisma.TrainerProfileCreateManyBranchInputEnvelope;
+  set?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  disconnect?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  delete?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  connect?:
+    | Prisma.TrainerProfileWhereUniqueInput
+    | Prisma.TrainerProfileWhereUniqueInput[];
+  update?:
+    | Prisma.TrainerProfileUpdateWithWhereUniqueWithoutBranchInput
+    | Prisma.TrainerProfileUpdateWithWhereUniqueWithoutBranchInput[];
+  updateMany?:
+    | Prisma.TrainerProfileUpdateManyWithWhereWithoutBranchInput
+    | Prisma.TrainerProfileUpdateManyWithWhereWithoutBranchInput[];
+  deleteMany?:
+    | Prisma.TrainerProfileScalarWhereInput
+    | Prisma.TrainerProfileScalarWhereInput[];
+};
+
+export type NullableEnumLicenseCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.LicenseCategory | null;
+};
+
+export type TrainerProfileCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutDocumentsInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutDocumentsInput
+  >;
+  connectOrCreate?: Prisma.TrainerProfileCreateOrConnectWithoutDocumentsInput;
+  connect?: Prisma.TrainerProfileWhereUniqueInput;
+};
+
+export type TrainerProfileUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutDocumentsInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutDocumentsInput
+  >;
+  connectOrCreate?: Prisma.TrainerProfileCreateOrConnectWithoutDocumentsInput;
+  upsert?: Prisma.TrainerProfileUpsertWithoutDocumentsInput;
+  connect?: Prisma.TrainerProfileWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TrainerProfileUpdateToOneWithWhereWithoutDocumentsInput,
+      Prisma.TrainerProfileUpdateWithoutDocumentsInput
+    >,
+    Prisma.TrainerProfileUncheckedUpdateWithoutDocumentsInput
+  >;
+};
 
 export type TrainerProfileCreateNestedOneWithoutNearMissReportsInput = {
   create?: Prisma.XOR<
@@ -896,6 +1384,32 @@ export type TrainerProfileUpdateOneRequiredWithoutAvailabilityNestedInput = {
   >;
 };
 
+export type TrainerProfileCreateNestedOneWithoutUnavailabilityInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutUnavailabilityInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutUnavailabilityInput
+  >;
+  connectOrCreate?: Prisma.TrainerProfileCreateOrConnectWithoutUnavailabilityInput;
+  connect?: Prisma.TrainerProfileWhereUniqueInput;
+};
+
+export type TrainerProfileUpdateOneRequiredWithoutUnavailabilityNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutUnavailabilityInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutUnavailabilityInput
+  >;
+  connectOrCreate?: Prisma.TrainerProfileCreateOrConnectWithoutUnavailabilityInput;
+  upsert?: Prisma.TrainerProfileUpsertWithoutUnavailabilityInput;
+  connect?: Prisma.TrainerProfileWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TrainerProfileUpdateToOneWithWhereWithoutUnavailabilityInput,
+      Prisma.TrainerProfileUpdateWithoutUnavailabilityInput
+    >,
+    Prisma.TrainerProfileUncheckedUpdateWithoutUnavailabilityInput
+  >;
+};
+
 export type TrainerProfileCreateNestedOneWithoutUserInput = {
   create?: Prisma.XOR<
     Prisma.TrainerProfileCreateWithoutUserInput,
@@ -956,8 +1470,15 @@ export type TrainerProfileCreateWithoutAssignmentsInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -967,8 +1488,11 @@ export type TrainerProfileCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
   user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
   safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -977,9 +1501,17 @@ export type TrainerProfileUncheckedCreateWithoutAssignmentsInput = {
   id?: string;
   referenceId: string;
   userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -990,6 +1522,8 @@ export type TrainerProfileUncheckedCreateWithoutAssignmentsInput = {
   deletedAt?: Date | string | null;
   safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -1029,6 +1563,19 @@ export type TrainerProfileUpdateWithoutAssignmentsInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1038,6 +1585,20 @@ export type TrainerProfileUpdateWithoutAssignmentsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1058,8 +1619,11 @@ export type TrainerProfileUpdateWithoutAssignmentsInput = {
     | string
     | null;
   user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -1068,9 +1632,23 @@ export type TrainerProfileUncheckedUpdateWithoutAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -1081,6 +1659,20 @@ export type TrainerProfileUncheckedUpdateWithoutAssignmentsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1102,6 +1694,8 @@ export type TrainerProfileUncheckedUpdateWithoutAssignmentsInput = {
     | null;
   safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -1110,8 +1704,15 @@ export type TrainerProfileCreateWithoutVehicleStatusLogsInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1121,9 +1722,12 @@ export type TrainerProfileCreateWithoutVehicleStatusLogsInput = {
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
   user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
 
@@ -1131,9 +1735,17 @@ export type TrainerProfileUncheckedCreateWithoutVehicleStatusLogsInput = {
   id?: string;
   referenceId: string;
   userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1145,6 +1757,8 @@ export type TrainerProfileUncheckedCreateWithoutVehicleStatusLogsInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
 
@@ -1183,6 +1797,19 @@ export type TrainerProfileUpdateWithoutVehicleStatusLogsInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1192,6 +1819,20 @@ export type TrainerProfileUpdateWithoutVehicleStatusLogsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1212,9 +1853,12 @@ export type TrainerProfileUpdateWithoutVehicleStatusLogsInput = {
     | string
     | null;
   user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
 };
 
@@ -1222,9 +1866,23 @@ export type TrainerProfileUncheckedUpdateWithoutVehicleStatusLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -1235,6 +1893,20 @@ export type TrainerProfileUncheckedUpdateWithoutVehicleStatusLogsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1257,15 +1929,24 @@ export type TrainerProfileUncheckedUpdateWithoutVehicleStatusLogsInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
 };
 
-export type TrainerProfileCreateWithoutNearMissReportsInput = {
+export type TrainerProfileCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1278,16 +1959,26 @@ export type TrainerProfileCreateWithoutNearMissReportsInput = {
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
+  nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
 
-export type TrainerProfileUncheckedCreateWithoutNearMissReportsInput = {
+export type TrainerProfileUncheckedCreateWithoutBranchInput = {
   id?: string;
   referenceId: string;
   userId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1299,6 +1990,418 @@ export type TrainerProfileUncheckedCreateWithoutNearMissReportsInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
+};
+
+export type TrainerProfileCreateOrConnectWithoutBranchInput = {
+  where: Prisma.TrainerProfileWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutBranchInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type TrainerProfileCreateManyBranchInputEnvelope = {
+  data:
+    | Prisma.TrainerProfileCreateManyBranchInput
+    | Prisma.TrainerProfileCreateManyBranchInput[];
+  skipDuplicates?: boolean;
+};
+
+export type TrainerProfileUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.TrainerProfileWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.TrainerProfileUpdateWithoutBranchInput,
+    Prisma.TrainerProfileUncheckedUpdateWithoutBranchInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutBranchInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutBranchInput
+  >;
+};
+
+export type TrainerProfileUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.TrainerProfileWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.TrainerProfileUpdateWithoutBranchInput,
+    Prisma.TrainerProfileUncheckedUpdateWithoutBranchInput
+  >;
+};
+
+export type TrainerProfileUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.TrainerProfileScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainerProfileUpdateManyMutationInput,
+    Prisma.TrainerProfileUncheckedUpdateManyWithoutBranchInput
+  >;
+};
+
+export type TrainerProfileScalarWhereInput = {
+  AND?:
+    | Prisma.TrainerProfileScalarWhereInput
+    | Prisma.TrainerProfileScalarWhereInput[];
+  OR?: Prisma.TrainerProfileScalarWhereInput[];
+  NOT?:
+    | Prisma.TrainerProfileScalarWhereInput
+    | Prisma.TrainerProfileScalarWhereInput[];
+  id?: Prisma.StringFilter<'TrainerProfile'> | string;
+  referenceId?: Prisma.StringFilter<'TrainerProfile'> | string;
+  userId?: Prisma.StringFilter<'TrainerProfile'> | string;
+  branchId?: Prisma.StringNullableFilter<'TrainerProfile'> | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassNullableFilter<'TrainerProfile'>
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?: Prisma.StringNullableFilter<'TrainerProfile'> | string | null;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryNullableFilter<'TrainerProfile'>
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.StringNullableFilter<'TrainerProfile'>
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.StringNullableFilter<'TrainerProfile'>
+    | string
+    | null;
+  employmentType?:
+    | Prisma.StringNullableFilter<'TrainerProfile'>
+    | string
+    | null;
+  hireDate?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFilter<'TrainerProfile'> | boolean;
+  isSafetyFlagged?: Prisma.BoolFilter<'TrainerProfile'> | boolean;
+  accidentCount?: Prisma.IntFilter<'TrainerProfile'> | number;
+  safetyFlagReason?:
+    | Prisma.StringNullableFilter<'TrainerProfile'>
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFilter<'TrainerProfile'> | string;
+  createdAt?: Prisma.DateTimeFilter<'TrainerProfile'> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<'TrainerProfile'> | Date | string;
+  deletedAt?:
+    | Prisma.DateTimeNullableFilter<'TrainerProfile'>
+    | Date
+    | string
+    | null;
+};
+
+export type TrainerProfileCreateWithoutDocumentsInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
+  assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
+  safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
+  availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
+  nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
+};
+
+export type TrainerProfileUncheckedCreateWithoutDocumentsInput = {
+  id?: string;
+  referenceId: string;
+  userId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
+};
+
+export type TrainerProfileCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.TrainerProfileWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutDocumentsInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutDocumentsInput
+  >;
+};
+
+export type TrainerProfileUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<
+    Prisma.TrainerProfileUpdateWithoutDocumentsInput,
+    Prisma.TrainerProfileUncheckedUpdateWithoutDocumentsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutDocumentsInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutDocumentsInput
+  >;
+  where?: Prisma.TrainerProfileWhereInput;
+};
+
+export type TrainerProfileUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.TrainerProfileWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainerProfileUpdateWithoutDocumentsInput,
+    Prisma.TrainerProfileUncheckedUpdateWithoutDocumentsInput
+  >;
+};
+
+export type TrainerProfileUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
+  safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
+  availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
+  nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileCreateWithoutNearMissReportsInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
+  assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
+  safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
+  availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
+};
+
+export type TrainerProfileUncheckedCreateWithoutNearMissReportsInput = {
+  id?: string;
+  referenceId: string;
+  userId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
 
@@ -1337,6 +2440,19 @@ export type TrainerProfileUpdateWithoutNearMissReportsInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1346,6 +2462,20 @@ export type TrainerProfileUpdateWithoutNearMissReportsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1366,9 +2496,12 @@ export type TrainerProfileUpdateWithoutNearMissReportsInput = {
     | string
     | null;
   user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
 };
 
@@ -1376,9 +2509,23 @@ export type TrainerProfileUncheckedUpdateWithoutNearMissReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -1389,6 +2536,20 @@ export type TrainerProfileUncheckedUpdateWithoutNearMissReportsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1411,6 +2572,8 @@ export type TrainerProfileUncheckedUpdateWithoutNearMissReportsInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
 };
 
@@ -1418,8 +2581,15 @@ export type TrainerProfileCreateWithoutSafetyReviewsInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1429,8 +2599,11 @@ export type TrainerProfileCreateWithoutSafetyReviewsInput = {
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
   user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -1439,9 +2612,17 @@ export type TrainerProfileUncheckedCreateWithoutSafetyReviewsInput = {
   id?: string;
   referenceId: string;
   userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1452,6 +2633,8 @@ export type TrainerProfileUncheckedCreateWithoutSafetyReviewsInput = {
   deletedAt?: Date | string | null;
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -1491,6 +2674,19 @@ export type TrainerProfileUpdateWithoutSafetyReviewsInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1500,6 +2696,20 @@ export type TrainerProfileUpdateWithoutSafetyReviewsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1520,8 +2730,11 @@ export type TrainerProfileUpdateWithoutSafetyReviewsInput = {
     | string
     | null;
   user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -1530,9 +2743,23 @@ export type TrainerProfileUncheckedUpdateWithoutSafetyReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -1543,6 +2770,20 @@ export type TrainerProfileUncheckedUpdateWithoutSafetyReviewsInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1564,6 +2805,8 @@ export type TrainerProfileUncheckedUpdateWithoutSafetyReviewsInput = {
     | null;
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -1572,8 +2815,15 @@ export type TrainerProfileCreateWithoutAvailabilityInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1583,8 +2833,11 @@ export type TrainerProfileCreateWithoutAvailabilityInput = {
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
   user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -1593,9 +2846,17 @@ export type TrainerProfileUncheckedCreateWithoutAvailabilityInput = {
   id?: string;
   referenceId: string;
   userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1606,6 +2867,8 @@ export type TrainerProfileUncheckedCreateWithoutAvailabilityInput = {
   deletedAt?: Date | string | null;
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -1645,6 +2908,19 @@ export type TrainerProfileUpdateWithoutAvailabilityInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1654,6 +2930,20 @@ export type TrainerProfileUpdateWithoutAvailabilityInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1674,8 +2964,11 @@ export type TrainerProfileUpdateWithoutAvailabilityInput = {
     | string
     | null;
   user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -1684,9 +2977,23 @@ export type TrainerProfileUncheckedUpdateWithoutAvailabilityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -1697,6 +3004,20 @@ export type TrainerProfileUncheckedUpdateWithoutAvailabilityInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1718,16 +3039,25 @@ export type TrainerProfileUncheckedUpdateWithoutAvailabilityInput = {
     | null;
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
 };
 
-export type TrainerProfileCreateWithoutUserInput = {
+export type TrainerProfileCreateWithoutUnavailabilityInput = {
   id?: string;
   referenceId: string;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1736,19 +3066,31 @@ export type TrainerProfileCreateWithoutUserInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  user: Prisma.UserCreateNestedOneWithoutTrainerProfileInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
 };
 
-export type TrainerProfileUncheckedCreateWithoutUserInput = {
+export type TrainerProfileUncheckedCreateWithoutUnavailabilityInput = {
   id?: string;
   referenceId: string;
+  userId: string;
+  branchId?: string | null;
   licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
   instructorPermitNo?: string | null;
   permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: number;
   safetyFlagReason?: string | null;
@@ -1760,6 +3102,241 @@ export type TrainerProfileUncheckedCreateWithoutUserInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
   availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
+};
+
+export type TrainerProfileCreateOrConnectWithoutUnavailabilityInput = {
+  where: Prisma.TrainerProfileWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutUnavailabilityInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutUnavailabilityInput
+  >;
+};
+
+export type TrainerProfileUpsertWithoutUnavailabilityInput = {
+  update: Prisma.XOR<
+    Prisma.TrainerProfileUpdateWithoutUnavailabilityInput,
+    Prisma.TrainerProfileUncheckedUpdateWithoutUnavailabilityInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TrainerProfileCreateWithoutUnavailabilityInput,
+    Prisma.TrainerProfileUncheckedCreateWithoutUnavailabilityInput
+  >;
+  where?: Prisma.TrainerProfileWhereInput;
+};
+
+export type TrainerProfileUpdateToOneWithWhereWithoutUnavailabilityInput = {
+  where?: Prisma.TrainerProfileWhereInput;
+  data: Prisma.XOR<
+    Prisma.TrainerProfileUpdateWithoutUnavailabilityInput,
+    Prisma.TrainerProfileUncheckedUpdateWithoutUnavailabilityInput
+  >;
+};
+
+export type TrainerProfileUpdateWithoutUnavailabilityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
+  safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
+  availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
+  nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileUncheckedUpdateWithoutUnavailabilityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileCreateWithoutUserInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  branch?: Prisma.BranchCreateNestedOneWithoutTrainersInput;
+  assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutTrainerProfileInput;
+  safetyReviews?: Prisma.SafetyReviewCreateNestedManyWithoutTrainerProfileInput;
+  availability?: Prisma.TrainerAvailabilityCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentCreateNestedManyWithoutTrainerProfileInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutTrainerProfileInput;
+  nearMissReports?: Prisma.NearMissReportCreateNestedManyWithoutTrainerProfileInput;
+};
+
+export type TrainerProfileUncheckedCreateWithoutUserInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  safetyReviews?: Prisma.SafetyReviewUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  availability?: Prisma.TrainerAvailabilityUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedCreateNestedManyWithoutTrainerProfileInput;
+  documents?: Prisma.TrainerDocumentUncheckedCreateNestedManyWithoutTrainerProfileInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutTrainerProfileInput;
   nearMissReports?: Prisma.NearMissReportUncheckedCreateNestedManyWithoutTrainerProfileInput;
 };
@@ -1799,6 +3376,19 @@ export type TrainerProfileUpdateWithoutUserInput = {
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
     | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
@@ -1808,6 +3398,20 @@ export type TrainerProfileUpdateWithoutUserInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1827,9 +3431,12 @@ export type TrainerProfileUpdateWithoutUserInput = {
     | Date
     | string
     | null;
+  branch?: Prisma.BranchUpdateOneWithoutTrainersNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
 };
@@ -1837,9 +3444,23 @@ export type TrainerProfileUpdateWithoutUserInput = {
 export type TrainerProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
     | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
     | null;
   instructorPermitNo?:
     | Prisma.NullableStringFieldUpdateOperationsInput
@@ -1850,6 +3471,20 @@ export type TrainerProfileUncheckedUpdateWithoutUserInput = {
     | Date
     | string
     | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
   safetyFlagReason?:
@@ -1872,8 +3507,243 @@ export type TrainerProfileUncheckedUpdateWithoutUserInput = {
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
   nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileCreateManyBranchInput = {
+  id?: string;
+  referenceId: string;
+  userId: string;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseNumber?: string | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  licenseExpiresAt?: Date | string | null;
+  instructorPermitNo?: string | null;
+  permitExpiresAt?: Date | string | null;
+  qualifications?: string | null;
+  employmentType?: string | null;
+  hireDate?: Date | string | null;
+  isActive?: boolean;
+  isSafetyFlagged?: boolean;
+  accidentCount?: number;
+  safetyFlagReason?: string | null;
+  flaggedAt?: Date | string | null;
+  preferredLanguage?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+};
+
+export type TrainerProfileUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  user?: Prisma.UserUpdateOneRequiredWithoutTrainerProfileNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutTrainerProfileNestedInput;
+  safetyReviews?: Prisma.SafetyReviewUpdateManyWithoutTrainerProfileNestedInput;
+  availability?: Prisma.TrainerAvailabilityUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUpdateManyWithoutTrainerProfileNestedInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutTrainerProfileNestedInput;
+  nearMissReports?: Prisma.NearMissReportUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  safetyReviews?: Prisma.SafetyReviewUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  availability?: Prisma.TrainerAvailabilityUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  unavailability?: Prisma.TrainerUnavailablePeriodUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  documents?: Prisma.TrainerDocumentUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  vehicleStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+  nearMissReports?: Prisma.NearMissReportUncheckedUpdateManyWithoutTrainerProfileNestedInput;
+};
+
+export type TrainerProfileUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  licenseExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  instructorPermitNo?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  permitExpiresAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  qualifications?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  employmentType?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  hireDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  isSafetyFlagged?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  accidentCount?: Prisma.IntFieldUpdateOperationsInput | number;
+  safetyFlagReason?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  flaggedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
 };
 
 /**
@@ -1884,6 +3754,8 @@ export type TrainerProfileCountOutputType = {
   assignments: number;
   safetyReviews: number;
   availability: number;
+  unavailability: number;
+  documents: number;
   vehicleStatusLogs: number;
   nearMissReports: number;
 };
@@ -1895,6 +3767,10 @@ export type TrainerProfileCountOutputTypeSelect<
   assignments?: boolean | TrainerProfileCountOutputTypeCountAssignmentsArgs;
   safetyReviews?: boolean | TrainerProfileCountOutputTypeCountSafetyReviewsArgs;
   availability?: boolean | TrainerProfileCountOutputTypeCountAvailabilityArgs;
+  unavailability?:
+    | boolean
+    | TrainerProfileCountOutputTypeCountUnavailabilityArgs;
+  documents?: boolean | TrainerProfileCountOutputTypeCountDocumentsArgs;
   vehicleStatusLogs?:
     | boolean
     | TrainerProfileCountOutputTypeCountVehicleStatusLogsArgs;
@@ -1949,6 +3825,26 @@ export type TrainerProfileCountOutputTypeCountAvailabilityArgs<
 /**
  * TrainerProfileCountOutputType without action
  */
+export type TrainerProfileCountOutputTypeCountUnavailabilityArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TrainerUnavailablePeriodWhereInput;
+};
+
+/**
+ * TrainerProfileCountOutputType without action
+ */
+export type TrainerProfileCountOutputTypeCountDocumentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TrainerDocumentWhereInput;
+};
+
+/**
+ * TrainerProfileCountOutputType without action
+ */
 export type TrainerProfileCountOutputTypeCountVehicleStatusLogsArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -1974,9 +3870,17 @@ export type TrainerProfileSelect<
     id?: boolean;
     referenceId?: boolean;
     userId?: boolean;
+    branchId?: boolean;
     licenseClass?: boolean;
+    licenseNumber?: boolean;
+    licenseCategory?: boolean;
+    licenseExpiresAt?: boolean;
     instructorPermitNo?: boolean;
     permitExpiresAt?: boolean;
+    qualifications?: boolean;
+    employmentType?: boolean;
+    hireDate?: boolean;
+    isActive?: boolean;
     isSafetyFlagged?: boolean;
     accidentCount?: boolean;
     safetyFlagReason?: boolean;
@@ -1986,9 +3890,14 @@ export type TrainerProfileSelect<
     updatedAt?: boolean;
     deletedAt?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    branch?: boolean | Prisma.TrainerProfile$branchArgs<ExtArgs>;
     assignments?: boolean | Prisma.TrainerProfile$assignmentsArgs<ExtArgs>;
     safetyReviews?: boolean | Prisma.TrainerProfile$safetyReviewsArgs<ExtArgs>;
     availability?: boolean | Prisma.TrainerProfile$availabilityArgs<ExtArgs>;
+    unavailability?:
+      | boolean
+      | Prisma.TrainerProfile$unavailabilityArgs<ExtArgs>;
+    documents?: boolean | Prisma.TrainerProfile$documentsArgs<ExtArgs>;
     vehicleStatusLogs?:
       | boolean
       | Prisma.TrainerProfile$vehicleStatusLogsArgs<ExtArgs>;
@@ -2008,9 +3917,17 @@ export type TrainerProfileSelectCreateManyAndReturn<
     id?: boolean;
     referenceId?: boolean;
     userId?: boolean;
+    branchId?: boolean;
     licenseClass?: boolean;
+    licenseNumber?: boolean;
+    licenseCategory?: boolean;
+    licenseExpiresAt?: boolean;
     instructorPermitNo?: boolean;
     permitExpiresAt?: boolean;
+    qualifications?: boolean;
+    employmentType?: boolean;
+    hireDate?: boolean;
+    isActive?: boolean;
     isSafetyFlagged?: boolean;
     accidentCount?: boolean;
     safetyFlagReason?: boolean;
@@ -2020,6 +3937,7 @@ export type TrainerProfileSelectCreateManyAndReturn<
     updatedAt?: boolean;
     deletedAt?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    branch?: boolean | Prisma.TrainerProfile$branchArgs<ExtArgs>;
   },
   ExtArgs['result']['trainerProfile']
 >;
@@ -2032,9 +3950,17 @@ export type TrainerProfileSelectUpdateManyAndReturn<
     id?: boolean;
     referenceId?: boolean;
     userId?: boolean;
+    branchId?: boolean;
     licenseClass?: boolean;
+    licenseNumber?: boolean;
+    licenseCategory?: boolean;
+    licenseExpiresAt?: boolean;
     instructorPermitNo?: boolean;
     permitExpiresAt?: boolean;
+    qualifications?: boolean;
+    employmentType?: boolean;
+    hireDate?: boolean;
+    isActive?: boolean;
     isSafetyFlagged?: boolean;
     accidentCount?: boolean;
     safetyFlagReason?: boolean;
@@ -2044,6 +3970,7 @@ export type TrainerProfileSelectUpdateManyAndReturn<
     updatedAt?: boolean;
     deletedAt?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    branch?: boolean | Prisma.TrainerProfile$branchArgs<ExtArgs>;
   },
   ExtArgs['result']['trainerProfile']
 >;
@@ -2052,9 +3979,17 @@ export type TrainerProfileSelectScalar = {
   id?: boolean;
   referenceId?: boolean;
   userId?: boolean;
+  branchId?: boolean;
   licenseClass?: boolean;
+  licenseNumber?: boolean;
+  licenseCategory?: boolean;
+  licenseExpiresAt?: boolean;
   instructorPermitNo?: boolean;
   permitExpiresAt?: boolean;
+  qualifications?: boolean;
+  employmentType?: boolean;
+  hireDate?: boolean;
+  isActive?: boolean;
   isSafetyFlagged?: boolean;
   accidentCount?: boolean;
   safetyFlagReason?: boolean;
@@ -2072,9 +4007,17 @@ export type TrainerProfileOmit<
   | 'id'
   | 'referenceId'
   | 'userId'
+  | 'branchId'
   | 'licenseClass'
+  | 'licenseNumber'
+  | 'licenseCategory'
+  | 'licenseExpiresAt'
   | 'instructorPermitNo'
   | 'permitExpiresAt'
+  | 'qualifications'
+  | 'employmentType'
+  | 'hireDate'
+  | 'isActive'
   | 'isSafetyFlagged'
   | 'accidentCount'
   | 'safetyFlagReason'
@@ -2090,9 +4033,12 @@ export type TrainerProfileInclude<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  branch?: boolean | Prisma.TrainerProfile$branchArgs<ExtArgs>;
   assignments?: boolean | Prisma.TrainerProfile$assignmentsArgs<ExtArgs>;
   safetyReviews?: boolean | Prisma.TrainerProfile$safetyReviewsArgs<ExtArgs>;
   availability?: boolean | Prisma.TrainerProfile$availabilityArgs<ExtArgs>;
+  unavailability?: boolean | Prisma.TrainerProfile$unavailabilityArgs<ExtArgs>;
+  documents?: boolean | Prisma.TrainerProfile$documentsArgs<ExtArgs>;
   vehicleStatusLogs?:
     | boolean
     | Prisma.TrainerProfile$vehicleStatusLogsArgs<ExtArgs>;
@@ -2106,12 +4052,14 @@ export type TrainerProfileIncludeCreateManyAndReturn<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  branch?: boolean | Prisma.TrainerProfile$branchArgs<ExtArgs>;
 };
 export type TrainerProfileIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  branch?: boolean | Prisma.TrainerProfile$branchArgs<ExtArgs>;
 };
 
 export type $TrainerProfilePayload<
@@ -2121,9 +4069,12 @@ export type $TrainerProfilePayload<
   name: 'TrainerProfile';
   objects: {
     user: Prisma.$UserPayload<ExtArgs>;
+    branch: Prisma.$BranchPayload<ExtArgs> | null;
     assignments: Prisma.$AssetDriverAssignmentPayload<ExtArgs>[];
     safetyReviews: Prisma.$SafetyReviewPayload<ExtArgs>[];
     availability: Prisma.$TrainerAvailabilityPayload<ExtArgs>[];
+    unavailability: Prisma.$TrainerUnavailablePeriodPayload<ExtArgs>[];
+    documents: Prisma.$TrainerDocumentPayload<ExtArgs>[];
     vehicleStatusLogs: Prisma.$TrainerVehicleStatusLogPayload<ExtArgs>[];
     nearMissReports: Prisma.$NearMissReportPayload<ExtArgs>[];
   };
@@ -2132,9 +4083,17 @@ export type $TrainerProfilePayload<
       id: string;
       referenceId: string;
       userId: string;
+      branchId: string | null;
       licenseClass: $Enums.LicenseClass | null;
+      licenseNumber: string | null;
+      licenseCategory: $Enums.LicenseCategory | null;
+      licenseExpiresAt: Date | null;
       instructorPermitNo: string | null;
       permitExpiresAt: Date | null;
+      qualifications: string | null;
+      employmentType: string | null;
+      hireDate: Date | null;
+      isActive: boolean;
       isSafetyFlagged: boolean;
       accidentCount: number;
       safetyFlagReason: string | null;
@@ -2719,6 +4678,19 @@ export interface Prisma__TrainerProfileClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  branch<T extends Prisma.TrainerProfile$branchArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.TrainerProfile$branchArgs<ExtArgs>>,
+  ): Prisma.Prisma__BranchClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$BranchPayload<ExtArgs>,
+      T,
+      'findUniqueOrThrow',
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   assignments<T extends Prisma.TrainerProfile$assignmentsArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.TrainerProfile$assignmentsArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
@@ -2748,6 +4720,30 @@ export interface Prisma__TrainerProfileClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$TrainerAvailabilityPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  unavailability<
+    T extends Prisma.TrainerProfile$unavailabilityArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.TrainerProfile$unavailabilityArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TrainerUnavailablePeriodPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  documents<T extends Prisma.TrainerProfile$documentsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.TrainerProfile$documentsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TrainerDocumentPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -2828,9 +4824,20 @@ export interface TrainerProfileFieldRefs {
   readonly id: Prisma.FieldRef<'TrainerProfile', 'String'>;
   readonly referenceId: Prisma.FieldRef<'TrainerProfile', 'String'>;
   readonly userId: Prisma.FieldRef<'TrainerProfile', 'String'>;
+  readonly branchId: Prisma.FieldRef<'TrainerProfile', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'TrainerProfile', 'LicenseClass'>;
+  readonly licenseNumber: Prisma.FieldRef<'TrainerProfile', 'String'>;
+  readonly licenseCategory: Prisma.FieldRef<
+    'TrainerProfile',
+    'LicenseCategory'
+  >;
+  readonly licenseExpiresAt: Prisma.FieldRef<'TrainerProfile', 'DateTime'>;
   readonly instructorPermitNo: Prisma.FieldRef<'TrainerProfile', 'String'>;
   readonly permitExpiresAt: Prisma.FieldRef<'TrainerProfile', 'DateTime'>;
+  readonly qualifications: Prisma.FieldRef<'TrainerProfile', 'String'>;
+  readonly employmentType: Prisma.FieldRef<'TrainerProfile', 'String'>;
+  readonly hireDate: Prisma.FieldRef<'TrainerProfile', 'DateTime'>;
+  readonly isActive: Prisma.FieldRef<'TrainerProfile', 'Boolean'>;
   readonly isSafetyFlagged: Prisma.FieldRef<'TrainerProfile', 'Boolean'>;
   readonly accidentCount: Prisma.FieldRef<'TrainerProfile', 'Int'>;
   readonly safetyFlagReason: Prisma.FieldRef<'TrainerProfile', 'String'>;
@@ -3310,6 +5317,28 @@ export type TrainerProfileDeleteManyArgs<
 };
 
 /**
+ * TrainerProfile.branch
+ */
+export type TrainerProfile$branchArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null;
+  where?: Prisma.BranchWhereInput;
+};
+
+/**
  * TrainerProfile.assignments
  */
 export type TrainerProfile$assignmentsArgs<
@@ -3400,6 +5429,68 @@ export type TrainerProfile$availabilityArgs<
   distinct?:
     | Prisma.TrainerAvailabilityScalarFieldEnum
     | Prisma.TrainerAvailabilityScalarFieldEnum[];
+};
+
+/**
+ * TrainerProfile.unavailability
+ */
+export type TrainerProfile$unavailabilityArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainerUnavailablePeriod
+   */
+  select?: Prisma.TrainerUnavailablePeriodSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainerUnavailablePeriod
+   */
+  omit?: Prisma.TrainerUnavailablePeriodOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainerUnavailablePeriodInclude<ExtArgs> | null;
+  where?: Prisma.TrainerUnavailablePeriodWhereInput;
+  orderBy?:
+    | Prisma.TrainerUnavailablePeriodOrderByWithRelationInput
+    | Prisma.TrainerUnavailablePeriodOrderByWithRelationInput[];
+  cursor?: Prisma.TrainerUnavailablePeriodWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TrainerUnavailablePeriodScalarFieldEnum
+    | Prisma.TrainerUnavailablePeriodScalarFieldEnum[];
+};
+
+/**
+ * TrainerProfile.documents
+ */
+export type TrainerProfile$documentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainerDocument
+   */
+  select?: Prisma.TrainerDocumentSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainerDocument
+   */
+  omit?: Prisma.TrainerDocumentOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainerDocumentInclude<ExtArgs> | null;
+  where?: Prisma.TrainerDocumentWhereInput;
+  orderBy?:
+    | Prisma.TrainerDocumentOrderByWithRelationInput
+    | Prisma.TrainerDocumentOrderByWithRelationInput[];
+  cursor?: Prisma.TrainerDocumentWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TrainerDocumentScalarFieldEnum
+    | Prisma.TrainerDocumentScalarFieldEnum[];
 };
 
 /**
