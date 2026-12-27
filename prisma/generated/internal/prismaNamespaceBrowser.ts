@@ -102,6 +102,10 @@ export const ModelName = {
   WaitlistEntry: 'WaitlistEntry',
   PromoCode: 'PromoCode',
   PromoRedemption: 'PromoRedemption',
+  EnrollmentStatusHistory: 'EnrollmentStatusHistory',
+  TrainingClass: 'TrainingClass',
+  TrainingClassMember: 'TrainingClassMember',
+  ReferralInvitation: 'ReferralInvitation',
   SupportTicket: 'SupportTicket',
   FeedbackRating: 'FeedbackRating',
   Vehicle: 'Vehicle',
@@ -889,6 +893,7 @@ export const TrainingPackageScalarFieldEnum = {
   branchId: 'branchId',
   name: 'name',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   packageType: 'packageType',
   theoryLessonCount: 'theoryLessonCount',
   practicalLessonCount: 'practicalLessonCount',
@@ -911,7 +916,12 @@ export const EnrollmentScalarFieldEnum = {
   packageId: 'packageId',
   branchId: 'branchId',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   registrationChannel: 'registrationChannel',
+  paymentOption: 'paymentOption',
+  lockedPrice: 'lockedPrice',
+  discountTotal: 'discountTotal',
+  theoryCompletedAt: 'theoryCompletedAt',
   status: 'status',
   documentsStatus: 'documentsStatus',
   activatedAt: 'activatedAt',
@@ -1003,7 +1013,7 @@ export const PromoCodeScalarFieldEnum = {
   usedCount: 'usedCount',
   validFrom: 'validFrom',
   validUntil: 'validUntil',
-  eligibleClasses: 'eligibleClasses',
+  eligibleCategories: 'eligibleCategories',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1022,6 +1032,65 @@ export const PromoRedemptionScalarFieldEnum = {
 
 export type PromoRedemptionScalarFieldEnum =
   (typeof PromoRedemptionScalarFieldEnum)[keyof typeof PromoRedemptionScalarFieldEnum];
+
+export const EnrollmentStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  reason: 'reason',
+  actorUserId: 'actorUserId',
+  createdAt: 'createdAt',
+} as const;
+
+export type EnrollmentStatusHistoryScalarFieldEnum =
+  (typeof EnrollmentStatusHistoryScalarFieldEnum)[keyof typeof EnrollmentStatusHistoryScalarFieldEnum];
+
+export const TrainingClassScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  branchId: 'branchId',
+  licenseCategory: 'licenseCategory',
+  name: 'name',
+  capacity: 'capacity',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+} as const;
+
+export type TrainingClassScalarFieldEnum =
+  (typeof TrainingClassScalarFieldEnum)[keyof typeof TrainingClassScalarFieldEnum];
+
+export const TrainingClassMemberScalarFieldEnum = {
+  id: 'id',
+  trainingClassId: 'trainingClassId',
+  enrollmentId: 'enrollmentId',
+  assignedAt: 'assignedAt',
+} as const;
+
+export type TrainingClassMemberScalarFieldEnum =
+  (typeof TrainingClassMemberScalarFieldEnum)[keyof typeof TrainingClassMemberScalarFieldEnum];
+
+export const ReferralInvitationScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  code: 'code',
+  inviterUserId: 'inviterUserId',
+  inviteeEnrollmentId: 'inviteeEnrollmentId',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  status: 'status',
+  redeemedAt: 'redeemedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ReferralInvitationScalarFieldEnum =
+  (typeof ReferralInvitationScalarFieldEnum)[keyof typeof ReferralInvitationScalarFieldEnum];
 
 export const SupportTicketScalarFieldEnum = {
   id: 'id',
@@ -1214,10 +1283,13 @@ export const CourseScalarFieldEnum = {
   referenceId: 'referenceId',
   title: 'title',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   version: 'version',
   status: 'status',
   description: 'description',
+  materialKind: 'materialKind',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt',
@@ -1253,6 +1325,9 @@ export const LessonScalarFieldEnum = {
   sortOrder: 'sortOrder',
   status: 'status',
   durationMin: 'durationMin',
+  downloadable: 'downloadable',
+  offlineFileUrl: 'offlineFileUrl',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -1281,12 +1356,19 @@ export const ResourceLibraryItemScalarFieldEnum = {
   title: 'title',
   topic: 'topic',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   fileUrl: 'fileUrl',
   documentId: 'documentId',
+  offlineFileUrl: 'offlineFileUrl',
+  downloadable: 'downloadable',
+  materialKind: 'materialKind',
+  availableFromStatus: 'availableFromStatus',
+  audienceStatuses: 'audienceStatuses',
   effectiveDate: 'effectiveDate',
   status: 'status',
   supersededById: 'supersededById',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -1303,12 +1385,14 @@ export const QuestionScalarFieldEnum = {
   topic: 'topic',
   difficulty: 'difficulty',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   prompt: 'prompt',
   explanation: 'explanation',
   imageUrl: 'imageUrl',
   choicesJson: 'choicesJson',
   isActive: 'isActive',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -1336,11 +1420,13 @@ export const ExamScalarFieldEnum = {
   courseId: 'courseId',
   title: 'title',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   passThreshold: 'passThreshold',
   durationMin: 'durationMin',
   questionCount: 'questionCount',
   status: 'status',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -1544,7 +1630,10 @@ export const TraineeProfileScalarFieldEnum = {
   userId: 'userId',
   dateOfBirth: 'dateOfBirth',
   nationalId: 'nationalId',
+  faydaId: 'faydaId',
   passportNumber: 'passportNumber',
+  birthCertificateNumber: 'birthCertificateNumber',
+  highestGrade: 'highestGrade',
   preferredLanguage: 'preferredLanguage',
   photoUrl: 'photoUrl',
   emergencyContactName: 'emergencyContactName',

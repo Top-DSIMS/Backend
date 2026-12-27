@@ -530,3 +530,53 @@ Additive only under `/api/v1/practical-training`:
 
 - **Frontend:** Consume `/api/v1/practical-training/{trainers,schedules,attendance}` endpoints; use `qrDataUrl` from `POST /attendance/sessions/:sessionId/qr` to display QR codes and submit `{ token, latitude, longitude, permissionDenied }` to `POST /attendance/check-in`.
 - **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` in each environment.
+
+---
+
+## 2026-12-27 — Resolve PR merge conflicts with origin/main
+
+- **Team/module:** Backend / Practical Training & LMS — `prisma/schema`, `prisma/seed`
+- **Developer:** Antigravity (agent)
+- **Jira:** N/A
+- **Agent/task:** Merge `origin/main` into `backend/ruth` and resolve schema, seed, and generated Prisma client conflicts for PR creation.
+
+### Summary of changes
+
+- Merged `origin/main` (`ff4f1f2`, PR #7 `feat/enrollment-lms-exam-backend`) into `backend/ruth`.
+- Resolved additive merge conflicts in `prisma/schema/dsims-enrollment.prisma` (keeping `trainingSessions` alongside `statusHistory`, `classMembership`, and `referralRedemption`), `prisma/seed/permissions.seed.ts` (keeping `learning:resources` and `training:trainers|schedules|attendance`), and `prisma/seed/authority-bundle.seed.ts` (keeping both `learning:resources` and `training:*` grants on `PLATFORM_ADMIN` and `TRAINEE`).
+- Regenerated the Prisma client (`prisma/generated/*`) from the merged schema.
+
+### Files created or modified
+
+- Modified `prisma/schema/dsims-enrollment.prisma`
+- Modified `prisma/seed/permissions.seed.ts`
+- Modified `prisma/seed/authority-bundle.seed.ts`
+- Regenerated `prisma/generated/*`
+- Modified `docs/agent-work-log.md` (this entry)
+
+### API / interface changes
+
+None.
+
+### Database changes
+
+- Merged `Enrollment` model relations in `prisma/schema/dsims-enrollment.prisma` and permission seed entries in `prisma/seed/permissions.seed.ts` and `prisma/seed/authority-bundle.seed.ts`.
+- Live PostgreSQL migration/seed was not re-run after this merge.
+
+### Tests executed and results
+
+- `npx prisma validate --schema=./prisma/schema` — **PASS**
+- `pnpm prisma:generate` — **PASS**
+- `pnpm check:permission-metadata` — **PASS** (`ok`)
+- `node --max-old-space-size=4096 ./node_modules/typescript/bin/tsc --noEmit --skipLibCheck --incremental false` — **PASS** (0 errors)
+- `NODE_OPTIONS="--max-old-space-size=4096" pnpm lint:check` — **PASS** (0 errors)
+- `pnpm test` — **PASS** (41 suites, 232 tests)
+- Not executed: `pnpm test:e2e`, `prisma migrate deploy`, `pnpm prisma:seed` after the merge.
+
+### Outstanding issues / blockers
+
+- Push `backend/ruth` to `origin/backend/ruth` so GitHub reflects the conflict-free merge.
+
+### Integration notes for other teams
+
+- **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` after merging.

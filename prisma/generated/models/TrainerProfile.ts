@@ -1276,10 +1276,6 @@ export type TrainerProfileUncheckedUpdateManyWithoutBranchNestedInput = {
     | Prisma.TrainerProfileScalarWhereInput[];
 };
 
-export type NullableEnumLicenseCategoryFieldUpdateOperationsInput = {
-  set?: $Enums.LicenseCategory | null;
-};
-
 export type TrainerProfileCreateNestedOneWithoutDocumentsInput = {
   create?: Prisma.XOR<
     Prisma.TrainerProfileCreateWithoutDocumentsInput,

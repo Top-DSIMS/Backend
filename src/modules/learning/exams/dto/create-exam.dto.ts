@@ -11,10 +11,13 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { LicenseClass } from '../../../../../prisma/generated/client';
+import {
+  LicenseCategory,
+  LicenseClass,
+} from '../../../../../prisma/generated/client';
 
 export class CreateExamDto {
-  @ApiProperty({ example: 'Class B Theory Mock Exam' })
+  @ApiProperty({ example: 'Auto Theory Mock Exam' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
@@ -24,6 +27,11 @@ export class CreateExamDto {
   @IsOptional()
   @IsUUID()
   courseId?: string;
+
+  @ApiPropertyOptional({ enum: LicenseCategory })
+  @IsOptional()
+  @IsEnum(LicenseCategory)
+  licenseCategory?: LicenseCategory;
 
   @ApiPropertyOptional({ enum: LicenseClass })
   @IsOptional()

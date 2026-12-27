@@ -12,6 +12,7 @@ export const SKILL_REFERENCE_PREFIX = 'SKL';
 export const PRACTICAL_ASSESSMENT_REFERENCE_PREFIX = 'PRA';
 export const SKILL_SCORE_REFERENCE_PREFIX = 'SKC';
 export const CERTIFICATE_REFERENCE_PREFIX = 'CRT';
+export const RESOURCE_REFERENCE_PREFIX = 'RES';
 
 /** Default number of questions sampled when an exam does not set questionCount. */
 export const DEFAULT_MOCK_EXAM_QUESTION_COUNT = 20;
@@ -30,14 +31,26 @@ export const LEARNING_PERMISSIONS = {
   checklists: 'learning:checklists',
   practicalAssessments: 'learning:practical-assessments',
   certificates: 'learning:certificates',
+  resources: 'learning:resources',
 } as const;
 
-/** True when the actor may manage (create/update/publish) course content. */
+/** True when the actor may manage (create/update/publish) course content (theory teacher/admin). */
 export function canManageLearning(
   user: AuthSession['user'] | undefined,
 ): boolean {
   return Boolean(
-    user?.permissions?.[LEARNING_PERMISSIONS.courses]?.includes('update'),
+    user?.permissions?.[LEARNING_PERMISSIONS.courses]?.includes('update') ||
+    user?.permissions?.[LEARNING_PERMISSIONS.content]?.includes('update'),
+  );
+}
+
+/** True when the actor may manage resource library / intro materials. */
+export function canManageResources(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  return Boolean(
+    user?.permissions?.[LEARNING_PERMISSIONS.resources]?.includes('update') ||
+    user?.permissions?.[LEARNING_PERMISSIONS.resources]?.includes('create'),
   );
 }
 

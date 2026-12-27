@@ -12,6 +12,7 @@ import {
 import { seedDemoUsers } from './demo-users.seed';
 import { seedFinancial } from './financial.seed';
 import { seedDsimsCatalog } from './dsims-catalog.seed';
+import { seedLmsCatalog } from './lms-catalog.seed';
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL ?? '',
@@ -46,6 +47,9 @@ async function main(): Promise<void> {
   } else {
     console.log('\n⏭️   Skipping demo users (NODE_ENV=production).');
   }
+
+  console.log('\n📚  LMS Catalog (intro cards, theory, mock exams)');
+  await seedLmsCatalog(prisma);
 
   console.log('\n✅  Seed complete.\n');
 }

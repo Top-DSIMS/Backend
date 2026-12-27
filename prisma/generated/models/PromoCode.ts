@@ -78,7 +78,7 @@ export type PromoCodeCountAggregateOutputType = {
   usedCount: number;
   validFrom: number;
   validUntil: number;
-  eligibleClasses: number;
+  eligibleCategories: number;
   isActive: number;
   createdAt: number;
   updatedAt: number;
@@ -137,7 +137,7 @@ export type PromoCodeCountAggregateInputType = {
   usedCount?: true;
   validFrom?: true;
   validUntil?: true;
-  eligibleClasses?: true;
+  eligibleCategories?: true;
   isActive?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -247,7 +247,7 @@ export type PromoCodeGroupByOutputType = {
   usedCount: number;
   validFrom: Date;
   validUntil: Date | null;
-  eligibleClasses: $Enums.LicenseClass[];
+  eligibleCategories: $Enums.LicenseCategory[];
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -295,7 +295,7 @@ export type PromoCodeWhereInput = {
     | Date
     | string
     | null;
-  eligibleClasses?: Prisma.EnumLicenseClassNullableListFilter<'PromoCode'>;
+  eligibleCategories?: Prisma.EnumLicenseCategoryNullableListFilter<'PromoCode'>;
   isActive?: Prisma.BoolFilter<'PromoCode'> | boolean;
   createdAt?: Prisma.DateTimeFilter<'PromoCode'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'PromoCode'> | Date | string;
@@ -312,7 +312,7 @@ export type PromoCodeOrderByWithRelationInput = {
   usedCount?: Prisma.SortOrder;
   validFrom?: Prisma.SortOrder;
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder;
-  eligibleClasses?: Prisma.SortOrder;
+  eligibleCategories?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -344,7 +344,7 @@ export type PromoCodeWhereUniqueInput = Prisma.AtLeast<
       | Date
       | string
       | null;
-    eligibleClasses?: Prisma.EnumLicenseClassNullableListFilter<'PromoCode'>;
+    eligibleCategories?: Prisma.EnumLicenseCategoryNullableListFilter<'PromoCode'>;
     isActive?: Prisma.BoolFilter<'PromoCode'> | boolean;
     createdAt?: Prisma.DateTimeFilter<'PromoCode'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'PromoCode'> | Date | string;
@@ -363,7 +363,7 @@ export type PromoCodeOrderByWithAggregationInput = {
   usedCount?: Prisma.SortOrder;
   validFrom?: Prisma.SortOrder;
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder;
-  eligibleClasses?: Prisma.SortOrder;
+  eligibleCategories?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -402,7 +402,7 @@ export type PromoCodeScalarWhereWithAggregatesInput = {
     | Date
     | string
     | null;
-  eligibleClasses?: Prisma.EnumLicenseClassNullableListFilter<'PromoCode'>;
+  eligibleCategories?: Prisma.EnumLicenseCategoryNullableListFilter<'PromoCode'>;
   isActive?: Prisma.BoolWithAggregatesFilter<'PromoCode'> | boolean;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'PromoCode'> | Date | string;
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<'PromoCode'> | Date | string;
@@ -418,9 +418,9 @@ export type PromoCodeCreateInput = {
   usedCount?: number;
   validFrom?: Date | string;
   validUntil?: Date | string | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeCreateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeCreateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -437,9 +437,9 @@ export type PromoCodeUncheckedCreateInput = {
   usedCount?: number;
   validFrom?: Date | string;
   validUntil?: Date | string | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeCreateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeCreateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -467,9 +467,9 @@ export type PromoCodeUpdateInput = {
     | Date
     | string
     | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeUpdateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeUpdateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -497,9 +497,9 @@ export type PromoCodeUncheckedUpdateInput = {
     | Date
     | string
     | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeUpdateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeUpdateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -516,9 +516,9 @@ export type PromoCodeCreateManyInput = {
   usedCount?: number;
   validFrom?: Date | string;
   validUntil?: Date | string | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeCreateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeCreateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -545,9 +545,9 @@ export type PromoCodeUpdateManyMutationInput = {
     | Date
     | string
     | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeUpdateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeUpdateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -574,29 +574,29 @@ export type PromoCodeUncheckedUpdateManyInput = {
     | Date
     | string
     | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeUpdateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeUpdateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
-export type EnumLicenseClassNullableListFilter<$PrismaModel = never> = {
+export type EnumLicenseCategoryNullableListFilter<$PrismaModel = never> = {
   equals?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>
+    | $Enums.LicenseCategory[]
+    | Prisma.ListEnumLicenseCategoryFieldRefInput<$PrismaModel>
     | null;
   has?:
-    | $Enums.LicenseClass
-    | Prisma.EnumLicenseClassFieldRefInput<$PrismaModel>
+    | $Enums.LicenseCategory
+    | Prisma.EnumLicenseCategoryFieldRefInput<$PrismaModel>
     | null;
   hasEvery?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>;
+    | $Enums.LicenseCategory[]
+    | Prisma.ListEnumLicenseCategoryFieldRefInput<$PrismaModel>;
   hasSome?:
-    | $Enums.LicenseClass[]
-    | Prisma.ListEnumLicenseClassFieldRefInput<$PrismaModel>;
+    | $Enums.LicenseCategory[]
+    | Prisma.ListEnumLicenseCategoryFieldRefInput<$PrismaModel>;
   isEmpty?: boolean;
 };
 
@@ -610,7 +610,7 @@ export type PromoCodeCountOrderByAggregateInput = {
   usedCount?: Prisma.SortOrder;
   validFrom?: Prisma.SortOrder;
   validUntil?: Prisma.SortOrder;
-  eligibleClasses?: Prisma.SortOrder;
+  eligibleCategories?: Prisma.SortOrder;
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -663,17 +663,17 @@ export type PromoCodeScalarRelationFilter = {
   isNot?: Prisma.PromoCodeWhereInput;
 };
 
-export type PromoCodeCreateeligibleClassesInput = {
-  set: $Enums.LicenseClass[];
+export type PromoCodeCreateeligibleCategoriesInput = {
+  set: $Enums.LicenseCategory[];
 };
 
 export type EnumPromoDiscountTypeFieldUpdateOperationsInput = {
   set?: $Enums.PromoDiscountType;
 };
 
-export type PromoCodeUpdateeligibleClassesInput = {
-  set?: $Enums.LicenseClass[];
-  push?: $Enums.LicenseClass | $Enums.LicenseClass[];
+export type PromoCodeUpdateeligibleCategoriesInput = {
+  set?: $Enums.LicenseCategory[];
+  push?: $Enums.LicenseCategory | $Enums.LicenseCategory[];
 };
 
 export type PromoCodeCreateNestedOneWithoutRedemptionsInput = {
@@ -712,9 +712,9 @@ export type PromoCodeCreateWithoutRedemptionsInput = {
   usedCount?: number;
   validFrom?: Date | string;
   validUntil?: Date | string | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeCreateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeCreateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -730,9 +730,9 @@ export type PromoCodeUncheckedCreateWithoutRedemptionsInput = {
   usedCount?: number;
   validFrom?: Date | string;
   validUntil?: Date | string | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeCreateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeCreateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -787,9 +787,9 @@ export type PromoCodeUpdateWithoutRedemptionsInput = {
     | Date
     | string
     | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeUpdateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeUpdateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -816,9 +816,9 @@ export type PromoCodeUncheckedUpdateWithoutRedemptionsInput = {
     | Date
     | string
     | null;
-  eligibleClasses?:
-    | Prisma.PromoCodeUpdateeligibleClassesInput
-    | $Enums.LicenseClass[];
+  eligibleCategories?:
+    | Prisma.PromoCodeUpdateeligibleCategoriesInput
+    | $Enums.LicenseCategory[];
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -876,7 +876,7 @@ export type PromoCodeSelect<
     usedCount?: boolean;
     validFrom?: boolean;
     validUntil?: boolean;
-    eligibleClasses?: boolean;
+    eligibleCategories?: boolean;
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -900,7 +900,7 @@ export type PromoCodeSelectCreateManyAndReturn<
     usedCount?: boolean;
     validFrom?: boolean;
     validUntil?: boolean;
-    eligibleClasses?: boolean;
+    eligibleCategories?: boolean;
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -922,7 +922,7 @@ export type PromoCodeSelectUpdateManyAndReturn<
     usedCount?: boolean;
     validFrom?: boolean;
     validUntil?: boolean;
-    eligibleClasses?: boolean;
+    eligibleCategories?: boolean;
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -940,7 +940,7 @@ export type PromoCodeSelectScalar = {
   usedCount?: boolean;
   validFrom?: boolean;
   validUntil?: boolean;
-  eligibleClasses?: boolean;
+  eligibleCategories?: boolean;
   isActive?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
@@ -959,7 +959,7 @@ export type PromoCodeOmit<
   | 'usedCount'
   | 'validFrom'
   | 'validUntil'
-  | 'eligibleClasses'
+  | 'eligibleCategories'
   | 'isActive'
   | 'createdAt'
   | 'updatedAt',
@@ -1000,7 +1000,7 @@ export type $PromoCodePayload<
       usedCount: number;
       validFrom: Date;
       validUntil: Date | null;
-      eligibleClasses: $Enums.LicenseClass[];
+      eligibleCategories: $Enums.LicenseCategory[];
       isActive: boolean;
       createdAt: Date;
       updatedAt: Date;
@@ -1616,7 +1616,10 @@ export interface PromoCodeFieldRefs {
   readonly usedCount: Prisma.FieldRef<'PromoCode', 'Int'>;
   readonly validFrom: Prisma.FieldRef<'PromoCode', 'DateTime'>;
   readonly validUntil: Prisma.FieldRef<'PromoCode', 'DateTime'>;
-  readonly eligibleClasses: Prisma.FieldRef<'PromoCode', 'LicenseClass[]'>;
+  readonly eligibleCategories: Prisma.FieldRef<
+    'PromoCode',
+    'LicenseCategory[]'
+  >;
   readonly isActive: Prisma.FieldRef<'PromoCode', 'Boolean'>;
   readonly createdAt: Prisma.FieldRef<'PromoCode', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'PromoCode', 'DateTime'>;

@@ -48,8 +48,8 @@ export class CourseController {
     resource: LEARNING_PERMISSIONS.courses,
     action: 'create',
   })
-  create(@Body() dto: CreateCourseDto) {
-    return this.courses.create(dto);
+  create(@AuthUser() user: AuthSession['user'], @Body() dto: CreateCourseDto) {
+    return this.courses.create(dto, user.id);
   }
 
   @Get()
@@ -66,7 +66,8 @@ export class CourseController {
     @AuthUser() user: AuthSession['user'],
     @Query() query: ListCoursesQueryDto,
   ) {
-    return this.courses.list(query, canManageLearning(user));
+    const manage = canManageLearning(user);
+    return this.courses.list(query, manage, manage ? undefined : user.id);
   }
 
   @Get(':id')
@@ -80,7 +81,8 @@ export class CourseController {
     @AuthUser() user: AuthSession['user'],
     @Param('id', ParseUuidPipe) id: string,
   ) {
-    return this.courses.getById(id, canManageLearning(user));
+    const manage = canManageLearning(user);
+    return this.courses.getById(id, manage, manage ? undefined : user.id);
   }
 
   @Patch(':id')

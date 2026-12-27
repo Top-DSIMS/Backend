@@ -4,6 +4,7 @@ enum DsimsOperationalRole {
   MANAGEMENT
   REGISTRAR
   TRAINER
+  THEORY_TEACHER
   TRAINEE
   ACCOUNTANT
   MECHANIC
@@ -24,10 +25,12 @@ enum LicenseCategory {
 }
 
 enum EnrollmentStatus {
-  PENDING
-  ACTIVE
-  SUSPENDED
-  COMPLETED
+  REGISTERED
+  WAITING_FOR_CLASS
+  ENROLLED
+  IN_TRAINING
+  TRAINING_COMPLETED
+  ELIGIBLE_FOR_NATIONAL_EXAM
   CANCELLED
 }
 
@@ -46,9 +49,31 @@ enum EnrollmentDocumentType {
   EYE_MEDICAL
   NATIONAL_ID
   PASSPORT
+  FAYDA_ID
+  BIRTH_CERTIFICATE
+  PHOTOGRAPH
+  EDUCATION_CERTIFICATE
   PRIOR_LICENSE
   GUARDIAN_CONSENT
   OTHER
+}
+
+enum EnrollmentPaymentOption {
+  FULL
+  INSTALLMENT
+}
+
+enum TrainingClassStatus {
+  FORMING
+  STARTED
+  COMPLETED
+}
+
+enum ReferralInvitationStatus {
+  OPEN
+  REDEEMED
+  EXPIRED
+  CANCELLED
 }
 
 enum PackageType {
@@ -229,6 +254,13 @@ enum ContentPublishStatus {
   APPROVED
   PUBLISHED
   ARCHIVED
+}
+
+enum LearningMaterialKind {
+  INTRO_CARD
+  THEORY_TIP
+  OFFICIAL_THEORY
+  DOWNLOADABLE
 }
 
 enum ExamAttemptStatus {

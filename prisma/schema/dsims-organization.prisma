@@ -19,6 +19,7 @@ model Branch {
   memberships BranchMembership[]
   packages     TrainingPackage[]
   enrollments  Enrollment[]
+  trainingClasses TrainingClass[]
   slots        Slot[]
   vehicles     Vehicle[]
   employees    EmployeeProfile[]

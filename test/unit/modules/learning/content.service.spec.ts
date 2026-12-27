@@ -2,6 +2,7 @@ import { NotFoundException } from '@nestjs/common';
 import { ContentPublishStatus } from '../../../../prisma/generated/client';
 import { LessonService } from '../../../../src/modules/learning/content/lesson.service';
 import { ModuleService } from '../../../../src/modules/learning/content/module.service';
+import { LearningAccessService } from '../../../../src/modules/learning/shared/learning-access.service';
 import { PrismaService } from '../../../../src/prisma/prisma.service';
 
 jest.mock('../../../../src/utils/reference-id', () => ({
@@ -10,6 +11,14 @@ jest.mock('../../../../src/utils/reference-id', () => ({
     .mockResolvedValueOnce('SYN-MOD-00001')
     .mockResolvedValueOnce('SYN-LSN-00001'),
 }));
+
+function makeAccess() {
+  return {
+    requireTraineeLearningContext: jest.fn(),
+    assertMaterialKindAccess: jest.fn(),
+    assertCategoryMatch: jest.fn(),
+  } as unknown as LearningAccessService;
+}
 
 describe('ModuleService', () => {
   function makePrisma() {
@@ -145,7 +154,10 @@ describe('LessonService', () => {
     });
     lesson.aggregate.mockResolvedValue({ _max: { sortOrder: null } });
     lesson.create.mockResolvedValue({ id: 'l1' });
-    const service = new LessonService(prisma as unknown as PrismaService);
+    const service = new LessonService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.create('m1', { title: 'Signals', body: 'Stop means stop' });
 
@@ -175,7 +187,10 @@ describe('LessonService', () => {
       },
     });
     lesson.findMany.mockResolvedValue([]);
-    const service = new LessonService(prisma as unknown as PrismaService);
+    const service = new LessonService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.list('m1', false);
 
@@ -200,7 +215,10 @@ describe('LessonService', () => {
         deletedAt: null,
       },
     });
-    const service = new LessonService(prisma as unknown as PrismaService);
+    const service = new LessonService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await expect(service.list('m1', false)).rejects.toBeInstanceOf(
       NotFoundException,
@@ -216,7 +234,10 @@ describe('LessonService', () => {
         course: { id: 'c1', status: ContentPublishStatus.DRAFT },
       },
     });
-    const service = new LessonService(prisma as unknown as PrismaService);
+    const service = new LessonService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await expect(service.getById('l1', false)).rejects.toBeInstanceOf(
       NotFoundException,
@@ -236,7 +257,10 @@ describe('LessonService', () => {
         },
       },
     });
-    const service = new LessonService(prisma as unknown as PrismaService);
+    const service = new LessonService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await expect(service.getById('l1', true)).rejects.toBeInstanceOf(
       NotFoundException,

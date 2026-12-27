@@ -1,4 +1,10 @@
-import { LicenseClass, PackageType, PrismaClient } from '../generated/client';
+import {
+  LicenseCategory,
+  LicenseClass,
+  PackageType,
+  PrismaClient,
+  PromoDiscountType,
+} from '../generated/client';
 
 /** Seed default branch, yard, and sample training packages for local/dev. */
 export async function seedDsimsCatalog(prisma: PrismaClient): Promise<void> {
@@ -35,30 +41,25 @@ export async function seedDsimsCatalog(prisma: PrismaClient): Promise<void> {
     referenceId: string;
     name: string;
     licenseClass: LicenseClass;
+    licenseCategory: LicenseCategory;
     theoryLessonCount: number;
     practicalLessonCount: number;
     basePrice: string;
   }> = [
     {
       referenceId: 'SYN-PKG-00001',
-      name: 'Class B Full Package',
+      name: 'Auto Full Package',
       licenseClass: LicenseClass.B,
+      licenseCategory: LicenseCategory.AUTO,
       theoryLessonCount: 10,
       practicalLessonCount: 20,
       basePrice: '15000.0000',
     },
     {
       referenceId: 'SYN-PKG-00002',
-      name: 'Class A Full Package',
-      licenseClass: LicenseClass.A,
-      theoryLessonCount: 8,
-      practicalLessonCount: 15,
-      basePrice: '12000.0000',
-    },
-    {
-      referenceId: 'SYN-PKG-00003',
-      name: 'Class C Full Package',
+      name: 'Hezeb Ande Full Package',
       licenseClass: LicenseClass.C,
+      licenseCategory: LicenseCategory.HEZEB_ANDE,
       theoryLessonCount: 12,
       practicalLessonCount: 25,
       basePrice: '20000.0000',
@@ -73,12 +74,15 @@ export async function seedDsimsCatalog(prisma: PrismaClient): Promise<void> {
         isActive: true,
         basePrice: pkg.basePrice,
         branchId: branch.id,
+        licenseClass: pkg.licenseClass,
+        licenseCategory: pkg.licenseCategory,
       },
       create: {
         referenceId: pkg.referenceId,
         branchId: branch.id,
         name: pkg.name,
         licenseClass: pkg.licenseClass,
+        licenseCategory: pkg.licenseCategory,
         packageType: PackageType.FULL,
         theoryLessonCount: pkg.theoryLessonCount,
         practicalLessonCount: pkg.practicalLessonCount,
@@ -89,4 +93,28 @@ export async function seedDsimsCatalog(prisma: PrismaClient): Promise<void> {
     });
     console.log(`  ✔ Package "${pkg.name}"`);
   }
+
+  await prisma.trainingPackage.updateMany({
+    where: { referenceId: 'SYN-PKG-00003' },
+    data: { isActive: false },
+  });
+
+  await prisma.promoCode.upsert({
+    where: { code: 'TOPAUTO10' },
+    update: {
+      isActive: true,
+      discountValue: '10.0000',
+      eligibleCategories: [LicenseCategory.AUTO],
+    },
+    create: {
+      referenceId: 'SYN-PRM-00001',
+      code: 'TOPAUTO10',
+      discountType: PromoDiscountType.PERCENT,
+      discountValue: '10.0000',
+      maxUses: 1000,
+      eligibleCategories: [LicenseCategory.AUTO],
+      isActive: true,
+    },
+  });
+  console.log('  ✔ Promo "TOPAUTO10"');
 }

@@ -1,14 +1,24 @@
 import { NotFoundException } from '@nestjs/common';
 import {
   ContentPublishStatus,
+  LicenseCategory,
   LicenseClass,
 } from '../../../../prisma/generated/client';
 import { ExamService } from '../../../../src/modules/learning/exams/exam.service';
+import { LearningAccessService } from '../../../../src/modules/learning/shared/learning-access.service';
 import { PrismaService } from '../../../../src/prisma/prisma.service';
 
 jest.mock('../../../../src/utils/reference-id', () => ({
   generateReferenceId: jest.fn().mockResolvedValue('SYN-EXM-00001'),
 }));
+
+function makeAccess() {
+  return {
+    requireTraineeLearningContext: jest.fn(),
+    assertMockExamAccess: jest.fn(),
+    assertCategoryMatch: jest.fn(),
+  } as unknown as LearningAccessService;
+}
 
 function makePrisma() {
   const exam = {
@@ -34,10 +44,11 @@ describe('ExamService', () => {
     course.findFirst.mockResolvedValue({ id: 'c1' });
     exam.create.mockResolvedValue({ id: 'e1' });
 
-    const service = new ExamService(prisma);
+    const service = new ExamService(prisma, makeAccess());
     await service.create({
       title: 'Class B Mock Exam',
       courseId: 'c1',
+      licenseCategory: LicenseCategory.AUTO,
       licenseClass: LicenseClass.B,
       durationMin: 30,
       questionCount: 10,
@@ -60,7 +71,7 @@ describe('ExamService', () => {
     exam.findMany.mockResolvedValue([]);
     exam.count.mockResolvedValue(0);
 
-    const service = new ExamService(prisma);
+    const service = new ExamService(prisma, makeAccess());
     await service.list(
       { status: ContentPublishStatus.DRAFT, limit: 10, offset: 0 },
       false,
@@ -79,7 +90,7 @@ describe('ExamService', () => {
     const { prisma, exam } = makePrisma();
     exam.findFirst.mockResolvedValue(null);
 
-    const service = new ExamService(prisma);
+    const service = new ExamService(prisma, makeAccess());
     await expect(service.getById('e1', false)).rejects.toBeInstanceOf(
       NotFoundException,
     );
@@ -90,7 +101,7 @@ describe('ExamService', () => {
     exam.findUnique.mockResolvedValue({ id: 'e1' });
     exam.update.mockResolvedValue({ id: 'e1' });
 
-    const service = new ExamService(prisma);
+    const service = new ExamService(prisma, makeAccess());
     await service.publish('e1');
     expect(exam.update).toHaveBeenLastCalledWith(
       expect.objectContaining({

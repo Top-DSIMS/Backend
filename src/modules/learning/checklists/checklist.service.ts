@@ -288,7 +288,7 @@ export class ChecklistService {
         licenseClass,
         deletedAt: null,
         status: {
-          notIn: [EnrollmentStatus.CANCELLED, EnrollmentStatus.SUSPENDED],
+          notIn: [EnrollmentStatus.CANCELLED],
         },
       },
       select: { id: true },

@@ -11,7 +11,10 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { LicenseClass } from '../../../../../prisma/generated/client';
+import {
+  LicenseCategory,
+  LicenseClass,
+} from '../../../../../prisma/generated/client';
 
 export class UpdateExamDto {
   @ApiPropertyOptional()
@@ -25,6 +28,11 @@ export class UpdateExamDto {
   @IsOptional()
   @IsUUID()
   courseId?: string | null;
+
+  @ApiPropertyOptional({ enum: LicenseCategory, nullable: true })
+  @IsOptional()
+  @IsEnum(LicenseCategory)
+  licenseCategory?: LicenseCategory | null;
 
   @ApiPropertyOptional({ enum: LicenseClass, nullable: true })
   @IsOptional()

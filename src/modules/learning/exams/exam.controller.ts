@@ -48,8 +48,8 @@ export class ExamController {
     resource: LEARNING_PERMISSIONS.exams,
     action: 'create',
   })
-  create(@Body() dto: CreateExamDto) {
-    return this.exams.create(dto);
+  create(@AuthUser() user: AuthSession['user'], @Body() dto: CreateExamDto) {
+    return this.exams.create(dto, user.id);
   }
 
   @Get()
@@ -66,7 +66,8 @@ export class ExamController {
     @AuthUser() user: AuthSession['user'],
     @Query() query: ListExamsQueryDto,
   ) {
-    return this.exams.list(query, canManageExams(user));
+    const manage = canManageExams(user);
+    return this.exams.list(query, manage, manage ? undefined : user.id);
   }
 
   @Get(':id')
@@ -82,7 +83,8 @@ export class ExamController {
     @AuthUser() user: AuthSession['user'],
     @Param('id', ParseUuidPipe) id: string,
   ) {
-    return this.exams.getById(id, canManageExams(user));
+    const manage = canManageExams(user);
+    return this.exams.getById(id, manage, manage ? undefined : user.id);
   }
 
   @Patch(':id')

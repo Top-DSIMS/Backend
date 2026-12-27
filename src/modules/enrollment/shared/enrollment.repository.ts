@@ -1,16 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import {
-  DocumentVerificationStatus,
   EnrollmentStatus,
   Prisma,
   RegistrationChannel,
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
+import { rollupRequiredDocumentsStatus } from './enrollment.rules';
 
 const enrollmentInclude = {
   package: true,
   branch: true,
   documents: true,
+  classMembership: { include: { trainingClass: true } },
   traineeProfile: {
     include: {
       user: {
@@ -75,15 +76,24 @@ export class EnrollmentRepository {
     const docs = await this.prisma.client.enrollmentDocument.findMany({
       where: { enrollmentId },
     });
-    if (docs.length === 0) {
-      return DocumentVerificationStatus.PENDING;
-    }
-    if (docs.some((d) => d.status === DocumentVerificationStatus.REJECTED)) {
-      return DocumentVerificationStatus.REJECTED;
-    }
-    if (docs.every((d) => d.status === DocumentVerificationStatus.APPROVED)) {
-      return DocumentVerificationStatus.APPROVED;
-    }
-    return DocumentVerificationStatus.PENDING;
+    return rollupRequiredDocumentsStatus(docs);
+  }
+
+  async recordStatusChange(params: {
+    enrollmentId: string;
+    fromStatus: EnrollmentStatus | null;
+    toStatus: EnrollmentStatus;
+    actorUserId?: string | null;
+    reason?: string;
+  }) {
+    return this.prisma.client.enrollmentStatusHistory.create({
+      data: {
+        enrollmentId: params.enrollmentId,
+        fromStatus: params.fromStatus ?? undefined,
+        toStatus: params.toStatus,
+        actorUserId: params.actorUserId ?? undefined,
+        reason: params.reason,
+      },
+    });
   }
 }

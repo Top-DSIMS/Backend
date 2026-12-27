@@ -6,11 +6,36 @@ import {
 } from '@nestjs/common';
 import { ExamAttemptStatus, Prisma } from '../../../../prisma/generated/client';
 import { ExamAttemptService } from '../../../../src/modules/learning/exams/exam-attempt.service';
+import { LearningAccessService } from '../../../../src/modules/learning/shared/learning-access.service';
 import { PrismaService } from '../../../../src/prisma/prisma.service';
 
 jest.mock('../../../../src/utils/reference-id', () => ({
   generateReferenceId: jest.fn().mockResolvedValue('SYN-EXA-00001'),
 }));
+
+function makeAccess(overrides?: { reject?: Error; status?: string }) {
+  if (overrides?.reject) {
+    return {
+      requireTraineeLearningContext: jest
+        .fn()
+        .mockRejectedValue(overrides.reject),
+      assertMockExamAccess: jest.fn(),
+      assertCategoryMatch: jest.fn(),
+    } as unknown as LearningAccessService;
+  }
+  return {
+    requireTraineeLearningContext: jest.fn().mockResolvedValue({
+      traineeProfileId: 'tp-1',
+      userId: 'u1',
+      status: overrides?.status ?? 'ENROLLED',
+      licenseCategory: 'AUTO',
+      licenseClass: 'B',
+      enrollmentId: 'enr-1',
+    }),
+    assertMockExamAccess: jest.fn(),
+    assertCategoryMatch: jest.fn(),
+  } as unknown as LearningAccessService;
+}
 
 function makeQuestion(
   id: string,
@@ -179,7 +204,7 @@ describe('ExamAttemptService', () => {
     });
     examAttemptQuestion.createMany.mockResolvedValue({ count: 2 });
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     const result = await service.startAttempt('u1', 'exam-1');
 
     expect(result.status).toBe(ExamAttemptStatus.IN_PROGRESS);
@@ -195,10 +220,27 @@ describe('ExamAttemptService', () => {
   });
 
   it('rejects starting an attempt when the trainee has no profile', async () => {
-    const { prisma, traineeProfile } = makePrisma();
-    traineeProfile.findUnique.mockResolvedValue(null);
+    const { prisma } = makePrisma();
+    const service = new ExamAttemptService(
+      prisma,
+      makeAccess({
+        reject: new NotFoundException('Trainee profile not found'),
+      }),
+    );
+    await expect(service.startAttempt('u1', 'exam-1')).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+  });
 
-    const service = new ExamAttemptService(prisma);
+  it('rejects starting a mock exam while waiting for class', async () => {
+    const { prisma } = makePrisma();
+    const access = makeAccess({ status: 'WAITING_FOR_CLASS' });
+    (access.assertMockExamAccess as jest.Mock).mockImplementation(() => {
+      throw new ForbiddenException(
+        'Mock exams require an enrolled class status',
+      );
+    });
+    const service = new ExamAttemptService(prisma, access);
     await expect(service.startAttempt('u1', 'exam-1')).rejects.toBeInstanceOf(
       ForbiddenException,
     );
@@ -219,7 +261,7 @@ describe('ExamAttemptService', () => {
     });
     examAttempt.findFirst.mockResolvedValue({ id: 'att-existing' });
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(service.startAttempt('u1', 'exam-1')).rejects.toBeInstanceOf(
       ConflictException,
     );
@@ -244,7 +286,7 @@ describe('ExamAttemptService', () => {
       makeQuestion('q1', 'Signs', 'q1-ok', 'q1-no'),
     ]);
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(service.startAttempt('u1', 'exam-1')).rejects.toBeInstanceOf(
       ConflictException,
     );
@@ -270,7 +312,7 @@ describe('ExamAttemptService', () => {
     ]);
     examAttempt.create.mockRejectedValue({ code: 'P2002' });
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(service.startAttempt('u1', 'exam-1')).rejects.toBeInstanceOf(
       ConflictException,
     );
@@ -287,7 +329,7 @@ describe('ExamAttemptService', () => {
     examAttempt.updateMany.mockResolvedValue({ count: 1 });
     examAttemptAnswer.createMany.mockResolvedValue({ count: 3 });
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     const result = await service.submitAttempt('user-1', 'att-1', {
       answers: [
         { questionId: 'q1', selectedOptionId: 'q1-ok' }, // correct (Signs)
@@ -345,7 +387,7 @@ describe('ExamAttemptService', () => {
     examAttempt.updateMany.mockResolvedValue({ count: 1 });
     examAttemptAnswer.createMany.mockResolvedValue({ count: 3 });
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     const result = await service.submitAttempt('user-1', 'att-1', {
       answers: [{ questionId: 'q1', selectedOptionId: 'q1-ok' }],
     });
@@ -365,7 +407,7 @@ describe('ExamAttemptService', () => {
     });
     examAttempt.findUnique.mockResolvedValue(makeAttemptRecord());
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.submitAttempt('user-1', 'att-1', {
         answers: [{ questionId: 'foreign-q', selectedOptionId: 'q1-ok' }],
@@ -382,7 +424,7 @@ describe('ExamAttemptService', () => {
     });
     examAttempt.findUnique.mockResolvedValue(makeAttemptRecord());
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.submitAttempt('user-1', 'att-1', {
         answers: [{ questionId: 'q1', selectedOptionId: 'q2-ok' }],
@@ -398,7 +440,7 @@ describe('ExamAttemptService', () => {
     });
     examAttempt.findUnique.mockResolvedValue(makeAttemptRecord());
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.submitAttempt('user-1', 'att-1', {
         answers: [
@@ -417,7 +459,7 @@ describe('ExamAttemptService', () => {
     });
     examAttempt.findUnique.mockResolvedValue(makeAttemptRecord());
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.submitAttempt('user-2', 'att-1', {
         answers: [{ questionId: 'q1', selectedOptionId: 'q1-ok' }],
@@ -435,7 +477,7 @@ describe('ExamAttemptService', () => {
       makeAttemptRecord({ status: ExamAttemptStatus.SCORED }),
     );
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.submitAttempt('user-1', 'att-1', {
         answers: [{ questionId: 'q1', selectedOptionId: 'q1-ok' }],
@@ -453,7 +495,7 @@ describe('ExamAttemptService', () => {
     examAttempt.findUnique.mockResolvedValue(makeAttemptRecord());
     examAttempt.updateMany.mockResolvedValue({ count: 0 });
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.submitAttempt('user-1', 'att-1', {
         answers: [{ questionId: 'q1', selectedOptionId: 'q1-ok' }],
@@ -466,7 +508,7 @@ describe('ExamAttemptService', () => {
     const { prisma, examAttempt } = makePrisma();
     examAttempt.findUnique.mockResolvedValue(makeAttemptRecord());
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.getResult('user-1', 'att-1', false),
     ).rejects.toBeInstanceOf(ConflictException);
@@ -482,7 +524,7 @@ describe('ExamAttemptService', () => {
       }),
     );
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.getAttemptById('other-user', 'att-1', false),
     ).rejects.toBeInstanceOf(ForbiddenException);
@@ -504,7 +546,7 @@ describe('ExamAttemptService', () => {
       }),
     );
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     const result = await service.getResult('staff-user', 'att-1', true);
     expect(result.score).toBe(100);
     expect(result.passed).toBe(true);
@@ -546,7 +588,7 @@ describe('ExamAttemptService', () => {
     ]);
     examAttempt.count.mockResolvedValue(1);
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     const history = await service.getMyHistory('user-1', {
       limit: 10,
       offset: 0,
@@ -566,7 +608,7 @@ describe('ExamAttemptService', () => {
     examAttempt.findMany.mockResolvedValue([]);
     examAttempt.count.mockResolvedValue(0);
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.getTraineeHistory('user-1', 'tp-2', false, {}),
     ).rejects.toBeInstanceOf(ForbiddenException);
@@ -587,7 +629,7 @@ describe('ExamAttemptService', () => {
     });
     examAttempt.findFirst.mockResolvedValue(null);
 
-    const service = new ExamAttemptService(prisma);
+    const service = new ExamAttemptService(prisma, makeAccess());
     await expect(
       service.getActiveAttempt('user-1', 'exam-1'),
     ).rejects.toBeInstanceOf(NotFoundException);

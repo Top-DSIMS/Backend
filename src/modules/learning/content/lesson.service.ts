@@ -1,16 +1,24 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { ContentPublishStatus } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { generateReferenceId } from '../../../utils/reference-id';
 import { LESSON_REFERENCE_PREFIX } from '../shared/learning.constants';
+import { LearningAccessService } from '../shared/learning-access.service';
 import { CreateLessonDto } from './dto/create-lesson.dto';
 import { UpdateLessonDto } from './dto/update-lesson.dto';
 
 @Injectable()
 export class LessonService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly access: LearningAccessService,
+  ) {}
 
-  async create(moduleId: string, dto: CreateLessonDto) {
+  async create(moduleId: string, dto: CreateLessonDto, createdById?: string) {
     const parent = await this.loadModule(moduleId);
 
     const sortOrder = dto.sortOrder ?? (await this.nextSortOrder(moduleId));
@@ -32,6 +40,9 @@ export class LessonService {
         durationMin: dto.durationMin,
         sortOrder,
         status: dto.status ?? parent.status,
+        downloadable: dto.downloadable ?? false,
+        offlineFileUrl: dto.offlineFileUrl,
+        createdById,
       },
     });
   }
@@ -75,7 +86,15 @@ export class LessonService {
             courseId: true,
             status: true,
             course: {
-              select: { id: true, title: true, status: true, deletedAt: true },
+              select: {
+                id: true,
+                title: true,
+                status: true,
+                deletedAt: true,
+                materialKind: true,
+                licenseCategory: true,
+                licenseClass: true,
+              },
             },
           },
         },
@@ -117,8 +136,36 @@ export class LessonService {
         durationMin: dto.durationMin,
         sortOrder: dto.sortOrder,
         status: dto.status,
+        downloadable: dto.downloadable,
+        offlineFileUrl: dto.offlineFileUrl,
       },
     });
+  }
+
+  async getDownload(id: string, userId: string, canManage: boolean) {
+    const lesson = await this.getById(id, canManage);
+    if (!canManage) {
+      const ctx = await this.access.requireTraineeLearningContext(userId);
+      this.access.assertMaterialKindAccess(
+        ctx,
+        lesson.module.course.materialKind,
+      );
+      this.access.assertCategoryMatch(
+        ctx,
+        lesson.module.course.licenseCategory,
+        lesson.module.course.licenseClass,
+      );
+    }
+    const url = lesson.offlineFileUrl || lesson.contentUrl;
+    if (!lesson.downloadable || !url) {
+      throw new ForbiddenException('No downloadable file for this lesson');
+    }
+    return {
+      lessonId: lesson.id,
+      title: lesson.title,
+      downloadUrl: url,
+      contentType: lesson.contentType,
+    };
   }
 
   private async loadModule(moduleId: string) {

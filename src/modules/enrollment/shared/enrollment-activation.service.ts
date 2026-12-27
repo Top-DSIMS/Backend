@@ -5,14 +5,13 @@ import {
 } from '@nestjs/common';
 import {
   DocumentVerificationStatus,
+  EnrollmentPaymentOption,
   EnrollmentStatus,
   InvoiceStatus,
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
-import {
-  DEFAULT_DEPOSIT_FRACTION,
-  ENROLLMENT_RELATED_ENTITY,
-} from './enrollment.constants';
+import { ENROLLMENT_RELATED_ENTITY } from './enrollment.constants';
+import { assertEducationGrade, firstPaymentAmount } from './enrollment.rules';
 import { EnrollmentRepository } from './enrollment.repository';
 
 @Injectable()
@@ -22,7 +21,7 @@ export class EnrollmentActivationService {
     private readonly enrollments: EnrollmentRepository,
   ) {}
 
-  async getPaidDepositAmount(enrollmentId: string): Promise<number> {
+  async getPaidAmount(enrollmentId: string): Promise<number> {
     const invoices = await this.prisma.client.invoice.findMany({
       where: {
         relatedEntityType: ENROLLMENT_RELATED_ENTITY,
@@ -35,41 +34,60 @@ export class EnrollmentActivationService {
     return invoices.reduce((sum, inv) => sum + Number(inv.amountPaid), 0);
   }
 
-  async requiredDepositAmount(enrollmentId: string): Promise<number> {
+  async requiredFirstPayment(enrollmentId: string): Promise<number> {
     const enrollment = await this.enrollments.findEnrollmentById(enrollmentId);
     if (!enrollment) throw new NotFoundException('Enrollment not found');
-    return Number(enrollment.package.basePrice) * DEFAULT_DEPOSIT_FRACTION;
+    const locked = Number(enrollment.lockedPrice);
+    return firstPaymentAmount(locked, enrollment.paymentOption);
   }
 
-  async tryActivate(enrollmentId: string) {
+  async isFullyPaid(enrollmentId: string): Promise<boolean> {
     const enrollment = await this.enrollments.findEnrollmentById(enrollmentId);
     if (!enrollment) throw new NotFoundException('Enrollment not found');
-    if (enrollment.status === EnrollmentStatus.ACTIVE) {
+    const paid = await this.getPaidAmount(enrollmentId);
+    return paid + 1e-9 >= Number(enrollment.lockedPrice);
+  }
+
+  async tryActivate(enrollmentId: string, actorUserId?: string) {
+    const enrollment = await this.enrollments.findEnrollmentById(enrollmentId);
+    if (!enrollment) throw new NotFoundException('Enrollment not found');
+    if (enrollment.status === EnrollmentStatus.WAITING_FOR_CLASS) {
       return enrollment;
     }
-    if (enrollment.status !== EnrollmentStatus.PENDING) {
+    if (enrollment.status !== EnrollmentStatus.REGISTERED) {
       throw new BadRequestException(
-        `Cannot activate enrollment in status ${enrollment.status}`,
+        `Cannot move enrollment in status ${enrollment.status} to waiting for class`,
       );
     }
     if (enrollment.documentsStatus !== DocumentVerificationStatus.APPROVED) {
       throw new BadRequestException(
-        'All enrollment documents must be approved before activation',
+        'All required enrollment documents must be approved before class wait',
       );
     }
 
-    const required = await this.requiredDepositAmount(enrollmentId);
-    const paid = await this.getPaidDepositAmount(enrollmentId);
+    try {
+      assertEducationGrade(
+        enrollment.licenseCategory,
+        enrollment.traineeProfile.highestGrade,
+      );
+    } catch (err) {
+      throw new BadRequestException(
+        err instanceof Error ? err.message : 'Education requirement not met',
+      );
+    }
+
+    const required = await this.requiredFirstPayment(enrollmentId);
+    const paid = await this.getPaidAmount(enrollmentId);
     if (paid + 1e-9 < required) {
       throw new BadRequestException(
-        `Minimum deposit not met. Required ${required.toFixed(2)}, paid ${paid.toFixed(2)}`,
+        `First payment not met. Required ${required.toFixed(2)}, paid ${paid.toFixed(2)}`,
       );
     }
 
-    return this.prisma.client.enrollment.update({
+    const updated = await this.prisma.client.enrollment.update({
       where: { id: enrollmentId },
       data: {
-        status: EnrollmentStatus.ACTIVE,
+        status: EnrollmentStatus.WAITING_FOR_CLASS,
         activatedAt: new Date(),
       },
       include: {
@@ -78,5 +96,26 @@ export class EnrollmentActivationService {
         traineeProfile: true,
       },
     });
+
+    await this.enrollments.recordStatusChange({
+      enrollmentId,
+      fromStatus: EnrollmentStatus.REGISTERED,
+      toStatus: EnrollmentStatus.WAITING_FOR_CLASS,
+      actorUserId,
+      reason:
+        enrollment.paymentOption === EnrollmentPaymentOption.INSTALLMENT
+          ? 'Documents approved and 50% registration payment received'
+          : 'Documents approved and full registration payment received',
+    });
+
+    return updated;
+  }
+
+  async tryActivateQuietly(enrollmentId: string, actorUserId?: string) {
+    try {
+      return await this.tryActivate(enrollmentId, actorUserId);
+    } catch {
+      return this.enrollments.findEnrollmentById(enrollmentId);
+    }
   }
 }

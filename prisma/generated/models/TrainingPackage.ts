@@ -44,6 +44,7 @@ export type TrainingPackageMinAggregateOutputType = {
   branchId: string | null;
   name: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   packageType: $Enums.PackageType | null;
   theoryLessonCount: number | null;
   practicalLessonCount: number | null;
@@ -62,6 +63,7 @@ export type TrainingPackageMaxAggregateOutputType = {
   branchId: string | null;
   name: string | null;
   licenseClass: $Enums.LicenseClass | null;
+  licenseCategory: $Enums.LicenseCategory | null;
   packageType: $Enums.PackageType | null;
   theoryLessonCount: number | null;
   practicalLessonCount: number | null;
@@ -80,6 +82,7 @@ export type TrainingPackageCountAggregateOutputType = {
   branchId: number;
   name: number;
   licenseClass: number;
+  licenseCategory: number;
   packageType: number;
   theoryLessonCount: number;
   practicalLessonCount: number;
@@ -111,6 +114,7 @@ export type TrainingPackageMinAggregateInputType = {
   branchId?: true;
   name?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   packageType?: true;
   theoryLessonCount?: true;
   practicalLessonCount?: true;
@@ -129,6 +133,7 @@ export type TrainingPackageMaxAggregateInputType = {
   branchId?: true;
   name?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   packageType?: true;
   theoryLessonCount?: true;
   practicalLessonCount?: true;
@@ -147,6 +152,7 @@ export type TrainingPackageCountAggregateInputType = {
   branchId?: true;
   name?: true;
   licenseClass?: true;
+  licenseCategory?: true;
   packageType?: true;
   theoryLessonCount?: true;
   practicalLessonCount?: true;
@@ -263,6 +269,7 @@ export type TrainingPackageGroupByOutputType = {
   branchId: string | null;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory: $Enums.LicenseCategory;
   packageType: $Enums.PackageType;
   theoryLessonCount: number;
   practicalLessonCount: number;
@@ -305,6 +312,9 @@ export type TrainingPackageWhereInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFilter<'TrainingPackage'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFilter<'TrainingPackage'>
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFilter<'TrainingPackage'>
     | $Enums.PackageType;
@@ -339,6 +349,7 @@ export type TrainingPackageOrderByWithRelationInput = {
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   name?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   packageType?: Prisma.SortOrder;
   theoryLessonCount?: Prisma.SortOrder;
   practicalLessonCount?: Prisma.SortOrder;
@@ -365,6 +376,9 @@ export type TrainingPackageWhereUniqueInput = Prisma.AtLeast<
     licenseClass?:
       | Prisma.EnumLicenseClassFilter<'TrainingPackage'>
       | $Enums.LicenseClass;
+    licenseCategory?:
+      | Prisma.EnumLicenseCategoryFilter<'TrainingPackage'>
+      | $Enums.LicenseCategory;
     packageType?:
       | Prisma.EnumPackageTypeFilter<'TrainingPackage'>
       | $Enums.PackageType;
@@ -404,6 +418,7 @@ export type TrainingPackageOrderByWithAggregationInput = {
   branchId?: Prisma.SortOrderInput | Prisma.SortOrder;
   name?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   packageType?: Prisma.SortOrder;
   theoryLessonCount?: Prisma.SortOrder;
   practicalLessonCount?: Prisma.SortOrder;
@@ -439,6 +454,9 @@ export type TrainingPackageScalarWhereWithAggregatesInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassWithAggregatesFilter<'TrainingPackage'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryWithAggregatesFilter<'TrainingPackage'>
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeWithAggregatesFilter<'TrainingPackage'>
     | $Enums.PackageType;
@@ -480,6 +498,7 @@ export type TrainingPackageCreateInput = {
   referenceId: string;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -500,6 +519,7 @@ export type TrainingPackageUncheckedCreateInput = {
   branchId?: string | null;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -520,6 +540,9 @@ export type TrainingPackageUpdateInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -553,6 +576,9 @@ export type TrainingPackageUncheckedUpdateInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -583,6 +609,7 @@ export type TrainingPackageCreateManyInput = {
   branchId?: string | null;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -602,6 +629,9 @@ export type TrainingPackageUpdateManyMutationInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -633,6 +663,9 @@ export type TrainingPackageUncheckedUpdateManyInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -662,6 +695,7 @@ export type TrainingPackageCountOrderByAggregateInput = {
   branchId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   packageType?: Prisma.SortOrder;
   theoryLessonCount?: Prisma.SortOrder;
   practicalLessonCount?: Prisma.SortOrder;
@@ -686,6 +720,7 @@ export type TrainingPackageMaxOrderByAggregateInput = {
   branchId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   packageType?: Prisma.SortOrder;
   theoryLessonCount?: Prisma.SortOrder;
   practicalLessonCount?: Prisma.SortOrder;
@@ -704,6 +739,7 @@ export type TrainingPackageMinOrderByAggregateInput = {
   branchId?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
+  licenseCategory?: Prisma.SortOrder;
   packageType?: Prisma.SortOrder;
   theoryLessonCount?: Prisma.SortOrder;
   practicalLessonCount?: Prisma.SortOrder;
@@ -735,6 +771,10 @@ export type TrainingPackageListRelationFilter = {
 
 export type TrainingPackageOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
+};
+
+export type EnumLicenseCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.LicenseCategory;
 };
 
 export type EnumPackageTypeFieldUpdateOperationsInput = {
@@ -882,6 +922,7 @@ export type TrainingPackageCreateWithoutEnrollmentsInput = {
   referenceId: string;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -901,6 +942,7 @@ export type TrainingPackageUncheckedCreateWithoutEnrollmentsInput = {
   branchId?: string | null;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -948,6 +990,9 @@ export type TrainingPackageUpdateWithoutEnrollmentsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -980,6 +1025,9 @@ export type TrainingPackageUncheckedUpdateWithoutEnrollmentsInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -1008,6 +1056,7 @@ export type TrainingPackageCreateWithoutBranchInput = {
   referenceId: string;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -1026,6 +1075,7 @@ export type TrainingPackageUncheckedCreateWithoutBranchInput = {
   referenceId: string;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -1097,6 +1147,9 @@ export type TrainingPackageScalarWhereInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFilter<'TrainingPackage'>
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFilter<'TrainingPackage'>
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFilter<'TrainingPackage'>
     | $Enums.PackageType;
@@ -1125,6 +1178,7 @@ export type TrainingPackageCreateManyBranchInput = {
   referenceId: string;
   name: string;
   licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
   packageType?: $Enums.PackageType;
   theoryLessonCount?: number;
   practicalLessonCount?: number;
@@ -1144,6 +1198,9 @@ export type TrainingPackageUpdateWithoutBranchInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -1175,6 +1232,9 @@ export type TrainingPackageUncheckedUpdateWithoutBranchInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -1206,6 +1266,9 @@ export type TrainingPackageUncheckedUpdateManyWithoutBranchInput = {
   licenseClass?:
     | Prisma.EnumLicenseClassFieldUpdateOperationsInput
     | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
   packageType?:
     | Prisma.EnumPackageTypeFieldUpdateOperationsInput
     | $Enums.PackageType;
@@ -1277,6 +1340,7 @@ export type TrainingPackageSelect<
     branchId?: boolean;
     name?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     packageType?: boolean;
     theoryLessonCount?: boolean;
     practicalLessonCount?: boolean;
@@ -1306,6 +1370,7 @@ export type TrainingPackageSelectCreateManyAndReturn<
     branchId?: boolean;
     name?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     packageType?: boolean;
     theoryLessonCount?: boolean;
     practicalLessonCount?: boolean;
@@ -1331,6 +1396,7 @@ export type TrainingPackageSelectUpdateManyAndReturn<
     branchId?: boolean;
     name?: boolean;
     licenseClass?: boolean;
+    licenseCategory?: boolean;
     packageType?: boolean;
     theoryLessonCount?: boolean;
     practicalLessonCount?: boolean;
@@ -1352,6 +1418,7 @@ export type TrainingPackageSelectScalar = {
   branchId?: boolean;
   name?: boolean;
   licenseClass?: boolean;
+  licenseCategory?: boolean;
   packageType?: boolean;
   theoryLessonCount?: boolean;
   practicalLessonCount?: boolean;
@@ -1373,6 +1440,7 @@ export type TrainingPackageOmit<
   | 'branchId'
   | 'name'
   | 'licenseClass'
+  | 'licenseCategory'
   | 'packageType'
   | 'theoryLessonCount'
   | 'practicalLessonCount'
@@ -1422,6 +1490,7 @@ export type $TrainingPackagePayload<
       branchId: string | null;
       name: string;
       licenseClass: $Enums.LicenseClass;
+      licenseCategory: $Enums.LicenseCategory;
       packageType: $Enums.PackageType;
       theoryLessonCount: number;
       practicalLessonCount: number;
@@ -2065,6 +2134,10 @@ export interface TrainingPackageFieldRefs {
   readonly branchId: Prisma.FieldRef<'TrainingPackage', 'String'>;
   readonly name: Prisma.FieldRef<'TrainingPackage', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'TrainingPackage', 'LicenseClass'>;
+  readonly licenseCategory: Prisma.FieldRef<
+    'TrainingPackage',
+    'LicenseCategory'
+  >;
   readonly packageType: Prisma.FieldRef<'TrainingPackage', 'PackageType'>;
   readonly theoryLessonCount: Prisma.FieldRef<'TrainingPackage', 'Int'>;
   readonly practicalLessonCount: Prisma.FieldRef<'TrainingPackage', 'Int'>;

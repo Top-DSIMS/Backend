@@ -1,5 +1,6 @@
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { ProgressService } from '../../../../src/modules/learning/progress/progress.service';
+import { LearningAccessService } from '../../../../src/modules/learning/shared/learning-access.service';
 import { PrismaService } from '../../../../src/prisma/prisma.service';
 
 type Row = {
@@ -161,7 +162,20 @@ function makeFake(options?: {
       ),
     },
     lesson: {
-      findFirst: jest.fn(async () => (lessonPublished ? { id: 'l1' } : null)),
+      findFirst: jest.fn(async () =>
+        lessonPublished
+          ? {
+              id: 'l1',
+              module: {
+                course: {
+                  materialKind: 'OFFICIAL_THEORY',
+                  licenseCategory: 'AUTO',
+                  licenseClass: 'B',
+                },
+              },
+            }
+          : null,
+      ),
     },
     course: { findFirst: jest.fn(async () => COURSE) },
     lessonProgress,
@@ -171,13 +185,37 @@ function makeFake(options?: {
     }),
   };
 
-  return { client, rows, lessonProgress };
+  return { client, rows, lessonProgress, profiles };
+}
+
+function makeAccess(profiles: Array<{ id: string; userId: string }>) {
+  return {
+    requireTraineeLearningContext: jest.fn(async (userId: string) => {
+      const profile = profiles.find((p) => p.userId === userId);
+      if (!profile) {
+        throw new NotFoundException('Trainee profile not found');
+      }
+      return {
+        traineeProfileId: profile.id,
+        userId: profile.userId,
+        status: 'ENROLLED',
+        licenseCategory: 'AUTO',
+        licenseClass: 'B',
+        enrollmentId: 'enr-1',
+      };
+    }),
+    assertMaterialKindAccess: jest.fn(),
+    assertCategoryMatch: jest.fn(),
+  } as unknown as LearningAccessService;
 }
 
 function serviceFor(fake: ReturnType<typeof makeFake>) {
-  return new ProgressService({
-    client: fake.client,
-  } as unknown as PrismaService);
+  return new ProgressService(
+    {
+      client: fake.client,
+    } as unknown as PrismaService,
+    makeAccess(fake.profiles),
+  );
 }
 
 describe('ProgressService', () => {
@@ -239,7 +277,7 @@ describe('ProgressService', () => {
     const service = serviceFor(fake);
 
     await expect(service.startLesson('staff-1', 'l1')).rejects.toBeInstanceOf(
-      ForbiddenException,
+      NotFoundException,
     );
   });
 

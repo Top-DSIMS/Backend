@@ -1,6 +1,7 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { AuthModule } from '../../auth/auth.module';
 import { PrismaModule } from '../../prisma/prisma.module';
+import { EnrollmentModule } from '../enrollment/enrollment.module';
 import { PermissionModule } from '../permission/permission.module';
 import { LessonController } from './content/lesson.controller';
 import { LessonService } from './content/lesson.service';
@@ -12,8 +13,14 @@ import { ExamAttemptController } from './exams/exam-attempt.controller';
 import { ExamAttemptService } from './exams/exam-attempt.service';
 import { ExamController } from './exams/exam.controller';
 import { ExamService } from './exams/exam.service';
+import { LearningPerformanceController } from './performance/learning-performance.controller';
+import { LearningPerformanceService } from './performance/learning-performance.service';
+import { LearningPortalController } from './portal/learning-portal.controller';
+import { LearningPortalService } from './portal/learning-portal.service';
 import { ProgressController } from './progress/progress.controller';
 import { ProgressService } from './progress/progress.service';
+import { ResourceController } from './resources/resource.controller';
+import { ResourceService } from './resources/resource.service';
 import { ChecklistController } from './checklists/checklist.controller';
 import { ChecklistService } from './checklists/checklist.service';
 import { CertificateController } from './certificates/certificate.controller';
@@ -23,6 +30,7 @@ import { PracticalAssessmentController } from './practical-assessments/practical
 import { PracticalAssessmentService } from './practical-assessments/practical-assessment.service';
 import { QuestionController } from './questions/question.controller';
 import { QuestionService } from './questions/question.service';
+import { LearningAccessService } from './shared/learning-access.service';
 
 /**
  * DSIMS Learning (LMS) domain: staff-authored courses, modules and lessons,
@@ -30,7 +38,12 @@ import { QuestionService } from './questions/question.service';
  * competency checklists, and practical driving assessments.
  */
 @Module({
-  imports: [PrismaModule, PermissionModule, AuthModule],
+  imports: [
+    PrismaModule,
+    PermissionModule,
+    AuthModule,
+    forwardRef(() => EnrollmentModule),
+  ],
   controllers: [
     CourseController,
     ModuleController,
@@ -39,12 +52,16 @@ import { QuestionService } from './questions/question.service';
     QuestionController,
     ExamController,
     ExamAttemptController,
+    ResourceController,
+    LearningPortalController,
+    LearningPerformanceController,
     ChecklistController,
     PracticalAssessmentController,
     CertificateController,
     PublicCertificateController,
   ],
   providers: [
+    LearningAccessService,
     CourseService,
     ModuleService,
     LessonService,
@@ -52,11 +69,15 @@ import { QuestionService } from './questions/question.service';
     QuestionService,
     ExamService,
     ExamAttemptService,
+    ResourceService,
+    LearningPortalService,
+    LearningPerformanceService,
     ChecklistService,
     PracticalAssessmentService,
     CertificateService,
   ],
   exports: [
+    LearningAccessService,
     CourseService,
     ModuleService,
     LessonService,
@@ -64,6 +85,9 @@ import { QuestionService } from './questions/question.service';
     QuestionService,
     ExamService,
     ExamAttemptService,
+    ResourceService,
+    LearningPortalService,
+    LearningPerformanceService,
     ChecklistService,
     PracticalAssessmentService,
     CertificateService,

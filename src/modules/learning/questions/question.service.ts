@@ -10,6 +10,7 @@ import {
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { generateReferenceId } from '../../../utils/reference-id';
+import { licenseClassForCategory } from '../../enrollment/shared/enrollment.constants';
 import { QUESTION_REFERENCE_PREFIX } from '../shared/learning.constants';
 import {
   CreateQuestionDto,
@@ -28,10 +29,12 @@ const traineeQuestionSelect = {
   topic: true,
   difficulty: true,
   licenseClass: true,
+  licenseCategory: true,
   language: true,
   prompt: true,
   imageUrl: true,
   isActive: true,
+  createdById: true,
   createdAt: true,
   updatedAt: true,
   options: {
@@ -65,7 +68,7 @@ const staffQuestionSelect = {
 export class QuestionService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(dto: CreateQuestionDto) {
+  async create(dto: CreateQuestionDto, createdById?: string) {
     const normalizedOptions = normalizeAndValidateOptions(dto.options);
     await this.validateHierarchyLinks({
       courseId: dto.courseId,
@@ -78,6 +81,10 @@ export class QuestionService {
       'question',
       QUESTION_REFERENCE_PREFIX,
     );
+    const licenseCategory = dto.licenseCategory ?? null;
+    const licenseClass =
+      dto.licenseClass ??
+      (licenseCategory ? licenseClassForCategory(licenseCategory) : null);
 
     return this.prisma.client.question.create({
       data: {
@@ -87,12 +94,14 @@ export class QuestionService {
         lessonId: dto.lessonId ?? null,
         topic: dto.topic.trim(),
         difficulty: dto.difficulty ?? QuestionDifficulty.MEDIUM,
-        licenseClass: dto.licenseClass ?? null,
+        licenseClass,
+        licenseCategory,
         language: dto.language ?? 'en',
         prompt: dto.prompt.trim(),
         explanation: dto.explanation?.trim() ?? null,
         imageUrl: dto.imageUrl ?? null,
         isActive: dto.isActive ?? true,
+        createdById,
         options: {
           create: normalizedOptions,
         },

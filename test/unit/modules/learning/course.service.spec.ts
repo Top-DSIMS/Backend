@@ -1,11 +1,23 @@
 import { NotFoundException } from '@nestjs/common';
-import { ContentPublishStatus } from '../../../../prisma/generated/client';
+import {
+  ContentPublishStatus,
+  LicenseCategory,
+} from '../../../../prisma/generated/client';
 import { CourseService } from '../../../../src/modules/learning/courses/course.service';
+import { LearningAccessService } from '../../../../src/modules/learning/shared/learning-access.service';
 import { PrismaService } from '../../../../src/prisma/prisma.service';
 
 jest.mock('../../../../src/utils/reference-id', () => ({
   generateReferenceId: jest.fn().mockResolvedValue('SYN-CRS-00001'),
 }));
+
+function makeAccess() {
+  return {
+    requireTraineeLearningContext: jest.fn(),
+    assertMaterialKindAccess: jest.fn(),
+    assertCategoryMatch: jest.fn(),
+  } as unknown as LearningAccessService;
+}
 
 function makePrisma() {
   const course = {
@@ -28,11 +40,14 @@ describe('CourseService', () => {
   it('creates a draft course with a generated reference id', async () => {
     const { prisma, course } = makePrisma();
     course.create.mockResolvedValue({ id: 'c1' });
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.create({
       title: 'Theory of Driving',
-      licenseClass: 'CLASS_B' as never,
+      licenseCategory: LicenseCategory.AUTO,
       language: 'am',
     });
 
@@ -42,6 +57,7 @@ describe('CourseService', () => {
           referenceId: 'SYN-CRS-00001',
           title: 'Theory of Driving',
           language: 'am',
+          licenseCategory: LicenseCategory.AUTO,
           status: ContentPublishStatus.DRAFT,
         }),
       }),
@@ -52,7 +68,10 @@ describe('CourseService', () => {
     const { prisma, course } = makePrisma();
     course.findFirst.mockResolvedValue({ id: 'c1' });
     course.update.mockResolvedValue({ id: 'c1', status: 'PUBLISHED' });
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.publish('c1');
 
@@ -68,7 +87,10 @@ describe('CourseService', () => {
     const { prisma, course } = makePrisma();
     course.findFirst.mockResolvedValue({ id: 'c1' });
     course.update.mockResolvedValue({ id: 'c1' });
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.unpublish('c1');
 
@@ -82,7 +104,10 @@ describe('CourseService', () => {
   it('throws NotFound when publishing an unknown course', async () => {
     const { prisma, course } = makePrisma();
     course.findFirst.mockResolvedValue(null);
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await expect(service.publish('missing')).rejects.toBeInstanceOf(
       NotFoundException,
@@ -94,7 +119,10 @@ describe('CourseService', () => {
     const { prisma, course } = makePrisma();
     course.findMany.mockResolvedValue([]);
     course.count.mockResolvedValue(0);
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.list(
       { status: ContentPublishStatus.DRAFT, limit: 10, offset: 0 },
@@ -114,7 +142,10 @@ describe('CourseService', () => {
     const { prisma, course } = makePrisma();
     course.findMany.mockResolvedValue([]);
     course.count.mockResolvedValue(0);
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await service.list(
       { status: ContentPublishStatus.DRAFT, limit: 10, offset: 0 },
@@ -133,7 +164,10 @@ describe('CourseService', () => {
   it('hides unpublished courses from trainees', async () => {
     const { prisma, course } = makePrisma();
     course.findFirst.mockResolvedValue(null);
-    const service = new CourseService(prisma as unknown as PrismaService);
+    const service = new CourseService(
+      prisma as unknown as PrismaService,
+      makeAccess(),
+    );
 
     await expect(service.getById('c1', false)).rejects.toBeInstanceOf(
       NotFoundException,

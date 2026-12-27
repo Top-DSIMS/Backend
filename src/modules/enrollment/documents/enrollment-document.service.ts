@@ -6,13 +6,18 @@ import {
 } from '@nestjs/common';
 import { DocumentVerificationStatus } from '../../../../prisma/generated/client';
 import { generateReferenceId } from '../../../utils/reference-id';
+import { EnrollmentActivationService } from '../shared/enrollment-activation.service';
 import { EnrollmentRepository } from '../shared/enrollment.repository';
+import { assertIdentityDocumentRules } from '../shared/enrollment.rules';
 import { CreateEnrollmentDocumentDto } from './dto/create-enrollment-document.dto';
 import { ReviewEnrollmentDocumentDto } from './dto/review-enrollment-document.dto';
 
 @Injectable()
 export class EnrollmentDocumentService {
-  constructor(private readonly enrollments: EnrollmentRepository) {}
+  constructor(
+    private readonly enrollments: EnrollmentRepository,
+    private readonly activation: EnrollmentActivationService,
+  ) {}
 
   async addDocument(
     actorUserId: string,
@@ -27,6 +32,23 @@ export class EnrollmentDocumentService {
     }
     if (!dto.documentId && !dto.fileUrl) {
       throw new BadRequestException('documentId or fileUrl is required');
+    }
+
+    try {
+      assertIdentityDocumentRules(enrollment.documents, dto.documentType);
+    } catch (err) {
+      throw new BadRequestException(
+        err instanceof Error ? err.message : 'Invalid identity documents',
+      );
+    }
+
+    const sameType = enrollment.documents.find(
+      (d) => d.documentType === dto.documentType,
+    );
+    if (sameType) {
+      throw new BadRequestException(
+        `A ${dto.documentType} document is already uploaded for this enrollment`,
+      );
     }
 
     const referenceId = await generateReferenceId(
@@ -106,6 +128,8 @@ export class EnrollmentDocumentService {
       where: { id: enrollmentId },
       data: { documentsStatus },
     });
+
+    await this.activation.tryActivateQuietly(enrollmentId, reviewerId);
 
     return doc;
   }

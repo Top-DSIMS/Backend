@@ -12,6 +12,7 @@ import {
 } from 'class-validator';
 import {
   ContentPublishStatus,
+  LicenseCategory,
   LicenseClass,
 } from '../../../../../prisma/generated/client';
 
@@ -29,6 +30,11 @@ export class ListExamsQueryDto {
   @IsOptional()
   @IsUUID()
   courseId?: string;
+
+  @ApiPropertyOptional({ enum: LicenseCategory })
+  @IsOptional()
+  @IsEnum(LicenseCategory)
+  licenseCategory?: LicenseCategory;
 
   @ApiPropertyOptional({ enum: LicenseClass })
   @IsOptional()

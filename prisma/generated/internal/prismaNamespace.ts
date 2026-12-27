@@ -460,6 +460,10 @@ export const ModelName = {
   WaitlistEntry: 'WaitlistEntry',
   PromoCode: 'PromoCode',
   PromoRedemption: 'PromoRedemption',
+  EnrollmentStatusHistory: 'EnrollmentStatusHistory',
+  TrainingClass: 'TrainingClass',
+  TrainingClassMember: 'TrainingClassMember',
+  ReferralInvitation: 'ReferralInvitation',
   SupportTicket: 'SupportTicket',
   FeedbackRating: 'FeedbackRating',
   Vehicle: 'Vehicle',
@@ -622,6 +626,10 @@ export type TypeMap<
       | 'waitlistEntry'
       | 'promoCode'
       | 'promoRedemption'
+      | 'enrollmentStatusHistory'
+      | 'trainingClass'
+      | 'trainingClassMember'
+      | 'referralInvitation'
       | 'supportTicket'
       | 'feedbackRating'
       | 'vehicle'
@@ -4361,6 +4369,310 @@ export type TypeMap<
           args: Prisma.PromoRedemptionCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.PromoRedemptionCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    EnrollmentStatusHistory: {
+      payload: Prisma.$EnrollmentStatusHistoryPayload<ExtArgs>;
+      fields: Prisma.EnrollmentStatusHistoryFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.EnrollmentStatusHistoryFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.EnrollmentStatusHistoryFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>;
+        };
+        findFirst: {
+          args: Prisma.EnrollmentStatusHistoryFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.EnrollmentStatusHistoryFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>;
+        };
+        findMany: {
+          args: Prisma.EnrollmentStatusHistoryFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>[];
+        };
+        create: {
+          args: Prisma.EnrollmentStatusHistoryCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>;
+        };
+        createMany: {
+          args: Prisma.EnrollmentStatusHistoryCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.EnrollmentStatusHistoryCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>[];
+        };
+        delete: {
+          args: Prisma.EnrollmentStatusHistoryDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>;
+        };
+        update: {
+          args: Prisma.EnrollmentStatusHistoryUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>;
+        };
+        deleteMany: {
+          args: Prisma.EnrollmentStatusHistoryDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.EnrollmentStatusHistoryUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.EnrollmentStatusHistoryUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>[];
+        };
+        upsert: {
+          args: Prisma.EnrollmentStatusHistoryUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnrollmentStatusHistoryPayload>;
+        };
+        aggregate: {
+          args: Prisma.EnrollmentStatusHistoryAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEnrollmentStatusHistory>;
+        };
+        groupBy: {
+          args: Prisma.EnrollmentStatusHistoryGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.EnrollmentStatusHistoryGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.EnrollmentStatusHistoryCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.EnrollmentStatusHistoryCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TrainingClass: {
+      payload: Prisma.$TrainingClassPayload<ExtArgs>;
+      fields: Prisma.TrainingClassFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingClassFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TrainingClassFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>;
+        };
+        findFirst: {
+          args: Prisma.TrainingClassFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TrainingClassFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>;
+        };
+        findMany: {
+          args: Prisma.TrainingClassFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>[];
+        };
+        create: {
+          args: Prisma.TrainingClassCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>;
+        };
+        createMany: {
+          args: Prisma.TrainingClassCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TrainingClassCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>[];
+        };
+        delete: {
+          args: Prisma.TrainingClassDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>;
+        };
+        update: {
+          args: Prisma.TrainingClassUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TrainingClassDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TrainingClassUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TrainingClassUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>[];
+        };
+        upsert: {
+          args: Prisma.TrainingClassUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassPayload>;
+        };
+        aggregate: {
+          args: Prisma.TrainingClassAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingClass>;
+        };
+        groupBy: {
+          args: Prisma.TrainingClassGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TrainingClassGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TrainingClassCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TrainingClassCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TrainingClassMember: {
+      payload: Prisma.$TrainingClassMemberPayload<ExtArgs>;
+      fields: Prisma.TrainingClassMemberFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingClassMemberFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TrainingClassMemberFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>;
+        };
+        findFirst: {
+          args: Prisma.TrainingClassMemberFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TrainingClassMemberFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>;
+        };
+        findMany: {
+          args: Prisma.TrainingClassMemberFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>[];
+        };
+        create: {
+          args: Prisma.TrainingClassMemberCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>;
+        };
+        createMany: {
+          args: Prisma.TrainingClassMemberCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TrainingClassMemberCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>[];
+        };
+        delete: {
+          args: Prisma.TrainingClassMemberDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>;
+        };
+        update: {
+          args: Prisma.TrainingClassMemberUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TrainingClassMemberDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TrainingClassMemberUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TrainingClassMemberUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>[];
+        };
+        upsert: {
+          args: Prisma.TrainingClassMemberUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingClassMemberPayload>;
+        };
+        aggregate: {
+          args: Prisma.TrainingClassMemberAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingClassMember>;
+        };
+        groupBy: {
+          args: Prisma.TrainingClassMemberGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TrainingClassMemberGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TrainingClassMemberCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TrainingClassMemberCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    ReferralInvitation: {
+      payload: Prisma.$ReferralInvitationPayload<ExtArgs>;
+      fields: Prisma.ReferralInvitationFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ReferralInvitationFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ReferralInvitationFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>;
+        };
+        findFirst: {
+          args: Prisma.ReferralInvitationFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ReferralInvitationFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>;
+        };
+        findMany: {
+          args: Prisma.ReferralInvitationFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>[];
+        };
+        create: {
+          args: Prisma.ReferralInvitationCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>;
+        };
+        createMany: {
+          args: Prisma.ReferralInvitationCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ReferralInvitationCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>[];
+        };
+        delete: {
+          args: Prisma.ReferralInvitationDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>;
+        };
+        update: {
+          args: Prisma.ReferralInvitationUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>;
+        };
+        deleteMany: {
+          args: Prisma.ReferralInvitationDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ReferralInvitationUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ReferralInvitationUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>[];
+        };
+        upsert: {
+          args: Prisma.ReferralInvitationUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferralInvitationPayload>;
+        };
+        aggregate: {
+          args: Prisma.ReferralInvitationAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReferralInvitation>;
+        };
+        groupBy: {
+          args: Prisma.ReferralInvitationGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ReferralInvitationGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ReferralInvitationCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ReferralInvitationCountAggregateOutputType>
             | number;
         };
       };
@@ -12073,6 +12385,7 @@ export const TrainingPackageScalarFieldEnum = {
   branchId: 'branchId',
   name: 'name',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   packageType: 'packageType',
   theoryLessonCount: 'theoryLessonCount',
   practicalLessonCount: 'practicalLessonCount',
@@ -12095,7 +12408,12 @@ export const EnrollmentScalarFieldEnum = {
   packageId: 'packageId',
   branchId: 'branchId',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   registrationChannel: 'registrationChannel',
+  paymentOption: 'paymentOption',
+  lockedPrice: 'lockedPrice',
+  discountTotal: 'discountTotal',
+  theoryCompletedAt: 'theoryCompletedAt',
   status: 'status',
   documentsStatus: 'documentsStatus',
   activatedAt: 'activatedAt',
@@ -12187,7 +12505,7 @@ export const PromoCodeScalarFieldEnum = {
   usedCount: 'usedCount',
   validFrom: 'validFrom',
   validUntil: 'validUntil',
-  eligibleClasses: 'eligibleClasses',
+  eligibleCategories: 'eligibleCategories',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -12206,6 +12524,65 @@ export const PromoRedemptionScalarFieldEnum = {
 
 export type PromoRedemptionScalarFieldEnum =
   (typeof PromoRedemptionScalarFieldEnum)[keyof typeof PromoRedemptionScalarFieldEnum];
+
+export const EnrollmentStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  reason: 'reason',
+  actorUserId: 'actorUserId',
+  createdAt: 'createdAt',
+} as const;
+
+export type EnrollmentStatusHistoryScalarFieldEnum =
+  (typeof EnrollmentStatusHistoryScalarFieldEnum)[keyof typeof EnrollmentStatusHistoryScalarFieldEnum];
+
+export const TrainingClassScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  branchId: 'branchId',
+  licenseCategory: 'licenseCategory',
+  name: 'name',
+  capacity: 'capacity',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+} as const;
+
+export type TrainingClassScalarFieldEnum =
+  (typeof TrainingClassScalarFieldEnum)[keyof typeof TrainingClassScalarFieldEnum];
+
+export const TrainingClassMemberScalarFieldEnum = {
+  id: 'id',
+  trainingClassId: 'trainingClassId',
+  enrollmentId: 'enrollmentId',
+  assignedAt: 'assignedAt',
+} as const;
+
+export type TrainingClassMemberScalarFieldEnum =
+  (typeof TrainingClassMemberScalarFieldEnum)[keyof typeof TrainingClassMemberScalarFieldEnum];
+
+export const ReferralInvitationScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  code: 'code',
+  inviterUserId: 'inviterUserId',
+  inviteeEnrollmentId: 'inviteeEnrollmentId',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  status: 'status',
+  redeemedAt: 'redeemedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ReferralInvitationScalarFieldEnum =
+  (typeof ReferralInvitationScalarFieldEnum)[keyof typeof ReferralInvitationScalarFieldEnum];
 
 export const SupportTicketScalarFieldEnum = {
   id: 'id',
@@ -12398,10 +12775,13 @@ export const CourseScalarFieldEnum = {
   referenceId: 'referenceId',
   title: 'title',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   version: 'version',
   status: 'status',
   description: 'description',
+  materialKind: 'materialKind',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt',
@@ -12437,6 +12817,9 @@ export const LessonScalarFieldEnum = {
   sortOrder: 'sortOrder',
   status: 'status',
   durationMin: 'durationMin',
+  downloadable: 'downloadable',
+  offlineFileUrl: 'offlineFileUrl',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -12465,12 +12848,19 @@ export const ResourceLibraryItemScalarFieldEnum = {
   title: 'title',
   topic: 'topic',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   fileUrl: 'fileUrl',
   documentId: 'documentId',
+  offlineFileUrl: 'offlineFileUrl',
+  downloadable: 'downloadable',
+  materialKind: 'materialKind',
+  availableFromStatus: 'availableFromStatus',
+  audienceStatuses: 'audienceStatuses',
   effectiveDate: 'effectiveDate',
   status: 'status',
   supersededById: 'supersededById',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -12487,12 +12877,14 @@ export const QuestionScalarFieldEnum = {
   topic: 'topic',
   difficulty: 'difficulty',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   prompt: 'prompt',
   explanation: 'explanation',
   imageUrl: 'imageUrl',
   choicesJson: 'choicesJson',
   isActive: 'isActive',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -12520,11 +12912,13 @@ export const ExamScalarFieldEnum = {
   courseId: 'courseId',
   title: 'title',
   licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
   language: 'language',
   passThreshold: 'passThreshold',
   durationMin: 'durationMin',
   questionCount: 'questionCount',
   status: 'status',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -12728,7 +13122,10 @@ export const TraineeProfileScalarFieldEnum = {
   userId: 'userId',
   dateOfBirth: 'dateOfBirth',
   nationalId: 'nationalId',
+  faydaId: 'faydaId',
   passportNumber: 'passportNumber',
+  birthCertificateNumber: 'birthCertificateNumber',
+  highestGrade: 'highestGrade',
   preferredLanguage: 'preferredLanguage',
   photoUrl: 'photoUrl',
   emergencyContactName: 'emergencyContactName',
@@ -14275,6 +14672,20 @@ export type ListEnumRoadTestItemResultFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'RoadTestItemResult[]'>;
 
 /**
+ * Reference to a field of type 'LicenseCategory'
+ */
+export type EnumLicenseCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'LicenseCategory'
+>;
+
+/**
+ * Reference to a field of type 'LicenseCategory[]'
+ */
+export type ListEnumLicenseCategoryFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'LicenseCategory[]'>;
+
+/**
  * Reference to a field of type 'PackageType'
  */
 export type EnumPackageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -14301,6 +14712,18 @@ export type EnumRegistrationChannelFieldRefInput<$PrismaModel> =
  */
 export type ListEnumRegistrationChannelFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'RegistrationChannel[]'>;
+
+/**
+ * Reference to a field of type 'EnrollmentPaymentOption'
+ */
+export type EnumEnrollmentPaymentOptionFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'EnrollmentPaymentOption'>;
+
+/**
+ * Reference to a field of type 'EnrollmentPaymentOption[]'
+ */
+export type ListEnumEnrollmentPaymentOptionFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'EnrollmentPaymentOption[]'>;
 
 /**
  * Reference to a field of type 'EnrollmentStatus'
@@ -14387,6 +14810,30 @@ export type EnumPromoDiscountTypeFieldRefInput<$PrismaModel> =
  */
 export type ListEnumPromoDiscountTypeFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'PromoDiscountType[]'>;
+
+/**
+ * Reference to a field of type 'TrainingClassStatus'
+ */
+export type EnumTrainingClassStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TrainingClassStatus'>;
+
+/**
+ * Reference to a field of type 'TrainingClassStatus[]'
+ */
+export type ListEnumTrainingClassStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TrainingClassStatus[]'>;
+
+/**
+ * Reference to a field of type 'ReferralInvitationStatus'
+ */
+export type EnumReferralInvitationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'ReferralInvitationStatus'>;
+
+/**
+ * Reference to a field of type 'ReferralInvitationStatus[]'
+ */
+export type ListEnumReferralInvitationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'ReferralInvitationStatus[]'>;
 
 /**
  * Reference to a field of type 'SupportTicketCategory'
@@ -14531,6 +14978,18 @@ export type ListEnumContentPublishStatusFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'ContentPublishStatus[]'>;
 
 /**
+ * Reference to a field of type 'LearningMaterialKind'
+ */
+export type EnumLearningMaterialKindFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'LearningMaterialKind'>;
+
+/**
+ * Reference to a field of type 'LearningMaterialKind[]'
+ */
+export type ListEnumLearningMaterialKindFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'LearningMaterialKind[]'>;
+
+/**
  * Reference to a field of type 'QuestionDifficulty'
  */
 export type EnumQuestionDifficultyFieldRefInput<$PrismaModel> =
@@ -14593,20 +15052,6 @@ export type EnumDsimsOperationalRoleFieldRefInput<$PrismaModel> =
  */
 export type ListEnumDsimsOperationalRoleFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'DsimsOperationalRole[]'>;
-
-/**
- * Reference to a field of type 'LicenseCategory'
- */
-export type EnumLicenseCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'LicenseCategory'
->;
-
-/**
- * Reference to a field of type 'LicenseCategory[]'
- */
-export type ListEnumLicenseCategoryFieldRefInput<$PrismaModel> =
-  FieldRefInputType<$PrismaModel, 'LicenseCategory[]'>;
 
 /**
  * Reference to a field of type 'TrainerDocumentType'
@@ -15379,6 +15824,10 @@ export type GlobalOmitConfig = {
   waitlistEntry?: Prisma.WaitlistEntryOmit;
   promoCode?: Prisma.PromoCodeOmit;
   promoRedemption?: Prisma.PromoRedemptionOmit;
+  enrollmentStatusHistory?: Prisma.EnrollmentStatusHistoryOmit;
+  trainingClass?: Prisma.TrainingClassOmit;
+  trainingClassMember?: Prisma.TrainingClassMemberOmit;
+  referralInvitation?: Prisma.ReferralInvitationOmit;
   supportTicket?: Prisma.SupportTicketOmit;
   feedbackRating?: Prisma.FeedbackRatingOmit;
   vehicle?: Prisma.VehicleOmit;

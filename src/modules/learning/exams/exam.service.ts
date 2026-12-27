@@ -5,7 +5,9 @@ import {
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { generateReferenceId } from '../../../utils/reference-id';
+import { licenseClassForCategory } from '../../enrollment/shared/enrollment.constants';
 import { EXAM_REFERENCE_PREFIX } from '../shared/learning.constants';
+import { LearningAccessService } from '../shared/learning-access.service';
 import { CreateExamDto } from './dto/create-exam.dto';
 import { ListExamsQueryDto } from './dto/list-exams-query.dto';
 import { UpdateExamDto } from './dto/update-exam.dto';
@@ -26,9 +28,12 @@ const examInclude = {
 
 @Injectable()
 export class ExamService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly access: LearningAccessService,
+  ) {}
 
-  async create(dto: CreateExamDto) {
+  async create(dto: CreateExamDto, createdById?: string) {
     if (dto.courseId) {
       await this.assertCourseExists(dto.courseId);
     }
@@ -38,26 +43,44 @@ export class ExamService {
       'exam',
       EXAM_REFERENCE_PREFIX,
     );
+    const licenseCategory = dto.licenseCategory ?? null;
+    const licenseClass =
+      dto.licenseClass ??
+      (licenseCategory ? licenseClassForCategory(licenseCategory) : null);
 
     return this.prisma.client.exam.create({
       data: {
         referenceId,
         courseId: dto.courseId ?? null,
         title: dto.title.trim(),
-        licenseClass: dto.licenseClass ?? null,
+        licenseClass,
+        licenseCategory,
         language: dto.language ?? 'en',
         passThreshold: dto.passThreshold ?? 70,
         durationMin: dto.durationMin ?? null,
         questionCount: dto.questionCount ?? null,
         status: ContentPublishStatus.DRAFT,
+        createdById,
       },
       include: examInclude,
     });
   }
 
-  async list(query: ListExamsQueryDto, includeUnpublished: boolean) {
+  async list(
+    query: ListExamsQueryDto,
+    includeUnpublished: boolean,
+    traineeUserId?: string,
+  ) {
     const limit = Math.min(query.limit ?? 20, 100);
     const offset = query.offset ?? 0;
+
+    let traineeFilter: Prisma.ExamWhereInput = {};
+    if (!includeUnpublished && traineeUserId) {
+      const ctx =
+        await this.access.requireTraineeLearningContext(traineeUserId);
+      this.access.assertMockExamAccess(ctx);
+      traineeFilter = { licenseCategory: ctx.licenseCategory };
+    }
 
     const where: Prisma.ExamWhereInput = {
       // Trainees never see drafts or archived exams, even if they pass status.
@@ -65,7 +88,11 @@ export class ExamService {
         ? query.status
         : ContentPublishStatus.PUBLISHED,
       ...(query.courseId ? { courseId: query.courseId } : {}),
+      ...(query.licenseCategory
+        ? { licenseCategory: query.licenseCategory }
+        : {}),
       ...(query.licenseClass ? { licenseClass: query.licenseClass } : {}),
+      ...traineeFilter,
       ...(query.language ? { language: query.language } : {}),
       ...(query.search
         ? { title: { contains: query.search, mode: 'insensitive' } }
@@ -91,7 +118,11 @@ export class ExamService {
     return { data, total, limit, offset };
   }
 
-  async getById(id: string, includeUnpublished: boolean) {
+  async getById(
+    id: string,
+    includeUnpublished: boolean,
+    traineeUserId?: string,
+  ) {
     const exam = await this.prisma.client.exam.findFirst({
       where: {
         id,
@@ -106,6 +137,18 @@ export class ExamService {
     });
 
     if (!exam) throw new NotFoundException('Exam not found');
+
+    if (!includeUnpublished && traineeUserId) {
+      const ctx =
+        await this.access.requireTraineeLearningContext(traineeUserId);
+      this.access.assertMockExamAccess(ctx);
+      this.access.assertCategoryMatch(
+        ctx,
+        exam.licenseCategory,
+        exam.licenseClass,
+      );
+    }
+
     return exam;
   }
 
@@ -114,13 +157,21 @@ export class ExamService {
     if (dto.courseId) {
       await this.assertCourseExists(dto.courseId);
     }
+    const licenseCategory = dto.licenseCategory;
+    const licenseClass =
+      dto.licenseClass !== undefined
+        ? dto.licenseClass
+        : licenseCategory
+          ? licenseClassForCategory(licenseCategory)
+          : undefined;
 
     return this.prisma.client.exam.update({
       where: { id },
       data: {
         title: dto.title !== undefined ? dto.title.trim() : undefined,
         courseId: dto.courseId,
-        licenseClass: dto.licenseClass,
+        licenseCategory,
+        licenseClass,
         language: dto.language,
         passThreshold: dto.passThreshold,
         durationMin: dto.durationMin,
