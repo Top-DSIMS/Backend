@@ -714,9 +714,9 @@ export type SlotUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
-export type SlotScalarRelationFilter = {
-  is?: Prisma.SlotWhereInput;
-  isNot?: Prisma.SlotWhereInput;
+export type SlotNullableScalarRelationFilter = {
+  is?: Prisma.SlotWhereInput | null;
+  isNot?: Prisma.SlotWhereInput | null;
 };
 
 export type SlotListRelationFilter = {
@@ -802,6 +802,11 @@ export type SlotSumOrderByAggregateInput = {
   bookedCount?: Prisma.SortOrder;
 };
 
+export type SlotScalarRelationFilter = {
+  is?: Prisma.SlotWhereInput;
+  isNot?: Prisma.SlotWhereInput;
+};
+
 export type SlotCreateNestedOneWithoutWaitlistInput = {
   create?: Prisma.XOR<
     Prisma.SlotCreateWithoutWaitlistInput,
@@ -811,13 +816,15 @@ export type SlotCreateNestedOneWithoutWaitlistInput = {
   connect?: Prisma.SlotWhereUniqueInput;
 };
 
-export type SlotUpdateOneRequiredWithoutWaitlistNestedInput = {
+export type SlotUpdateOneWithoutWaitlistNestedInput = {
   create?: Prisma.XOR<
     Prisma.SlotCreateWithoutWaitlistInput,
     Prisma.SlotUncheckedCreateWithoutWaitlistInput
   >;
   connectOrCreate?: Prisma.SlotCreateOrConnectWithoutWaitlistInput;
   upsert?: Prisma.SlotUpsertWithoutWaitlistInput;
+  disconnect?: Prisma.SlotWhereInput | boolean;
+  delete?: Prisma.SlotWhereInput | boolean;
   connect?: Prisma.SlotWhereUniqueInput;
   update?: Prisma.XOR<
     Prisma.XOR<

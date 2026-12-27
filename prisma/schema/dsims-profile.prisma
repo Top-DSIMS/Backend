@@ -27,6 +27,7 @@ model TraineeProfile {
   practicalAssessments PracticalAssessment[]
   roadTests      RoadTest[]       @relation("TraineeRoadTests")
   feedbackGiven  FeedbackRating[] @relation("TraineeFeedback")
+  availability   TraineeAvailability[]
 
   @@index([nationalId])
   @@index([faydaId])
@@ -35,31 +36,92 @@ model TraineeProfile {
 }
 
 model TrainerProfile {
-  id                 String       @id @default(uuid())
-  referenceId        String       @unique
-  userId             String       @unique
+  id                 String           @id @default(uuid())
+  referenceId        String           @unique
+  userId             String           @unique
+  branchId           String?
   licenseClass       LicenseClass?
+  licenseNumber      String?
+  licenseCategory    LicenseCategory?
+  licenseExpiresAt   DateTime?
   instructorPermitNo String?
   permitExpiresAt    DateTime?
-  isSafetyFlagged    Boolean      @default(false)
-  accidentCount      Int          @default(0) // derived from confirmed accident_reports; app-maintained
-  safetyFlagReason   String?      @db.Text
+  qualifications     String?          @db.Text
+  employmentType     String?
+  hireDate           DateTime?
+  isActive           Boolean          @default(true)
+  isSafetyFlagged    Boolean          @default(false)
+  accidentCount      Int              @default(0) // derived from confirmed accident_reports; app-maintained
+  safetyFlagReason   String?          @db.Text
   flaggedAt          DateTime?
-  preferredLanguage  String       @default("en")
-  createdAt          DateTime     @default(now())
-  updatedAt          DateTime     @updatedAt
+  preferredLanguage  String           @default("en")
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
   deletedAt          DateTime?
 
-  user              User                     @relation("UserTrainerProfile", fields: [userId], references: [id], onDelete: Cascade)
+  user              User                       @relation("UserTrainerProfile", fields: [userId], references: [id], onDelete: Cascade)
+  branch            Branch?                    @relation(fields: [branchId], references: [id], onDelete: SetNull)
   assignments       AssetDriverAssignment[]
-  safetyReviews     SafetyReview[]           @relation("TrainerSafetyReviews")
+  safetyReviews     SafetyReview[]             @relation("TrainerSafetyReviews")
   availability      TrainerAvailability[]
+  unavailability    TrainerUnavailablePeriod[]
+  documents         TrainerDocument[]
   vehicleStatusLogs TrainerVehicleStatusLog[]
   nearMissReports   NearMissReport[]
 
+  @@index([branchId])
+  @@index([isActive])
   @@index([isSafetyFlagged])
   @@index([deletedAt])
   @@map("trainer_profiles")
+}
+
+model TrainerDocument {
+  id                 String                     @id @default(uuid())
+  referenceId        String                     @unique
+  trainerProfileId   String
+  documentId         String?
+  documentType       TrainerDocumentType
+  title              String
+  number             String?
+  issuedAt           DateTime?
+  expiresAt          DateTime?
+  fileUrl            String?
+  verificationStatus DocumentVerificationStatus @default(PENDING)
+  verifiedById       String?
+  verifiedAt         DateTime?
+  rejectionReason    String?                    @db.Text
+  notes              String?                    @db.Text
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  deletedAt          DateTime?
+
+  trainerProfile TrainerProfile @relation(fields: [trainerProfileId], references: [id], onDelete: Cascade)
+  verifiedBy     User?          @relation("TrainerDocumentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@index([trainerProfileId, documentType])
+  @@index([verificationStatus])
+  @@index([expiresAt])
+  @@index([deletedAt])
+  @@map("trainer_documents")
+}
+
+model TraineeAvailability {
+  id               String    @id @default(uuid())
+  traineeProfileId String
+  dayOfWeek        Int // 0=Sunday .. 6=Saturday
+  startTime        String // HH:mm
+  endTime          String
+  isAvailable      Boolean   @default(true)
+  effectiveFrom    DateTime  @default(now())
+  effectiveUntil   DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  traineeProfile TraineeProfile @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+
+  @@index([traineeProfileId, dayOfWeek])
+  @@map("trainee_availability")
 }
 
 model EmployeeProfile {

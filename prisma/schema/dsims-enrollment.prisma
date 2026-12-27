@@ -57,9 +57,10 @@ model Enrollment {
   bookings         Booking[]
   waitlistEntries  WaitlistEntry[]
   promoRedemptions PromoRedemption[]
-  statusHistory    EnrollmentStatusHistory[]
-  classMembership  TrainingClassMember?
-  referralRedemption ReferralInvitation? @relation("ReferralInviteeEnrollment")
+  trainingSessions   TrainingSession[]
+  statusHistory      EnrollmentStatusHistory[]
+  classMembership    TrainingClassMember?
+  referralRedemption ReferralInvitation?       @relation("ReferralInviteeEnrollment")
 
   @@index([traineeProfileId, status])
   @@index([packageId])
@@ -127,22 +128,31 @@ model InstallmentDue {
 }
 
 model WaitlistEntry {
-  id          String              @id @default(uuid())
-  referenceId String              @unique
-  slotId      String
-  enrollmentId String?
-  traineeUserId String
-  status      WaitlistOfferStatus @default(WAITING)
-  offeredAt   DateTime?
-  expiresAt   DateTime?
-  createdAt   DateTime            @default(now())
-  updatedAt   DateTime            @updatedAt
+  id                String              @id @default(uuid())
+  referenceId       String              @unique
+  slotId            String?
+  branchId          String?
+  licenseClass      LicenseClass?
+  enrollmentId      String?
+  traineeUserId     String
+  preferredStartAt  DateTime?
+  preferredEndAt    DateTime?
+  notes             String?             @db.Text
+  assignedSessionId String?
+  status            WaitlistOfferStatus @default(WAITING)
+  offeredAt         DateTime?
+  expiresAt         DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
 
-  slot       Slot         @relation(fields: [slotId], references: [id], onDelete: Cascade)
-  enrollment Enrollment?  @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
-  trainee    User         @relation("WaitlistTrainee", fields: [traineeUserId], references: [id], onDelete: Cascade)
+  slot            Slot?            @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  branch          Branch?          @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  enrollment      Enrollment?      @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
+  trainee         User             @relation("WaitlistTrainee", fields: [traineeUserId], references: [id], onDelete: Cascade)
+  assignedSession TrainingSession? @relation("WaitlistAssignedSession", fields: [assignedSessionId], references: [id], onDelete: SetNull)
 
   @@index([slotId, status])
+  @@index([branchId, licenseClass, status])
   @@index([traineeUserId])
   @@map("waitlist_entries")
 }

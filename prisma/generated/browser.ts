@@ -163,6 +163,22 @@ export type PostTripInspection = Prisma.PostTripInspectionModel;
  */
 export type InspectionItem = Prisma.InspectionItemModel;
 /**
+ * Model QrCodeToken
+ *
+ */
+export type QrCodeToken = Prisma.QrCodeTokenModel;
+/**
+ * Model AttendanceRecord
+ *
+ */
+export type AttendanceRecord = Prisma.AttendanceRecordModel;
+/**
+ * Model AttendanceCorrectionRequest
+ *
+ */
+export type AttendanceCorrectionRequest =
+  Prisma.AttendanceCorrectionRequestModel;
+/**
  * Model Certificate
  *
  */
@@ -413,6 +429,16 @@ export type TraineeProfile = Prisma.TraineeProfileModel;
  */
 export type TrainerProfile = Prisma.TrainerProfileModel;
 /**
+ * Model TrainerDocument
+ *
+ */
+export type TrainerDocument = Prisma.TrainerDocumentModel;
+/**
+ * Model TraineeAvailability
+ *
+ */
+export type TraineeAvailability = Prisma.TraineeAvailabilityModel;
+/**
  * Model EmployeeProfile
  *
  */
@@ -482,6 +508,21 @@ export type SessionSubstitution = Prisma.SessionSubstitutionModel;
  *
  */
 export type TrainerAvailability = Prisma.TrainerAvailabilityModel;
+/**
+ * Model TrainerUnavailablePeriod
+ *
+ */
+export type TrainerUnavailablePeriod = Prisma.TrainerUnavailablePeriodModel;
+/**
+ * Model SessionRescheduleRequest
+ *
+ */
+export type SessionRescheduleRequest = Prisma.SessionRescheduleRequestModel;
+/**
+ * Model SchedulingHistory
+ *
+ */
+export type SchedulingHistory = Prisma.SchedulingHistoryModel;
 /**
  * Model TripLog
  *

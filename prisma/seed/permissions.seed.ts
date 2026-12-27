@@ -217,6 +217,30 @@ export const RESOURCES: Array<{
     scope: PermissionScope.both,
   },
   {
+    slug: 'training:trainers',
+    name: 'Practical Training — Trainers',
+    category: 'training',
+    description:
+      'Trainer profiles, license/qualification documents, availability, vehicle assignments, and performance',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'training:schedules',
+    name: 'Practical Training — Schedules',
+    category: 'training',
+    description:
+      'Practical training sessions, assignments, auto-matching, rescheduling, cancellations, waitlist, and vehicle replacements',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'training:attendance',
+    name: 'Practical Training — Attendance',
+    category: 'training',
+    description:
+      'QR attendance generation/scanning, check-in/out, GPS verification, early termination, corrections, and reports',
+    scope: PermissionScope.both,
+  },
+  {
     slug: 'page:admin',
     name: 'Admin Panel',
     category: 'page',

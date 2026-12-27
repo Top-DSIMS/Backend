@@ -441,6 +441,9 @@ export const ModelName = {
   PreTripInspection: 'PreTripInspection',
   PostTripInspection: 'PostTripInspection',
   InspectionItem: 'InspectionItem',
+  QrCodeToken: 'QrCodeToken',
+  AttendanceRecord: 'AttendanceRecord',
+  AttendanceCorrectionRequest: 'AttendanceCorrectionRequest',
   Certificate: 'Certificate',
   CertificateVerificationLog: 'CertificateVerificationLog',
   CompetencyChecklist: 'CompetencyChecklist',
@@ -491,6 +494,8 @@ export const ModelName = {
   BranchMembership: 'BranchMembership',
   TraineeProfile: 'TraineeProfile',
   TrainerProfile: 'TrainerProfile',
+  TrainerDocument: 'TrainerDocument',
+  TraineeAvailability: 'TraineeAvailability',
   EmployeeProfile: 'EmployeeProfile',
   GuardianLink: 'GuardianLink',
   AccidentReport: 'AccidentReport',
@@ -505,6 +510,9 @@ export const ModelName = {
   SessionOverrideLog: 'SessionOverrideLog',
   SessionSubstitution: 'SessionSubstitution',
   TrainerAvailability: 'TrainerAvailability',
+  TrainerUnavailablePeriod: 'TrainerUnavailablePeriod',
+  SessionRescheduleRequest: 'SessionRescheduleRequest',
+  SchedulingHistory: 'SchedulingHistory',
   TripLog: 'TripLog',
   Geofence: 'Geofence',
   GeofenceBreach: 'GeofenceBreach',
@@ -599,6 +607,9 @@ export type TypeMap<
       | 'preTripInspection'
       | 'postTripInspection'
       | 'inspectionItem'
+      | 'qrCodeToken'
+      | 'attendanceRecord'
+      | 'attendanceCorrectionRequest'
       | 'certificate'
       | 'certificateVerificationLog'
       | 'competencyChecklist'
@@ -649,6 +660,8 @@ export type TypeMap<
       | 'branchMembership'
       | 'traineeProfile'
       | 'trainerProfile'
+      | 'trainerDocument'
+      | 'traineeAvailability'
       | 'employeeProfile'
       | 'guardianLink'
       | 'accidentReport'
@@ -663,6 +676,9 @@ export type TypeMap<
       | 'sessionOverrideLog'
       | 'sessionSubstitution'
       | 'trainerAvailability'
+      | 'trainerUnavailablePeriod'
+      | 'sessionRescheduleRequest'
+      | 'schedulingHistory'
       | 'tripLog'
       | 'geofence'
       | 'geofenceBreach'
@@ -2909,6 +2925,234 @@ export type TypeMap<
           args: Prisma.InspectionItemCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.InspectionItemCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    QrCodeToken: {
+      payload: Prisma.$QrCodeTokenPayload<ExtArgs>;
+      fields: Prisma.QrCodeTokenFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.QrCodeTokenFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.QrCodeTokenFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>;
+        };
+        findFirst: {
+          args: Prisma.QrCodeTokenFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.QrCodeTokenFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>;
+        };
+        findMany: {
+          args: Prisma.QrCodeTokenFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>[];
+        };
+        create: {
+          args: Prisma.QrCodeTokenCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>;
+        };
+        createMany: {
+          args: Prisma.QrCodeTokenCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.QrCodeTokenCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>[];
+        };
+        delete: {
+          args: Prisma.QrCodeTokenDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>;
+        };
+        update: {
+          args: Prisma.QrCodeTokenUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>;
+        };
+        deleteMany: {
+          args: Prisma.QrCodeTokenDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.QrCodeTokenUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.QrCodeTokenUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>[];
+        };
+        upsert: {
+          args: Prisma.QrCodeTokenUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QrCodeTokenPayload>;
+        };
+        aggregate: {
+          args: Prisma.QrCodeTokenAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQrCodeToken>;
+        };
+        groupBy: {
+          args: Prisma.QrCodeTokenGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.QrCodeTokenGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.QrCodeTokenCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.QrCodeTokenCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    AttendanceRecord: {
+      payload: Prisma.$AttendanceRecordPayload<ExtArgs>;
+      fields: Prisma.AttendanceRecordFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.AttendanceRecordFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.AttendanceRecordFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>;
+        };
+        findFirst: {
+          args: Prisma.AttendanceRecordFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.AttendanceRecordFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>;
+        };
+        findMany: {
+          args: Prisma.AttendanceRecordFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>[];
+        };
+        create: {
+          args: Prisma.AttendanceRecordCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>;
+        };
+        createMany: {
+          args: Prisma.AttendanceRecordCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.AttendanceRecordCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>[];
+        };
+        delete: {
+          args: Prisma.AttendanceRecordDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>;
+        };
+        update: {
+          args: Prisma.AttendanceRecordUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>;
+        };
+        deleteMany: {
+          args: Prisma.AttendanceRecordDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.AttendanceRecordUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.AttendanceRecordUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>[];
+        };
+        upsert: {
+          args: Prisma.AttendanceRecordUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceRecordPayload>;
+        };
+        aggregate: {
+          args: Prisma.AttendanceRecordAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAttendanceRecord>;
+        };
+        groupBy: {
+          args: Prisma.AttendanceRecordGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AttendanceRecordGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.AttendanceRecordCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.AttendanceRecordCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    AttendanceCorrectionRequest: {
+      payload: Prisma.$AttendanceCorrectionRequestPayload<ExtArgs>;
+      fields: Prisma.AttendanceCorrectionRequestFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.AttendanceCorrectionRequestFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.AttendanceCorrectionRequestFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>;
+        };
+        findFirst: {
+          args: Prisma.AttendanceCorrectionRequestFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.AttendanceCorrectionRequestFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>;
+        };
+        findMany: {
+          args: Prisma.AttendanceCorrectionRequestFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>[];
+        };
+        create: {
+          args: Prisma.AttendanceCorrectionRequestCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>;
+        };
+        createMany: {
+          args: Prisma.AttendanceCorrectionRequestCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.AttendanceCorrectionRequestCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>[];
+        };
+        delete: {
+          args: Prisma.AttendanceCorrectionRequestDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>;
+        };
+        update: {
+          args: Prisma.AttendanceCorrectionRequestUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>;
+        };
+        deleteMany: {
+          args: Prisma.AttendanceCorrectionRequestDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.AttendanceCorrectionRequestUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.AttendanceCorrectionRequestUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>[];
+        };
+        upsert: {
+          args: Prisma.AttendanceCorrectionRequestUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendanceCorrectionRequestPayload>;
+        };
+        aggregate: {
+          args: Prisma.AttendanceCorrectionRequestAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAttendanceCorrectionRequest>;
+        };
+        groupBy: {
+          args: Prisma.AttendanceCorrectionRequestGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AttendanceCorrectionRequestGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.AttendanceCorrectionRequestCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.AttendanceCorrectionRequestCountAggregateOutputType>
             | number;
         };
       };
@@ -6713,6 +6957,158 @@ export type TypeMap<
         };
       };
     };
+    TrainerDocument: {
+      payload: Prisma.$TrainerDocumentPayload<ExtArgs>;
+      fields: Prisma.TrainerDocumentFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TrainerDocumentFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TrainerDocumentFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>;
+        };
+        findFirst: {
+          args: Prisma.TrainerDocumentFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TrainerDocumentFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>;
+        };
+        findMany: {
+          args: Prisma.TrainerDocumentFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>[];
+        };
+        create: {
+          args: Prisma.TrainerDocumentCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>;
+        };
+        createMany: {
+          args: Prisma.TrainerDocumentCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TrainerDocumentCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>[];
+        };
+        delete: {
+          args: Prisma.TrainerDocumentDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>;
+        };
+        update: {
+          args: Prisma.TrainerDocumentUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TrainerDocumentDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TrainerDocumentUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TrainerDocumentUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>[];
+        };
+        upsert: {
+          args: Prisma.TrainerDocumentUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerDocumentPayload>;
+        };
+        aggregate: {
+          args: Prisma.TrainerDocumentAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainerDocument>;
+        };
+        groupBy: {
+          args: Prisma.TrainerDocumentGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TrainerDocumentGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TrainerDocumentCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TrainerDocumentCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TraineeAvailability: {
+      payload: Prisma.$TraineeAvailabilityPayload<ExtArgs>;
+      fields: Prisma.TraineeAvailabilityFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TraineeAvailabilityFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TraineeAvailabilityFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>;
+        };
+        findFirst: {
+          args: Prisma.TraineeAvailabilityFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TraineeAvailabilityFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>;
+        };
+        findMany: {
+          args: Prisma.TraineeAvailabilityFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>[];
+        };
+        create: {
+          args: Prisma.TraineeAvailabilityCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>;
+        };
+        createMany: {
+          args: Prisma.TraineeAvailabilityCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TraineeAvailabilityCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>[];
+        };
+        delete: {
+          args: Prisma.TraineeAvailabilityDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>;
+        };
+        update: {
+          args: Prisma.TraineeAvailabilityUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TraineeAvailabilityDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TraineeAvailabilityUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TraineeAvailabilityUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>[];
+        };
+        upsert: {
+          args: Prisma.TraineeAvailabilityUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TraineeAvailabilityPayload>;
+        };
+        aggregate: {
+          args: Prisma.TraineeAvailabilityAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTraineeAvailability>;
+        };
+        groupBy: {
+          args: Prisma.TraineeAvailabilityGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TraineeAvailabilityGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TraineeAvailabilityCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TraineeAvailabilityCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
     EmployeeProfile: {
       payload: Prisma.$EmployeeProfilePayload<ExtArgs>;
       fields: Prisma.EmployeeProfileFieldRefs;
@@ -7773,6 +8169,234 @@ export type TypeMap<
           args: Prisma.TrainerAvailabilityCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.TrainerAvailabilityCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TrainerUnavailablePeriod: {
+      payload: Prisma.$TrainerUnavailablePeriodPayload<ExtArgs>;
+      fields: Prisma.TrainerUnavailablePeriodFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TrainerUnavailablePeriodFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TrainerUnavailablePeriodFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>;
+        };
+        findFirst: {
+          args: Prisma.TrainerUnavailablePeriodFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TrainerUnavailablePeriodFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>;
+        };
+        findMany: {
+          args: Prisma.TrainerUnavailablePeriodFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>[];
+        };
+        create: {
+          args: Prisma.TrainerUnavailablePeriodCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>;
+        };
+        createMany: {
+          args: Prisma.TrainerUnavailablePeriodCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TrainerUnavailablePeriodCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>[];
+        };
+        delete: {
+          args: Prisma.TrainerUnavailablePeriodDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>;
+        };
+        update: {
+          args: Prisma.TrainerUnavailablePeriodUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TrainerUnavailablePeriodDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TrainerUnavailablePeriodUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TrainerUnavailablePeriodUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>[];
+        };
+        upsert: {
+          args: Prisma.TrainerUnavailablePeriodUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainerUnavailablePeriodPayload>;
+        };
+        aggregate: {
+          args: Prisma.TrainerUnavailablePeriodAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainerUnavailablePeriod>;
+        };
+        groupBy: {
+          args: Prisma.TrainerUnavailablePeriodGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TrainerUnavailablePeriodGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TrainerUnavailablePeriodCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TrainerUnavailablePeriodCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    SessionRescheduleRequest: {
+      payload: Prisma.$SessionRescheduleRequestPayload<ExtArgs>;
+      fields: Prisma.SessionRescheduleRequestFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.SessionRescheduleRequestFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.SessionRescheduleRequestFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>;
+        };
+        findFirst: {
+          args: Prisma.SessionRescheduleRequestFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.SessionRescheduleRequestFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>;
+        };
+        findMany: {
+          args: Prisma.SessionRescheduleRequestFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>[];
+        };
+        create: {
+          args: Prisma.SessionRescheduleRequestCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>;
+        };
+        createMany: {
+          args: Prisma.SessionRescheduleRequestCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.SessionRescheduleRequestCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>[];
+        };
+        delete: {
+          args: Prisma.SessionRescheduleRequestDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>;
+        };
+        update: {
+          args: Prisma.SessionRescheduleRequestUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>;
+        };
+        deleteMany: {
+          args: Prisma.SessionRescheduleRequestDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.SessionRescheduleRequestUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.SessionRescheduleRequestUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>[];
+        };
+        upsert: {
+          args: Prisma.SessionRescheduleRequestUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionRescheduleRequestPayload>;
+        };
+        aggregate: {
+          args: Prisma.SessionRescheduleRequestAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSessionRescheduleRequest>;
+        };
+        groupBy: {
+          args: Prisma.SessionRescheduleRequestGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.SessionRescheduleRequestGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.SessionRescheduleRequestCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.SessionRescheduleRequestCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    SchedulingHistory: {
+      payload: Prisma.$SchedulingHistoryPayload<ExtArgs>;
+      fields: Prisma.SchedulingHistoryFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.SchedulingHistoryFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.SchedulingHistoryFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>;
+        };
+        findFirst: {
+          args: Prisma.SchedulingHistoryFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.SchedulingHistoryFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>;
+        };
+        findMany: {
+          args: Prisma.SchedulingHistoryFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>[];
+        };
+        create: {
+          args: Prisma.SchedulingHistoryCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>;
+        };
+        createMany: {
+          args: Prisma.SchedulingHistoryCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.SchedulingHistoryCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>[];
+        };
+        delete: {
+          args: Prisma.SchedulingHistoryDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>;
+        };
+        update: {
+          args: Prisma.SchedulingHistoryUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>;
+        };
+        deleteMany: {
+          args: Prisma.SchedulingHistoryDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.SchedulingHistoryUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.SchedulingHistoryUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>[];
+        };
+        upsert: {
+          args: Prisma.SchedulingHistoryUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchedulingHistoryPayload>;
+        };
+        aggregate: {
+          args: Prisma.SchedulingHistoryAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchedulingHistory>;
+        };
+        groupBy: {
+          args: Prisma.SchedulingHistoryGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.SchedulingHistoryGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.SchedulingHistoryCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.SchedulingHistoryCountAggregateOutputType>
             | number;
         };
       };
@@ -11536,6 +12160,78 @@ export const InspectionItemScalarFieldEnum = {
 export type InspectionItemScalarFieldEnum =
   (typeof InspectionItemScalarFieldEnum)[keyof typeof InspectionItemScalarFieldEnum];
 
+export const QrCodeTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  sessionId: 'sessionId',
+  traineeUserId: 'traineeUserId',
+  trainerUserId: 'trainerUserId',
+  expiresAt: 'expiresAt',
+  usedForCheckInAt: 'usedForCheckInAt',
+  usedForCheckOutAt: 'usedForCheckOutAt',
+  revokedAt: 'revokedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+} as const;
+
+export type QrCodeTokenScalarFieldEnum =
+  (typeof QrCodeTokenScalarFieldEnum)[keyof typeof QrCodeTokenScalarFieldEnum];
+
+export const AttendanceRecordScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  sessionId: 'sessionId',
+  traineeUserId: 'traineeUserId',
+  trainerUserId: 'trainerUserId',
+  scheduledStartAt: 'scheduledStartAt',
+  scheduledEndAt: 'scheduledEndAt',
+  checkInAt: 'checkInAt',
+  checkOutAt: 'checkOutAt',
+  actualDurationMin: 'actualDurationMin',
+  lateMinutes: 'lateMinutes',
+  status: 'status',
+  studentCheckInLat: 'studentCheckInLat',
+  studentCheckInLng: 'studentCheckInLng',
+  studentCheckOutLat: 'studentCheckOutLat',
+  studentCheckOutLng: 'studentCheckOutLng',
+  studentLocationStatus: 'studentLocationStatus',
+  trainerCheckInLat: 'trainerCheckInLat',
+  trainerCheckInLng: 'trainerCheckInLng',
+  trainerLocationStatus: 'trainerLocationStatus',
+  isEarlyTermination: 'isEarlyTermination',
+  earlyTerminationReason: 'earlyTerminationReason',
+  earlyTerminatedAt: 'earlyTerminatedAt',
+  earlyTerminatedById: 'earlyTerminatedById',
+  remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type AttendanceRecordScalarFieldEnum =
+  (typeof AttendanceRecordScalarFieldEnum)[keyof typeof AttendanceRecordScalarFieldEnum];
+
+export const AttendanceCorrectionRequestScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  attendanceRecordId: 'attendanceRecordId',
+  requestedById: 'requestedById',
+  reason: 'reason',
+  requestedStatus: 'requestedStatus',
+  requestedCheckInAt: 'requestedCheckInAt',
+  requestedCheckOutAt: 'requestedCheckOutAt',
+  requestedRemarks: 'requestedRemarks',
+  originalSnapshotJson: 'originalSnapshotJson',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNotes: 'reviewNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type AttendanceCorrectionRequestScalarFieldEnum =
+  (typeof AttendanceCorrectionRequestScalarFieldEnum)[keyof typeof AttendanceCorrectionRequestScalarFieldEnum];
+
 export const CertificateScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
@@ -11781,8 +12477,14 @@ export const WaitlistEntryScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
   slotId: 'slotId',
+  branchId: 'branchId',
+  licenseClass: 'licenseClass',
   enrollmentId: 'enrollmentId',
   traineeUserId: 'traineeUserId',
+  preferredStartAt: 'preferredStartAt',
+  preferredEndAt: 'preferredEndAt',
+  notes: 'notes',
+  assignedSessionId: 'assignedSessionId',
   status: 'status',
   offeredAt: 'offeredAt',
   expiresAt: 'expiresAt',
@@ -12440,9 +13142,17 @@ export const TrainerProfileScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
   userId: 'userId',
+  branchId: 'branchId',
   licenseClass: 'licenseClass',
+  licenseNumber: 'licenseNumber',
+  licenseCategory: 'licenseCategory',
+  licenseExpiresAt: 'licenseExpiresAt',
   instructorPermitNo: 'instructorPermitNo',
   permitExpiresAt: 'permitExpiresAt',
+  qualifications: 'qualifications',
+  employmentType: 'employmentType',
+  hireDate: 'hireDate',
+  isActive: 'isActive',
   isSafetyFlagged: 'isSafetyFlagged',
   accidentCount: 'accidentCount',
   safetyFlagReason: 'safetyFlagReason',
@@ -12455,6 +13165,46 @@ export const TrainerProfileScalarFieldEnum = {
 
 export type TrainerProfileScalarFieldEnum =
   (typeof TrainerProfileScalarFieldEnum)[keyof typeof TrainerProfileScalarFieldEnum];
+
+export const TrainerDocumentScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  trainerProfileId: 'trainerProfileId',
+  documentId: 'documentId',
+  documentType: 'documentType',
+  title: 'title',
+  number: 'number',
+  issuedAt: 'issuedAt',
+  expiresAt: 'expiresAt',
+  fileUrl: 'fileUrl',
+  verificationStatus: 'verificationStatus',
+  verifiedById: 'verifiedById',
+  verifiedAt: 'verifiedAt',
+  rejectionReason: 'rejectionReason',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+} as const;
+
+export type TrainerDocumentScalarFieldEnum =
+  (typeof TrainerDocumentScalarFieldEnum)[keyof typeof TrainerDocumentScalarFieldEnum];
+
+export const TraineeAvailabilityScalarFieldEnum = {
+  id: 'id',
+  traineeProfileId: 'traineeProfileId',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  isAvailable: 'isAvailable',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TraineeAvailabilityScalarFieldEnum =
+  (typeof TraineeAvailabilityScalarFieldEnum)[keyof typeof TraineeAvailabilityScalarFieldEnum];
 
 export const EmployeeProfileScalarFieldEnum = {
   id: 'id',
@@ -12633,6 +13383,9 @@ export type BookingScalarFieldEnum =
 export const TrainingSessionScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
+  branchId: 'branchId',
+  enrollmentId: 'enrollmentId',
+  licenseClass: 'licenseClass',
   trainerUserId: 'trainerUserId',
   traineeUserId: 'traineeUserId',
   vehicleId: 'vehicleId',
@@ -12641,6 +13394,13 @@ export const TrainingSessionScalarFieldEnum = {
   endAt: 'endAt',
   status: 'status',
   overrideReason: 'overrideReason',
+  notes: 'notes',
+  cancellationReason: 'cancellationReason',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  terminatedEarlyAt: 'terminatedEarlyAt',
+  terminationReason: 'terminationReason',
+  terminatedById: 'terminatedById',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -12690,6 +13450,57 @@ export const TrainerAvailabilityScalarFieldEnum = {
 
 export type TrainerAvailabilityScalarFieldEnum =
   (typeof TrainerAvailabilityScalarFieldEnum)[keyof typeof TrainerAvailabilityScalarFieldEnum];
+
+export const TrainerUnavailablePeriodScalarFieldEnum = {
+  id: 'id',
+  trainerProfileId: 'trainerProfileId',
+  type: 'type',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  reason: 'reason',
+  isApproved: 'isApproved',
+  approvedById: 'approvedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TrainerUnavailablePeriodScalarFieldEnum =
+  (typeof TrainerUnavailablePeriodScalarFieldEnum)[keyof typeof TrainerUnavailablePeriodScalarFieldEnum];
+
+export const SessionRescheduleRequestScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  sessionId: 'sessionId',
+  requestedById: 'requestedById',
+  requestedStartAt: 'requestedStartAt',
+  requestedEndAt: 'requestedEndAt',
+  requestedTrainerUserId: 'requestedTrainerUserId',
+  requestedVehicleId: 'requestedVehicleId',
+  reason: 'reason',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNotes: 'reviewNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type SessionRescheduleRequestScalarFieldEnum =
+  (typeof SessionRescheduleRequestScalarFieldEnum)[keyof typeof SessionRescheduleRequestScalarFieldEnum];
+
+export const SchedulingHistoryScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  action: 'action',
+  actorUserId: 'actorUserId',
+  previousDataJson: 'previousDataJson',
+  newDataJson: 'newDataJson',
+  reason: 'reason',
+  createdAt: 'createdAt',
+} as const;
+
+export type SchedulingHistoryScalarFieldEnum =
+  (typeof SchedulingHistoryScalarFieldEnum)[keyof typeof SchedulingHistoryScalarFieldEnum];
 
 export const TripLogScalarFieldEnum = {
   id: 'id',
@@ -13731,6 +14542,42 @@ export type ListEnumInspectionResultFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'InspectionResult[]'>;
 
 /**
+ * Reference to a field of type 'PracticalAttendanceStatus'
+ */
+export type EnumPracticalAttendanceStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'PracticalAttendanceStatus'>;
+
+/**
+ * Reference to a field of type 'PracticalAttendanceStatus[]'
+ */
+export type ListEnumPracticalAttendanceStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'PracticalAttendanceStatus[]'>;
+
+/**
+ * Reference to a field of type 'LocationVerificationStatus'
+ */
+export type EnumLocationVerificationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'LocationVerificationStatus'>;
+
+/**
+ * Reference to a field of type 'LocationVerificationStatus[]'
+ */
+export type ListEnumLocationVerificationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'LocationVerificationStatus[]'>;
+
+/**
+ * Reference to a field of type 'AttendanceCorrectionStatus'
+ */
+export type EnumAttendanceCorrectionStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'AttendanceCorrectionStatus'>;
+
+/**
+ * Reference to a field of type 'AttendanceCorrectionStatus[]'
+ */
+export type ListEnumAttendanceCorrectionStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'AttendanceCorrectionStatus[]'>;
+
+/**
  * Reference to a field of type 'LicenseClass'
  */
 export type EnumLicenseClassFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -14207,6 +15054,18 @@ export type ListEnumDsimsOperationalRoleFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'DsimsOperationalRole[]'>;
 
 /**
+ * Reference to a field of type 'TrainerDocumentType'
+ */
+export type EnumTrainerDocumentTypeFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TrainerDocumentType'>;
+
+/**
+ * Reference to a field of type 'TrainerDocumentType[]'
+ */
+export type ListEnumTrainerDocumentTypeFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TrainerDocumentType[]'>;
+
+/**
  * Reference to a field of type 'AccidentSeverity'
  */
 export type EnumAccidentSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -14287,6 +15146,42 @@ export type EnumSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListEnumSessionStatusFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'SessionStatus[]'>;
+
+/**
+ * Reference to a field of type 'TrainerUnavailabilityType'
+ */
+export type EnumTrainerUnavailabilityTypeFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TrainerUnavailabilityType'>;
+
+/**
+ * Reference to a field of type 'TrainerUnavailabilityType[]'
+ */
+export type ListEnumTrainerUnavailabilityTypeFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TrainerUnavailabilityType[]'>;
+
+/**
+ * Reference to a field of type 'RescheduleRequestStatus'
+ */
+export type EnumRescheduleRequestStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'RescheduleRequestStatus'>;
+
+/**
+ * Reference to a field of type 'RescheduleRequestStatus[]'
+ */
+export type ListEnumRescheduleRequestStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'RescheduleRequestStatus[]'>;
+
+/**
+ * Reference to a field of type 'SchedulingHistoryAction'
+ */
+export type EnumSchedulingHistoryActionFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SchedulingHistoryAction'>;
+
+/**
+ * Reference to a field of type 'SchedulingHistoryAction[]'
+ */
+export type ListEnumSchedulingHistoryActionFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SchedulingHistoryAction[]'>;
 
 /**
  * Reference to a field of type 'FeeRuleType'
@@ -14910,6 +15805,9 @@ export type GlobalOmitConfig = {
   preTripInspection?: Prisma.PreTripInspectionOmit;
   postTripInspection?: Prisma.PostTripInspectionOmit;
   inspectionItem?: Prisma.InspectionItemOmit;
+  qrCodeToken?: Prisma.QrCodeTokenOmit;
+  attendanceRecord?: Prisma.AttendanceRecordOmit;
+  attendanceCorrectionRequest?: Prisma.AttendanceCorrectionRequestOmit;
   certificate?: Prisma.CertificateOmit;
   certificateVerificationLog?: Prisma.CertificateVerificationLogOmit;
   competencyChecklist?: Prisma.CompetencyChecklistOmit;
@@ -14960,6 +15858,8 @@ export type GlobalOmitConfig = {
   branchMembership?: Prisma.BranchMembershipOmit;
   traineeProfile?: Prisma.TraineeProfileOmit;
   trainerProfile?: Prisma.TrainerProfileOmit;
+  trainerDocument?: Prisma.TrainerDocumentOmit;
+  traineeAvailability?: Prisma.TraineeAvailabilityOmit;
   employeeProfile?: Prisma.EmployeeProfileOmit;
   guardianLink?: Prisma.GuardianLinkOmit;
   accidentReport?: Prisma.AccidentReportOmit;
@@ -14974,6 +15874,9 @@ export type GlobalOmitConfig = {
   sessionOverrideLog?: Prisma.SessionOverrideLogOmit;
   sessionSubstitution?: Prisma.SessionSubstitutionOmit;
   trainerAvailability?: Prisma.TrainerAvailabilityOmit;
+  trainerUnavailablePeriod?: Prisma.TrainerUnavailablePeriodOmit;
+  sessionRescheduleRequest?: Prisma.SessionRescheduleRequestOmit;
+  schedulingHistory?: Prisma.SchedulingHistoryOmit;
   tripLog?: Prisma.TripLogOmit;
   geofence?: Prisma.GeofenceOmit;
   geofenceBreach?: Prisma.GeofenceBreachOmit;

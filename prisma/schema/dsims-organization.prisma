@@ -28,6 +28,9 @@ model Branch {
   pricingRules PricingRule[]
   payrollRuns  PayrollRun[]
   certificates Certificate[]
+  trainers     TrainerProfile[]
+  trainingSessions TrainingSession[]
+  waitlistEntries  WaitlistEntry[]
 
   @@index([isActive])
   @@index([deletedAt])

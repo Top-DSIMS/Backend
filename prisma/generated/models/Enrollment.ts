@@ -391,6 +391,7 @@ export type EnrollmentWhereInput = {
   bookings?: Prisma.BookingListRelationFilter;
   waitlistEntries?: Prisma.WaitlistEntryListRelationFilter;
   promoRedemptions?: Prisma.PromoRedemptionListRelationFilter;
+  trainingSessions?: Prisma.TrainingSessionListRelationFilter;
   statusHistory?: Prisma.EnrollmentStatusHistoryListRelationFilter;
   classMembership?: Prisma.XOR<
     Prisma.TrainingClassMemberNullableScalarRelationFilter,
@@ -431,6 +432,7 @@ export type EnrollmentOrderByWithRelationInput = {
   bookings?: Prisma.BookingOrderByRelationAggregateInput;
   waitlistEntries?: Prisma.WaitlistEntryOrderByRelationAggregateInput;
   promoRedemptions?: Prisma.PromoRedemptionOrderByRelationAggregateInput;
+  trainingSessions?: Prisma.TrainingSessionOrderByRelationAggregateInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryOrderByRelationAggregateInput;
   classMembership?: Prisma.TrainingClassMemberOrderByWithRelationInput;
   referralRedemption?: Prisma.ReferralInvitationOrderByWithRelationInput;
@@ -515,6 +517,7 @@ export type EnrollmentWhereUniqueInput = Prisma.AtLeast<
     bookings?: Prisma.BookingListRelationFilter;
     waitlistEntries?: Prisma.WaitlistEntryListRelationFilter;
     promoRedemptions?: Prisma.PromoRedemptionListRelationFilter;
+    trainingSessions?: Prisma.TrainingSessionListRelationFilter;
     statusHistory?: Prisma.EnrollmentStatusHistoryListRelationFilter;
     classMembership?: Prisma.XOR<
       Prisma.TrainingClassMemberNullableScalarRelationFilter,
@@ -649,6 +652,7 @@ export type EnrollmentCreateInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -679,6 +683,7 @@ export type EnrollmentUncheckedCreateInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -743,6 +748,7 @@ export type EnrollmentUpdateInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -807,6 +813,7 @@ export type EnrollmentUncheckedUpdateInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -1584,6 +1591,34 @@ export type EnrollmentUpdateOneRequiredWithoutBookingsNestedInput = {
   >;
 };
 
+export type EnrollmentCreateNestedOneWithoutTrainingSessionsInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutTrainingSessionsInput,
+    Prisma.EnrollmentUncheckedCreateWithoutTrainingSessionsInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutTrainingSessionsInput;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+};
+
+export type EnrollmentUpdateOneWithoutTrainingSessionsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutTrainingSessionsInput,
+    Prisma.EnrollmentUncheckedCreateWithoutTrainingSessionsInput
+  >;
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutTrainingSessionsInput;
+  upsert?: Prisma.EnrollmentUpsertWithoutTrainingSessionsInput;
+  disconnect?: Prisma.EnrollmentWhereInput | boolean;
+  delete?: Prisma.EnrollmentWhereInput | boolean;
+  connect?: Prisma.EnrollmentWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.EnrollmentUpdateToOneWithWhereWithoutTrainingSessionsInput,
+      Prisma.EnrollmentUpdateWithoutTrainingSessionsInput
+    >,
+    Prisma.EnrollmentUncheckedUpdateWithoutTrainingSessionsInput
+  >;
+};
+
 export type EnrollmentCreateNestedManyWithoutCreatedByInput = {
   create?:
     | Prisma.XOR<
@@ -1714,6 +1749,7 @@ export type EnrollmentCreateWithoutPackageInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -1743,6 +1779,7 @@ export type EnrollmentUncheckedCreateWithoutPackageInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -1874,6 +1911,7 @@ export type EnrollmentCreateWithoutDocumentsInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -1903,6 +1941,7 @@ export type EnrollmentUncheckedCreateWithoutDocumentsInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -1994,6 +2033,7 @@ export type EnrollmentUpdateWithoutDocumentsInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2057,6 +2097,7 @@ export type EnrollmentUncheckedUpdateWithoutDocumentsInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2086,6 +2127,7 @@ export type EnrollmentCreateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -2115,6 +2157,7 @@ export type EnrollmentUncheckedCreateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -2206,6 +2249,7 @@ export type EnrollmentUpdateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2269,6 +2313,7 @@ export type EnrollmentUncheckedUpdateWithoutInstallmentPlansInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2298,6 +2343,7 @@ export type EnrollmentCreateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -2327,6 +2373,7 @@ export type EnrollmentUncheckedCreateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -2418,6 +2465,7 @@ export type EnrollmentUpdateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2481,6 +2529,7 @@ export type EnrollmentUncheckedUpdateWithoutWaitlistEntriesInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2510,6 +2559,7 @@ export type EnrollmentCreateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -2539,6 +2589,7 @@ export type EnrollmentUncheckedCreateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -2630,6 +2681,7 @@ export type EnrollmentUpdateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2693,6 +2745,7 @@ export type EnrollmentUncheckedUpdateWithoutPromoRedemptionsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -2723,6 +2776,7 @@ export type EnrollmentCreateWithoutStatusHistoryInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
@@ -2752,6 +2806,7 @@ export type EnrollmentUncheckedCreateWithoutStatusHistoryInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
@@ -2843,6 +2898,7 @@ export type EnrollmentUpdateWithoutStatusHistoryInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
@@ -2906,6 +2962,7 @@ export type EnrollmentUncheckedUpdateWithoutStatusHistoryInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
@@ -2935,6 +2992,7 @@ export type EnrollmentCreateWithoutClassMembershipInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
 };
@@ -2964,6 +3022,7 @@ export type EnrollmentUncheckedCreateWithoutClassMembershipInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
 };
@@ -3055,6 +3114,7 @@ export type EnrollmentUpdateWithoutClassMembershipInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
@@ -3118,6 +3178,7 @@ export type EnrollmentUncheckedUpdateWithoutClassMembershipInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
 };
@@ -3147,6 +3208,7 @@ export type EnrollmentCreateWithoutReferralRedemptionInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
 };
@@ -3176,6 +3238,7 @@ export type EnrollmentUncheckedCreateWithoutReferralRedemptionInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
 };
@@ -3267,6 +3330,7 @@ export type EnrollmentUpdateWithoutReferralRedemptionInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
 };
@@ -3330,6 +3394,7 @@ export type EnrollmentUncheckedUpdateWithoutReferralRedemptionInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
 };
@@ -3358,6 +3423,7 @@ export type EnrollmentCreateWithoutBranchInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3387,6 +3453,7 @@ export type EnrollmentUncheckedCreateWithoutBranchInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3459,6 +3526,7 @@ export type EnrollmentCreateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3488,6 +3556,7 @@ export type EnrollmentUncheckedCreateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3560,6 +3629,7 @@ export type EnrollmentCreateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3589,6 +3659,7 @@ export type EnrollmentUncheckedCreateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3680,6 +3751,7 @@ export type EnrollmentUpdateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -3743,6 +3815,223 @@ export type EnrollmentUncheckedUpdateWithoutBookingsInput = {
   installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentCreateWithoutTrainingSessionsInput = {
+  id?: string;
+  referenceId: string;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  traineeProfile: Prisma.TraineeProfileCreateNestedOneWithoutEnrollmentsInput;
+  package: Prisma.TrainingPackageCreateNestedOneWithoutEnrollmentsInput;
+  branch?: Prisma.BranchCreateNestedOneWithoutEnrollmentsInput;
+  createdBy?: Prisma.UserCreateNestedOneWithoutEnrollmentsCreatedInput;
+  documents?: Prisma.EnrollmentDocumentCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
+};
+
+export type EnrollmentUncheckedCreateWithoutTrainingSessionsInput = {
+  id?: string;
+  referenceId: string;
+  traineeProfileId: string;
+  packageId: string;
+  branchId?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  licenseCategory?: $Enums.LicenseCategory;
+  registrationChannel?: $Enums.RegistrationChannel;
+  paymentOption?: $Enums.EnrollmentPaymentOption;
+  lockedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  theoryCompletedAt?: Date | string | null;
+  status?: $Enums.EnrollmentStatus;
+  documentsStatus?: $Enums.DocumentVerificationStatus;
+  activatedAt?: Date | string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedCreateNestedManyWithoutEnrollmentInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedCreateNestedManyWithoutEnrollmentInput;
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
+  classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
+  referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
+};
+
+export type EnrollmentCreateOrConnectWithoutTrainingSessionsInput = {
+  where: Prisma.EnrollmentWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutTrainingSessionsInput,
+    Prisma.EnrollmentUncheckedCreateWithoutTrainingSessionsInput
+  >;
+};
+
+export type EnrollmentUpsertWithoutTrainingSessionsInput = {
+  update: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutTrainingSessionsInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutTrainingSessionsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.EnrollmentCreateWithoutTrainingSessionsInput,
+    Prisma.EnrollmentUncheckedCreateWithoutTrainingSessionsInput
+  >;
+  where?: Prisma.EnrollmentWhereInput;
+};
+
+export type EnrollmentUpdateToOneWithWhereWithoutTrainingSessionsInput = {
+  where?: Prisma.EnrollmentWhereInput;
+  data: Prisma.XOR<
+    Prisma.EnrollmentUpdateWithoutTrainingSessionsInput,
+    Prisma.EnrollmentUncheckedUpdateWithoutTrainingSessionsInput
+  >;
+};
+
+export type EnrollmentUpdateWithoutTrainingSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  traineeProfile?: Prisma.TraineeProfileUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  package?: Prisma.TrainingPackageUpdateOneRequiredWithoutEnrollmentsNestedInput;
+  branch?: Prisma.BranchUpdateOneWithoutEnrollmentsNestedInput;
+  createdBy?: Prisma.UserUpdateOneWithoutEnrollmentsCreatedNestedInput;
+  documents?: Prisma.EnrollmentDocumentUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
+  classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
+  referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
+};
+
+export type EnrollmentUncheckedUpdateWithoutTrainingSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  traineeProfileId?: Prisma.StringFieldUpdateOperationsInput | string;
+  packageId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  licenseCategory?:
+    | Prisma.EnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory;
+  registrationChannel?:
+    | Prisma.EnumRegistrationChannelFieldUpdateOperationsInput
+    | $Enums.RegistrationChannel;
+  paymentOption?:
+    | Prisma.EnumEnrollmentPaymentOptionFieldUpdateOperationsInput
+    | $Enums.EnrollmentPaymentOption;
+  lockedPrice?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  discountTotal?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  theoryCompletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  documentsStatus?:
+    | Prisma.EnumDocumentVerificationStatusFieldUpdateOperationsInput
+    | $Enums.DocumentVerificationStatus;
+  activatedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  documents?: Prisma.EnrollmentDocumentUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  installmentPlans?: Prisma.InstallmentPlanUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -3772,6 +4061,7 @@ export type EnrollmentCreateWithoutCreatedByInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3801,6 +4091,7 @@ export type EnrollmentUncheckedCreateWithoutCreatedByInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutEnrollmentInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedCreateNestedManyWithoutEnrollmentInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedCreateNestedManyWithoutEnrollmentInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutEnrollmentInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedCreateNestedManyWithoutEnrollmentInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedCreateNestedOneWithoutEnrollmentInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedCreateNestedOneWithoutInviteeEnrollmentInput;
@@ -3928,6 +4219,7 @@ export type EnrollmentUpdateWithoutPackageInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -3991,6 +4283,7 @@ export type EnrollmentUncheckedUpdateWithoutPackageInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4130,6 +4423,7 @@ export type EnrollmentUpdateWithoutBranchInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4193,6 +4487,7 @@ export type EnrollmentUncheckedUpdateWithoutBranchInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4332,6 +4627,7 @@ export type EnrollmentUpdateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4395,6 +4691,7 @@ export type EnrollmentUncheckedUpdateWithoutTraineeProfileInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4534,6 +4831,7 @@ export type EnrollmentUpdateWithoutCreatedByInput = {
   bookings?: Prisma.BookingUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4597,6 +4895,7 @@ export type EnrollmentUncheckedUpdateWithoutCreatedByInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutEnrollmentNestedInput;
   waitlistEntries?: Prisma.WaitlistEntryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   promoRedemptions?: Prisma.PromoRedemptionUncheckedUpdateManyWithoutEnrollmentNestedInput;
+  trainingSessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutEnrollmentNestedInput;
   statusHistory?: Prisma.EnrollmentStatusHistoryUncheckedUpdateManyWithoutEnrollmentNestedInput;
   classMembership?: Prisma.TrainingClassMemberUncheckedUpdateOneWithoutEnrollmentNestedInput;
   referralRedemption?: Prisma.ReferralInvitationUncheckedUpdateOneWithoutInviteeEnrollmentNestedInput;
@@ -4667,6 +4966,7 @@ export type EnrollmentCountOutputType = {
   bookings: number;
   waitlistEntries: number;
   promoRedemptions: number;
+  trainingSessions: number;
   statusHistory: number;
 };
 
@@ -4683,6 +4983,9 @@ export type EnrollmentCountOutputTypeSelect<
   promoRedemptions?:
     | boolean
     | EnrollmentCountOutputTypeCountPromoRedemptionsArgs;
+  trainingSessions?:
+    | boolean
+    | EnrollmentCountOutputTypeCountTrainingSessionsArgs;
   statusHistory?: boolean | EnrollmentCountOutputTypeCountStatusHistoryArgs;
 };
 
@@ -4752,6 +5055,16 @@ export type EnrollmentCountOutputTypeCountPromoRedemptionsArgs<
 /**
  * EnrollmentCountOutputType without action
  */
+export type EnrollmentCountOutputTypeCountTrainingSessionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TrainingSessionWhereInput;
+};
+
+/**
+ * EnrollmentCountOutputType without action
+ */
 export type EnrollmentCountOutputTypeCountStatusHistoryArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -4796,6 +5109,9 @@ export type EnrollmentSelect<
     promoRedemptions?:
       | boolean
       | Prisma.Enrollment$promoRedemptionsArgs<ExtArgs>;
+    trainingSessions?:
+      | boolean
+      | Prisma.Enrollment$trainingSessionsArgs<ExtArgs>;
     statusHistory?: boolean | Prisma.Enrollment$statusHistoryArgs<ExtArgs>;
     classMembership?: boolean | Prisma.Enrollment$classMembershipArgs<ExtArgs>;
     referralRedemption?:
@@ -4930,6 +5246,7 @@ export type EnrollmentInclude<
   bookings?: boolean | Prisma.Enrollment$bookingsArgs<ExtArgs>;
   waitlistEntries?: boolean | Prisma.Enrollment$waitlistEntriesArgs<ExtArgs>;
   promoRedemptions?: boolean | Prisma.Enrollment$promoRedemptionsArgs<ExtArgs>;
+  trainingSessions?: boolean | Prisma.Enrollment$trainingSessionsArgs<ExtArgs>;
   statusHistory?: boolean | Prisma.Enrollment$statusHistoryArgs<ExtArgs>;
   classMembership?: boolean | Prisma.Enrollment$classMembershipArgs<ExtArgs>;
   referralRedemption?:
@@ -4971,6 +5288,7 @@ export type $EnrollmentPayload<
     bookings: Prisma.$BookingPayload<ExtArgs>[];
     waitlistEntries: Prisma.$WaitlistEntryPayload<ExtArgs>[];
     promoRedemptions: Prisma.$PromoRedemptionPayload<ExtArgs>[];
+    trainingSessions: Prisma.$TrainingSessionPayload<ExtArgs>[];
     statusHistory: Prisma.$EnrollmentStatusHistoryPayload<ExtArgs>[];
     classMembership: Prisma.$TrainingClassMemberPayload<ExtArgs> | null;
     referralRedemption: Prisma.$ReferralInvitationPayload<ExtArgs> | null;
@@ -5655,6 +5973,19 @@ export interface Prisma__EnrollmentClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$PromoRedemptionPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  trainingSessions<
+    T extends Prisma.Enrollment$trainingSessionsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.Enrollment$trainingSessionsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TrainingSessionPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -6433,6 +6764,37 @@ export type Enrollment$promoRedemptionsArgs<
   distinct?:
     | Prisma.PromoRedemptionScalarFieldEnum
     | Prisma.PromoRedemptionScalarFieldEnum[];
+};
+
+/**
+ * Enrollment.trainingSessions
+ */
+export type Enrollment$trainingSessionsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TrainingSession
+   */
+  select?: Prisma.TrainingSessionSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TrainingSession
+   */
+  omit?: Prisma.TrainingSessionOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingSessionInclude<ExtArgs> | null;
+  where?: Prisma.TrainingSessionWhereInput;
+  orderBy?:
+    | Prisma.TrainingSessionOrderByWithRelationInput
+    | Prisma.TrainingSessionOrderByWithRelationInput[];
+  cursor?: Prisma.TrainingSessionWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TrainingSessionScalarFieldEnum
+    | Prisma.TrainingSessionScalarFieldEnum[];
 };
 
 /**
