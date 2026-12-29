@@ -580,3 +580,52 @@ None.
 ### Integration notes for other teams
 
 - **DevOps/data:** Run `pnpm prisma migrate deploy --schema=./prisma/schema` and `pnpm prisma:seed` after merging.
+
+## 2026-12-28 — Developer 4: Reports and Transport Authority modules
+
+- **Team/module:** Finance and Administration — `src/modules/reports`, `src/modules/transport-authority`
+- **Developer:** Developer 4 (agent-assisted)
+- **Jira:** N/A
+- **Agent/task:** Implement Reports/Management Dashboard and Government/Transport Authority Integration; reuse existing Financial and Notification/Announcement modules.
+
+### Summary of changes
+
+- Added `ReportsModule` with management/registrar/trainer/student dashboard aggregates, report run execution and history, and report schedule CRUD.
+- Added `TransportAuthorityModule` with qualified student listing, submission CRUD, student exam result tracking, and export.
+- Added Prisma models `ReportRun`, `ReportSchedule`, `TransportAuthoritySubmission`, `TransportAuthoritySubmissionStudent` plus enums.
+- Added permission resources `report:dashboard`, `report:runs`, `report:schedules`, `transport-authority:submissions` and granted them to relevant authority bundles.
+- Reused existing `FinancialModule` and `NotificationModule`/`AnnouncementModule` for Financial Management and Communication/Notifications without modifying their schemas or routes.
+
+### Files created or modified
+
+- Created `prisma/schema/dsims-reports.prisma`, `prisma/schema/dsims-transport-authority.prisma`.
+- Modified `prisma/schema/user.prisma`, `prisma/schema/dsims-organization.prisma`, `prisma/schema/dsims-profile.prisma`, `prisma/schema/dsims-enrollment.prisma` (relation fields only).
+- Created `prisma/schema/migrations/20261228120000_reports_transport_authority/migration.sql`.
+- Created `src/modules/reports/**` and `src/modules/transport-authority/**`.
+- Modified `src/app.module.ts`.
+- Modified `prisma/seed/permissions.seed.ts` and `prisma/seed/authority-bundle.seed.ts`.
+- Modified `docs/agent-work-log.md`.
+
+### API / interface changes
+
+- New endpoints under `/api/v1/reports/*` and `/api/v1/transport-authority/*`.
+- No existing endpoints changed.
+
+### Database changes
+
+- New tables: `report_runs`, `report_schedules`, `transport_authority_submissions`, `transport_authority_submission_students`.
+- New enums: `ReportType`, `ReportRunStatus`, `ReportScheduleFrequency`, `TransportAuthoritySubmissionStatus`, `NationalExamResultStatus`.
+- New permission resources and authority-bundle grants.
+
+### Tests executed and results
+
+- Not executed: no `node_modules` or PostgreSQL available in this environment.
+
+### Outstanding issues / blockers
+
+- Run `pnpm prisma:generate`, `pnpm prisma:migrate`, `pnpm prisma:seed`, and `pnpm build` in an environment with dependencies and PostgreSQL.
+
+### Integration notes for other teams
+
+- **Frontend:** Consume new report and transport-authority endpoints; financial and notifications remain under existing `/financial` and `/notifications` routes.
+- **DevOps/data:** Apply migration `20261228120000_reports_transport_authority` and re-run seed.

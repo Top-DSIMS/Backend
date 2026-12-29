@@ -28,6 +28,7 @@ model TraineeProfile {
   roadTests      RoadTest[]       @relation("TraineeRoadTests")
   feedbackGiven  FeedbackRating[] @relation("TraineeFeedback")
   availability   TraineeAvailability[]
+  transportAuthoritySubmissionStudents TransportAuthoritySubmissionStudent[]
 
   @@index([nationalId])
   @@index([faydaId])

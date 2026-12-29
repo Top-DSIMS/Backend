@@ -29,6 +29,7 @@ model Branch {
   payrollRuns  PayrollRun[]
   certificates Certificate[]
   trainers     TrainerProfile[]
+  transportAuthoritySubmissions TransportAuthoritySubmission[]
   trainingSessions TrainingSession[]
   waitlistEntries  WaitlistEntry[]
 

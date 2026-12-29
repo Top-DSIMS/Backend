@@ -134,6 +134,9 @@ model User {
   fixedAssetsAssigned        FixedAsset[]               @relation("FixedAssetAssignee")
   leaveRequestsReviewed      LeaveRequest[]             @relation("LeaveRequestReviewer")
   payrollRunsCreated         PayrollRun[]               @relation("PayrollRunCreatedBy")
+  reportRunsRequested        ReportRun[]                @relation("ReportRunRequestedBy")
+  reportSchedulesCreated     ReportSchedule[]           @relation("ReportScheduleCreatedBy")
+  transportAuthoritySubmissionsCreated TransportAuthoritySubmission[] @relation("TransportAuthoritySubmissionCreatedBy")
 
   @@index([email])
   @@index([provider, providerId])

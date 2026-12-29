@@ -22,6 +22,8 @@ import { FinancialModule } from './modules/financial/financial.module';
 import { EnrollmentModule } from './modules/enrollment/enrollment.module';
 import { LearningModule } from './modules/learning/learning.module';
 import { PracticalTrainingModule } from './modules/practical-training/practical-training.module';
+import { ReportsModule } from './modules/reports/reports.module';
+import { TransportAuthorityModule } from './modules/transport-authority/transport-authority.module';
 import { UserModule } from './modules/user/user.module';
 import { NotificationSenderModule } from './modules/notification-sender/notification-sender.module';
 import { AppCacheModule } from './modules/cache/cache.module';
@@ -60,6 +62,8 @@ import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor
     EnrollmentModule,
     LearningModule,
     PracticalTrainingModule,
+    ReportsModule,
+    TransportAuthorityModule,
   ],
   providers: [
     {

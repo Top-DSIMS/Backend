@@ -58,6 +58,22 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       { resource: 'notification:inbox', actions: ['read', 'list', 'create'] },
       { resource: 'page:admin', actions: ['read'] },
+      {
+        resource: 'report:dashboard',
+        actions: ['read'],
+      },
+      {
+        resource: 'report:runs',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'report:schedules',
+        actions: ['create', 'read', 'list', 'update', 'delete'],
+      },
+      {
+        resource: 'transport-authority:submissions',
+        actions: ['create', 'read', 'list', 'update', 'delete', 'export'],
+      },
       { resource: 'finance:settings', actions: ['read', 'update'] },
       {
         resource: 'finance:currency',
@@ -602,6 +618,18 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'training:attendance',
         actions: ['read', 'update', 'list', 'approve', 'reject', 'export'],
       },
+      {
+        resource: 'report:dashboard',
+        actions: ['read'],
+      },
+      {
+        resource: 'report:runs',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'transport-authority:submissions',
+        actions: ['create', 'read', 'list', 'update', 'delete', 'export'],
+      },
     ],
   },
   {
@@ -639,6 +667,22 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       {
         resource: 'learning:practical-assessments',
         actions: ['read', 'list'],
+      },
+      {
+        resource: 'report:dashboard',
+        actions: ['read'],
+      },
+      {
+        resource: 'report:runs',
+        actions: ['create', 'read', 'list'],
+      },
+      {
+        resource: 'report:schedules',
+        actions: ['create', 'read', 'list', 'update', 'delete'],
+      },
+      {
+        resource: 'transport-authority:submissions',
+        actions: ['read', 'list', 'export'],
       },
     ],
   },
