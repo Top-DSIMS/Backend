@@ -1,0 +1,70 @@
+// Government / Transport Authority Integration (Developer 4).
+
+enum TransportAuthoritySubmissionStatus {
+  DRAFT
+  SUBMITTED
+  ACKNOWLEDGED
+  REJECTED
+  COMPLETED
+}
+
+enum NationalExamResultStatus {
+  PENDING
+  PASSED
+  FAILED
+  ABSENT
+}
+
+model TransportAuthoritySubmission {
+  id            String                            @id @default(uuid())
+  referenceId   String                            @unique
+  branchId      String?
+  branch        Branch?                           @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  submittedById String?
+  submittedBy   User?                             @relation("TransportAuthoritySubmissionCreatedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  submissionDate DateTime                         @default(now())
+  status        TransportAuthoritySubmissionStatus @default(DRAFT)
+  authorityName String?                           @db.VarChar(255)
+  authorityEmail String?                          @db.VarChar(255)
+  notes         String?                           @db.Text
+  students      TransportAuthoritySubmissionStudent[]
+  createdAt     DateTime                          @default(now())
+  updatedAt     DateTime                          @updatedAt
+
+  @@index([branchId])
+  @@index([submittedById])
+  @@index([status])
+  @@index([submissionDate])
+  @@map("transport_authority_submissions")
+}
+
+model TransportAuthoritySubmissionStudent {
+  id                 String                    @id @default(uuid())
+  submissionId       String
+  submission         TransportAuthoritySubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  enrollmentId       String?
+  enrollment         Enrollment?               @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
+  traineeProfileId   String?
+  traineeProfile     TraineeProfile?           @relation(fields: [traineeProfileId], references: [id], onDelete: SetNull)
+  fullName           String                    @db.VarChar(255)
+  registrationNumber String?                   @db.VarChar(100)
+  licenseClass       LicenseClass
+  licenseCategory    LicenseCategory           @default(AUTO)
+  nationalId         String?                   @db.VarChar(100)
+  dateOfBirth        DateTime?
+  phoneNumber        String?                   @db.VarChar(50)
+  email              String?                   @db.VarChar(255)
+  trainingCompletedAt DateTime?
+  examDate           DateTime?
+  examResult         NationalExamResultStatus  @default(PENDING)
+  examScore          Decimal?                  @db.Decimal(10, 2)
+  notes              String?                   @db.Text
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+
+  @@index([submissionId])
+  @@index([enrollmentId])
+  @@index([traineeProfileId])
+  @@index([examResult])
+  @@map("transport_authority_submission_students")
+}

@@ -61,6 +61,7 @@ model Enrollment {
   statusHistory      EnrollmentStatusHistory[]
   classMembership    TrainingClassMember?
   referralRedemption ReferralInvitation?       @relation("ReferralInviteeEnrollment")
+  transportAuthoritySubmissionStudents TransportAuthoritySubmissionStudent[]
 
   @@index([traineeProfileId, status])
   @@index([packageId])
