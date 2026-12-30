@@ -1,0 +1,4431 @@
+[
+  {
+    "externalId": "EPIC-01",
+    "issueType": "Epic",
+    "summary": "Platform and roles",
+    "description": "Set up TOP-DS-IMS roles, permissions, and the three portals so each user only sees what they need.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-platform", "phase-P1", "priority-core"],
+    "components": [
+      "Backend",
+      "admin-dashboard",
+      "app-dashboard",
+      "top-website"
+    ],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Staff and trainees get the right system roles",
+    "description": "Create Management, Registrar, Trainer, Trainee, Accountant, Mechanic, and Guardian roles with the correct permissions.",
+    "parentExternalId": "EPIC-01",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "All seven DS roles exist and can be assigned",
+      "Permission checks match the role matrix"
+    ]
+  },
+  {
+    "externalId": "STORY-01-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Role seeds, permission resources, and assignment APIs",
+    "description": "Create Management, Registrar, Trainer, Trainee, Accountant, Mechanic, and Guardian roles with the correct permissions.",
+    "parentExternalId": "STORY-01-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Staff and trainees get the right system roles",
+    "description": "Create Management, Registrar, Trainer, Trainee, Accountant, Mechanic, and Guardian roles with the correct permissions.",
+    "parentExternalId": "EPIC-01",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "All seven DS roles exist and can be assigned",
+      "Permission checks match the role matrix"
+    ]
+  },
+  {
+    "externalId": "STORY-01-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Admin UI to view and assign DS roles",
+    "description": "Create Management, Registrar, Trainer, Trainee, Accountant, Mechanic, and Guardian roles with the correct permissions.",
+    "parentExternalId": "STORY-01-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Each portal shows the right experience for its users",
+    "description": "admin-dashboard for staff, app-dashboard for trainee/trainer/guardian, top-website for public pages.",
+    "parentExternalId": "EPIC-01",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Unauthenticated users cannot open staff screens",
+      "Each role lands on a sensible home page"
+    ]
+  },
+  {
+    "externalId": "STORY-01-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Session payload includes DS roles for portal routing",
+    "description": "admin-dashboard for staff, app-dashboard for trainee/trainer/guardian, top-website for public pages.",
+    "parentExternalId": "STORY-01-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Each portal shows the right experience for its users",
+    "description": "admin-dashboard for staff, app-dashboard for trainee/trainer/guardian, top-website for public pages.",
+    "parentExternalId": "EPIC-01",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Unauthenticated users cannot open staff screens",
+      "Each role lands on a sensible home page"
+    ]
+  },
+  {
+    "externalId": "STORY-01-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Split layouts, nav, and role gates across the three apps",
+    "description": "admin-dashboard for staff, app-dashboard for trainee/trainer/guardian, top-website for public pages.",
+    "parentExternalId": "STORY-01-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Frontends talk to the Backend API consistently",
+    "description": "Align all apps to /api/v1 and shared auth cookies.",
+    "parentExternalId": "EPIC-01",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] CORS, cookie, and auth base URL for portals",
+    "description": "Align all apps to /api/v1 and shared auth cookies.",
+    "parentExternalId": "STORY-01-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Frontends talk to the Backend API consistently",
+    "description": "Align all apps to /api/v1 and shared auth cookies.",
+    "parentExternalId": "EPIC-01",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-01-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Shared API client and auth client pointing at /api/v1",
+    "description": "Align all apps to /api/v1 and shared auth cookies.",
+    "parentExternalId": "STORY-01-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-02",
+    "issueType": "Epic",
+    "summary": "Enrollment and registration",
+    "description": "Walk-in and online trainee registration with documents and enrollment status.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-enrollment", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Registrar can enroll a walk-in trainee with documents",
+    "description": "Front-desk flow to create an enrollment, capture identity docs, and activate the trainee quickly.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Walk-in enrollment completes in under 5 minutes",
+      "Document status is tracked on the enrollment"
+    ]
+  },
+  {
+    "externalId": "STORY-02-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Enrollment models, status flow, and walk-in APIs",
+    "description": "Front-desk flow to create an enrollment, capture identity docs, and activate the trainee quickly.",
+    "parentExternalId": "STORY-02-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Registrar can enroll a walk-in trainee with documents",
+    "description": "Front-desk flow to create an enrollment, capture identity docs, and activate the trainee quickly.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "sprint-2"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Walk-in enrollment completes in under 5 minutes",
+      "Document status is tracked on the enrollment"
+    ]
+  },
+  {
+    "externalId": "STORY-02-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Walk-in enrollment wizard in admin-dashboard",
+    "description": "Front-desk flow to create an enrollment, capture identity docs, and activate the trainee quickly.",
+    "parentExternalId": "STORY-02-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "sprint-2"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainee can register online",
+    "description": "Self-service registration with required documents and pending review status.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Trainee can submit registration online",
+      "Registrar can review and activate the enrollment"
+    ]
+  },
+  {
+    "externalId": "STORY-02-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Self-registration APIs and document upload",
+    "description": "Self-service registration with required documents and pending review status.",
+    "parentExternalId": "STORY-02-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainee can register online",
+    "description": "Self-service registration with required documents and pending review status.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-top-website",
+      "sprint-2"
+    ],
+    "components": ["app-dashboard", "top-website"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Trainee can submit registration online",
+      "Registrar can review and activate the enrollment"
+    ]
+  },
+  {
+    "externalId": "STORY-02-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Online registration forms for trainee portal / public site",
+    "description": "Self-service registration with required documents and pending review status.",
+    "parentExternalId": "STORY-02-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-top-website",
+      "sprint-2"
+    ],
+    "components": ["app-dashboard", "top-website"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School can manage waitlists when slots are full",
+    "description": "Trainees join a waitlist and get an offer when a seat opens.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F04"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Waitlist models, auto-offer job, and APIs",
+    "description": "Trainees join a waitlist and get an offer when a seat opens.",
+    "parentExternalId": "STORY-02-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F04"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School can manage waitlists when slots are full",
+    "description": "Trainees join a waitlist and get an offer when a seat opens.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F04"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Waitlist join and offer screens",
+    "description": "Trainees join a waitlist and get an offer when a seat opens.",
+    "parentExternalId": "STORY-02-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F04"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can run promo codes and group discounts",
+    "description": "Promo codes, referral credit, and group pricing rules.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F05"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Promo/referral/discount rules and APIs",
+    "description": "Promo codes, referral credit, and group pricing rules.",
+    "parentExternalId": "STORY-02-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F05"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can run promo codes and group discounts",
+    "description": "Promo codes, referral credit, and group pricing rules.",
+    "parentExternalId": "EPIC-02",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F05"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-02-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Promo admin UI and checkout apply-code UI",
+    "description": "Promo codes, referral credit, and group pricing rules.",
+    "parentExternalId": "STORY-02-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F05"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-03",
+    "issueType": "Epic",
+    "summary": "Pricing, slots, and payments",
+    "description": "Slot capacity, dynamic pricing, invoices, payments, installments, and refunds.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-enrollment", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School can define slots with dynamic prices",
+    "description": "Time bands with capacity and price factors so bookings lock a fair price at reservation time.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Management configures slot capacity and price factors",
+      "Booking locks the price shown at reservation"
+    ]
+  },
+  {
+    "externalId": "STORY-03-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Slots, pricing rules, price calculator, and booking APIs",
+    "description": "Time bands with capacity and price factors so bookings lock a fair price at reservation time.",
+    "parentExternalId": "STORY-03-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School can define slots with dynamic prices",
+    "description": "Time bands with capacity and price factors so bookings lock a fair price at reservation time.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "sprint-2"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Management configures slot capacity and price factors",
+      "Booking locks the price shown at reservation"
+    ]
+  },
+  {
+    "externalId": "STORY-03-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Pricing admin and trainee slot picker with live price",
+    "description": "Time bands with capacity and price factors so bookings lock a fair price at reservation time.",
+    "parentExternalId": "STORY-03-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "sprint-2"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainee or registrar can pay and get an invoice or receipt",
+    "description": "Checkout via mobile money/bank/cash with invoices and receipts.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F02",
+      "feature-F03"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Enrollment invoices, payments, receipts (extend financial module)",
+    "description": "Checkout via mobile money/bank/cash with invoices and receipts.",
+    "parentExternalId": "STORY-03-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F02",
+      "feature-F03"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainee or registrar can pay and get an invoice or receipt",
+    "description": "Checkout via mobile money/bank/cash with invoices and receipts.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F02",
+      "feature-F03"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Checkout and receipt screens for staff and trainee",
+    "description": "Checkout via mobile money/bank/cash with invoices and receipts.",
+    "parentExternalId": "STORY-03-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F02",
+      "feature-F03"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainee can pay in installments with reminders",
+    "description": "Installment plans with due dates and automatic reminders.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F01"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Installment plans and reminder jobs",
+    "description": "Installment plans with due dates and automatic reminders.",
+    "parentExternalId": "STORY-03-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F01"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainee can pay in installments with reminders",
+    "description": "Installment plans with due dates and automatic reminders.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F01"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Installment schedule views for registrar and trainee",
+    "description": "Installment plans with due dates and automatic reminders.",
+    "parentExternalId": "STORY-03-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F01"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Accountant can process refunds with approval",
+    "description": "Refund requests that another user must approve.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F03"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Refund workflow with separation of duties",
+    "description": "Refund requests that another user must approve.",
+    "parentExternalId": "STORY-03-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F03"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Accountant can process refunds with approval",
+    "description": "Refund requests that another user must approve.",
+    "parentExternalId": "EPIC-03",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F03"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-03-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Refund request and approval queue",
+    "description": "Refund requests that another user must approve.",
+    "parentExternalId": "STORY-03-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-enrollment",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F03"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-04",
+    "issueType": "Epic",
+    "summary": "Learning (LMS)",
+    "description": "Theory content, exams, skills, road tests, and certificates.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-learning", "phase-P3", "priority-core"],
+    "components": [
+      "Backend",
+      "admin-dashboard",
+      "app-dashboard",
+      "top-website"
+    ],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainee can study courses and track progress",
+    "description": "Thin LMS for Sprint 2: courses, modules, lessons, and progress tracking.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Staff can publish basic course content",
+      "Trainee progress is saved and visible"
+    ]
+  },
+  {
+    "externalId": "STORY-04-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Course/module/lesson models and progress APIs",
+    "description": "Thin LMS for Sprint 2: courses, modules, lessons, and progress tracking.",
+    "parentExternalId": "STORY-04-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainee can study courses and track progress",
+    "description": "Thin LMS for Sprint 2: courses, modules, lessons, and progress tracking.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "sprint-2"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Staff can publish basic course content",
+      "Trainee progress is saved and visible"
+    ]
+  },
+  {
+    "externalId": "STORY-04-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Content admin and trainee learning player",
+    "description": "Thin LMS for Sprint 2: courses, modules, lessons, and progress tracking.",
+    "parentExternalId": "STORY-04-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "sprint-2"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainee can take mock exams",
+    "description": "Question bank and scored exam attempts; adaptive mode later.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F08"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Question bank and exam attempt APIs",
+    "description": "Question bank and scored exam attempts; adaptive mode later.",
+    "parentExternalId": "STORY-04-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F08"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainee can take mock exams",
+    "description": "Question bank and scored exam attempts; adaptive mode later.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F08"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Exam taking and results screens",
+    "description": "Question bank and scored exam attempts; adaptive mode later.",
+    "parentExternalId": "STORY-04-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F08"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer can score practical driving skills",
+    "description": "Competency checklist per license class during sessions.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F06"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Skills catalog and skill score APIs",
+    "description": "Competency checklist per license class during sessions.",
+    "parentExternalId": "STORY-04-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F06"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer can score practical driving skills",
+    "description": "Competency checklist per license class during sessions.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F06"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Skill scoring UI for trainer (web/mobile)",
+    "description": "Competency checklist per license class during sessions.",
+    "parentExternalId": "STORY-04-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F06"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Examiner can record a road-test result",
+    "description": "Road-test sheet with faults and pass/fail.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F07"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Road-test models and APIs",
+    "description": "Road-test sheet with faults and pass/fail.",
+    "parentExternalId": "STORY-04-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F07"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Examiner can record a road-test result",
+    "description": "Road-test sheet with faults and pass/fail.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F07"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Road-test scoring form for examiners",
+    "description": "Road-test sheet with faults and pass/fail.",
+    "parentExternalId": "STORY-04-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F07"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-05-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School can issue a verifiable digital certificate",
+    "description": "Certificate with QR that the public can verify.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F09"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-05-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Certificate issue/revoke and public verify API",
+    "description": "Certificate with QR that the public can verify.",
+    "parentExternalId": "STORY-04-05-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F09"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-05-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School can issue a verifiable digital certificate",
+    "description": "Certificate with QR that the public can verify.",
+    "parentExternalId": "EPIC-04",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website",
+      "feature-F09"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-04-05-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Certificate view and public verify page",
+    "description": "Certificate with QR that the public can verify.",
+    "parentExternalId": "STORY-04-05-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-learning",
+      "phase-P3",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website",
+      "feature-F09"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-05",
+    "issueType": "Epic",
+    "summary": "Scheduling and attendance",
+    "description": "Training sessions, rescheduling policies, and QR attendance.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-scheduling", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Registrar can schedule training sessions without conflicts",
+    "description": "Assign trainer, trainee, vehicle, and yard while blocking unavailable vehicles and double-booking.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F10"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Session model, conflict checks, and schedule APIs",
+    "description": "Assign trainer, trainee, vehicle, and yard while blocking unavailable vehicles and double-booking.",
+    "parentExternalId": "STORY-05-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F10"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Registrar can schedule training sessions without conflicts",
+    "description": "Assign trainer, trainee, vehicle, and yard while blocking unavailable vehicles and double-booking.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F10"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Registrar scheduling calendar",
+    "description": "Assign trainer, trainee, vehicle, and yard while blocking unavailable vehicles and double-booking.",
+    "parentExternalId": "STORY-05-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F10"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer and trainee can record session attendance",
+    "description": "QR attendance with GPS and timestamp; offline sync supported later via field-ops.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Attendance stores GPS, time, and session link",
+      "Invalid or expired QR is rejected"
+    ]
+  },
+  {
+    "externalId": "STORY-05-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] QR tokens and attendance log APIs",
+    "description": "QR attendance with GPS and timestamp; offline sync supported later via field-ops.",
+    "parentExternalId": "STORY-05-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "sprint-2"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer and trainee can record session attendance",
+    "description": "QR attendance with GPS and timestamp; offline sync supported later via field-ops.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-mobile",
+      "sprint-2"
+    ],
+    "components": ["app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": [
+      "Attendance stores GPS, time, and session link",
+      "Invalid or expired QR is rejected"
+    ]
+  },
+  {
+    "externalId": "STORY-05-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Trainer QR display and trainee scan screens",
+    "description": "QR attendance with GPS and timestamp; offline sync supported later via field-ops.",
+    "parentExternalId": "STORY-05-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-mobile",
+      "sprint-2"
+    ],
+    "components": ["app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainee can reschedule within school policy",
+    "description": "Self-reschedule inside the allowed window.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F11"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Reschedule rules and APIs",
+    "description": "Self-reschedule inside the allowed window.",
+    "parentExternalId": "STORY-05-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-core",
+      "app-backend",
+      "feature-F11"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainee can reschedule within school policy",
+    "description": "Self-reschedule inside the allowed window.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-core",
+      "app-app-dashboard",
+      "feature-F11"
+    ],
+    "components": ["app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Trainee reschedule UI",
+    "description": "Self-reschedule inside the allowed window.",
+    "parentExternalId": "STORY-05-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-core",
+      "app-app-dashboard",
+      "feature-F11"
+    ],
+    "components": ["app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can apply no-show and bulk cancel policies",
+    "description": "No-show fees and weather/emergency bulk cancel with rebooking.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F12",
+      "feature-F13"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] No-show and bulk-cancel policy engines",
+    "description": "No-show fees and weather/emergency bulk cancel with rebooking.",
+    "parentExternalId": "STORY-05-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F12",
+      "feature-F13"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can apply no-show and bulk cancel policies",
+    "description": "No-show fees and weather/emergency bulk cancel with rebooking.",
+    "parentExternalId": "EPIC-05",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F12",
+      "feature-F13"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-05-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Policy settings and bulk-cancel tools",
+    "description": "No-show fees and weather/emergency bulk cancel with rebooking.",
+    "parentExternalId": "STORY-05-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-scheduling",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F12",
+      "feature-F13"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-06",
+    "issueType": "Epic",
+    "summary": "Field operations",
+    "description": "Offline trainer workflow and vehicle inspection checklists.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-field-ops", "phase-P1", "priority-core"],
+    "components": ["Backend", "app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer can work offline and sync later",
+    "description": "Offline-first capture of field actions with conflict-safe sync.",
+    "parentExternalId": "EPIC-06",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F14"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Sync intake APIs with idempotency and conflict checks",
+    "description": "Offline-first capture of field actions with conflict-safe sync.",
+    "parentExternalId": "STORY-06-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F14"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer can work offline and sync later",
+    "description": "Offline-first capture of field actions with conflict-safe sync.",
+    "parentExternalId": "EPIC-06",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F14"
+    ],
+    "components": ["app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Offline queue and sync UI for trainer app",
+    "description": "Offline-first capture of field actions with conflict-safe sync.",
+    "parentExternalId": "STORY-06-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F14"
+    ],
+    "components": ["app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer can complete pre-trip and post-trip inspections",
+    "description": "Vehicle checklist before and after training.",
+    "parentExternalId": "EPIC-06",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F15"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Inspection checklist models and APIs",
+    "description": "Vehicle checklist before and after training.",
+    "parentExternalId": "STORY-06-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F15"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer can complete pre-trip and post-trip inspections",
+    "description": "Vehicle checklist before and after training.",
+    "parentExternalId": "EPIC-06",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F15"
+    ],
+    "components": ["app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-06-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Inspection checklist screens for trainers",
+    "description": "Vehicle checklist before and after training.",
+    "parentExternalId": "STORY-06-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-field-ops",
+      "phase-P1",
+      "priority-core",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F15"
+    ],
+    "components": ["app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-07",
+    "issueType": "Epic",
+    "summary": "Fleet and vehicles",
+    "description": "Vehicle registry, odometer evidence, document expiry, and substitution.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-fleet", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can manage the vehicle fleet and status",
+    "description": "Vehicle master data and ACTIVE / OUT_OF_SERVICE status rules.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Vehicle models, status history, and fleet APIs",
+    "description": "Vehicle master data and ACTIVE / OUT_OF_SERVICE status rules.",
+    "parentExternalId": "STORY-07-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can manage the vehicle fleet and status",
+    "description": "Vehicle master data and ACTIVE / OUT_OF_SERVICE status rules.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Fleet registry and health board",
+    "description": "Vehicle master data and ACTIVE / OUT_OF_SERVICE status rules.",
+    "parentExternalId": "STORY-07-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer must upload odometer with a photo after training",
+    "description": "Mandatory odometer capture that feeds fuel and maintenance.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Odometer logs, photo storage, and event hooks",
+    "description": "Mandatory odometer capture that feeds fuel and maintenance.",
+    "parentExternalId": "STORY-07-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer must upload odometer with a photo after training",
+    "description": "Mandatory odometer capture that feeds fuel and maintenance.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Odometer capture and review screens",
+    "description": "Mandatory odometer capture that feeds fuel and maintenance.",
+    "parentExternalId": "STORY-07-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School tracks vehicle document expiry and can substitute cars",
+    "description": "Insurance/registration/roadworthiness tracker and mid-schedule substitution.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F19",
+      "feature-F20"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Vehicle documents and substitution APIs",
+    "description": "Insurance/registration/roadworthiness tracker and mid-schedule substitution.",
+    "parentExternalId": "STORY-07-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F19",
+      "feature-F20"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School tracks vehicle document expiry and can substitute cars",
+    "description": "Insurance/registration/roadworthiness tracker and mid-schedule substitution.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F19",
+      "feature-F20"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Expiry alerts and substitution UI",
+    "description": "Insurance/registration/roadworthiness tracker and mid-schedule substitution.",
+    "parentExternalId": "STORY-07-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F19",
+      "feature-F20"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can use telematics and cost-per-km insights",
+    "description": "Optional GPS/OBD, geofencing, behavior score, and TCO analytics.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P4",
+      "priority-plus",
+      "app-backend",
+      "feature-F16",
+      "feature-F17",
+      "feature-F18",
+      "feature-F21"
+    ],
+    "components": ["Backend"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Telematics adapters and analytics APIs",
+    "description": "Optional GPS/OBD, geofencing, behavior score, and TCO analytics.",
+    "parentExternalId": "STORY-07-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fleet",
+      "phase-P4",
+      "priority-plus",
+      "app-backend",
+      "feature-F16",
+      "feature-F17",
+      "feature-F18",
+      "feature-F21"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can use telematics and cost-per-km insights",
+    "description": "Optional GPS/OBD, geofencing, behavior score, and TCO analytics.",
+    "parentExternalId": "EPIC-07",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F16",
+      "feature-F17",
+      "feature-F18",
+      "feature-F21"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-07-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Telematics and cost dashboards",
+    "description": "Optional GPS/OBD, geofencing, behavior score, and TCO analytics.",
+    "parentExternalId": "STORY-07-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fleet",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F16",
+      "feature-F17",
+      "feature-F18",
+      "feature-F21"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-08",
+    "issueType": "Epic",
+    "summary": "Fuel management",
+    "description": "Fuel entitlement formula, approvals, variance, and reconciliation.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-fuel", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer can request fuel based on calculated entitlement",
+    "description": "Expected liters from odometer delta and vehicle baseline; approval by another user.",
+    "parentExternalId": "EPIC-08",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Fuel calculator, request workflow, and receipt APIs",
+    "description": "Expected liters from odometer delta and vehicle baseline; approval by another user.",
+    "parentExternalId": "STORY-08-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer can request fuel based on calculated entitlement",
+    "description": "Expected liters from odometer delta and vehicle baseline; approval by another user.",
+    "parentExternalId": "EPIC-08",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Fuel request and approval screens",
+    "description": "Expected liters from odometer delta and vehicle baseline; approval by another user.",
+    "parentExternalId": "STORY-08-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can set fuel prices and review fuel reports",
+    "description": "Unit price management and spend/variance reporting.",
+    "parentExternalId": "EPIC-08",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Fuel price settings and report APIs",
+    "description": "Unit price management and spend/variance reporting.",
+    "parentExternalId": "STORY-08-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can set fuel prices and review fuel reports",
+    "description": "Unit price management and spend/variance reporting.",
+    "parentExternalId": "EPIC-08",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Fuel price admin and report views",
+    "description": "Unit price management and spend/variance reporting.",
+    "parentExternalId": "STORY-08-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fuel",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School can reconcile fuel cards and recalibrate baselines",
+    "description": "Plus features for card reconciliation and baseline learning.",
+    "parentExternalId": "EPIC-08",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fuel",
+      "phase-P4",
+      "priority-plus",
+      "app-backend",
+      "feature-F22",
+      "feature-F23"
+    ],
+    "components": ["Backend"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Reconciliation and baseline recalibration jobs",
+    "description": "Plus features for card reconciliation and baseline learning.",
+    "parentExternalId": "STORY-08-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-fuel",
+      "phase-P4",
+      "priority-plus",
+      "app-backend",
+      "feature-F22",
+      "feature-F23"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School can reconcile fuel cards and recalibrate baselines",
+    "description": "Plus features for card reconciliation and baseline learning.",
+    "parentExternalId": "EPIC-08",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fuel",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F22",
+      "feature-F23"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-08-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Reconciliation and baseline tools",
+    "description": "Plus features for card reconciliation and baseline learning.",
+    "parentExternalId": "STORY-08-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-fuel",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F22",
+      "feature-F23"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-09",
+    "issueType": "Epic",
+    "summary": "Maintenance and workshop",
+    "description": "6-month lock, mileage triggers, work orders, and parts inventory.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-maintenance", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] System locks vehicles overdue for the 6-month service",
+    "description": "Alerts at 30/14/3 days and automatic OUT_OF_SERVICE when overdue.",
+    "parentExternalId": "EPIC-09",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-maintenance",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Maintenance cycle jobs, alerts, and lock rules",
+    "description": "Alerts at 30/14/3 days and automatic OUT_OF_SERVICE when overdue.",
+    "parentExternalId": "STORY-09-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-maintenance",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] System locks vehicles overdue for the 6-month service",
+    "description": "Alerts at 30/14/3 days and automatic OUT_OF_SERVICE when overdue.",
+    "parentExternalId": "EPIC-09",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-maintenance",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Service due calendar and alerts",
+    "description": "Alerts at 30/14/3 days and automatic OUT_OF_SERVICE when overdue.",
+    "parentExternalId": "STORY-09-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-maintenance",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Workshop can run work orders with mileage-based service triggers",
+    "description": "Work orders plus service due by odometer as well as calendar.",
+    "parentExternalId": "EPIC-09",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-maintenance",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F24",
+      "feature-F26"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Work order lifecycle and mileage trigger",
+    "description": "Work orders plus service due by odometer as well as calendar.",
+    "parentExternalId": "STORY-09-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-maintenance",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F24",
+      "feature-F26"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Workshop can run work orders with mileage-based service triggers",
+    "description": "Work orders plus service due by odometer as well as calendar.",
+    "parentExternalId": "EPIC-09",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-maintenance",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F24",
+      "feature-F26"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Mechanic work-order screens",
+    "description": "Work orders plus service due by odometer as well as calendar.",
+    "parentExternalId": "STORY-09-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-maintenance",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F24",
+      "feature-F26"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can track spare parts and tyres",
+    "description": "Inventory with reorder alerts.",
+    "parentExternalId": "EPIC-09",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-maintenance",
+      "phase-P4",
+      "priority-plus",
+      "app-backend",
+      "feature-F25"
+    ],
+    "components": ["Backend"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Parts/tyre inventory APIs",
+    "description": "Inventory with reorder alerts.",
+    "parentExternalId": "STORY-09-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-maintenance",
+      "phase-P4",
+      "priority-plus",
+      "app-backend",
+      "feature-F25"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can track spare parts and tyres",
+    "description": "Inventory with reorder alerts.",
+    "parentExternalId": "EPIC-09",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-maintenance",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F25"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-09-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Inventory and reorder screens",
+    "description": "Inventory with reorder alerts.",
+    "parentExternalId": "STORY-09-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-maintenance",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F25"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-10",
+    "issueType": "Epic",
+    "summary": "Safety and accidents",
+    "description": "Accident reporting, fault review, trainer flags, and appeals.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-safety", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainer can report an accident with photos and GPS",
+    "description": "Evidence-first accident report with severity levels.",
+    "parentExternalId": "EPIC-10",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-safety",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Accident report models and APIs",
+    "description": "Evidence-first accident report with severity levels.",
+    "parentExternalId": "STORY-10-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-safety",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainer can report an accident with photos and GPS",
+    "description": "Evidence-first accident report with severity levels.",
+    "parentExternalId": "EPIC-10",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-safety",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Accident capture and inbox screens",
+    "description": "Evidence-first accident report with severity levels.",
+    "parentExternalId": "STORY-10-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-safety",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management reviews fault before a trainer flag counts",
+    "description": "Confirm fault, count toward flag only after review, support appeal/clearance.",
+    "parentExternalId": "EPIC-10",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-safety",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F27",
+      "feature-F28"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Fault review, flag counter, appeal/clearance APIs",
+    "description": "Confirm fault, count toward flag only after review, support appeal/clearance.",
+    "parentExternalId": "STORY-10-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-safety",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F27",
+      "feature-F28"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management reviews fault before a trainer flag counts",
+    "description": "Confirm fault, count toward flag only after review, support appeal/clearance.",
+    "parentExternalId": "EPIC-10",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-safety",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F27",
+      "feature-F28"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Review, appeal, and clearance workflows",
+    "description": "Confirm fault, count toward flag only after review, support appeal/clearance.",
+    "parentExternalId": "STORY-10-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-safety",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F27",
+      "feature-F28"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Flagged trainers can be assigned refresher training",
+    "description": "Plus workflow after a safety flag.",
+    "parentExternalId": "EPIC-10",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-safety",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F29"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Refresher assignment rules and APIs",
+    "description": "Plus workflow after a safety flag.",
+    "parentExternalId": "STORY-10-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-safety",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F29"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Flagged trainers can be assigned refresher training",
+    "description": "Plus workflow after a safety flag.",
+    "parentExternalId": "EPIC-10",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-safety",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F29"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-10-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Refresher assignment UI",
+    "description": "Plus workflow after a safety flag.",
+    "parentExternalId": "STORY-10-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-safety",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F29"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-11",
+    "issueType": "Epic",
+    "summary": "HR and assets",
+    "description": "Vehicle custody, employee documents, payroll, and trainer KPIs.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-hr", "phase-P2", "priority-core"],
+    "components": ["Backend", "admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can assign vehicles to trainers with handover proof",
+    "description": "Asset-to-driver assignment with odometer and photos.",
+    "parentExternalId": "EPIC-11",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Assignment models and APIs",
+    "description": "Asset-to-driver assignment with odometer and photos.",
+    "parentExternalId": "STORY-11-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can assign vehicles to trainers with handover proof",
+    "description": "Asset-to-driver assignment with odometer and photos.",
+    "parentExternalId": "EPIC-11",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Assignment and handover screens",
+    "description": "Asset-to-driver assignment with odometer and photos.",
+    "parentExternalId": "STORY-11-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School tracks staff license and certificate renewals",
+    "description": "Employee document vault with expiry alerts.",
+    "parentExternalId": "EPIC-11",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F31"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Employee document tracking APIs",
+    "description": "Employee document vault with expiry alerts.",
+    "parentExternalId": "STORY-11-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F31"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School tracks staff license and certificate renewals",
+    "description": "Employee document vault with expiry alerts.",
+    "parentExternalId": "EPIC-11",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F31"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Staff document and renewal UI",
+    "description": "Employee document vault with expiry alerts.",
+    "parentExternalId": "STORY-11-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-hr",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F31"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can run trainer payroll and see performance KPIs",
+    "description": "Commission/payroll plus trainer performance metrics.",
+    "parentExternalId": "EPIC-11",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-hr",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F30"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Payroll runs and KPI aggregation APIs",
+    "description": "Commission/payroll plus trainer performance metrics.",
+    "parentExternalId": "STORY-11-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-hr",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F30"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can run trainer payroll and see performance KPIs",
+    "description": "Commission/payroll plus trainer performance metrics.",
+    "parentExternalId": "EPIC-11",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-hr",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F30"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-11-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Payroll and trainer KPI dashboards",
+    "description": "Commission/payroll plus trainer performance metrics.",
+    "parentExternalId": "STORY-11-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-hr",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "feature-F30"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-12",
+    "issueType": "Epic",
+    "summary": "Communications and languages",
+    "description": "Announcements, multi-channel notifications, i18n, guardian view, feedback.",
+    "parentExternalId": null,
+    "labels": [
+      "tiver-seed",
+      "module-communication",
+      "phase-P1",
+      "priority-core"
+    ],
+    "components": ["Backend", "admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Users receive important updates by SMS, push, email, or Telegram",
+    "description": "Notification catalog for enrollment, schedule, payments, and alerts.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F32"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Multi-channel notification dispatch and preferences",
+    "description": "Notification catalog for enrollment, schedule, payments, and alerts.",
+    "parentExternalId": "STORY-12-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F32"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Users receive important updates by SMS, push, email, or Telegram",
+    "description": "Notification catalog for enrollment, schedule, payments, and alerts.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F32"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Notification center and preference screens",
+    "description": "Notification catalog for enrollment, schedule, payments, and alerts.",
+    "parentExternalId": "STORY-12-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F32"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Product works in English, Amharic, and Afan Oromo",
+    "description": "UI languages plus Ethiopian calendar display where needed.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F33"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] User language preference APIs",
+    "description": "UI languages plus Ethiopian calendar display where needed.",
+    "parentExternalId": "STORY-12-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F33"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Product works in English, Amharic, and Afan Oromo",
+    "description": "UI languages plus Ethiopian calendar display where needed.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website",
+      "feature-F33"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Add om locale and calendar display across apps",
+    "description": "UI languages plus Ethiopian calendar display where needed.",
+    "parentExternalId": "STORY-12-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-top-website",
+      "feature-F33"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "top-website"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Guardians can view a minor trainee’s progress",
+    "description": "Read-only guardian access for trainees under 18.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F34"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Guardian linkage and scoped read APIs",
+    "description": "Read-only guardian access for trainees under 18.",
+    "parentExternalId": "STORY-12-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F34"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Guardians can view a minor trainee’s progress",
+    "description": "Read-only guardian access for trainees under 18.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-app-dashboard",
+      "feature-F34"
+    ],
+    "components": ["app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Guardian read-only portal views",
+    "description": "Read-only guardian access for trainees under 18.",
+    "parentExternalId": "STORY-12-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-app-dashboard",
+      "feature-F34"
+    ],
+    "components": ["app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Trainees can send feedback and complaints",
+    "description": "Ratings and ticket desk for management.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F35"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Feedback and ticket APIs",
+    "description": "Ratings and ticket desk for management.",
+    "parentExternalId": "STORY-12-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-backend",
+      "feature-F35"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Trainees can send feedback and complaints",
+    "description": "Ratings and ticket desk for management.",
+    "parentExternalId": "EPIC-12",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F35"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-12-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Feedback form and complaint desk UI",
+    "description": "Ratings and ticket desk for management.",
+    "parentExternalId": "STORY-12-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-communication",
+      "phase-P3",
+      "priority-plus",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "feature-F35"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-13",
+    "issueType": "Epic",
+    "summary": "Analytics and reports",
+    "description": "Operational reports, executive KPIs, scheduled email, forecasting.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-analytics", "phase-P1", "priority-core"],
+    "components": ["Backend", "admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can run and export operational reports",
+    "description": "Core report catalog with filters and export.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Report run/export APIs",
+    "description": "Core report catalog with filters and export.",
+    "parentExternalId": "STORY-13-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can run and export operational reports",
+    "description": "Core report catalog with filters and export.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Report catalog and export UI",
+    "description": "Core report catalog with filters and export.",
+    "parentExternalId": "STORY-13-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management sees a live executive KPI dashboard",
+    "description": "Today, money, fleet, safety, and learning tiles.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F36"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] KPI aggregation APIs",
+    "description": "Today, money, fleet, safety, and learning tiles.",
+    "parentExternalId": "STORY-13-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-backend",
+      "feature-F36"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management sees a live executive KPI dashboard",
+    "description": "Today, money, fleet, safety, and learning tiles.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F36"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Executive dashboard screens",
+    "description": "Today, money, fleet, safety, and learning tiles.",
+    "parentExternalId": "STORY-13-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F36"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Reports can be emailed on a schedule",
+    "description": "Scheduled report delivery to allowed recipients.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F37"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Report schedule jobs and email delivery",
+    "description": "Scheduled report delivery to allowed recipients.",
+    "parentExternalId": "STORY-13-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F37"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Reports can be emailed on a schedule",
+    "description": "Scheduled report delivery to allowed recipients.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F37"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Schedule configuration UI",
+    "description": "Scheduled report delivery to allowed recipients.",
+    "parentExternalId": "STORY-13-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F37"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-04-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can view simple demand and cost forecasts",
+    "description": "Advisory forecasts for planning.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P4",
+      "priority-plus",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-04-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Forecast calculation APIs",
+    "description": "Advisory forecasts for planning.",
+    "parentExternalId": "STORY-13-04-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-analytics",
+      "phase-P4",
+      "priority-plus",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-04-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can view simple demand and cost forecasts",
+    "description": "Advisory forecasts for planning.",
+    "parentExternalId": "EPIC-13",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Low",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-13-04-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Forecast views with assumptions",
+    "description": "Advisory forecasts for planning.",
+    "parentExternalId": "STORY-13-04-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-analytics",
+      "phase-P4",
+      "priority-plus",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-14",
+    "issueType": "Epic",
+    "summary": "Security and compliance",
+    "description": "MFA, device binding, audit export, backups, and privacy controls.",
+    "parentExternalId": null,
+    "labels": ["tiver-seed", "module-security", "phase-P2", "priority-core"],
+    "components": ["Backend", "admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Staff must use MFA and trainers bind trusted devices",
+    "description": "Stronger login for staff; device approval for trainers.",
+    "parentExternalId": "EPIC-14",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F38"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] MFA and device-binding APIs",
+    "description": "Stronger login for staff; device approval for trainers.",
+    "parentExternalId": "STORY-14-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F38"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Staff must use MFA and trainers bind trusted devices",
+    "description": "Stronger login for staff; device approval for trainers.",
+    "parentExternalId": "EPIC-14",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F38"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] MFA setup and device approval screens",
+    "description": "Stronger login for staff; device approval for trainers.",
+    "parentExternalId": "STORY-14-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard",
+      "app-mobile",
+      "feature-F38"
+    ],
+    "components": ["admin-dashboard", "app-dashboard", "Mobile"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Management can export an immutable audit trail",
+    "description": "Who did what, when, with before/after on sensitive changes.",
+    "parentExternalId": "EPIC-14",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F39"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Extend audit coverage and export APIs",
+    "description": "Who did what, when, with before/after on sensitive changes.",
+    "parentExternalId": "STORY-14-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F39"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Management can export an immutable audit trail",
+    "description": "Who did what, when, with before/after on sensitive changes.",
+    "parentExternalId": "EPIC-14",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F39"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Audit log search and export UI",
+    "description": "Who did what, when, with before/after on sensitive changes.",
+    "parentExternalId": "STORY-14-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F39"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] IT can run backups, retention, and privacy controls",
+    "description": "Backups/DR defaults plus masking and retention rules.",
+    "parentExternalId": "EPIC-14",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F40"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Backup/retention jobs and privacy controls",
+    "description": "Backups/DR defaults plus masking and retention rules.",
+    "parentExternalId": "STORY-14-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-backend",
+      "feature-F40"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] IT can run backups, retention, and privacy controls",
+    "description": "Backups/DR defaults plus masking and retention rules.",
+    "parentExternalId": "EPIC-14",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F40"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-14-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] IT settings for retention and privacy",
+    "description": "Backups/DR defaults plus masking and retention rules.",
+    "parentExternalId": "STORY-14-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-security",
+      "phase-P2",
+      "priority-core",
+      "app-admin-dashboard",
+      "feature-F40"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Medium",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "EPIC-15",
+    "issueType": "Epic",
+    "summary": "Integrations and go-live readiness",
+    "description": "Payment/SMS adapters, migration tools, automation jobs, and pilot exit.",
+    "parentExternalId": null,
+    "labels": [
+      "tiver-seed",
+      "module-integrations",
+      "phase-P1",
+      "priority-core"
+    ],
+    "components": ["Backend", "admin-dashboard", "Infra"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-01-BE",
+    "issueType": "Story",
+    "summary": "[Backend] School can connect payment and messaging providers",
+    "description": "Adapters for Chapa/Telebirr/CBE, SMS, Telegram, push.",
+    "parentExternalId": "EPIC-15",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-01-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Provider adapters and webhook handlers",
+    "description": "Adapters for Chapa/Telebirr/CBE, SMS, Telegram, push.",
+    "parentExternalId": "STORY-15-01-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-01-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] School can connect payment and messaging providers",
+    "description": "Adapters for Chapa/Telebirr/CBE, SMS, Telegram, push.",
+    "parentExternalId": "EPIC-15",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-01-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Integration settings screens",
+    "description": "Adapters for Chapa/Telebirr/CBE, SMS, Telegram, push.",
+    "parentExternalId": "STORY-15-01-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-02-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Team can import paper records and run automated rules reliably",
+    "description": "CSV migration templates plus monitored rule-engine jobs.",
+    "parentExternalId": "EPIC-15",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-02-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Import validation and rules automation jobs",
+    "description": "CSV migration templates plus monitored rule-engine jobs.",
+    "parentExternalId": "STORY-15-02-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-02-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Team can import paper records and run automated rules reliably",
+    "description": "CSV migration templates plus monitored rule-engine jobs.",
+    "parentExternalId": "EPIC-15",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-02-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Import wizard and job health views",
+    "description": "CSV migration templates plus monitored rule-engine jobs.",
+    "parentExternalId": "STORY-15-02-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-integrations",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard"
+    ],
+    "components": ["admin-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-03-BE",
+    "issueType": "Story",
+    "summary": "[Backend] Pilot school can run daily operations without paper",
+    "description": "Exit gate: attendance + odometer + calculator fuel for pilot fleet.",
+    "parentExternalId": "EPIC-15",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-03-BE-TASK",
+    "issueType": "Task",
+    "summary": "[Backend] Pilot seed data, contract tests, and readiness checks",
+    "description": "Exit gate: attendance + odometer + calculator fuel for pilot fleet.",
+    "parentExternalId": "STORY-15-03-BE",
+    "labels": [
+      "tiver-seed",
+      "backend",
+      "layer-backend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-backend"
+    ],
+    "components": ["Backend"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-03-FE",
+    "issueType": "Story",
+    "summary": "[Frontend] Pilot school can run daily operations without paper",
+    "description": "Exit gate: attendance + odometer + calculator fuel for pilot fleet.",
+    "parentExternalId": "EPIC-15",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "Highest",
+    "acceptanceCriteria": []
+  },
+  {
+    "externalId": "STORY-15-03-FE-TASK",
+    "issueType": "Task",
+    "summary": "[Frontend] Pilot checklist and smoke flows in portals",
+    "description": "Exit gate: attendance + odometer + calculator fuel for pilot fleet.",
+    "parentExternalId": "STORY-15-03-FE",
+    "labels": [
+      "tiver-seed",
+      "frontend",
+      "layer-frontend",
+      "module-platform",
+      "phase-P1",
+      "priority-core",
+      "app-admin-dashboard",
+      "app-app-dashboard"
+    ],
+    "components": ["admin-dashboard", "app-dashboard"],
+    "priority": "High",
+    "acceptanceCriteria": []
+  }
+]
