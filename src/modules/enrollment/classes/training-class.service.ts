@@ -13,14 +13,19 @@ import { generateReferenceId } from '../../../utils/reference-id';
 import { TRAINING_CLASS_CAPACITY } from '../shared/enrollment.constants';
 import { classHasCapacity } from '../shared/enrollment.rules';
 import { EnrollmentRepository } from '../shared/enrollment.repository';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 import { AssignClassMemberDto } from './dto/assign-class-member.dto';
-import { CreateTrainingClassDto } from './dto/create-training-class.dto';
+import {
+  CreateTrainingClassDto,
+  UpdateTrainingClassScheduleDto,
+} from './dto/create-training-class.dto';
 
 @Injectable()
 export class TrainingClassService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly enrollments: EnrollmentRepository,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   async create(actorUserId: string, dto: CreateTrainingClassDto) {
@@ -49,6 +54,9 @@ export class TrainingClassService {
         licenseCategory: dto.licenseCategory,
         name: dto.name,
         capacity,
+        plannedStartAt: dto.plannedStartAt
+          ? new Date(dto.plannedStartAt)
+          : undefined,
         createdById: actorUserId,
       },
       include: { members: true, branch: true },
@@ -124,6 +132,19 @@ export class TrainingClassService {
       },
     });
 
+    if (enrollment.traineeProfile?.userId) {
+      await this.notify?.notifyUser(
+        enrollment.traineeProfile.userId,
+        'Assigned to training class',
+        trainingClass.plannedStartAt
+          ? `You have been assigned to class ${trainingClass.referenceId}. Class starts on ${trainingClass.plannedStartAt.toISOString().slice(0, 10)}.`
+          : `You have been assigned to class ${trainingClass.referenceId}. You will be notified when the class starts.`,
+        'ENROLLMENT',
+        enrollment.id,
+        actorUserId,
+      );
+    }
+
     return this.prisma.client.trainingClass.findUniqueOrThrow({
       where: { id: classId },
       include: { members: { include: { enrollment: true } } },
@@ -140,6 +161,40 @@ export class TrainingClassService {
       where: { id: member.id },
     });
     return { removed: true };
+  }
+
+  async updateSchedule(
+    actorUserId: string,
+    classId: string,
+    dto: UpdateTrainingClassScheduleDto,
+  ) {
+    const trainingClass = await this.requireFormingClass(classId);
+    const plannedStartAt = new Date(dto.plannedStartAt);
+    const updated = await this.prisma.client.trainingClass.update({
+      where: { id: classId },
+      data: { plannedStartAt },
+      include: {
+        members: {
+          include: { enrollment: { include: { traineeProfile: true } } },
+        },
+      },
+    });
+
+    if (this.notify) {
+      const studentIds = updated.members
+        .map((m) => m.enrollment.traineeProfile?.userId)
+        .filter((id): id is string => Boolean(id));
+      await this.notify.notifyMany(
+        studentIds,
+        'Class starting date',
+        `Class ${trainingClass.referenceId} is scheduled to start on ${plannedStartAt.toISOString().slice(0, 10)}.`,
+        'ENROLLMENT',
+        updated.id,
+        actorUserId,
+      );
+    }
+
+    return updated;
   }
 
   async start(actorUserId: string, classId: string) {
@@ -180,10 +235,30 @@ export class TrainingClassService {
       }
     });
 
-    return this.prisma.client.trainingClass.findUniqueOrThrow({
+    const started = await this.prisma.client.trainingClass.findUniqueOrThrow({
       where: { id: classId },
-      include: { members: { include: { enrollment: true } } },
+      include: {
+        members: {
+          include: { enrollment: { include: { traineeProfile: true } } },
+        },
+      },
     });
+
+    if (this.notify) {
+      const studentIds = started.members
+        .map((m) => m.enrollment.traineeProfile?.userId)
+        .filter((id): id is string => Boolean(id));
+      await this.notify.notifyMany(
+        studentIds,
+        'Class started',
+        `Class ${started.referenceId} has started. Theory training begins now.`,
+        'ENROLLMENT',
+        started.id,
+        actorUserId,
+      );
+    }
+
+    return started;
   }
 
   private async requireFormingClass(classId: string) {
