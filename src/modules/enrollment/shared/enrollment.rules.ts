@@ -17,15 +17,32 @@ export type DocumentLike = {
 };
 
 export function identityDocumentsPresent(
-  documents: Array<{ documentType: EnrollmentDocumentType }>,
+  documents: Array<{
+    documentType: EnrollmentDocumentType;
+    status?: DocumentVerificationStatus;
+  }>,
 ): EnrollmentDocumentType[] {
   return documents
+    .filter((d) => d.status !== DocumentVerificationStatus.REJECTED)
     .map((d) => d.documentType)
     .filter((t) => IDENTITY_DOCUMENT_TYPES.includes(t));
 }
 
+function activeIdentityDocuments(documents: DocumentLike[]): DocumentLike[] {
+  const identity = documents.filter((d) =>
+    IDENTITY_DOCUMENT_TYPES.includes(d.documentType),
+  );
+  const live = identity.filter(
+    (d) => d.status !== DocumentVerificationStatus.REJECTED,
+  );
+  return live.length ? live : identity;
+}
+
 export function assertIdentityDocumentRules(
-  documents: Array<{ documentType: EnrollmentDocumentType }>,
+  documents: Array<{
+    documentType: EnrollmentDocumentType;
+    status?: DocumentVerificationStatus;
+  }>,
   incomingType?: EnrollmentDocumentType,
 ): void {
   const types = identityDocumentsPresent(documents);
@@ -68,9 +85,7 @@ export function rollupRequiredDocumentsStatus(
   if (documents.length === 0) {
     return DocumentVerificationStatus.PENDING;
   }
-  const identity = documents.filter((d) =>
-    IDENTITY_DOCUMENT_TYPES.includes(d.documentType),
-  );
+  const identity = activeIdentityDocuments(documents);
   const supporting = documents.filter((d) =>
     REQUIRED_SUPPORTING_DOCUMENT_TYPES.includes(d.documentType),
   );
