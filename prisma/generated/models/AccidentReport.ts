@@ -326,8 +326,8 @@ export type AccidentReportGroupByOutputType = {
   trainerUserId: string;
   traineeUserId: string | null;
   sessionId: string | null;
-  gpsLat: runtime.Decimal;
-  gpsLng: runtime.Decimal;
+  gpsLat: runtime.Decimal | null;
+  gpsLng: runtime.Decimal | null;
   severity: $Enums.AccidentSeverity;
   status: $Enums.AccidentReportStatus;
   faultParty: $Enums.FaultParty | null;
@@ -378,17 +378,19 @@ export type AccidentReportWhereInput = {
   traineeUserId?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   sessionId?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   gpsLat?:
-    | Prisma.DecimalFilter<'AccidentReport'>
+    | Prisma.DecimalNullableFilter<'AccidentReport'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFilter<'AccidentReport'>
+    | Prisma.DecimalNullableFilter<'AccidentReport'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFilter<'AccidentReport'>
     | $Enums.AccidentSeverity;
@@ -455,8 +457,8 @@ export type AccidentReportOrderByWithRelationInput = {
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrderInput | Prisma.SortOrder;
   sessionId?: Prisma.SortOrderInput | Prisma.SortOrder;
-  gpsLat?: Prisma.SortOrder;
-  gpsLng?: Prisma.SortOrder;
+  gpsLat?: Prisma.SortOrderInput | Prisma.SortOrder;
+  gpsLng?: Prisma.SortOrderInput | Prisma.SortOrder;
   severity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -498,17 +500,19 @@ export type AccidentReportWhereUniqueInput = Prisma.AtLeast<
       | null;
     sessionId?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
     gpsLat?:
-      | Prisma.DecimalFilter<'AccidentReport'>
+      | Prisma.DecimalNullableFilter<'AccidentReport'>
       | runtime.Decimal
       | runtime.DecimalJsLike
       | number
-      | string;
+      | string
+      | null;
     gpsLng?:
-      | Prisma.DecimalFilter<'AccidentReport'>
+      | Prisma.DecimalNullableFilter<'AccidentReport'>
       | runtime.Decimal
       | runtime.DecimalJsLike
       | number
-      | string;
+      | string
+      | null;
     severity?:
       | Prisma.EnumAccidentSeverityFilter<'AccidentReport'>
       | $Enums.AccidentSeverity;
@@ -589,8 +593,8 @@ export type AccidentReportOrderByWithAggregationInput = {
   trainerUserId?: Prisma.SortOrder;
   traineeUserId?: Prisma.SortOrderInput | Prisma.SortOrder;
   sessionId?: Prisma.SortOrderInput | Prisma.SortOrder;
-  gpsLat?: Prisma.SortOrder;
-  gpsLng?: Prisma.SortOrder;
+  gpsLat?: Prisma.SortOrderInput | Prisma.SortOrder;
+  gpsLng?: Prisma.SortOrderInput | Prisma.SortOrder;
   severity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -637,17 +641,19 @@ export type AccidentReportScalarWhereWithAggregatesInput = {
     | string
     | null;
   gpsLat?:
-    | Prisma.DecimalWithAggregatesFilter<'AccidentReport'>
+    | Prisma.DecimalNullableWithAggregatesFilter<'AccidentReport'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalWithAggregatesFilter<'AccidentReport'>
+    | Prisma.DecimalNullableWithAggregatesFilter<'AccidentReport'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityWithAggregatesFilter<'AccidentReport'>
     | $Enums.AccidentSeverity;
@@ -718,8 +724,8 @@ export type AccidentReportScalarWhereWithAggregatesInput = {
 export type AccidentReportCreateInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -752,8 +758,8 @@ export type AccidentReportUncheckedCreateInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -779,17 +785,19 @@ export type AccidentReportUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -853,17 +861,19 @@ export type AccidentReportUncheckedUpdateInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -922,8 +932,8 @@ export type AccidentReportCreateManyInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -948,17 +958,19 @@ export type AccidentReportUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -1016,17 +1028,19 @@ export type AccidentReportUncheckedUpdateManyInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -1780,8 +1794,8 @@ export type AccidentReportUncheckedUpdateManyWithoutConfirmedByNestedInput = {
 export type AccidentReportCreateWithoutVehicleInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -1812,8 +1826,8 @@ export type AccidentReportUncheckedCreateWithoutVehicleInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -1893,17 +1907,19 @@ export type AccidentReportScalarWhereInput = {
   traineeUserId?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   sessionId?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   gpsLat?:
-    | Prisma.DecimalFilter<'AccidentReport'>
+    | Prisma.DecimalNullableFilter<'AccidentReport'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFilter<'AccidentReport'>
+    | Prisma.DecimalNullableFilter<'AccidentReport'>
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFilter<'AccidentReport'>
     | $Enums.AccidentSeverity;
@@ -1948,8 +1964,8 @@ export type AccidentReportScalarWhereInput = {
 export type AccidentReportCreateWithoutPhotosInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -1981,8 +1997,8 @@ export type AccidentReportUncheckedCreateWithoutPhotosInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2035,17 +2051,19 @@ export type AccidentReportUpdateWithoutPhotosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2108,17 +2126,19 @@ export type AccidentReportUncheckedUpdateWithoutPhotosInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2172,8 +2192,8 @@ export type AccidentReportUncheckedUpdateWithoutPhotosInput = {
 export type AccidentReportCreateWithoutSessionInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2204,8 +2224,8 @@ export type AccidentReportUncheckedCreateWithoutSessionInput = {
   vehicleId: string;
   trainerUserId: string;
   traineeUserId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2273,8 +2293,8 @@ export type AccidentReportUpdateManyWithWhereWithoutSessionInput = {
 export type AccidentReportCreateWithoutTrainerInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2305,8 +2325,8 @@ export type AccidentReportUncheckedCreateWithoutTrainerInput = {
   vehicleId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2346,8 +2366,8 @@ export type AccidentReportCreateManyTrainerInputEnvelope = {
 export type AccidentReportCreateWithoutTraineeInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2378,8 +2398,8 @@ export type AccidentReportUncheckedCreateWithoutTraineeInput = {
   vehicleId: string;
   trainerUserId: string;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2419,8 +2439,8 @@ export type AccidentReportCreateManyTraineeInputEnvelope = {
 export type AccidentReportCreateWithoutConfirmedByInput = {
   id?: string;
   referenceId: string;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2452,8 +2472,8 @@ export type AccidentReportUncheckedCreateWithoutConfirmedByInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2579,8 +2599,8 @@ export type AccidentReportCreateManyVehicleInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2605,17 +2625,19 @@ export type AccidentReportUpdateWithoutVehicleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2677,17 +2699,19 @@ export type AccidentReportUncheckedUpdateWithoutVehicleInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2749,17 +2773,19 @@ export type AccidentReportUncheckedUpdateManyWithoutVehicleInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2816,8 +2842,8 @@ export type AccidentReportCreateManySessionInput = {
   vehicleId: string;
   trainerUserId: string;
   traineeUserId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -2842,17 +2868,19 @@ export type AccidentReportUpdateWithoutSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2914,17 +2942,19 @@ export type AccidentReportUncheckedUpdateWithoutSessionInput = {
     | string
     | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -2986,17 +3016,19 @@ export type AccidentReportUncheckedUpdateManyWithoutSessionInput = {
     | string
     | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3053,8 +3085,8 @@ export type AccidentReportCreateManyTrainerInput = {
   vehicleId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -3081,8 +3113,8 @@ export type AccidentReportCreateManyTraineeInput = {
   vehicleId: string;
   trainerUserId: string;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -3110,8 +3142,8 @@ export type AccidentReportCreateManyConfirmedByInput = {
   trainerUserId: string;
   traineeUserId?: string | null;
   sessionId?: string | null;
-  gpsLat: runtime.Decimal | runtime.DecimalJsLike | number | string;
-  gpsLng: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  gpsLat?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  gpsLng?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   severity: $Enums.AccidentSeverity;
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
@@ -3135,17 +3167,19 @@ export type AccidentReportUpdateWithoutTrainerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3207,17 +3241,19 @@ export type AccidentReportUncheckedUpdateWithoutTrainerInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3279,17 +3315,19 @@ export type AccidentReportUncheckedUpdateManyWithoutTrainerInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3344,17 +3382,19 @@ export type AccidentReportUpdateWithoutTraineeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3413,17 +3453,19 @@ export type AccidentReportUncheckedUpdateWithoutTraineeInput = {
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3482,17 +3524,19 @@ export type AccidentReportUncheckedUpdateManyWithoutTraineeInput = {
   trainerUserId?: Prisma.StringFieldUpdateOperationsInput | string;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3547,17 +3591,19 @@ export type AccidentReportUpdateWithoutConfirmedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3620,17 +3666,19 @@ export type AccidentReportUncheckedUpdateWithoutConfirmedByInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -3689,17 +3737,19 @@ export type AccidentReportUncheckedUpdateManyWithoutConfirmedByInput = {
     | null;
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   gpsLat?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   gpsLng?:
-    | Prisma.DecimalFieldUpdateOperationsInput
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
     | runtime.DecimalJsLike
     | number
-    | string;
+    | string
+    | null;
   severity?:
     | Prisma.EnumAccidentSeverityFieldUpdateOperationsInput
     | $Enums.AccidentSeverity;
@@ -4021,8 +4071,8 @@ export type $AccidentReportPayload<
       trainerUserId: string;
       traineeUserId: string | null;
       sessionId: string | null;
-      gpsLat: runtime.Decimal;
-      gpsLng: runtime.Decimal;
+      gpsLat: runtime.Decimal | null;
+      gpsLng: runtime.Decimal | null;
       severity: $Enums.AccidentSeverity;
       status: $Enums.AccidentReportStatus;
       faultParty: $Enums.FaultParty | null;
