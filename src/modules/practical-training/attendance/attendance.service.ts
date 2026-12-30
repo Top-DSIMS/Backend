@@ -9,6 +9,7 @@ import * as crypto from 'node:crypto';
 import * as QRCode from 'qrcode';
 import {
   AttendanceCorrectionStatus,
+  LocationVerificationStatus,
   NotificationEntityType,
   PracticalAttendanceStatus,
   Prisma,
@@ -21,7 +22,10 @@ import {
   NotificationChannel,
   NotificationDispatcherService,
 } from '../../notification/notification-dispatcher.service';
-import { verifyLocationAgainstYard } from '../shared/geo.util';
+import {
+  verifyLocationAgainstYard,
+  type GpsVerificationResult,
+} from '../shared/geo.util';
 import {
   ATTENDANCE_CORRECTION_PREFIX,
   ATTENDANCE_RECORD_PREFIX,
@@ -85,6 +89,26 @@ export class AttendanceService {
     } catch {
       // Do not fail attendance flow if notification dispatch warns
     }
+  }
+
+  private assertVerifiedLocation(
+    geo: GpsVerificationResult,
+    action: string,
+    gpsProvided: boolean,
+  ) {
+    if (geo.status === LocationVerificationStatus.VERIFIED) {
+      return;
+    }
+    if (
+      geo.status === LocationVerificationStatus.UNAVAILABLE &&
+      gpsProvided &&
+      geo.distanceMeters === null
+    ) {
+      return;
+    }
+    throw new ForbiddenException(
+      `${action} requires a verified phone location at the training yard`,
+    );
   }
 
   async generateSessionQr(
@@ -236,6 +260,11 @@ export class AttendanceService {
         radiusMeters:
           session.yard.geofenceRadiusM || DEFAULT_GEOFENCE_RADIUS_METERS,
       });
+      this.assertVerifiedLocation(
+        geo,
+        'Check-in',
+        dto.latitude != null && dto.longitude != null,
+      );
 
       const lateMinutes = Math.max(
         0,
@@ -415,6 +444,11 @@ export class AttendanceService {
         radiusMeters:
           session.yard.geofenceRadiusM || DEFAULT_GEOFENCE_RADIUS_METERS,
       });
+      this.assertVerifiedLocation(
+        geo,
+        'Check-out',
+        dto.latitude != null && dto.longitude != null,
+      );
 
       const actualDurationMin = Math.max(
         0,
@@ -430,6 +464,12 @@ export class AttendanceService {
       );
 
       let nextStatus: PracticalAttendanceStatus;
+      if (!record.trainerCheckInLat || !record.trainerCheckInLng) {
+        throw new ConflictException(
+          'Trainer attendance must be verified before the session can be completed',
+        );
+      }
+
       if (record.isEarlyTermination) {
         nextStatus = PracticalAttendanceStatus.EARLY_TERMINATION;
       } else if (actualDurationMin < scheduledDurationMin - 5) {
@@ -522,6 +562,11 @@ export class AttendanceService {
       radiusMeters:
         session.yard.geofenceRadiusM || DEFAULT_GEOFENCE_RADIUS_METERS,
     });
+    this.assertVerifiedLocation(
+      geo,
+      'Trainer attendance verification',
+      dto.latitude != null && dto.longitude != null,
+    );
 
     return this.prisma.client.$transaction(async (tx) => {
       let record = session.attendanceRecord;
@@ -587,7 +632,7 @@ export class AttendanceService {
     const result = await this.prisma.client.$transaction(async (tx) => {
       const session = await tx.trainingSession.findUnique({
         where: { id: sessionId },
-        include: { attendanceRecord: true },
+        include: { attendanceRecord: true, yard: true },
       });
       if (!session) {
         throw new NotFoundException(`Training session ${sessionId} not found`);
@@ -595,6 +640,26 @@ export class AttendanceService {
       if (!canAdminister && session.trainerUserId !== actorUserId) {
         throw new ForbiddenException(
           'Only the assigned trainer or an administrator may terminate a session early',
+        );
+      }
+      const geo = verifyLocationAgainstYard({
+        latitude: dto.latitude,
+        longitude: dto.longitude,
+        permissionDenied: dto.permissionDenied,
+        yardLatitude: session.yard.latitude
+          ? Number(session.yard.latitude)
+          : null,
+        yardLongitude: session.yard.longitude
+          ? Number(session.yard.longitude)
+          : null,
+        radiusMeters:
+          session.yard.geofenceRadiusM || DEFAULT_GEOFENCE_RADIUS_METERS,
+      });
+      if (!canAdminister) {
+        this.assertVerifiedLocation(
+          geo,
+          'Early termination',
+          dto.latitude != null && dto.longitude != null,
         );
       }
       if (
@@ -637,6 +702,9 @@ export class AttendanceService {
             earlyTerminationReason: dto.reason.trim(),
             earlyTerminatedAt: now,
             earlyTerminatedById: actorUserId,
+            trainerCheckInLat: dto.latitude ?? record.trainerCheckInLat,
+            trainerCheckInLng: dto.longitude ?? record.trainerCheckInLng,
+            trainerLocationStatus: geo.status,
           },
         });
       } else {
@@ -660,6 +728,9 @@ export class AttendanceService {
             earlyTerminationReason: dto.reason.trim(),
             earlyTerminatedAt: now,
             earlyTerminatedById: actorUserId,
+            trainerCheckInLat: dto.latitude ?? null,
+            trainerCheckInLng: dto.longitude ?? null,
+            trainerLocationStatus: geo.status,
           },
         });
       }
@@ -689,7 +760,47 @@ export class AttendanceService {
       result.session.id,
     );
 
+    const registrars = await this.prisma.client.user.findMany({
+      where: {
+        deletedAt: null,
+        authorityBundle: {
+          name: { in: ['REGISTRAR', 'MANAGEMENT', 'PLATFORM_ADMIN'] },
+        },
+      },
+      select: { id: true },
+    });
+    await Promise.all(
+      registrars.map((user) =>
+        this.safeNotify(
+          user.id,
+          actorUserId,
+          'Practical session ended early',
+          `Trainer ended session ${result.session.referenceId} early. Reason: ${dto.reason.trim()}`,
+          NotificationEntityType.SESSION,
+          result.session.id,
+        ),
+      ),
+    );
+
     return result;
+  }
+
+  async markNoShowAbsences() {
+    const now = new Date();
+    const pending = await this.prisma.client.attendanceRecord.findMany({
+      where: {
+        status: PracticalAttendanceStatus.PENDING,
+        checkInAt: null,
+        scheduledEndAt: { lt: now },
+      },
+      select: { id: true },
+    });
+    if (!pending.length) return { marked: 0 };
+    await this.prisma.client.attendanceRecord.updateMany({
+      where: { id: { in: pending.map((row) => row.id) } },
+      data: { status: PracticalAttendanceStatus.ABSENT },
+    });
+    return { marked: pending.length };
   }
 
   async submitCorrectionRequest(
