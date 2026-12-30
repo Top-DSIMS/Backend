@@ -120,6 +120,7 @@ export const ModelName = {
   Lesson: 'Lesson',
   LessonProgress: 'LessonProgress',
   ResourceLibraryItem: 'ResourceLibraryItem',
+  ResourceProgress: 'ResourceProgress',
   Question: 'Question',
   QuestionOption: 'QuestionOption',
   Exam: 'Exam',
@@ -131,6 +132,10 @@ export const ModelName = {
   PartsInventory: 'PartsInventory',
   WorkOrderPartUsage: 'WorkOrderPartUsage',
   TyreRegistry: 'TyreRegistry',
+  FuelWeeklyAllocation: 'FuelWeeklyAllocation',
+  FuelTopUpRequest: 'FuelTopUpRequest',
+  FuelExpense: 'FuelExpense',
+  VehicleLocationPing: 'VehicleLocationPing',
   Branch: 'Branch',
   Yard: 'Yard',
   BranchMembership: 'BranchMembership',
@@ -140,6 +145,8 @@ export const ModelName = {
   TraineeAvailability: 'TraineeAvailability',
   EmployeeProfile: 'EmployeeProfile',
   GuardianLink: 'GuardianLink',
+  ReportRun: 'ReportRun',
+  ReportSchedule: 'ReportSchedule',
   AccidentReport: 'AccidentReport',
   AccidentPhoto: 'AccidentPhoto',
   NearMissReport: 'NearMissReport',
@@ -158,6 +165,8 @@ export const ModelName = {
   TripLog: 'TripLog',
   Geofence: 'Geofence',
   GeofenceBreach: 'GeofenceBreach',
+  TransportAuthoritySubmission: 'TransportAuthoritySubmission',
+  TransportAuthoritySubmissionStudent: 'TransportAuthoritySubmissionStudent',
   FeatureFlag: 'FeatureFlag',
   Currency: 'Currency',
   ExchangeRate: 'ExchangeRate',
@@ -922,6 +931,9 @@ export const EnrollmentScalarFieldEnum = {
   lockedPrice: 'lockedPrice',
   discountTotal: 'discountTotal',
   theoryCompletedAt: 'theoryCompletedAt',
+  nationalExamResult: 'nationalExamResult',
+  nationalExamAt: 'nationalExamAt',
+  nationalExamScore: 'nationalExamScore',
   status: 'status',
   documentsStatus: 'documentsStatus',
   activatedAt: 'activatedAt',
@@ -1054,6 +1066,7 @@ export const TrainingClassScalarFieldEnum = {
   name: 'name',
   capacity: 'capacity',
   status: 'status',
+  plannedStartAt: 'plannedStartAt',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
   createdById: 'createdById',
@@ -1135,6 +1148,7 @@ export const VehicleScalarFieldEnum = {
   vin: 'vin',
   make: 'make',
   model: 'model',
+  vehicleType: 'vehicleType',
   year: 'year',
   color: 'color',
   licenseClass: 'licenseClass',
@@ -1376,6 +1390,20 @@ export const ResourceLibraryItemScalarFieldEnum = {
 export type ResourceLibraryItemScalarFieldEnum =
   (typeof ResourceLibraryItemScalarFieldEnum)[keyof typeof ResourceLibraryItemScalarFieldEnum];
 
+export const ResourceProgressScalarFieldEnum = {
+  id: 'id',
+  resourceId: 'resourceId',
+  traineeProfileId: 'traineeProfileId',
+  accessedAt: 'accessedAt',
+  downloadedAt: 'downloadedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ResourceProgressScalarFieldEnum =
+  (typeof ResourceProgressScalarFieldEnum)[keyof typeof ResourceProgressScalarFieldEnum];
+
 export const QuestionScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
@@ -1493,10 +1521,15 @@ export const WorkOrderScalarFieldEnum = {
   estimate: 'estimate',
   actualCost: 'actualCost',
   mechanicId: 'mechanicId',
+  workshopName: 'workshopName',
+  serviceProvider: 'serviceProvider',
   description: 'description',
   openedAt: 'openedAt',
   completedAt: 'completedAt',
   clearedAt: 'clearedAt',
+  inspectionNotes: 'inspectionNotes',
+  inspectedAt: 'inspectedAt',
+  inspectedById: 'inspectedById',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1516,6 +1549,8 @@ export const MaintenanceRecordScalarFieldEnum = {
   nextDueOdo: 'nextDueOdo',
   odometerAtService: 'odometerAtService',
   serviceNotes: 'serviceNotes',
+  workshopName: 'workshopName',
+  serviceProvider: 'serviceProvider',
   cost: 'cost',
   partsJson: 'partsJson',
   laborHours: 'laborHours',
@@ -1572,6 +1607,84 @@ export const TyreRegistryScalarFieldEnum = {
 
 export type TyreRegistryScalarFieldEnum =
   (typeof TyreRegistryScalarFieldEnum)[keyof typeof TyreRegistryScalarFieldEnum];
+
+export const FuelWeeklyAllocationScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  trainerUserId: 'trainerUserId',
+  weekStart: 'weekStart',
+  weekEnd: 'weekEnd',
+  traineeCount: 'traineeCount',
+  amountPerTrainee: 'amountPerTrainee',
+  allocatedAmount: 'allocatedAmount',
+  spentAmount: 'spentAmount',
+  remainingAmount: 'remainingAmount',
+  currencyCode: 'currencyCode',
+  telebirrReference: 'telebirrReference',
+  status: 'status',
+  paidAt: 'paidAt',
+  createdById: 'createdById',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type FuelWeeklyAllocationScalarFieldEnum =
+  (typeof FuelWeeklyAllocationScalarFieldEnum)[keyof typeof FuelWeeklyAllocationScalarFieldEnum];
+
+export const FuelTopUpRequestScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  allocationId: 'allocationId',
+  trainerUserId: 'trainerUserId',
+  vehicleId: 'vehicleId',
+  requestedAmount: 'requestedAmount',
+  reason: 'reason',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  telebirrReference: 'telebirrReference',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type FuelTopUpRequestScalarFieldEnum =
+  (typeof FuelTopUpRequestScalarFieldEnum)[keyof typeof FuelTopUpRequestScalarFieldEnum];
+
+export const FuelExpenseScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  allocationId: 'allocationId',
+  trainerUserId: 'trainerUserId',
+  vehicleId: 'vehicleId',
+  amount: 'amount',
+  liters: 'liters',
+  description: 'description',
+  receiptUrl: 'receiptUrl',
+  spentAt: 'spentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type FuelExpenseScalarFieldEnum =
+  (typeof FuelExpenseScalarFieldEnum)[keyof typeof FuelExpenseScalarFieldEnum];
+
+export const VehicleLocationPingScalarFieldEnum = {
+  id: 'id',
+  vehicleId: 'vehicleId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  speedKph: 'speedKph',
+  heading: 'heading',
+  source: 'source',
+  recordedAt: 'recordedAt',
+  createdAt: 'createdAt',
+} as const;
+
+export type VehicleLocationPingScalarFieldEnum =
+  (typeof VehicleLocationPingScalarFieldEnum)[keyof typeof VehicleLocationPingScalarFieldEnum];
 
 export const BranchScalarFieldEnum = {
   id: 'id',
@@ -1747,6 +1860,42 @@ export const GuardianLinkScalarFieldEnum = {
 export type GuardianLinkScalarFieldEnum =
   (typeof GuardianLinkScalarFieldEnum)[keyof typeof GuardianLinkScalarFieldEnum];
 
+export const ReportRunScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  reportType: 'reportType',
+  requestedById: 'requestedById',
+  scope: 'scope',
+  parameters: 'parameters',
+  status: 'status',
+  resultSummary: 'resultSummary',
+  format: 'format',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt',
+} as const;
+
+export type ReportRunScalarFieldEnum =
+  (typeof ReportRunScalarFieldEnum)[keyof typeof ReportRunScalarFieldEnum];
+
+export const ReportScheduleScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  reportType: 'reportType',
+  frequency: 'frequency',
+  cronExpression: 'cronExpression',
+  recipients: 'recipients',
+  filters: 'filters',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  lastRunAt: 'lastRunAt',
+  nextRunAt: 'nextRunAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ReportScheduleScalarFieldEnum =
+  (typeof ReportScheduleScalarFieldEnum)[keyof typeof ReportScheduleScalarFieldEnum];
+
 export const AccidentReportScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
@@ -1760,6 +1909,8 @@ export const AccidentReportScalarFieldEnum = {
   status: 'status',
   faultParty: 'faultParty',
   description: 'description',
+  damageInfo: 'damageInfo',
+  actionsTaken: 'actionsTaken',
   injury: 'injury',
   policeRef: 'policeRef',
   insuranceClaimRef: 'insuranceClaimRef',
@@ -1767,6 +1918,9 @@ export const AccidentReportScalarFieldEnum = {
   confirmedById: 'confirmedById',
   confirmedAt: 'confirmedAt',
   occurredAt: 'occurredAt',
+  inspectionNotes: 'inspectionNotes',
+  inspectedAt: 'inspectedAt',
+  inspectedById: 'inspectedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -2056,6 +2210,48 @@ export const GeofenceBreachScalarFieldEnum = {
 
 export type GeofenceBreachScalarFieldEnum =
   (typeof GeofenceBreachScalarFieldEnum)[keyof typeof GeofenceBreachScalarFieldEnum];
+
+export const TransportAuthoritySubmissionScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  branchId: 'branchId',
+  submittedById: 'submittedById',
+  submissionDate: 'submissionDate',
+  status: 'status',
+  authorityName: 'authorityName',
+  authorityEmail: 'authorityEmail',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TransportAuthoritySubmissionScalarFieldEnum =
+  (typeof TransportAuthoritySubmissionScalarFieldEnum)[keyof typeof TransportAuthoritySubmissionScalarFieldEnum];
+
+export const TransportAuthoritySubmissionStudentScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  enrollmentId: 'enrollmentId',
+  traineeProfileId: 'traineeProfileId',
+  fullName: 'fullName',
+  registrationNumber: 'registrationNumber',
+  licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
+  nationalId: 'nationalId',
+  dateOfBirth: 'dateOfBirth',
+  phoneNumber: 'phoneNumber',
+  email: 'email',
+  trainingCompletedAt: 'trainingCompletedAt',
+  examDate: 'examDate',
+  examResult: 'examResult',
+  examScore: 'examScore',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TransportAuthoritySubmissionStudentScalarFieldEnum =
+  (typeof TransportAuthoritySubmissionStudentScalarFieldEnum)[keyof typeof TransportAuthoritySubmissionStudentScalarFieldEnum];
 
 export const FeatureFlagScalarFieldEnum = {
   id: 'id',

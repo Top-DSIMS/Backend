@@ -337,12 +337,14 @@ export type TraineeProfileWhereInput = {
   enrollments?: Prisma.EnrollmentListRelationFilter;
   certificates?: Prisma.CertificateListRelationFilter;
   lessonProgress?: Prisma.LessonProgressListRelationFilter;
+  resourceProgress?: Prisma.ResourceProgressListRelationFilter;
   examAttempts?: Prisma.ExamAttemptListRelationFilter;
   skillScores?: Prisma.SkillScoreListRelationFilter;
   practicalAssessments?: Prisma.PracticalAssessmentListRelationFilter;
   roadTests?: Prisma.RoadTestListRelationFilter;
   feedbackGiven?: Prisma.FeedbackRatingListRelationFilter;
   availability?: Prisma.TraineeAvailabilityListRelationFilter;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentListRelationFilter;
 };
 
 export type TraineeProfileOrderByWithRelationInput = {
@@ -366,12 +368,14 @@ export type TraineeProfileOrderByWithRelationInput = {
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput;
   certificates?: Prisma.CertificateOrderByRelationAggregateInput;
   lessonProgress?: Prisma.LessonProgressOrderByRelationAggregateInput;
+  resourceProgress?: Prisma.ResourceProgressOrderByRelationAggregateInput;
   examAttempts?: Prisma.ExamAttemptOrderByRelationAggregateInput;
   skillScores?: Prisma.SkillScoreOrderByRelationAggregateInput;
   practicalAssessments?: Prisma.PracticalAssessmentOrderByRelationAggregateInput;
   roadTests?: Prisma.RoadTestOrderByRelationAggregateInput;
   feedbackGiven?: Prisma.FeedbackRatingOrderByRelationAggregateInput;
   availability?: Prisma.TraineeAvailabilityOrderByRelationAggregateInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentOrderByRelationAggregateInput;
 };
 
 export type TraineeProfileWhereUniqueInput = Prisma.AtLeast<
@@ -419,12 +423,14 @@ export type TraineeProfileWhereUniqueInput = Prisma.AtLeast<
     enrollments?: Prisma.EnrollmentListRelationFilter;
     certificates?: Prisma.CertificateListRelationFilter;
     lessonProgress?: Prisma.LessonProgressListRelationFilter;
+    resourceProgress?: Prisma.ResourceProgressListRelationFilter;
     examAttempts?: Prisma.ExamAttemptListRelationFilter;
     skillScores?: Prisma.SkillScoreListRelationFilter;
     practicalAssessments?: Prisma.PracticalAssessmentListRelationFilter;
     roadTests?: Prisma.RoadTestListRelationFilter;
     feedbackGiven?: Prisma.FeedbackRatingListRelationFilter;
     availability?: Prisma.TraineeAvailabilityListRelationFilter;
+    transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentListRelationFilter;
   },
   'id' | 'referenceId' | 'userId'
 >;
@@ -539,12 +545,14 @@ export type TraineeProfileCreateInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateInput = {
@@ -567,12 +575,14 @@ export type TraineeProfileUncheckedCreateInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUpdateInput = {
@@ -615,12 +625,14 @@ export type TraineeProfileUpdateInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateInput = {
@@ -663,12 +675,14 @@ export type TraineeProfileUncheckedUpdateInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateManyInput = {
@@ -1025,6 +1039,33 @@ export type TraineeProfileUpdateOneRequiredWithoutLessonProgressNestedInput = {
   >;
 };
 
+export type TraineeProfileCreateNestedOneWithoutResourceProgressInput = {
+  create?: Prisma.XOR<
+    Prisma.TraineeProfileCreateWithoutResourceProgressInput,
+    Prisma.TraineeProfileUncheckedCreateWithoutResourceProgressInput
+  >;
+  connectOrCreate?: Prisma.TraineeProfileCreateOrConnectWithoutResourceProgressInput;
+  connect?: Prisma.TraineeProfileWhereUniqueInput;
+};
+
+export type TraineeProfileUpdateOneRequiredWithoutResourceProgressNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TraineeProfileCreateWithoutResourceProgressInput,
+      Prisma.TraineeProfileUncheckedCreateWithoutResourceProgressInput
+    >;
+    connectOrCreate?: Prisma.TraineeProfileCreateOrConnectWithoutResourceProgressInput;
+    upsert?: Prisma.TraineeProfileUpsertWithoutResourceProgressInput;
+    connect?: Prisma.TraineeProfileWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TraineeProfileUpdateToOneWithWhereWithoutResourceProgressInput,
+        Prisma.TraineeProfileUpdateWithoutResourceProgressInput
+      >,
+      Prisma.TraineeProfileUncheckedUpdateWithoutResourceProgressInput
+    >;
+  };
+
 export type TraineeProfileCreateNestedOneWithoutExamAttemptsInput = {
   create?: Prisma.XOR<
     Prisma.TraineeProfileCreateWithoutExamAttemptsInput,
@@ -1076,6 +1117,36 @@ export type TraineeProfileUpdateOneRequiredWithoutAvailabilityNestedInput = {
     Prisma.TraineeProfileUncheckedUpdateWithoutAvailabilityInput
   >;
 };
+
+export type TraineeProfileCreateNestedOneWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TraineeProfileCreateWithoutTransportAuthoritySubmissionStudentsInput,
+      Prisma.TraineeProfileUncheckedCreateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+    connectOrCreate?: Prisma.TraineeProfileCreateOrConnectWithoutTransportAuthoritySubmissionStudentsInput;
+    connect?: Prisma.TraineeProfileWhereUniqueInput;
+  };
+
+export type TraineeProfileUpdateOneWithoutTransportAuthoritySubmissionStudentsNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TraineeProfileCreateWithoutTransportAuthoritySubmissionStudentsInput,
+      Prisma.TraineeProfileUncheckedCreateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+    connectOrCreate?: Prisma.TraineeProfileCreateOrConnectWithoutTransportAuthoritySubmissionStudentsInput;
+    upsert?: Prisma.TraineeProfileUpsertWithoutTransportAuthoritySubmissionStudentsInput;
+    disconnect?: Prisma.TraineeProfileWhereInput | boolean;
+    delete?: Prisma.TraineeProfileWhereInput | boolean;
+    connect?: Prisma.TraineeProfileWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TraineeProfileUpdateToOneWithWhereWithoutTransportAuthoritySubmissionStudentsInput,
+        Prisma.TraineeProfileUpdateWithoutTransportAuthoritySubmissionStudentsInput
+      >,
+      Prisma.TraineeProfileUncheckedUpdateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+  };
 
 export type TraineeProfileCreateNestedOneWithoutUserInput = {
   create?: Prisma.XOR<
@@ -1152,12 +1223,14 @@ export type TraineeProfileCreateWithoutCertificatesInput = {
   user: Prisma.UserCreateNestedOneWithoutTraineeProfileInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutCertificatesInput = {
@@ -1179,12 +1252,14 @@ export type TraineeProfileUncheckedCreateWithoutCertificatesInput = {
   deletedAt?: Date | string | null;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutCertificatesInput = {
@@ -1254,12 +1329,14 @@ export type TraineeProfileUpdateWithoutCertificatesInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutTraineeProfileNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutCertificatesInput = {
@@ -1301,12 +1378,14 @@ export type TraineeProfileUncheckedUpdateWithoutCertificatesInput = {
     | null;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutPracticalAssessmentsInput = {
@@ -1329,11 +1408,13 @@ export type TraineeProfileCreateWithoutPracticalAssessmentsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutPracticalAssessmentsInput = {
@@ -1356,11 +1437,13 @@ export type TraineeProfileUncheckedCreateWithoutPracticalAssessmentsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutPracticalAssessmentsInput = {
@@ -1432,11 +1515,13 @@ export type TraineeProfileUpdateWithoutPracticalAssessmentsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutPracticalAssessmentsInput = {
@@ -1479,11 +1564,13 @@ export type TraineeProfileUncheckedUpdateWithoutPracticalAssessmentsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutSkillScoresInput = {
@@ -1506,11 +1593,13 @@ export type TraineeProfileCreateWithoutSkillScoresInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutSkillScoresInput = {
@@ -1533,11 +1622,13 @@ export type TraineeProfileUncheckedCreateWithoutSkillScoresInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutSkillScoresInput = {
@@ -1608,11 +1699,13 @@ export type TraineeProfileUpdateWithoutSkillScoresInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutSkillScoresInput = {
@@ -1655,11 +1748,13 @@ export type TraineeProfileUncheckedUpdateWithoutSkillScoresInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutRoadTestsInput = {
@@ -1682,11 +1777,13 @@ export type TraineeProfileCreateWithoutRoadTestsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutRoadTestsInput = {
@@ -1709,11 +1806,13 @@ export type TraineeProfileUncheckedCreateWithoutRoadTestsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutRoadTestsInput = {
@@ -1784,11 +1883,13 @@ export type TraineeProfileUpdateWithoutRoadTestsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutRoadTestsInput = {
@@ -1831,11 +1932,13 @@ export type TraineeProfileUncheckedUpdateWithoutRoadTestsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutEnrollmentsInput = {
@@ -1857,12 +1960,14 @@ export type TraineeProfileCreateWithoutEnrollmentsInput = {
   user: Prisma.UserCreateNestedOneWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutEnrollmentsInput = {
@@ -1884,12 +1989,14 @@ export type TraineeProfileUncheckedCreateWithoutEnrollmentsInput = {
   deletedAt?: Date | string | null;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutEnrollmentsInput = {
@@ -1959,12 +2066,14 @@ export type TraineeProfileUpdateWithoutEnrollmentsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutEnrollmentsInput = {
@@ -2006,12 +2115,14 @@ export type TraineeProfileUncheckedUpdateWithoutEnrollmentsInput = {
     | null;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutFeedbackGivenInput = {
@@ -2034,11 +2145,13 @@ export type TraineeProfileCreateWithoutFeedbackGivenInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutFeedbackGivenInput = {
@@ -2061,11 +2174,13 @@ export type TraineeProfileUncheckedCreateWithoutFeedbackGivenInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutFeedbackGivenInput = {
@@ -2136,11 +2251,13 @@ export type TraineeProfileUpdateWithoutFeedbackGivenInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutFeedbackGivenInput = {
@@ -2183,11 +2300,13 @@ export type TraineeProfileUncheckedUpdateWithoutFeedbackGivenInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutLessonProgressInput = {
@@ -2209,12 +2328,14 @@ export type TraineeProfileCreateWithoutLessonProgressInput = {
   user: Prisma.UserCreateNestedOneWithoutTraineeProfileInput;
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutLessonProgressInput = {
@@ -2236,12 +2357,14 @@ export type TraineeProfileUncheckedCreateWithoutLessonProgressInput = {
   deletedAt?: Date | string | null;
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutLessonProgressInput = {
@@ -2311,12 +2434,14 @@ export type TraineeProfileUpdateWithoutLessonProgressInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutTraineeProfileNestedInput;
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutLessonProgressInput = {
@@ -2358,12 +2483,198 @@ export type TraineeProfileUncheckedUpdateWithoutLessonProgressInput = {
     | null;
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+};
+
+export type TraineeProfileCreateWithoutResourceProgressInput = {
+  id?: string;
+  referenceId: string;
+  dateOfBirth?: Date | string | null;
+  nationalId?: string | null;
+  faydaId?: string | null;
+  passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
+  preferredLanguage?: string;
+  photoUrl?: string | null;
+  emergencyContactName?: string | null;
+  emergencyContactPhone?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  user: Prisma.UserCreateNestedOneWithoutTraineeProfileInput;
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
+  certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
+  skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
+  practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
+  roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
+  feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
+  availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
+};
+
+export type TraineeProfileUncheckedCreateWithoutResourceProgressInput = {
+  id?: string;
+  referenceId: string;
+  userId: string;
+  dateOfBirth?: Date | string | null;
+  nationalId?: string | null;
+  faydaId?: string | null;
+  passportNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  highestGrade?: number | null;
+  preferredLanguage?: string;
+  photoUrl?: string | null;
+  emergencyContactName?: string | null;
+  emergencyContactPhone?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
+};
+
+export type TraineeProfileCreateOrConnectWithoutResourceProgressInput = {
+  where: Prisma.TraineeProfileWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TraineeProfileCreateWithoutResourceProgressInput,
+    Prisma.TraineeProfileUncheckedCreateWithoutResourceProgressInput
+  >;
+};
+
+export type TraineeProfileUpsertWithoutResourceProgressInput = {
+  update: Prisma.XOR<
+    Prisma.TraineeProfileUpdateWithoutResourceProgressInput,
+    Prisma.TraineeProfileUncheckedUpdateWithoutResourceProgressInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TraineeProfileCreateWithoutResourceProgressInput,
+    Prisma.TraineeProfileUncheckedCreateWithoutResourceProgressInput
+  >;
+  where?: Prisma.TraineeProfileWhereInput;
+};
+
+export type TraineeProfileUpdateToOneWithWhereWithoutResourceProgressInput = {
+  where?: Prisma.TraineeProfileWhereInput;
+  data: Prisma.XOR<
+    Prisma.TraineeProfileUpdateWithoutResourceProgressInput,
+    Prisma.TraineeProfileUncheckedUpdateWithoutResourceProgressInput
+  >;
+};
+
+export type TraineeProfileUpdateWithoutResourceProgressInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  dateOfBirth?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  passportNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  emergencyContactName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  emergencyContactPhone?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  user?: Prisma.UserUpdateOneRequiredWithoutTraineeProfileNestedInput;
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
+  certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
+  skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
+  roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
+  feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
+  availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
+};
+
+export type TraineeProfileUncheckedUpdateWithoutResourceProgressInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  dateOfBirth?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  passportNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  birthCertificateNumber?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  emergencyContactName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  emergencyContactPhone?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutExamAttemptsInput = {
@@ -2386,11 +2697,13 @@ export type TraineeProfileCreateWithoutExamAttemptsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutExamAttemptsInput = {
@@ -2413,11 +2726,13 @@ export type TraineeProfileUncheckedCreateWithoutExamAttemptsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutExamAttemptsInput = {
@@ -2488,11 +2803,13 @@ export type TraineeProfileUpdateWithoutExamAttemptsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutExamAttemptsInput = {
@@ -2535,11 +2852,13 @@ export type TraineeProfileUncheckedUpdateWithoutExamAttemptsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileCreateWithoutAvailabilityInput = {
@@ -2562,11 +2881,13 @@ export type TraineeProfileCreateWithoutAvailabilityInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutAvailabilityInput = {
@@ -2589,11 +2910,13 @@ export type TraineeProfileUncheckedCreateWithoutAvailabilityInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutAvailabilityInput = {
@@ -2664,11 +2987,13 @@ export type TraineeProfileUpdateWithoutAvailabilityInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutAvailabilityInput = {
@@ -2711,12 +3036,211 @@ export type TraineeProfileUncheckedUpdateWithoutAvailabilityInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
+
+export type TraineeProfileCreateWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    id?: string;
+    referenceId: string;
+    dateOfBirth?: Date | string | null;
+    nationalId?: string | null;
+    faydaId?: string | null;
+    passportNumber?: string | null;
+    birthCertificateNumber?: string | null;
+    highestGrade?: number | null;
+    preferredLanguage?: string;
+    photoUrl?: string | null;
+    emergencyContactName?: string | null;
+    emergencyContactPhone?: string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    deletedAt?: Date | string | null;
+    user: Prisma.UserCreateNestedOneWithoutTraineeProfileInput;
+    enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
+    certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
+    lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+    resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
+    examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
+    skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
+    practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
+    roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
+    feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
+    availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  };
+
+export type TraineeProfileUncheckedCreateWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    id?: string;
+    referenceId: string;
+    userId: string;
+    dateOfBirth?: Date | string | null;
+    nationalId?: string | null;
+    faydaId?: string | null;
+    passportNumber?: string | null;
+    birthCertificateNumber?: string | null;
+    highestGrade?: number | null;
+    preferredLanguage?: string;
+    photoUrl?: string | null;
+    emergencyContactName?: string | null;
+    emergencyContactPhone?: string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    deletedAt?: Date | string | null;
+    enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
+    availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  };
+
+export type TraineeProfileCreateOrConnectWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    where: Prisma.TraineeProfileWhereUniqueInput;
+    create: Prisma.XOR<
+      Prisma.TraineeProfileCreateWithoutTransportAuthoritySubmissionStudentsInput,
+      Prisma.TraineeProfileUncheckedCreateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+  };
+
+export type TraineeProfileUpsertWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    update: Prisma.XOR<
+      Prisma.TraineeProfileUpdateWithoutTransportAuthoritySubmissionStudentsInput,
+      Prisma.TraineeProfileUncheckedUpdateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+    create: Prisma.XOR<
+      Prisma.TraineeProfileCreateWithoutTransportAuthoritySubmissionStudentsInput,
+      Prisma.TraineeProfileUncheckedCreateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+    where?: Prisma.TraineeProfileWhereInput;
+  };
+
+export type TraineeProfileUpdateToOneWithWhereWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    where?: Prisma.TraineeProfileWhereInput;
+    data: Prisma.XOR<
+      Prisma.TraineeProfileUpdateWithoutTransportAuthoritySubmissionStudentsInput,
+      Prisma.TraineeProfileUncheckedUpdateWithoutTransportAuthoritySubmissionStudentsInput
+    >;
+  };
+
+export type TraineeProfileUpdateWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+    dateOfBirth?:
+      | Prisma.NullableDateTimeFieldUpdateOperationsInput
+      | Date
+      | string
+      | null;
+    nationalId?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    passportNumber?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    birthCertificateNumber?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+    photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    emergencyContactName?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    emergencyContactPhone?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    deletedAt?:
+      | Prisma.NullableDateTimeFieldUpdateOperationsInput
+      | Date
+      | string
+      | null;
+    user?: Prisma.UserUpdateOneRequiredWithoutTraineeProfileNestedInput;
+    enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
+    certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
+    lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+    resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
+    examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
+    skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
+    practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
+    roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
+    feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
+    availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  };
+
+export type TraineeProfileUncheckedUpdateWithoutTransportAuthoritySubmissionStudentsInput =
+  {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    dateOfBirth?:
+      | Prisma.NullableDateTimeFieldUpdateOperationsInput
+      | Date
+      | string
+      | null;
+    nationalId?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    faydaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    passportNumber?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    birthCertificateNumber?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    highestGrade?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    preferredLanguage?: Prisma.StringFieldUpdateOperationsInput | string;
+    photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    emergencyContactName?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    emergencyContactPhone?:
+      | Prisma.NullableStringFieldUpdateOperationsInput
+      | string
+      | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    deletedAt?:
+      | Prisma.NullableDateTimeFieldUpdateOperationsInput
+      | Date
+      | string
+      | null;
+    enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+    availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  };
 
 export type TraineeProfileCreateWithoutUserInput = {
   id?: string;
@@ -2737,12 +3261,14 @@ export type TraineeProfileCreateWithoutUserInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileUncheckedCreateWithoutUserInput = {
@@ -2764,12 +3290,14 @@ export type TraineeProfileUncheckedCreateWithoutUserInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutTraineeProfileInput;
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutTraineeProfileInput;
   examAttempts?: Prisma.ExamAttemptUncheckedCreateNestedManyWithoutTraineeProfileInput;
   skillScores?: Prisma.SkillScoreUncheckedCreateNestedManyWithoutTraineeProfileInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedCreateNestedManyWithoutTraineeProfileInput;
   roadTests?: Prisma.RoadTestUncheckedCreateNestedManyWithoutTraineeProfileInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedCreateNestedManyWithoutTraineeProfileInput;
   availability?: Prisma.TraineeAvailabilityUncheckedCreateNestedManyWithoutTraineeProfileInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateNestedManyWithoutTraineeProfileInput;
 };
 
 export type TraineeProfileCreateOrConnectWithoutUserInput = {
@@ -2839,12 +3367,14 @@ export type TraineeProfileUpdateWithoutUserInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 export type TraineeProfileUncheckedUpdateWithoutUserInput = {
@@ -2886,12 +3416,14 @@ export type TraineeProfileUncheckedUpdateWithoutUserInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  resourceProgress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   examAttempts?: Prisma.ExamAttemptUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   skillScores?: Prisma.SkillScoreUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   practicalAssessments?: Prisma.PracticalAssessmentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   roadTests?: Prisma.RoadTestUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   feedbackGiven?: Prisma.FeedbackRatingUncheckedUpdateManyWithoutTraineeProfileNestedInput;
   availability?: Prisma.TraineeAvailabilityUncheckedUpdateManyWithoutTraineeProfileNestedInput;
+  transportAuthoritySubmissionStudents?: Prisma.TransportAuthoritySubmissionStudentUncheckedUpdateManyWithoutTraineeProfileNestedInput;
 };
 
 /**
@@ -2902,12 +3434,14 @@ export type TraineeProfileCountOutputType = {
   enrollments: number;
   certificates: number;
   lessonProgress: number;
+  resourceProgress: number;
   examAttempts: number;
   skillScores: number;
   practicalAssessments: number;
   roadTests: number;
   feedbackGiven: number;
   availability: number;
+  transportAuthoritySubmissionStudents: number;
 };
 
 export type TraineeProfileCountOutputTypeSelect<
@@ -2919,6 +3453,9 @@ export type TraineeProfileCountOutputTypeSelect<
   lessonProgress?:
     | boolean
     | TraineeProfileCountOutputTypeCountLessonProgressArgs;
+  resourceProgress?:
+    | boolean
+    | TraineeProfileCountOutputTypeCountResourceProgressArgs;
   examAttempts?: boolean | TraineeProfileCountOutputTypeCountExamAttemptsArgs;
   skillScores?: boolean | TraineeProfileCountOutputTypeCountSkillScoresArgs;
   practicalAssessments?:
@@ -2927,6 +3464,9 @@ export type TraineeProfileCountOutputTypeSelect<
   roadTests?: boolean | TraineeProfileCountOutputTypeCountRoadTestsArgs;
   feedbackGiven?: boolean | TraineeProfileCountOutputTypeCountFeedbackGivenArgs;
   availability?: boolean | TraineeProfileCountOutputTypeCountAvailabilityArgs;
+  transportAuthoritySubmissionStudents?:
+    | boolean
+    | TraineeProfileCountOutputTypeCountTransportAuthoritySubmissionStudentsArgs;
 };
 
 /**
@@ -2970,6 +3510,16 @@ export type TraineeProfileCountOutputTypeCountLessonProgressArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.LessonProgressWhereInput;
+};
+
+/**
+ * TraineeProfileCountOutputType without action
+ */
+export type TraineeProfileCountOutputTypeCountResourceProgressArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ResourceProgressWhereInput;
 };
 
 /**
@@ -3032,6 +3582,16 @@ export type TraineeProfileCountOutputTypeCountAvailabilityArgs<
   where?: Prisma.TraineeAvailabilityWhereInput;
 };
 
+/**
+ * TraineeProfileCountOutputType without action
+ */
+export type TraineeProfileCountOutputTypeCountTransportAuthoritySubmissionStudentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.TransportAuthoritySubmissionStudentWhereInput;
+};
+
 export type TraineeProfileSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -3059,6 +3619,9 @@ export type TraineeProfileSelect<
     lessonProgress?:
       | boolean
       | Prisma.TraineeProfile$lessonProgressArgs<ExtArgs>;
+    resourceProgress?:
+      | boolean
+      | Prisma.TraineeProfile$resourceProgressArgs<ExtArgs>;
     examAttempts?: boolean | Prisma.TraineeProfile$examAttemptsArgs<ExtArgs>;
     skillScores?: boolean | Prisma.TraineeProfile$skillScoresArgs<ExtArgs>;
     practicalAssessments?:
@@ -3067,6 +3630,9 @@ export type TraineeProfileSelect<
     roadTests?: boolean | Prisma.TraineeProfile$roadTestsArgs<ExtArgs>;
     feedbackGiven?: boolean | Prisma.TraineeProfile$feedbackGivenArgs<ExtArgs>;
     availability?: boolean | Prisma.TraineeProfile$availabilityArgs<ExtArgs>;
+    transportAuthoritySubmissionStudents?:
+      | boolean
+      | Prisma.TraineeProfile$transportAuthoritySubmissionStudentsArgs<ExtArgs>;
     _count?: boolean | Prisma.TraineeProfileCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['traineeProfile']
@@ -3173,6 +3739,9 @@ export type TraineeProfileInclude<
   enrollments?: boolean | Prisma.TraineeProfile$enrollmentsArgs<ExtArgs>;
   certificates?: boolean | Prisma.TraineeProfile$certificatesArgs<ExtArgs>;
   lessonProgress?: boolean | Prisma.TraineeProfile$lessonProgressArgs<ExtArgs>;
+  resourceProgress?:
+    | boolean
+    | Prisma.TraineeProfile$resourceProgressArgs<ExtArgs>;
   examAttempts?: boolean | Prisma.TraineeProfile$examAttemptsArgs<ExtArgs>;
   skillScores?: boolean | Prisma.TraineeProfile$skillScoresArgs<ExtArgs>;
   practicalAssessments?:
@@ -3181,6 +3750,9 @@ export type TraineeProfileInclude<
   roadTests?: boolean | Prisma.TraineeProfile$roadTestsArgs<ExtArgs>;
   feedbackGiven?: boolean | Prisma.TraineeProfile$feedbackGivenArgs<ExtArgs>;
   availability?: boolean | Prisma.TraineeProfile$availabilityArgs<ExtArgs>;
+  transportAuthoritySubmissionStudents?:
+    | boolean
+    | Prisma.TraineeProfile$transportAuthoritySubmissionStudentsArgs<ExtArgs>;
   _count?: boolean | Prisma.TraineeProfileCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type TraineeProfileIncludeCreateManyAndReturn<
@@ -3206,12 +3778,14 @@ export type $TraineeProfilePayload<
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[];
     certificates: Prisma.$CertificatePayload<ExtArgs>[];
     lessonProgress: Prisma.$LessonProgressPayload<ExtArgs>[];
+    resourceProgress: Prisma.$ResourceProgressPayload<ExtArgs>[];
     examAttempts: Prisma.$ExamAttemptPayload<ExtArgs>[];
     skillScores: Prisma.$SkillScorePayload<ExtArgs>[];
     practicalAssessments: Prisma.$PracticalAssessmentPayload<ExtArgs>[];
     roadTests: Prisma.$RoadTestPayload<ExtArgs>[];
     feedbackGiven: Prisma.$FeedbackRatingPayload<ExtArgs>[];
     availability: Prisma.$TraineeAvailabilityPayload<ExtArgs>[];
+    transportAuthoritySubmissionStudents: Prisma.$TransportAuthoritySubmissionStudentPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -3842,6 +4416,22 @@ export interface Prisma__TraineeProfileClient<
       >
     | Null
   >;
+  resourceProgress<
+    T extends Prisma.TraineeProfile$resourceProgressArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TraineeProfile$resourceProgressArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ResourceProgressPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   examAttempts<T extends Prisma.TraineeProfile$examAttemptsArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.TraineeProfile$examAttemptsArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
@@ -3909,6 +4499,24 @@ export interface Prisma__TraineeProfileClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$TraineeAvailabilityPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  transportAuthoritySubmissionStudents<
+    T extends
+      Prisma.TraineeProfile$transportAuthoritySubmissionStudentsArgs<ExtArgs> =
+      {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TraineeProfile$transportAuthoritySubmissionStudentsArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$TransportAuthoritySubmissionStudentPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -4537,6 +5145,37 @@ export type TraineeProfile$lessonProgressArgs<
 };
 
 /**
+ * TraineeProfile.resourceProgress
+ */
+export type TraineeProfile$resourceProgressArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ResourceProgress
+   */
+  select?: Prisma.ResourceProgressSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ResourceProgress
+   */
+  omit?: Prisma.ResourceProgressOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResourceProgressInclude<ExtArgs> | null;
+  where?: Prisma.ResourceProgressWhereInput;
+  orderBy?:
+    | Prisma.ResourceProgressOrderByWithRelationInput
+    | Prisma.ResourceProgressOrderByWithRelationInput[];
+  cursor?: Prisma.ResourceProgressWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ResourceProgressScalarFieldEnum
+    | Prisma.ResourceProgressScalarFieldEnum[];
+};
+
+/**
  * TraineeProfile.examAttempts
  */
 export type TraineeProfile$examAttemptsArgs<
@@ -4718,6 +5357,37 @@ export type TraineeProfile$availabilityArgs<
   distinct?:
     | Prisma.TraineeAvailabilityScalarFieldEnum
     | Prisma.TraineeAvailabilityScalarFieldEnum[];
+};
+
+/**
+ * TraineeProfile.transportAuthoritySubmissionStudents
+ */
+export type TraineeProfile$transportAuthoritySubmissionStudentsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the TransportAuthoritySubmissionStudent
+   */
+  select?: Prisma.TransportAuthoritySubmissionStudentSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the TransportAuthoritySubmissionStudent
+   */
+  omit?: Prisma.TransportAuthoritySubmissionStudentOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransportAuthoritySubmissionStudentInclude<ExtArgs> | null;
+  where?: Prisma.TransportAuthoritySubmissionStudentWhereInput;
+  orderBy?:
+    | Prisma.TransportAuthoritySubmissionStudentOrderByWithRelationInput
+    | Prisma.TransportAuthoritySubmissionStudentOrderByWithRelationInput[];
+  cursor?: Prisma.TransportAuthoritySubmissionStudentWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.TransportAuthoritySubmissionStudentScalarFieldEnum
+    | Prisma.TransportAuthoritySubmissionStudentScalarFieldEnum[];
 };
 
 /**

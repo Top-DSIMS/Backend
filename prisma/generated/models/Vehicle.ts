@@ -58,6 +58,7 @@ export type VehicleMinAggregateOutputType = {
   vin: string | null;
   make: string | null;
   model: string | null;
+  vehicleType: string | null;
   year: number | null;
   color: string | null;
   licenseClass: $Enums.LicenseClass | null;
@@ -93,6 +94,7 @@ export type VehicleMaxAggregateOutputType = {
   vin: string | null;
   make: string | null;
   model: string | null;
+  vehicleType: string | null;
   year: number | null;
   color: string | null;
   licenseClass: $Enums.LicenseClass | null;
@@ -128,6 +130,7 @@ export type VehicleCountAggregateOutputType = {
   vin: number;
   make: number;
   model: number;
+  vehicleType: number;
   year: number;
   color: number;
   licenseClass: number;
@@ -188,6 +191,7 @@ export type VehicleMinAggregateInputType = {
   vin?: true;
   make?: true;
   model?: true;
+  vehicleType?: true;
   year?: true;
   color?: true;
   licenseClass?: true;
@@ -223,6 +227,7 @@ export type VehicleMaxAggregateInputType = {
   vin?: true;
   make?: true;
   model?: true;
+  vehicleType?: true;
   year?: true;
   color?: true;
   licenseClass?: true;
@@ -258,6 +263,7 @@ export type VehicleCountAggregateInputType = {
   vin?: true;
   make?: true;
   model?: true;
+  vehicleType?: true;
   year?: true;
   color?: true;
   licenseClass?: true;
@@ -387,6 +393,7 @@ export type VehicleGroupByOutputType = {
   vin: string | null;
   make: string | null;
   model: string | null;
+  vehicleType: string | null;
   year: number | null;
   color: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -443,6 +450,7 @@ export type VehicleWhereInput = {
   vin?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   make?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   model?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
+  vehicleType?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   year?: Prisma.IntNullableFilter<'Vehicle'> | number | null;
   color?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   licenseClass?: Prisma.EnumLicenseClassFilter<'Vehicle'> | $Enums.LicenseClass;
@@ -535,6 +543,9 @@ export type VehicleWhereInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogListRelationFilter;
   sessions?: Prisma.TrainingSessionListRelationFilter;
   fuelRequests?: Prisma.FuelRequestListRelationFilter;
+  fuelTopUps?: Prisma.FuelTopUpRequestListRelationFilter;
+  fuelExpenses?: Prisma.FuelExpenseListRelationFilter;
+  locationPings?: Prisma.VehicleLocationPingListRelationFilter;
   maintenanceRecords?: Prisma.MaintenanceRecordListRelationFilter;
   workOrders?: Prisma.WorkOrderListRelationFilter;
   accidentReports?: Prisma.AccidentReportListRelationFilter;
@@ -555,6 +566,7 @@ export type VehicleOrderByWithRelationInput = {
   vin?: Prisma.SortOrderInput | Prisma.SortOrder;
   make?: Prisma.SortOrderInput | Prisma.SortOrder;
   model?: Prisma.SortOrderInput | Prisma.SortOrder;
+  vehicleType?: Prisma.SortOrderInput | Prisma.SortOrder;
   year?: Prisma.SortOrderInput | Prisma.SortOrder;
   color?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -587,6 +599,9 @@ export type VehicleOrderByWithRelationInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogOrderByRelationAggregateInput;
   sessions?: Prisma.TrainingSessionOrderByRelationAggregateInput;
   fuelRequests?: Prisma.FuelRequestOrderByRelationAggregateInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestOrderByRelationAggregateInput;
+  fuelExpenses?: Prisma.FuelExpenseOrderByRelationAggregateInput;
+  locationPings?: Prisma.VehicleLocationPingOrderByRelationAggregateInput;
   maintenanceRecords?: Prisma.MaintenanceRecordOrderByRelationAggregateInput;
   workOrders?: Prisma.WorkOrderOrderByRelationAggregateInput;
   accidentReports?: Prisma.AccidentReportOrderByRelationAggregateInput;
@@ -611,6 +626,7 @@ export type VehicleWhereUniqueInput = Prisma.AtLeast<
     branchId?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
     make?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
     model?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
+    vehicleType?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
     year?: Prisma.IntNullableFilter<'Vehicle'> | number | null;
     color?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
     licenseClass?:
@@ -705,6 +721,9 @@ export type VehicleWhereUniqueInput = Prisma.AtLeast<
     trainerStatusLogs?: Prisma.TrainerVehicleStatusLogListRelationFilter;
     sessions?: Prisma.TrainingSessionListRelationFilter;
     fuelRequests?: Prisma.FuelRequestListRelationFilter;
+    fuelTopUps?: Prisma.FuelTopUpRequestListRelationFilter;
+    fuelExpenses?: Prisma.FuelExpenseListRelationFilter;
+    locationPings?: Prisma.VehicleLocationPingListRelationFilter;
     maintenanceRecords?: Prisma.MaintenanceRecordListRelationFilter;
     workOrders?: Prisma.WorkOrderListRelationFilter;
     accidentReports?: Prisma.AccidentReportListRelationFilter;
@@ -727,6 +746,7 @@ export type VehicleOrderByWithAggregationInput = {
   vin?: Prisma.SortOrderInput | Prisma.SortOrder;
   make?: Prisma.SortOrderInput | Prisma.SortOrder;
   model?: Prisma.SortOrderInput | Prisma.SortOrder;
+  vehicleType?: Prisma.SortOrderInput | Prisma.SortOrder;
   year?: Prisma.SortOrderInput | Prisma.SortOrder;
   color?: Prisma.SortOrderInput | Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -777,6 +797,10 @@ export type VehicleScalarWhereWithAggregatesInput = {
   vin?: Prisma.StringNullableWithAggregatesFilter<'Vehicle'> | string | null;
   make?: Prisma.StringNullableWithAggregatesFilter<'Vehicle'> | string | null;
   model?: Prisma.StringNullableWithAggregatesFilter<'Vehicle'> | string | null;
+  vehicleType?:
+    | Prisma.StringNullableWithAggregatesFilter<'Vehicle'>
+    | string
+    | null;
   year?: Prisma.IntNullableWithAggregatesFilter<'Vehicle'> | number | null;
   color?: Prisma.StringNullableWithAggregatesFilter<'Vehicle'> | string | null;
   licenseClass?:
@@ -885,6 +909,7 @@ export type VehicleCreateInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -932,6 +957,9 @@ export type VehicleCreateInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -952,6 +980,7 @@ export type VehicleUncheckedCreateInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -998,6 +1027,9 @@ export type VehicleUncheckedCreateInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -1017,6 +1049,7 @@ export type VehicleUpdateInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -1121,6 +1154,9 @@ export type VehicleUpdateInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -1141,6 +1177,7 @@ export type VehicleUncheckedUpdateInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -1244,6 +1281,9 @@ export type VehicleUncheckedUpdateInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -1264,6 +1304,7 @@ export type VehicleCreateManyInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -1313,6 +1354,7 @@ export type VehicleUpdateManyMutationInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -1420,6 +1462,7 @@ export type VehicleUncheckedUpdateManyInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -1532,6 +1575,7 @@ export type VehicleCountOrderByAggregateInput = {
   vin?: Prisma.SortOrder;
   make?: Prisma.SortOrder;
   model?: Prisma.SortOrder;
+  vehicleType?: Prisma.SortOrder;
   year?: Prisma.SortOrder;
   color?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -1579,6 +1623,7 @@ export type VehicleMaxOrderByAggregateInput = {
   vin?: Prisma.SortOrder;
   make?: Prisma.SortOrder;
   model?: Prisma.SortOrder;
+  vehicleType?: Prisma.SortOrder;
   year?: Prisma.SortOrder;
   color?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -1614,6 +1659,7 @@ export type VehicleMinOrderByAggregateInput = {
   vin?: Prisma.SortOrder;
   make?: Prisma.SortOrder;
   model?: Prisma.SortOrder;
+  vehicleType?: Prisma.SortOrder;
   year?: Prisma.SortOrder;
   color?: Prisma.SortOrder;
   licenseClass?: Prisma.SortOrder;
@@ -1653,6 +1699,11 @@ export type VehicleSumOrderByAggregateInput = {
   nextServiceDueOdo?: Prisma.SortOrder;
 };
 
+export type VehicleNullableScalarRelationFilter = {
+  is?: Prisma.VehicleWhereInput | null;
+  isNot?: Prisma.VehicleWhereInput | null;
+};
+
 export type VehicleListRelationFilter = {
   every?: Prisma.VehicleWhereInput;
   some?: Prisma.VehicleWhereInput;
@@ -1661,11 +1712,6 @@ export type VehicleListRelationFilter = {
 
 export type VehicleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder;
-};
-
-export type VehicleNullableScalarRelationFilter = {
-  is?: Prisma.VehicleWhereInput | null;
-  isNot?: Prisma.VehicleWhereInput | null;
 };
 
 export type VehicleCreateNestedOneWithoutAssignmentsInput = {
@@ -1970,6 +2016,88 @@ export type VehicleUpdateOneRequiredWithoutTyresNestedInput = {
   >;
 };
 
+export type VehicleCreateNestedOneWithoutFuelTopUpsInput = {
+  create?: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelTopUpsInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelTopUpsInput
+  >;
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutFuelTopUpsInput;
+  connect?: Prisma.VehicleWhereUniqueInput;
+};
+
+export type VehicleUpdateOneWithoutFuelTopUpsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelTopUpsInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelTopUpsInput
+  >;
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutFuelTopUpsInput;
+  upsert?: Prisma.VehicleUpsertWithoutFuelTopUpsInput;
+  disconnect?: Prisma.VehicleWhereInput | boolean;
+  delete?: Prisma.VehicleWhereInput | boolean;
+  connect?: Prisma.VehicleWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.VehicleUpdateToOneWithWhereWithoutFuelTopUpsInput,
+      Prisma.VehicleUpdateWithoutFuelTopUpsInput
+    >,
+    Prisma.VehicleUncheckedUpdateWithoutFuelTopUpsInput
+  >;
+};
+
+export type VehicleCreateNestedOneWithoutFuelExpensesInput = {
+  create?: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelExpensesInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelExpensesInput
+  >;
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutFuelExpensesInput;
+  connect?: Prisma.VehicleWhereUniqueInput;
+};
+
+export type VehicleUpdateOneWithoutFuelExpensesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelExpensesInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelExpensesInput
+  >;
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutFuelExpensesInput;
+  upsert?: Prisma.VehicleUpsertWithoutFuelExpensesInput;
+  disconnect?: Prisma.VehicleWhereInput | boolean;
+  delete?: Prisma.VehicleWhereInput | boolean;
+  connect?: Prisma.VehicleWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.VehicleUpdateToOneWithWhereWithoutFuelExpensesInput,
+      Prisma.VehicleUpdateWithoutFuelExpensesInput
+    >,
+    Prisma.VehicleUncheckedUpdateWithoutFuelExpensesInput
+  >;
+};
+
+export type VehicleCreateNestedOneWithoutLocationPingsInput = {
+  create?: Prisma.XOR<
+    Prisma.VehicleCreateWithoutLocationPingsInput,
+    Prisma.VehicleUncheckedCreateWithoutLocationPingsInput
+  >;
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutLocationPingsInput;
+  connect?: Prisma.VehicleWhereUniqueInput;
+};
+
+export type VehicleUpdateOneRequiredWithoutLocationPingsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.VehicleCreateWithoutLocationPingsInput,
+    Prisma.VehicleUncheckedCreateWithoutLocationPingsInput
+  >;
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutLocationPingsInput;
+  upsert?: Prisma.VehicleUpsertWithoutLocationPingsInput;
+  connect?: Prisma.VehicleWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.VehicleUpdateToOneWithWhereWithoutLocationPingsInput,
+      Prisma.VehicleUpdateWithoutLocationPingsInput
+    >,
+    Prisma.VehicleUncheckedUpdateWithoutLocationPingsInput
+  >;
+};
+
 export type VehicleCreateNestedManyWithoutBranchInput = {
   create?:
     | Prisma.XOR<
@@ -2204,6 +2332,7 @@ export type VehicleCreateWithoutAssignmentsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -2251,6 +2380,9 @@ export type VehicleCreateWithoutAssignmentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -2270,6 +2402,7 @@ export type VehicleUncheckedCreateWithoutAssignmentsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -2316,6 +2449,9 @@ export type VehicleUncheckedCreateWithoutAssignmentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -2362,6 +2498,7 @@ export type VehicleUpdateWithoutAssignmentsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -2466,6 +2603,9 @@ export type VehicleUpdateWithoutAssignmentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -2485,6 +2625,7 @@ export type VehicleUncheckedUpdateWithoutAssignmentsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -2588,6 +2729,9 @@ export type VehicleUncheckedUpdateWithoutAssignmentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -2606,6 +2750,7 @@ export type VehicleCreateWithoutPreTripInspectionsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -2653,6 +2798,9 @@ export type VehicleCreateWithoutPreTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -2672,6 +2820,7 @@ export type VehicleUncheckedCreateWithoutPreTripInspectionsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -2718,6 +2867,9 @@ export type VehicleUncheckedCreateWithoutPreTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -2764,6 +2916,7 @@ export type VehicleUpdateWithoutPreTripInspectionsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -2868,6 +3021,9 @@ export type VehicleUpdateWithoutPreTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -2887,6 +3043,7 @@ export type VehicleUncheckedUpdateWithoutPreTripInspectionsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -2990,6 +3147,9 @@ export type VehicleUncheckedUpdateWithoutPreTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -3008,6 +3168,7 @@ export type VehicleCreateWithoutPostTripInspectionsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -3055,6 +3216,9 @@ export type VehicleCreateWithoutPostTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -3074,6 +3238,7 @@ export type VehicleUncheckedCreateWithoutPostTripInspectionsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -3120,6 +3285,9 @@ export type VehicleUncheckedCreateWithoutPostTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -3166,6 +3334,7 @@ export type VehicleUpdateWithoutPostTripInspectionsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -3270,6 +3439,9 @@ export type VehicleUpdateWithoutPostTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -3289,6 +3461,7 @@ export type VehicleUncheckedUpdateWithoutPostTripInspectionsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -3392,6 +3565,9 @@ export type VehicleUncheckedUpdateWithoutPostTripInspectionsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -3410,6 +3586,7 @@ export type VehicleCreateWithoutStatusHistoryInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -3456,6 +3633,9 @@ export type VehicleCreateWithoutStatusHistoryInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -3476,6 +3656,7 @@ export type VehicleUncheckedCreateWithoutStatusHistoryInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -3521,6 +3702,9 @@ export type VehicleUncheckedCreateWithoutStatusHistoryInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -3568,6 +3752,7 @@ export type VehicleUpdateWithoutStatusHistoryInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -3671,6 +3856,9 @@ export type VehicleUpdateWithoutStatusHistoryInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -3691,6 +3879,7 @@ export type VehicleUncheckedUpdateWithoutStatusHistoryInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -3793,6 +3982,9 @@ export type VehicleUncheckedUpdateWithoutStatusHistoryInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -3812,6 +4004,7 @@ export type VehicleCreateWithoutDocumentsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -3858,6 +4051,9 @@ export type VehicleCreateWithoutDocumentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -3878,6 +4074,7 @@ export type VehicleUncheckedCreateWithoutDocumentsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -3923,6 +4120,9 @@ export type VehicleUncheckedCreateWithoutDocumentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -3970,6 +4170,7 @@ export type VehicleUpdateWithoutDocumentsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -4073,6 +4274,9 @@ export type VehicleUpdateWithoutDocumentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -4093,6 +4297,7 @@ export type VehicleUncheckedUpdateWithoutDocumentsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -4195,6 +4400,9 @@ export type VehicleUncheckedUpdateWithoutDocumentsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -4214,6 +4422,7 @@ export type VehicleCreateWithoutOdometerLogsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -4260,6 +4469,9 @@ export type VehicleCreateWithoutOdometerLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -4280,6 +4492,7 @@ export type VehicleUncheckedCreateWithoutOdometerLogsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -4325,6 +4538,9 @@ export type VehicleUncheckedCreateWithoutOdometerLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -4372,6 +4588,7 @@ export type VehicleUpdateWithoutOdometerLogsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -4475,6 +4692,9 @@ export type VehicleUpdateWithoutOdometerLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -4495,6 +4715,7 @@ export type VehicleUncheckedUpdateWithoutOdometerLogsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -4597,6 +4818,9 @@ export type VehicleUncheckedUpdateWithoutOdometerLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -4616,6 +4840,7 @@ export type VehicleCreateWithoutTrainerStatusLogsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -4662,6 +4887,9 @@ export type VehicleCreateWithoutTrainerStatusLogsInput = {
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -4682,6 +4910,7 @@ export type VehicleUncheckedCreateWithoutTrainerStatusLogsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -4727,6 +4956,9 @@ export type VehicleUncheckedCreateWithoutTrainerStatusLogsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -4774,6 +5006,7 @@ export type VehicleUpdateWithoutTrainerStatusLogsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -4877,6 +5110,9 @@ export type VehicleUpdateWithoutTrainerStatusLogsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -4897,6 +5133,7 @@ export type VehicleUncheckedUpdateWithoutTrainerStatusLogsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -4999,6 +5236,9 @@ export type VehicleUncheckedUpdateWithoutTrainerStatusLogsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -5018,6 +5258,7 @@ export type VehicleCreateWithoutFuelRequestsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -5064,6 +5305,9 @@ export type VehicleCreateWithoutFuelRequestsInput = {
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -5084,6 +5328,7 @@ export type VehicleUncheckedCreateWithoutFuelRequestsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -5129,6 +5374,9 @@ export type VehicleUncheckedCreateWithoutFuelRequestsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -5176,6 +5424,7 @@ export type VehicleUpdateWithoutFuelRequestsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -5279,6 +5528,9 @@ export type VehicleUpdateWithoutFuelRequestsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutVehicleNestedInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -5299,6 +5551,7 @@ export type VehicleUncheckedUpdateWithoutFuelRequestsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -5401,6 +5654,9 @@ export type VehicleUncheckedUpdateWithoutFuelRequestsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -5420,6 +5676,7 @@ export type VehicleCreateWithoutWorkOrdersInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -5467,6 +5724,9 @@ export type VehicleCreateWithoutWorkOrdersInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutVehicleInput;
@@ -5486,6 +5746,7 @@ export type VehicleUncheckedCreateWithoutWorkOrdersInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -5532,6 +5793,9 @@ export type VehicleUncheckedCreateWithoutWorkOrdersInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutVehicleInput;
@@ -5578,6 +5842,7 @@ export type VehicleUpdateWithoutWorkOrdersInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -5682,6 +5947,9 @@ export type VehicleUpdateWithoutWorkOrdersInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutVehicleNestedInput;
@@ -5701,6 +5969,7 @@ export type VehicleUncheckedUpdateWithoutWorkOrdersInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -5804,6 +6073,9 @@ export type VehicleUncheckedUpdateWithoutWorkOrdersInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -5822,6 +6094,7 @@ export type VehicleCreateWithoutMaintenanceRecordsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -5869,6 +6142,9 @@ export type VehicleCreateWithoutMaintenanceRecordsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutVehicleInput;
@@ -5888,6 +6164,7 @@ export type VehicleUncheckedCreateWithoutMaintenanceRecordsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -5934,6 +6211,9 @@ export type VehicleUncheckedCreateWithoutMaintenanceRecordsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutVehicleInput;
@@ -5980,6 +6260,7 @@ export type VehicleUpdateWithoutMaintenanceRecordsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -6084,6 +6365,9 @@ export type VehicleUpdateWithoutMaintenanceRecordsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutVehicleNestedInput;
@@ -6103,6 +6387,7 @@ export type VehicleUncheckedUpdateWithoutMaintenanceRecordsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -6206,6 +6491,9 @@ export type VehicleUncheckedUpdateWithoutMaintenanceRecordsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -6224,6 +6512,7 @@ export type VehicleCreateWithoutTyresInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -6271,6 +6560,9 @@ export type VehicleCreateWithoutTyresInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -6290,6 +6582,7 @@ export type VehicleUncheckedCreateWithoutTyresInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -6336,6 +6629,9 @@ export type VehicleUncheckedCreateWithoutTyresInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -6382,6 +6678,7 @@ export type VehicleUpdateWithoutTyresInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -6486,6 +6783,9 @@ export type VehicleUpdateWithoutTyresInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -6505,6 +6805,7 @@ export type VehicleUncheckedUpdateWithoutTyresInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -6608,6 +6909,9 @@ export type VehicleUncheckedUpdateWithoutTyresInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -6619,13 +6923,14 @@ export type VehicleUncheckedUpdateWithoutTyresInput = {
   substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementVehicleNestedInput;
 };
 
-export type VehicleCreateWithoutBranchInput = {
+export type VehicleCreateWithoutFuelTopUpsInput = {
   id?: string;
   referenceId: string;
   plateNo: string;
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -6666,12 +6971,15 @@ export type VehicleCreateWithoutBranchInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   deletedAt?: Date | string | null;
+  branch?: Prisma.BranchCreateNestedOneWithoutVehiclesInput;
   statusHistory?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutVehicleInput;
   documents?: Prisma.VehicleDocumentCreateNestedManyWithoutVehicleInput;
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -6684,13 +6992,15 @@ export type VehicleCreateWithoutBranchInput = {
   substitutionsAsReplacement?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementVehicleInput;
 };
 
-export type VehicleUncheckedCreateWithoutBranchInput = {
+export type VehicleUncheckedCreateWithoutFuelTopUpsInput = {
   id?: string;
   referenceId: string;
+  branchId?: string | null;
   plateNo: string;
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -6737,6 +7047,1262 @@ export type VehicleUncheckedCreateWithoutBranchInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutVehicleInput;
+  tyres?: Prisma.TyreRegistryUncheckedCreateNestedManyWithoutVehicleInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutVehicleInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutVehicleInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutVehicleInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalVehicleInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementVehicleInput;
+};
+
+export type VehicleCreateOrConnectWithoutFuelTopUpsInput = {
+  where: Prisma.VehicleWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelTopUpsInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelTopUpsInput
+  >;
+};
+
+export type VehicleUpsertWithoutFuelTopUpsInput = {
+  update: Prisma.XOR<
+    Prisma.VehicleUpdateWithoutFuelTopUpsInput,
+    Prisma.VehicleUncheckedUpdateWithoutFuelTopUpsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelTopUpsInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelTopUpsInput
+  >;
+  where?: Prisma.VehicleWhereInput;
+};
+
+export type VehicleUpdateToOneWithWhereWithoutFuelTopUpsInput = {
+  where?: Prisma.VehicleWhereInput;
+  data: Prisma.XOR<
+    Prisma.VehicleUpdateWithoutFuelTopUpsInput,
+    Prisma.VehicleUncheckedUpdateWithoutFuelTopUpsInput
+  >;
+};
+
+export type VehicleUpdateWithoutFuelTopUpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string;
+  vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  transmission?:
+    | Prisma.EnumTransmissionTypeFieldUpdateOperationsInput
+    | $Enums.TransmissionType;
+  dualControl?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  baselineKmL?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  tankCapacityL?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: Prisma.EnumFuelTypeFieldUpdateOperationsInput | $Enums.FuelType;
+  serviceIntervalDays?: Prisma.IntFieldUpdateOperationsInput | number;
+  serviceIntervalKm?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  currentOdometer?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastRefuelOdo?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastServiceDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastServiceOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nextServiceDueOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?:
+    | Prisma.EnumVehicleStatusFieldUpdateOperationsInput
+    | $Enums.VehicleStatus;
+  statusSubstate?:
+    | Prisma.EnumVehicleSubstatusFieldUpdateOperationsInput
+    | $Enums.VehicleSubstatus;
+  insuranceExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  registrationExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roadworthyExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  retiredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  branch?: Prisma.BranchUpdateOneWithoutVehiclesNestedInput;
+  statusHistory?: Prisma.VehicleStatusHistoryUpdateManyWithoutVehicleNestedInput;
+  documents?: Prisma.VehicleDocumentUpdateManyWithoutVehicleNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutVehicleNestedInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
+  sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
+  fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutVehicleNestedInput;
+  tyres?: Prisma.TyreRegistryUpdateManyWithoutVehicleNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutVehicleNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutVehicleNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutVehicleNestedInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalVehicleNestedInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementVehicleNestedInput;
+};
+
+export type VehicleUncheckedUpdateWithoutFuelTopUpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string;
+  vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  transmission?:
+    | Prisma.EnumTransmissionTypeFieldUpdateOperationsInput
+    | $Enums.TransmissionType;
+  dualControl?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  baselineKmL?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  tankCapacityL?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: Prisma.EnumFuelTypeFieldUpdateOperationsInput | $Enums.FuelType;
+  serviceIntervalDays?: Prisma.IntFieldUpdateOperationsInput | number;
+  serviceIntervalKm?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  currentOdometer?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastRefuelOdo?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastServiceDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastServiceOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nextServiceDueOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?:
+    | Prisma.EnumVehicleStatusFieldUpdateOperationsInput
+    | $Enums.VehicleStatus;
+  statusSubstate?:
+    | Prisma.EnumVehicleSubstatusFieldUpdateOperationsInput
+    | $Enums.VehicleSubstatus;
+  insuranceExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  registrationExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roadworthyExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  retiredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  statusHistory?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutVehicleNestedInput;
+  documents?: Prisma.VehicleDocumentUncheckedUpdateManyWithoutVehicleNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutVehicleNestedInput;
+  tyres?: Prisma.TyreRegistryUncheckedUpdateManyWithoutVehicleNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutVehicleNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutVehicleNestedInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalVehicleNestedInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementVehicleNestedInput;
+};
+
+export type VehicleCreateWithoutFuelExpensesInput = {
+  id?: string;
+  referenceId: string;
+  plateNo: string;
+  vin?: string | null;
+  make?: string | null;
+  model?: string | null;
+  vehicleType?: string | null;
+  year?: number | null;
+  color?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  transmission?: $Enums.TransmissionType;
+  dualControl?: boolean;
+  baselineKmL: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  tankCapacityL?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: $Enums.FuelType;
+  serviceIntervalDays?: number;
+  serviceIntervalKm?: number | null;
+  currentOdometer?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastRefuelOdo?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastServiceDate?: Date | string | null;
+  lastServiceOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?: Date | string | null;
+  nextServiceDueOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?: $Enums.VehicleStatus;
+  statusSubstate?: $Enums.VehicleSubstatus;
+  insuranceExpiry?: Date | string | null;
+  registrationExpiry?: Date | string | null;
+  roadworthyExpiry?: Date | string | null;
+  retiredAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  branch?: Prisma.BranchCreateNestedOneWithoutVehiclesInput;
+  statusHistory?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutVehicleInput;
+  documents?: Prisma.VehicleDocumentCreateNestedManyWithoutVehicleInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
+  sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
+  fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
+  assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutVehicleInput;
+  tyres?: Prisma.TyreRegistryCreateNestedManyWithoutVehicleInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutVehicleInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutVehicleInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutVehicleInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalVehicleInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementVehicleInput;
+};
+
+export type VehicleUncheckedCreateWithoutFuelExpensesInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  plateNo: string;
+  vin?: string | null;
+  make?: string | null;
+  model?: string | null;
+  vehicleType?: string | null;
+  year?: number | null;
+  color?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  transmission?: $Enums.TransmissionType;
+  dualControl?: boolean;
+  baselineKmL: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  tankCapacityL?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: $Enums.FuelType;
+  serviceIntervalDays?: number;
+  serviceIntervalKm?: number | null;
+  currentOdometer?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastRefuelOdo?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastServiceDate?: Date | string | null;
+  lastServiceOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?: Date | string | null;
+  nextServiceDueOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?: $Enums.VehicleStatus;
+  statusSubstate?: $Enums.VehicleSubstatus;
+  insuranceExpiry?: Date | string | null;
+  registrationExpiry?: Date | string | null;
+  roadworthyExpiry?: Date | string | null;
+  retiredAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  statusHistory?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutVehicleInput;
+  documents?: Prisma.VehicleDocumentUncheckedCreateNestedManyWithoutVehicleInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
+  sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutVehicleInput;
+  tyres?: Prisma.TyreRegistryUncheckedCreateNestedManyWithoutVehicleInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutVehicleInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutVehicleInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutVehicleInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalVehicleInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementVehicleInput;
+};
+
+export type VehicleCreateOrConnectWithoutFuelExpensesInput = {
+  where: Prisma.VehicleWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelExpensesInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelExpensesInput
+  >;
+};
+
+export type VehicleUpsertWithoutFuelExpensesInput = {
+  update: Prisma.XOR<
+    Prisma.VehicleUpdateWithoutFuelExpensesInput,
+    Prisma.VehicleUncheckedUpdateWithoutFuelExpensesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.VehicleCreateWithoutFuelExpensesInput,
+    Prisma.VehicleUncheckedCreateWithoutFuelExpensesInput
+  >;
+  where?: Prisma.VehicleWhereInput;
+};
+
+export type VehicleUpdateToOneWithWhereWithoutFuelExpensesInput = {
+  where?: Prisma.VehicleWhereInput;
+  data: Prisma.XOR<
+    Prisma.VehicleUpdateWithoutFuelExpensesInput,
+    Prisma.VehicleUncheckedUpdateWithoutFuelExpensesInput
+  >;
+};
+
+export type VehicleUpdateWithoutFuelExpensesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string;
+  vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  transmission?:
+    | Prisma.EnumTransmissionTypeFieldUpdateOperationsInput
+    | $Enums.TransmissionType;
+  dualControl?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  baselineKmL?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  tankCapacityL?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: Prisma.EnumFuelTypeFieldUpdateOperationsInput | $Enums.FuelType;
+  serviceIntervalDays?: Prisma.IntFieldUpdateOperationsInput | number;
+  serviceIntervalKm?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  currentOdometer?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastRefuelOdo?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastServiceDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastServiceOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nextServiceDueOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?:
+    | Prisma.EnumVehicleStatusFieldUpdateOperationsInput
+    | $Enums.VehicleStatus;
+  statusSubstate?:
+    | Prisma.EnumVehicleSubstatusFieldUpdateOperationsInput
+    | $Enums.VehicleSubstatus;
+  insuranceExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  registrationExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roadworthyExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  retiredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  branch?: Prisma.BranchUpdateOneWithoutVehiclesNestedInput;
+  statusHistory?: Prisma.VehicleStatusHistoryUpdateManyWithoutVehicleNestedInput;
+  documents?: Prisma.VehicleDocumentUpdateManyWithoutVehicleNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutVehicleNestedInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
+  sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
+  fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutVehicleNestedInput;
+  tyres?: Prisma.TyreRegistryUpdateManyWithoutVehicleNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutVehicleNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutVehicleNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutVehicleNestedInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalVehicleNestedInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementVehicleNestedInput;
+};
+
+export type VehicleUncheckedUpdateWithoutFuelExpensesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string;
+  vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  transmission?:
+    | Prisma.EnumTransmissionTypeFieldUpdateOperationsInput
+    | $Enums.TransmissionType;
+  dualControl?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  baselineKmL?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  tankCapacityL?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: Prisma.EnumFuelTypeFieldUpdateOperationsInput | $Enums.FuelType;
+  serviceIntervalDays?: Prisma.IntFieldUpdateOperationsInput | number;
+  serviceIntervalKm?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  currentOdometer?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastRefuelOdo?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastServiceDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastServiceOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nextServiceDueOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?:
+    | Prisma.EnumVehicleStatusFieldUpdateOperationsInput
+    | $Enums.VehicleStatus;
+  statusSubstate?:
+    | Prisma.EnumVehicleSubstatusFieldUpdateOperationsInput
+    | $Enums.VehicleSubstatus;
+  insuranceExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  registrationExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roadworthyExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  retiredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  statusHistory?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutVehicleNestedInput;
+  documents?: Prisma.VehicleDocumentUncheckedUpdateManyWithoutVehicleNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutVehicleNestedInput;
+  tyres?: Prisma.TyreRegistryUncheckedUpdateManyWithoutVehicleNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutVehicleNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutVehicleNestedInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalVehicleNestedInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementVehicleNestedInput;
+};
+
+export type VehicleCreateWithoutLocationPingsInput = {
+  id?: string;
+  referenceId: string;
+  plateNo: string;
+  vin?: string | null;
+  make?: string | null;
+  model?: string | null;
+  vehicleType?: string | null;
+  year?: number | null;
+  color?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  transmission?: $Enums.TransmissionType;
+  dualControl?: boolean;
+  baselineKmL: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  tankCapacityL?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: $Enums.FuelType;
+  serviceIntervalDays?: number;
+  serviceIntervalKm?: number | null;
+  currentOdometer?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastRefuelOdo?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastServiceDate?: Date | string | null;
+  lastServiceOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?: Date | string | null;
+  nextServiceDueOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?: $Enums.VehicleStatus;
+  statusSubstate?: $Enums.VehicleSubstatus;
+  insuranceExpiry?: Date | string | null;
+  registrationExpiry?: Date | string | null;
+  roadworthyExpiry?: Date | string | null;
+  retiredAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  branch?: Prisma.BranchCreateNestedOneWithoutVehiclesInput;
+  statusHistory?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutVehicleInput;
+  documents?: Prisma.VehicleDocumentCreateNestedManyWithoutVehicleInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
+  sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
+  fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
+  assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutVehicleInput;
+  tyres?: Prisma.TyreRegistryCreateNestedManyWithoutVehicleInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutVehicleInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutVehicleInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutVehicleInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalVehicleInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementVehicleInput;
+};
+
+export type VehicleUncheckedCreateWithoutLocationPingsInput = {
+  id?: string;
+  referenceId: string;
+  branchId?: string | null;
+  plateNo: string;
+  vin?: string | null;
+  make?: string | null;
+  model?: string | null;
+  vehicleType?: string | null;
+  year?: number | null;
+  color?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  transmission?: $Enums.TransmissionType;
+  dualControl?: boolean;
+  baselineKmL: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  tankCapacityL?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: $Enums.FuelType;
+  serviceIntervalDays?: number;
+  serviceIntervalKm?: number | null;
+  currentOdometer?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastRefuelOdo?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastServiceDate?: Date | string | null;
+  lastServiceOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?: Date | string | null;
+  nextServiceDueOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?: $Enums.VehicleStatus;
+  statusSubstate?: $Enums.VehicleSubstatus;
+  insuranceExpiry?: Date | string | null;
+  registrationExpiry?: Date | string | null;
+  roadworthyExpiry?: Date | string | null;
+  retiredAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  statusHistory?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutVehicleInput;
+  documents?: Prisma.VehicleDocumentUncheckedCreateNestedManyWithoutVehicleInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
+  sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
+  accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutVehicleInput;
+  tyres?: Prisma.TyreRegistryUncheckedCreateNestedManyWithoutVehicleInput;
+  tripLogs?: Prisma.TripLogUncheckedCreateNestedManyWithoutVehicleInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedCreateNestedManyWithoutVehicleInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedCreateNestedManyWithoutVehicleInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutOriginalVehicleInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedCreateNestedManyWithoutReplacementVehicleInput;
+};
+
+export type VehicleCreateOrConnectWithoutLocationPingsInput = {
+  where: Prisma.VehicleWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.VehicleCreateWithoutLocationPingsInput,
+    Prisma.VehicleUncheckedCreateWithoutLocationPingsInput
+  >;
+};
+
+export type VehicleUpsertWithoutLocationPingsInput = {
+  update: Prisma.XOR<
+    Prisma.VehicleUpdateWithoutLocationPingsInput,
+    Prisma.VehicleUncheckedUpdateWithoutLocationPingsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.VehicleCreateWithoutLocationPingsInput,
+    Prisma.VehicleUncheckedCreateWithoutLocationPingsInput
+  >;
+  where?: Prisma.VehicleWhereInput;
+};
+
+export type VehicleUpdateToOneWithWhereWithoutLocationPingsInput = {
+  where?: Prisma.VehicleWhereInput;
+  data: Prisma.XOR<
+    Prisma.VehicleUpdateWithoutLocationPingsInput,
+    Prisma.VehicleUncheckedUpdateWithoutLocationPingsInput
+  >;
+};
+
+export type VehicleUpdateWithoutLocationPingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string;
+  vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  transmission?:
+    | Prisma.EnumTransmissionTypeFieldUpdateOperationsInput
+    | $Enums.TransmissionType;
+  dualControl?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  baselineKmL?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  tankCapacityL?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: Prisma.EnumFuelTypeFieldUpdateOperationsInput | $Enums.FuelType;
+  serviceIntervalDays?: Prisma.IntFieldUpdateOperationsInput | number;
+  serviceIntervalKm?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  currentOdometer?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastRefuelOdo?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastServiceDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastServiceOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nextServiceDueOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?:
+    | Prisma.EnumVehicleStatusFieldUpdateOperationsInput
+    | $Enums.VehicleStatus;
+  statusSubstate?:
+    | Prisma.EnumVehicleSubstatusFieldUpdateOperationsInput
+    | $Enums.VehicleSubstatus;
+  insuranceExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  registrationExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roadworthyExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  retiredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  branch?: Prisma.BranchUpdateOneWithoutVehiclesNestedInput;
+  statusHistory?: Prisma.VehicleStatusHistoryUpdateManyWithoutVehicleNestedInput;
+  documents?: Prisma.VehicleDocumentUpdateManyWithoutVehicleNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutVehicleNestedInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
+  sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
+  fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
+  accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutVehicleNestedInput;
+  tyres?: Prisma.TyreRegistryUpdateManyWithoutVehicleNestedInput;
+  tripLogs?: Prisma.TripLogUpdateManyWithoutVehicleNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUpdateManyWithoutVehicleNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUpdateManyWithoutVehicleNestedInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUpdateManyWithoutOriginalVehicleNestedInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUpdateManyWithoutReplacementVehicleNestedInput;
+};
+
+export type VehicleUncheckedUpdateWithoutLocationPingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string;
+  vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.EnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass;
+  transmission?:
+    | Prisma.EnumTransmissionTypeFieldUpdateOperationsInput
+    | $Enums.TransmissionType;
+  dualControl?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  baselineKmL?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  tankCapacityL?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: Prisma.EnumFuelTypeFieldUpdateOperationsInput | $Enums.FuelType;
+  serviceIntervalDays?: Prisma.IntFieldUpdateOperationsInput | number;
+  serviceIntervalKm?:
+    | Prisma.NullableIntFieldUpdateOperationsInput
+    | number
+    | null;
+  currentOdometer?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastRefuelOdo?:
+    | Prisma.DecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string;
+  lastServiceDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastServiceOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  nextServiceDueOdo?:
+    | Prisma.NullableDecimalFieldUpdateOperationsInput
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?:
+    | Prisma.EnumVehicleStatusFieldUpdateOperationsInput
+    | $Enums.VehicleStatus;
+  statusSubstate?:
+    | Prisma.EnumVehicleSubstatusFieldUpdateOperationsInput
+    | $Enums.VehicleSubstatus;
+  insuranceExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  registrationExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roadworthyExpiry?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  retiredAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  statusHistory?: Prisma.VehicleStatusHistoryUncheckedUpdateManyWithoutVehicleNestedInput;
+  documents?: Prisma.VehicleDocumentUncheckedUpdateManyWithoutVehicleNestedInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
+  accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
+  assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutVehicleNestedInput;
+  tyres?: Prisma.TyreRegistryUncheckedUpdateManyWithoutVehicleNestedInput;
+  tripLogs?: Prisma.TripLogUncheckedUpdateManyWithoutVehicleNestedInput;
+  preTripInspections?: Prisma.PreTripInspectionUncheckedUpdateManyWithoutVehicleNestedInput;
+  postTripInspections?: Prisma.PostTripInspectionUncheckedUpdateManyWithoutVehicleNestedInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutOriginalVehicleNestedInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionUncheckedUpdateManyWithoutReplacementVehicleNestedInput;
+};
+
+export type VehicleCreateWithoutBranchInput = {
+  id?: string;
+  referenceId: string;
+  plateNo: string;
+  vin?: string | null;
+  make?: string | null;
+  model?: string | null;
+  vehicleType?: string | null;
+  year?: number | null;
+  color?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  transmission?: $Enums.TransmissionType;
+  dualControl?: boolean;
+  baselineKmL: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  tankCapacityL?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: $Enums.FuelType;
+  serviceIntervalDays?: number;
+  serviceIntervalKm?: number | null;
+  currentOdometer?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastRefuelOdo?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastServiceDate?: Date | string | null;
+  lastServiceOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?: Date | string | null;
+  nextServiceDueOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?: $Enums.VehicleStatus;
+  statusSubstate?: $Enums.VehicleSubstatus;
+  insuranceExpiry?: Date | string | null;
+  registrationExpiry?: Date | string | null;
+  roadworthyExpiry?: Date | string | null;
+  retiredAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  statusHistory?: Prisma.VehicleStatusHistoryCreateNestedManyWithoutVehicleInput;
+  documents?: Prisma.VehicleDocumentCreateNestedManyWithoutVehicleInput;
+  odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
+  sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
+  fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
+  maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
+  accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
+  assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutVehicleInput;
+  tyres?: Prisma.TyreRegistryCreateNestedManyWithoutVehicleInput;
+  tripLogs?: Prisma.TripLogCreateNestedManyWithoutVehicleInput;
+  preTripInspections?: Prisma.PreTripInspectionCreateNestedManyWithoutVehicleInput;
+  postTripInspections?: Prisma.PostTripInspectionCreateNestedManyWithoutVehicleInput;
+  substitutionsAsOriginal?: Prisma.SessionSubstitutionCreateNestedManyWithoutOriginalVehicleInput;
+  substitutionsAsReplacement?: Prisma.SessionSubstitutionCreateNestedManyWithoutReplacementVehicleInput;
+};
+
+export type VehicleUncheckedCreateWithoutBranchInput = {
+  id?: string;
+  referenceId: string;
+  plateNo: string;
+  vin?: string | null;
+  make?: string | null;
+  model?: string | null;
+  vehicleType?: string | null;
+  year?: number | null;
+  color?: string | null;
+  licenseClass: $Enums.LicenseClass;
+  transmission?: $Enums.TransmissionType;
+  dualControl?: boolean;
+  baselineKmL: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  tankCapacityL?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  fuelType?: $Enums.FuelType;
+  serviceIntervalDays?: number;
+  serviceIntervalKm?: number | null;
+  currentOdometer?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastRefuelOdo?: runtime.Decimal | runtime.DecimalJsLike | number | string;
+  lastServiceDate?: Date | string | null;
+  lastServiceOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  nextServiceDueDate?: Date | string | null;
+  nextServiceDueOdo?:
+    | runtime.Decimal
+    | runtime.DecimalJsLike
+    | number
+    | string
+    | null;
+  status?: $Enums.VehicleStatus;
+  statusSubstate?: $Enums.VehicleSubstatus;
+  insuranceExpiry?: Date | string | null;
+  registrationExpiry?: Date | string | null;
+  roadworthyExpiry?: Date | string | null;
+  retiredAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  statusHistory?: Prisma.VehicleStatusHistoryUncheckedCreateNestedManyWithoutVehicleInput;
+  documents?: Prisma.VehicleDocumentUncheckedCreateNestedManyWithoutVehicleInput;
+  odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
+  trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
+  sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -6803,6 +8369,7 @@ export type VehicleScalarWhereInput = {
   vin?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   make?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   model?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
+  vehicleType?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   year?: Prisma.IntNullableFilter<'Vehicle'> | number | null;
   color?: Prisma.StringNullableFilter<'Vehicle'> | string | null;
   licenseClass?: Prisma.EnumLicenseClassFilter<'Vehicle'> | $Enums.LicenseClass;
@@ -6894,6 +8461,7 @@ export type VehicleCreateWithoutAccidentReportsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -6941,6 +8509,9 @@ export type VehicleCreateWithoutAccidentReportsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   assignments?: Prisma.AssetDriverAssignmentCreateNestedManyWithoutVehicleInput;
@@ -6960,6 +8531,7 @@ export type VehicleUncheckedCreateWithoutAccidentReportsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7006,6 +8578,9 @@ export type VehicleUncheckedCreateWithoutAccidentReportsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   assignments?: Prisma.AssetDriverAssignmentUncheckedCreateNestedManyWithoutVehicleInput;
@@ -7052,6 +8627,7 @@ export type VehicleUpdateWithoutAccidentReportsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -7156,6 +8732,9 @@ export type VehicleUpdateWithoutAccidentReportsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUpdateManyWithoutVehicleNestedInput;
@@ -7175,6 +8754,7 @@ export type VehicleUncheckedUpdateWithoutAccidentReportsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -7278,6 +8858,9 @@ export type VehicleUncheckedUpdateWithoutAccidentReportsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   assignments?: Prisma.AssetDriverAssignmentUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -7296,6 +8879,7 @@ export type VehicleCreateWithoutSessionsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7342,6 +8926,9 @@ export type VehicleCreateWithoutSessionsInput = {
   odometerLogs?: Prisma.OdometerStatusLogCreateNestedManyWithoutVehicleInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -7362,6 +8949,7 @@ export type VehicleUncheckedCreateWithoutSessionsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7407,6 +8995,9 @@ export type VehicleUncheckedCreateWithoutSessionsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -7454,6 +9045,7 @@ export type VehicleUpdateWithoutSessionsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -7557,6 +9149,9 @@ export type VehicleUpdateWithoutSessionsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUpdateManyWithoutVehicleNestedInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -7577,6 +9172,7 @@ export type VehicleUncheckedUpdateWithoutSessionsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -7679,6 +9275,9 @@ export type VehicleUncheckedUpdateWithoutSessionsInput = {
   odometerLogs?: Prisma.OdometerStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -7698,6 +9297,7 @@ export type VehicleCreateWithoutSubstitutionsAsOriginalInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7745,6 +9345,9 @@ export type VehicleCreateWithoutSubstitutionsAsOriginalInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -7764,6 +9367,7 @@ export type VehicleUncheckedCreateWithoutSubstitutionsAsOriginalInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7810,6 +9414,9 @@ export type VehicleUncheckedCreateWithoutSubstitutionsAsOriginalInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -7836,6 +9443,7 @@ export type VehicleCreateWithoutSubstitutionsAsReplacementInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7883,6 +9491,9 @@ export type VehicleCreateWithoutSubstitutionsAsReplacementInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -7902,6 +9513,7 @@ export type VehicleUncheckedCreateWithoutSubstitutionsAsReplacementInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -7948,6 +9560,9 @@ export type VehicleUncheckedCreateWithoutSubstitutionsAsReplacementInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -7994,6 +9609,7 @@ export type VehicleUpdateWithoutSubstitutionsAsOriginalInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -8098,6 +9714,9 @@ export type VehicleUpdateWithoutSubstitutionsAsOriginalInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -8117,6 +9736,7 @@ export type VehicleUncheckedUpdateWithoutSubstitutionsAsOriginalInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -8220,6 +9840,9 @@ export type VehicleUncheckedUpdateWithoutSubstitutionsAsOriginalInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -8259,6 +9882,7 @@ export type VehicleUpdateWithoutSubstitutionsAsReplacementInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -8363,6 +9987,9 @@ export type VehicleUpdateWithoutSubstitutionsAsReplacementInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -8382,6 +10009,7 @@ export type VehicleUncheckedUpdateWithoutSubstitutionsAsReplacementInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -8485,6 +10113,9 @@ export type VehicleUncheckedUpdateWithoutSubstitutionsAsReplacementInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -8503,6 +10134,7 @@ export type VehicleCreateWithoutTripLogsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -8550,6 +10182,9 @@ export type VehicleCreateWithoutTripLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportCreateNestedManyWithoutVehicleInput;
@@ -8569,6 +10204,7 @@ export type VehicleUncheckedCreateWithoutTripLogsInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -8615,6 +10251,9 @@ export type VehicleUncheckedCreateWithoutTripLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedCreateNestedManyWithoutVehicleInput;
   sessions?: Prisma.TrainingSessionUncheckedCreateNestedManyWithoutVehicleInput;
   fuelRequests?: Prisma.FuelRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedCreateNestedManyWithoutVehicleInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedCreateNestedManyWithoutVehicleInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedCreateNestedManyWithoutVehicleInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutVehicleInput;
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutVehicleInput;
   accidentReports?: Prisma.AccidentReportUncheckedCreateNestedManyWithoutVehicleInput;
@@ -8661,6 +10300,7 @@ export type VehicleUpdateWithoutTripLogsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -8765,6 +10405,9 @@ export type VehicleUpdateWithoutTripLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -8784,6 +10427,7 @@ export type VehicleUncheckedUpdateWithoutTripLogsInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -8887,6 +10531,9 @@ export type VehicleUncheckedUpdateWithoutTripLogsInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -8905,6 +10552,7 @@ export type VehicleCreateManyBranchInput = {
   vin?: string | null;
   make?: string | null;
   model?: string | null;
+  vehicleType?: string | null;
   year?: number | null;
   color?: string | null;
   licenseClass: $Enums.LicenseClass;
@@ -8954,6 +10602,7 @@ export type VehicleUpdateWithoutBranchInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -9057,6 +10706,9 @@ export type VehicleUpdateWithoutBranchInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUpdateManyWithoutVehicleNestedInput;
@@ -9076,6 +10728,7 @@ export type VehicleUncheckedUpdateWithoutBranchInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -9179,6 +10832,9 @@ export type VehicleUncheckedUpdateWithoutBranchInput = {
   trainerStatusLogs?: Prisma.TrainerVehicleStatusLogUncheckedUpdateManyWithoutVehicleNestedInput;
   sessions?: Prisma.TrainingSessionUncheckedUpdateManyWithoutVehicleNestedInput;
   fuelRequests?: Prisma.FuelRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelTopUps?: Prisma.FuelTopUpRequestUncheckedUpdateManyWithoutVehicleNestedInput;
+  fuelExpenses?: Prisma.FuelExpenseUncheckedUpdateManyWithoutVehicleNestedInput;
+  locationPings?: Prisma.VehicleLocationPingUncheckedUpdateManyWithoutVehicleNestedInput;
   maintenanceRecords?: Prisma.MaintenanceRecordUncheckedUpdateManyWithoutVehicleNestedInput;
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutVehicleNestedInput;
   accidentReports?: Prisma.AccidentReportUncheckedUpdateManyWithoutVehicleNestedInput;
@@ -9198,6 +10854,7 @@ export type VehicleUncheckedUpdateManyWithoutBranchInput = {
   vin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   make?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   licenseClass?:
@@ -9308,6 +10965,9 @@ export type VehicleCountOutputType = {
   trainerStatusLogs: number;
   sessions: number;
   fuelRequests: number;
+  fuelTopUps: number;
+  fuelExpenses: number;
+  locationPings: number;
   maintenanceRecords: number;
   workOrders: number;
   accidentReports: number;
@@ -9332,6 +10992,9 @@ export type VehicleCountOutputTypeSelect<
     | VehicleCountOutputTypeCountTrainerStatusLogsArgs;
   sessions?: boolean | VehicleCountOutputTypeCountSessionsArgs;
   fuelRequests?: boolean | VehicleCountOutputTypeCountFuelRequestsArgs;
+  fuelTopUps?: boolean | VehicleCountOutputTypeCountFuelTopUpsArgs;
+  fuelExpenses?: boolean | VehicleCountOutputTypeCountFuelExpensesArgs;
+  locationPings?: boolean | VehicleCountOutputTypeCountLocationPingsArgs;
   maintenanceRecords?:
     | boolean
     | VehicleCountOutputTypeCountMaintenanceRecordsArgs;
@@ -9425,6 +11088,36 @@ export type VehicleCountOutputTypeCountFuelRequestsArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.FuelRequestWhereInput;
+};
+
+/**
+ * VehicleCountOutputType without action
+ */
+export type VehicleCountOutputTypeCountFuelTopUpsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.FuelTopUpRequestWhereInput;
+};
+
+/**
+ * VehicleCountOutputType without action
+ */
+export type VehicleCountOutputTypeCountFuelExpensesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.FuelExpenseWhereInput;
+};
+
+/**
+ * VehicleCountOutputType without action
+ */
+export type VehicleCountOutputTypeCountLocationPingsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.VehicleLocationPingWhereInput;
 };
 
 /**
@@ -9539,6 +11232,7 @@ export type VehicleSelect<
     vin?: boolean;
     make?: boolean;
     model?: boolean;
+    vehicleType?: boolean;
     year?: boolean;
     color?: boolean;
     licenseClass?: boolean;
@@ -9571,6 +11265,9 @@ export type VehicleSelect<
     trainerStatusLogs?: boolean | Prisma.Vehicle$trainerStatusLogsArgs<ExtArgs>;
     sessions?: boolean | Prisma.Vehicle$sessionsArgs<ExtArgs>;
     fuelRequests?: boolean | Prisma.Vehicle$fuelRequestsArgs<ExtArgs>;
+    fuelTopUps?: boolean | Prisma.Vehicle$fuelTopUpsArgs<ExtArgs>;
+    fuelExpenses?: boolean | Prisma.Vehicle$fuelExpensesArgs<ExtArgs>;
+    locationPings?: boolean | Prisma.Vehicle$locationPingsArgs<ExtArgs>;
     maintenanceRecords?:
       | boolean
       | Prisma.Vehicle$maintenanceRecordsArgs<ExtArgs>;
@@ -9608,6 +11305,7 @@ export type VehicleSelectCreateManyAndReturn<
     vin?: boolean;
     make?: boolean;
     model?: boolean;
+    vehicleType?: boolean;
     year?: boolean;
     color?: boolean;
     licenseClass?: boolean;
@@ -9650,6 +11348,7 @@ export type VehicleSelectUpdateManyAndReturn<
     vin?: boolean;
     make?: boolean;
     model?: boolean;
+    vehicleType?: boolean;
     year?: boolean;
     color?: boolean;
     licenseClass?: boolean;
@@ -9688,6 +11387,7 @@ export type VehicleSelectScalar = {
   vin?: boolean;
   make?: boolean;
   model?: boolean;
+  vehicleType?: boolean;
   year?: boolean;
   color?: boolean;
   licenseClass?: boolean;
@@ -9726,6 +11426,7 @@ export type VehicleOmit<
   | 'vin'
   | 'make'
   | 'model'
+  | 'vehicleType'
   | 'year'
   | 'color'
   | 'licenseClass'
@@ -9764,6 +11465,9 @@ export type VehicleInclude<
   trainerStatusLogs?: boolean | Prisma.Vehicle$trainerStatusLogsArgs<ExtArgs>;
   sessions?: boolean | Prisma.Vehicle$sessionsArgs<ExtArgs>;
   fuelRequests?: boolean | Prisma.Vehicle$fuelRequestsArgs<ExtArgs>;
+  fuelTopUps?: boolean | Prisma.Vehicle$fuelTopUpsArgs<ExtArgs>;
+  fuelExpenses?: boolean | Prisma.Vehicle$fuelExpensesArgs<ExtArgs>;
+  locationPings?: boolean | Prisma.Vehicle$locationPingsArgs<ExtArgs>;
   maintenanceRecords?: boolean | Prisma.Vehicle$maintenanceRecordsArgs<ExtArgs>;
   workOrders?: boolean | Prisma.Vehicle$workOrdersArgs<ExtArgs>;
   accidentReports?: boolean | Prisma.Vehicle$accidentReportsArgs<ExtArgs>;
@@ -9808,6 +11512,9 @@ export type $VehiclePayload<
     trainerStatusLogs: Prisma.$TrainerVehicleStatusLogPayload<ExtArgs>[];
     sessions: Prisma.$TrainingSessionPayload<ExtArgs>[];
     fuelRequests: Prisma.$FuelRequestPayload<ExtArgs>[];
+    fuelTopUps: Prisma.$FuelTopUpRequestPayload<ExtArgs>[];
+    fuelExpenses: Prisma.$FuelExpensePayload<ExtArgs>[];
+    locationPings: Prisma.$VehicleLocationPingPayload<ExtArgs>[];
     maintenanceRecords: Prisma.$MaintenanceRecordPayload<ExtArgs>[];
     workOrders: Prisma.$WorkOrderPayload<ExtArgs>[];
     accidentReports: Prisma.$AccidentReportPayload<ExtArgs>[];
@@ -9828,6 +11535,7 @@ export type $VehiclePayload<
       vin: string | null;
       make: string | null;
       model: string | null;
+      vehicleType: string | null;
       year: number | null;
       color: string | null;
       licenseClass: $Enums.LicenseClass;
@@ -10484,6 +12192,39 @@ export interface Prisma__VehicleClient<
       >
     | Null
   >;
+  fuelTopUps<T extends Prisma.Vehicle$fuelTopUpsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Vehicle$fuelTopUpsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$FuelTopUpRequestPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  fuelExpenses<T extends Prisma.Vehicle$fuelExpensesArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Vehicle$fuelExpensesArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$FuelExpensePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  locationPings<T extends Prisma.Vehicle$locationPingsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Vehicle$locationPingsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$VehicleLocationPingPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   maintenanceRecords<
     T extends Prisma.Vehicle$maintenanceRecordsArgs<ExtArgs> = {},
   >(
@@ -10659,6 +12400,7 @@ export interface VehicleFieldRefs {
   readonly vin: Prisma.FieldRef<'Vehicle', 'String'>;
   readonly make: Prisma.FieldRef<'Vehicle', 'String'>;
   readonly model: Prisma.FieldRef<'Vehicle', 'String'>;
+  readonly vehicleType: Prisma.FieldRef<'Vehicle', 'String'>;
   readonly year: Prisma.FieldRef<'Vehicle', 'Int'>;
   readonly color: Prisma.FieldRef<'Vehicle', 'String'>;
   readonly licenseClass: Prisma.FieldRef<'Vehicle', 'LicenseClass'>;
@@ -11350,6 +13092,99 @@ export type Vehicle$fuelRequestsArgs<
   distinct?:
     | Prisma.FuelRequestScalarFieldEnum
     | Prisma.FuelRequestScalarFieldEnum[];
+};
+
+/**
+ * Vehicle.fuelTopUps
+ */
+export type Vehicle$fuelTopUpsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the FuelTopUpRequest
+   */
+  select?: Prisma.FuelTopUpRequestSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the FuelTopUpRequest
+   */
+  omit?: Prisma.FuelTopUpRequestOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FuelTopUpRequestInclude<ExtArgs> | null;
+  where?: Prisma.FuelTopUpRequestWhereInput;
+  orderBy?:
+    | Prisma.FuelTopUpRequestOrderByWithRelationInput
+    | Prisma.FuelTopUpRequestOrderByWithRelationInput[];
+  cursor?: Prisma.FuelTopUpRequestWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.FuelTopUpRequestScalarFieldEnum
+    | Prisma.FuelTopUpRequestScalarFieldEnum[];
+};
+
+/**
+ * Vehicle.fuelExpenses
+ */
+export type Vehicle$fuelExpensesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the FuelExpense
+   */
+  select?: Prisma.FuelExpenseSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the FuelExpense
+   */
+  omit?: Prisma.FuelExpenseOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FuelExpenseInclude<ExtArgs> | null;
+  where?: Prisma.FuelExpenseWhereInput;
+  orderBy?:
+    | Prisma.FuelExpenseOrderByWithRelationInput
+    | Prisma.FuelExpenseOrderByWithRelationInput[];
+  cursor?: Prisma.FuelExpenseWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.FuelExpenseScalarFieldEnum
+    | Prisma.FuelExpenseScalarFieldEnum[];
+};
+
+/**
+ * Vehicle.locationPings
+ */
+export type Vehicle$locationPingsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the VehicleLocationPing
+   */
+  select?: Prisma.VehicleLocationPingSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the VehicleLocationPing
+   */
+  omit?: Prisma.VehicleLocationPingOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VehicleLocationPingInclude<ExtArgs> | null;
+  where?: Prisma.VehicleLocationPingWhereInput;
+  orderBy?:
+    | Prisma.VehicleLocationPingOrderByWithRelationInput
+    | Prisma.VehicleLocationPingOrderByWithRelationInput[];
+  cursor?: Prisma.VehicleLocationPingWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.VehicleLocationPingScalarFieldEnum
+    | Prisma.VehicleLocationPingScalarFieldEnum[];
 };
 
 /**

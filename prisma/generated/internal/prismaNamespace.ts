@@ -478,6 +478,7 @@ export const ModelName = {
   Lesson: 'Lesson',
   LessonProgress: 'LessonProgress',
   ResourceLibraryItem: 'ResourceLibraryItem',
+  ResourceProgress: 'ResourceProgress',
   Question: 'Question',
   QuestionOption: 'QuestionOption',
   Exam: 'Exam',
@@ -489,6 +490,10 @@ export const ModelName = {
   PartsInventory: 'PartsInventory',
   WorkOrderPartUsage: 'WorkOrderPartUsage',
   TyreRegistry: 'TyreRegistry',
+  FuelWeeklyAllocation: 'FuelWeeklyAllocation',
+  FuelTopUpRequest: 'FuelTopUpRequest',
+  FuelExpense: 'FuelExpense',
+  VehicleLocationPing: 'VehicleLocationPing',
   Branch: 'Branch',
   Yard: 'Yard',
   BranchMembership: 'BranchMembership',
@@ -498,6 +503,8 @@ export const ModelName = {
   TraineeAvailability: 'TraineeAvailability',
   EmployeeProfile: 'EmployeeProfile',
   GuardianLink: 'GuardianLink',
+  ReportRun: 'ReportRun',
+  ReportSchedule: 'ReportSchedule',
   AccidentReport: 'AccidentReport',
   AccidentPhoto: 'AccidentPhoto',
   NearMissReport: 'NearMissReport',
@@ -516,6 +523,8 @@ export const ModelName = {
   TripLog: 'TripLog',
   Geofence: 'Geofence',
   GeofenceBreach: 'GeofenceBreach',
+  TransportAuthoritySubmission: 'TransportAuthoritySubmission',
+  TransportAuthoritySubmissionStudent: 'TransportAuthoritySubmissionStudent',
   FeatureFlag: 'FeatureFlag',
   Currency: 'Currency',
   ExchangeRate: 'ExchangeRate',
@@ -644,6 +653,7 @@ export type TypeMap<
       | 'lesson'
       | 'lessonProgress'
       | 'resourceLibraryItem'
+      | 'resourceProgress'
       | 'question'
       | 'questionOption'
       | 'exam'
@@ -655,6 +665,10 @@ export type TypeMap<
       | 'partsInventory'
       | 'workOrderPartUsage'
       | 'tyreRegistry'
+      | 'fuelWeeklyAllocation'
+      | 'fuelTopUpRequest'
+      | 'fuelExpense'
+      | 'vehicleLocationPing'
       | 'branch'
       | 'yard'
       | 'branchMembership'
@@ -664,6 +678,8 @@ export type TypeMap<
       | 'traineeAvailability'
       | 'employeeProfile'
       | 'guardianLink'
+      | 'reportRun'
+      | 'reportSchedule'
       | 'accidentReport'
       | 'accidentPhoto'
       | 'nearMissReport'
@@ -682,6 +698,8 @@ export type TypeMap<
       | 'tripLog'
       | 'geofence'
       | 'geofenceBreach'
+      | 'transportAuthoritySubmission'
+      | 'transportAuthoritySubmissionStudent'
       | 'featureFlag'
       | 'currency'
       | 'exchangeRate'
@@ -5741,6 +5759,82 @@ export type TypeMap<
         };
       };
     };
+    ResourceProgress: {
+      payload: Prisma.$ResourceProgressPayload<ExtArgs>;
+      fields: Prisma.ResourceProgressFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ResourceProgressFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ResourceProgressFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>;
+        };
+        findFirst: {
+          args: Prisma.ResourceProgressFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ResourceProgressFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>;
+        };
+        findMany: {
+          args: Prisma.ResourceProgressFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>[];
+        };
+        create: {
+          args: Prisma.ResourceProgressCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>;
+        };
+        createMany: {
+          args: Prisma.ResourceProgressCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ResourceProgressCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>[];
+        };
+        delete: {
+          args: Prisma.ResourceProgressDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>;
+        };
+        update: {
+          args: Prisma.ResourceProgressUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>;
+        };
+        deleteMany: {
+          args: Prisma.ResourceProgressDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ResourceProgressUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ResourceProgressUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>[];
+        };
+        upsert: {
+          args: Prisma.ResourceProgressUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResourceProgressPayload>;
+        };
+        aggregate: {
+          args: Prisma.ResourceProgressAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResourceProgress>;
+        };
+        groupBy: {
+          args: Prisma.ResourceProgressGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ResourceProgressGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ResourceProgressCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ResourceProgressCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
     Question: {
       payload: Prisma.$QuestionPayload<ExtArgs>;
       fields: Prisma.QuestionFieldRefs;
@@ -6577,6 +6671,310 @@ export type TypeMap<
         };
       };
     };
+    FuelWeeklyAllocation: {
+      payload: Prisma.$FuelWeeklyAllocationPayload<ExtArgs>;
+      fields: Prisma.FuelWeeklyAllocationFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.FuelWeeklyAllocationFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.FuelWeeklyAllocationFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>;
+        };
+        findFirst: {
+          args: Prisma.FuelWeeklyAllocationFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.FuelWeeklyAllocationFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>;
+        };
+        findMany: {
+          args: Prisma.FuelWeeklyAllocationFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>[];
+        };
+        create: {
+          args: Prisma.FuelWeeklyAllocationCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>;
+        };
+        createMany: {
+          args: Prisma.FuelWeeklyAllocationCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.FuelWeeklyAllocationCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>[];
+        };
+        delete: {
+          args: Prisma.FuelWeeklyAllocationDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>;
+        };
+        update: {
+          args: Prisma.FuelWeeklyAllocationUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>;
+        };
+        deleteMany: {
+          args: Prisma.FuelWeeklyAllocationDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.FuelWeeklyAllocationUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.FuelWeeklyAllocationUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>[];
+        };
+        upsert: {
+          args: Prisma.FuelWeeklyAllocationUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelWeeklyAllocationPayload>;
+        };
+        aggregate: {
+          args: Prisma.FuelWeeklyAllocationAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuelWeeklyAllocation>;
+        };
+        groupBy: {
+          args: Prisma.FuelWeeklyAllocationGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.FuelWeeklyAllocationGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.FuelWeeklyAllocationCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.FuelWeeklyAllocationCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    FuelTopUpRequest: {
+      payload: Prisma.$FuelTopUpRequestPayload<ExtArgs>;
+      fields: Prisma.FuelTopUpRequestFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.FuelTopUpRequestFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.FuelTopUpRequestFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>;
+        };
+        findFirst: {
+          args: Prisma.FuelTopUpRequestFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.FuelTopUpRequestFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>;
+        };
+        findMany: {
+          args: Prisma.FuelTopUpRequestFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>[];
+        };
+        create: {
+          args: Prisma.FuelTopUpRequestCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>;
+        };
+        createMany: {
+          args: Prisma.FuelTopUpRequestCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.FuelTopUpRequestCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>[];
+        };
+        delete: {
+          args: Prisma.FuelTopUpRequestDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>;
+        };
+        update: {
+          args: Prisma.FuelTopUpRequestUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>;
+        };
+        deleteMany: {
+          args: Prisma.FuelTopUpRequestDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.FuelTopUpRequestUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.FuelTopUpRequestUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>[];
+        };
+        upsert: {
+          args: Prisma.FuelTopUpRequestUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelTopUpRequestPayload>;
+        };
+        aggregate: {
+          args: Prisma.FuelTopUpRequestAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuelTopUpRequest>;
+        };
+        groupBy: {
+          args: Prisma.FuelTopUpRequestGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.FuelTopUpRequestGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.FuelTopUpRequestCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.FuelTopUpRequestCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    FuelExpense: {
+      payload: Prisma.$FuelExpensePayload<ExtArgs>;
+      fields: Prisma.FuelExpenseFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.FuelExpenseFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.FuelExpenseFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>;
+        };
+        findFirst: {
+          args: Prisma.FuelExpenseFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.FuelExpenseFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>;
+        };
+        findMany: {
+          args: Prisma.FuelExpenseFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>[];
+        };
+        create: {
+          args: Prisma.FuelExpenseCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>;
+        };
+        createMany: {
+          args: Prisma.FuelExpenseCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.FuelExpenseCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>[];
+        };
+        delete: {
+          args: Prisma.FuelExpenseDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>;
+        };
+        update: {
+          args: Prisma.FuelExpenseUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>;
+        };
+        deleteMany: {
+          args: Prisma.FuelExpenseDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.FuelExpenseUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.FuelExpenseUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>[];
+        };
+        upsert: {
+          args: Prisma.FuelExpenseUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuelExpensePayload>;
+        };
+        aggregate: {
+          args: Prisma.FuelExpenseAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuelExpense>;
+        };
+        groupBy: {
+          args: Prisma.FuelExpenseGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.FuelExpenseGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.FuelExpenseCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.FuelExpenseCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    VehicleLocationPing: {
+      payload: Prisma.$VehicleLocationPingPayload<ExtArgs>;
+      fields: Prisma.VehicleLocationPingFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.VehicleLocationPingFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.VehicleLocationPingFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>;
+        };
+        findFirst: {
+          args: Prisma.VehicleLocationPingFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.VehicleLocationPingFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>;
+        };
+        findMany: {
+          args: Prisma.VehicleLocationPingFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>[];
+        };
+        create: {
+          args: Prisma.VehicleLocationPingCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>;
+        };
+        createMany: {
+          args: Prisma.VehicleLocationPingCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.VehicleLocationPingCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>[];
+        };
+        delete: {
+          args: Prisma.VehicleLocationPingDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>;
+        };
+        update: {
+          args: Prisma.VehicleLocationPingUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>;
+        };
+        deleteMany: {
+          args: Prisma.VehicleLocationPingDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.VehicleLocationPingUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.VehicleLocationPingUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>[];
+        };
+        upsert: {
+          args: Prisma.VehicleLocationPingUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleLocationPingPayload>;
+        };
+        aggregate: {
+          args: Prisma.VehicleLocationPingAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVehicleLocationPing>;
+        };
+        groupBy: {
+          args: Prisma.VehicleLocationPingGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.VehicleLocationPingGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.VehicleLocationPingCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.VehicleLocationPingCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
     Branch: {
       payload: Prisma.$BranchPayload<ExtArgs>;
       fields: Prisma.BranchFieldRefs;
@@ -7257,6 +7655,158 @@ export type TypeMap<
           args: Prisma.GuardianLinkCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.GuardianLinkCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    ReportRun: {
+      payload: Prisma.$ReportRunPayload<ExtArgs>;
+      fields: Prisma.ReportRunFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ReportRunFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ReportRunFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>;
+        };
+        findFirst: {
+          args: Prisma.ReportRunFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ReportRunFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>;
+        };
+        findMany: {
+          args: Prisma.ReportRunFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>[];
+        };
+        create: {
+          args: Prisma.ReportRunCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>;
+        };
+        createMany: {
+          args: Prisma.ReportRunCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ReportRunCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>[];
+        };
+        delete: {
+          args: Prisma.ReportRunDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>;
+        };
+        update: {
+          args: Prisma.ReportRunUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>;
+        };
+        deleteMany: {
+          args: Prisma.ReportRunDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ReportRunUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ReportRunUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>[];
+        };
+        upsert: {
+          args: Prisma.ReportRunUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportRunPayload>;
+        };
+        aggregate: {
+          args: Prisma.ReportRunAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportRun>;
+        };
+        groupBy: {
+          args: Prisma.ReportRunGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ReportRunGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ReportRunCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ReportRunCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    ReportSchedule: {
+      payload: Prisma.$ReportSchedulePayload<ExtArgs>;
+      fields: Prisma.ReportScheduleFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ReportScheduleFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ReportScheduleFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>;
+        };
+        findFirst: {
+          args: Prisma.ReportScheduleFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ReportScheduleFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>;
+        };
+        findMany: {
+          args: Prisma.ReportScheduleFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>[];
+        };
+        create: {
+          args: Prisma.ReportScheduleCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>;
+        };
+        createMany: {
+          args: Prisma.ReportScheduleCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ReportScheduleCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>[];
+        };
+        delete: {
+          args: Prisma.ReportScheduleDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>;
+        };
+        update: {
+          args: Prisma.ReportScheduleUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>;
+        };
+        deleteMany: {
+          args: Prisma.ReportScheduleDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ReportScheduleUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ReportScheduleUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>[];
+        };
+        upsert: {
+          args: Prisma.ReportScheduleUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportSchedulePayload>;
+        };
+        aggregate: {
+          args: Prisma.ReportScheduleAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportSchedule>;
+        };
+        groupBy: {
+          args: Prisma.ReportScheduleGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ReportScheduleGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ReportScheduleCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ReportScheduleCountAggregateOutputType>
             | number;
         };
       };
@@ -8625,6 +9175,158 @@ export type TypeMap<
           args: Prisma.GeofenceBreachCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.GeofenceBreachCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TransportAuthoritySubmission: {
+      payload: Prisma.$TransportAuthoritySubmissionPayload<ExtArgs>;
+      fields: Prisma.TransportAuthoritySubmissionFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TransportAuthoritySubmissionFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TransportAuthoritySubmissionFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>;
+        };
+        findFirst: {
+          args: Prisma.TransportAuthoritySubmissionFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TransportAuthoritySubmissionFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>;
+        };
+        findMany: {
+          args: Prisma.TransportAuthoritySubmissionFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>[];
+        };
+        create: {
+          args: Prisma.TransportAuthoritySubmissionCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>;
+        };
+        createMany: {
+          args: Prisma.TransportAuthoritySubmissionCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TransportAuthoritySubmissionCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>[];
+        };
+        delete: {
+          args: Prisma.TransportAuthoritySubmissionDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>;
+        };
+        update: {
+          args: Prisma.TransportAuthoritySubmissionUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TransportAuthoritySubmissionDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TransportAuthoritySubmissionUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TransportAuthoritySubmissionUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>[];
+        };
+        upsert: {
+          args: Prisma.TransportAuthoritySubmissionUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionPayload>;
+        };
+        aggregate: {
+          args: Prisma.TransportAuthoritySubmissionAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTransportAuthoritySubmission>;
+        };
+        groupBy: {
+          args: Prisma.TransportAuthoritySubmissionGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TransportAuthoritySubmissionGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TransportAuthoritySubmissionCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TransportAuthoritySubmissionCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    TransportAuthoritySubmissionStudent: {
+      payload: Prisma.$TransportAuthoritySubmissionStudentPayload<ExtArgs>;
+      fields: Prisma.TransportAuthoritySubmissionStudentFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.TransportAuthoritySubmissionStudentFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.TransportAuthoritySubmissionStudentFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>;
+        };
+        findFirst: {
+          args: Prisma.TransportAuthoritySubmissionStudentFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.TransportAuthoritySubmissionStudentFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>;
+        };
+        findMany: {
+          args: Prisma.TransportAuthoritySubmissionStudentFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>[];
+        };
+        create: {
+          args: Prisma.TransportAuthoritySubmissionStudentCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>;
+        };
+        createMany: {
+          args: Prisma.TransportAuthoritySubmissionStudentCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.TransportAuthoritySubmissionStudentCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>[];
+        };
+        delete: {
+          args: Prisma.TransportAuthoritySubmissionStudentDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>;
+        };
+        update: {
+          args: Prisma.TransportAuthoritySubmissionStudentUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>;
+        };
+        deleteMany: {
+          args: Prisma.TransportAuthoritySubmissionStudentDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.TransportAuthoritySubmissionStudentUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.TransportAuthoritySubmissionStudentUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>[];
+        };
+        upsert: {
+          args: Prisma.TransportAuthoritySubmissionStudentUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransportAuthoritySubmissionStudentPayload>;
+        };
+        aggregate: {
+          args: Prisma.TransportAuthoritySubmissionStudentAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTransportAuthoritySubmissionStudent>;
+        };
+        groupBy: {
+          args: Prisma.TransportAuthoritySubmissionStudentGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.TransportAuthoritySubmissionStudentGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.TransportAuthoritySubmissionStudentCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.TransportAuthoritySubmissionStudentCountAggregateOutputType>
             | number;
         };
       };
@@ -12414,6 +13116,9 @@ export const EnrollmentScalarFieldEnum = {
   lockedPrice: 'lockedPrice',
   discountTotal: 'discountTotal',
   theoryCompletedAt: 'theoryCompletedAt',
+  nationalExamResult: 'nationalExamResult',
+  nationalExamAt: 'nationalExamAt',
+  nationalExamScore: 'nationalExamScore',
   status: 'status',
   documentsStatus: 'documentsStatus',
   activatedAt: 'activatedAt',
@@ -12546,6 +13251,7 @@ export const TrainingClassScalarFieldEnum = {
   name: 'name',
   capacity: 'capacity',
   status: 'status',
+  plannedStartAt: 'plannedStartAt',
   startedAt: 'startedAt',
   completedAt: 'completedAt',
   createdById: 'createdById',
@@ -12627,6 +13333,7 @@ export const VehicleScalarFieldEnum = {
   vin: 'vin',
   make: 'make',
   model: 'model',
+  vehicleType: 'vehicleType',
   year: 'year',
   color: 'color',
   licenseClass: 'licenseClass',
@@ -12868,6 +13575,20 @@ export const ResourceLibraryItemScalarFieldEnum = {
 export type ResourceLibraryItemScalarFieldEnum =
   (typeof ResourceLibraryItemScalarFieldEnum)[keyof typeof ResourceLibraryItemScalarFieldEnum];
 
+export const ResourceProgressScalarFieldEnum = {
+  id: 'id',
+  resourceId: 'resourceId',
+  traineeProfileId: 'traineeProfileId',
+  accessedAt: 'accessedAt',
+  downloadedAt: 'downloadedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ResourceProgressScalarFieldEnum =
+  (typeof ResourceProgressScalarFieldEnum)[keyof typeof ResourceProgressScalarFieldEnum];
+
 export const QuestionScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
@@ -12985,10 +13706,15 @@ export const WorkOrderScalarFieldEnum = {
   estimate: 'estimate',
   actualCost: 'actualCost',
   mechanicId: 'mechanicId',
+  workshopName: 'workshopName',
+  serviceProvider: 'serviceProvider',
   description: 'description',
   openedAt: 'openedAt',
   completedAt: 'completedAt',
   clearedAt: 'clearedAt',
+  inspectionNotes: 'inspectionNotes',
+  inspectedAt: 'inspectedAt',
+  inspectedById: 'inspectedById',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -13008,6 +13734,8 @@ export const MaintenanceRecordScalarFieldEnum = {
   nextDueOdo: 'nextDueOdo',
   odometerAtService: 'odometerAtService',
   serviceNotes: 'serviceNotes',
+  workshopName: 'workshopName',
+  serviceProvider: 'serviceProvider',
   cost: 'cost',
   partsJson: 'partsJson',
   laborHours: 'laborHours',
@@ -13064,6 +13792,84 @@ export const TyreRegistryScalarFieldEnum = {
 
 export type TyreRegistryScalarFieldEnum =
   (typeof TyreRegistryScalarFieldEnum)[keyof typeof TyreRegistryScalarFieldEnum];
+
+export const FuelWeeklyAllocationScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  trainerUserId: 'trainerUserId',
+  weekStart: 'weekStart',
+  weekEnd: 'weekEnd',
+  traineeCount: 'traineeCount',
+  amountPerTrainee: 'amountPerTrainee',
+  allocatedAmount: 'allocatedAmount',
+  spentAmount: 'spentAmount',
+  remainingAmount: 'remainingAmount',
+  currencyCode: 'currencyCode',
+  telebirrReference: 'telebirrReference',
+  status: 'status',
+  paidAt: 'paidAt',
+  createdById: 'createdById',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type FuelWeeklyAllocationScalarFieldEnum =
+  (typeof FuelWeeklyAllocationScalarFieldEnum)[keyof typeof FuelWeeklyAllocationScalarFieldEnum];
+
+export const FuelTopUpRequestScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  allocationId: 'allocationId',
+  trainerUserId: 'trainerUserId',
+  vehicleId: 'vehicleId',
+  requestedAmount: 'requestedAmount',
+  reason: 'reason',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  telebirrReference: 'telebirrReference',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type FuelTopUpRequestScalarFieldEnum =
+  (typeof FuelTopUpRequestScalarFieldEnum)[keyof typeof FuelTopUpRequestScalarFieldEnum];
+
+export const FuelExpenseScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  allocationId: 'allocationId',
+  trainerUserId: 'trainerUserId',
+  vehicleId: 'vehicleId',
+  amount: 'amount',
+  liters: 'liters',
+  description: 'description',
+  receiptUrl: 'receiptUrl',
+  spentAt: 'spentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type FuelExpenseScalarFieldEnum =
+  (typeof FuelExpenseScalarFieldEnum)[keyof typeof FuelExpenseScalarFieldEnum];
+
+export const VehicleLocationPingScalarFieldEnum = {
+  id: 'id',
+  vehicleId: 'vehicleId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  speedKph: 'speedKph',
+  heading: 'heading',
+  source: 'source',
+  recordedAt: 'recordedAt',
+  createdAt: 'createdAt',
+} as const;
+
+export type VehicleLocationPingScalarFieldEnum =
+  (typeof VehicleLocationPingScalarFieldEnum)[keyof typeof VehicleLocationPingScalarFieldEnum];
 
 export const BranchScalarFieldEnum = {
   id: 'id',
@@ -13239,6 +14045,42 @@ export const GuardianLinkScalarFieldEnum = {
 export type GuardianLinkScalarFieldEnum =
   (typeof GuardianLinkScalarFieldEnum)[keyof typeof GuardianLinkScalarFieldEnum];
 
+export const ReportRunScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  reportType: 'reportType',
+  requestedById: 'requestedById',
+  scope: 'scope',
+  parameters: 'parameters',
+  status: 'status',
+  resultSummary: 'resultSummary',
+  format: 'format',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt',
+} as const;
+
+export type ReportRunScalarFieldEnum =
+  (typeof ReportRunScalarFieldEnum)[keyof typeof ReportRunScalarFieldEnum];
+
+export const ReportScheduleScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  reportType: 'reportType',
+  frequency: 'frequency',
+  cronExpression: 'cronExpression',
+  recipients: 'recipients',
+  filters: 'filters',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  lastRunAt: 'lastRunAt',
+  nextRunAt: 'nextRunAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type ReportScheduleScalarFieldEnum =
+  (typeof ReportScheduleScalarFieldEnum)[keyof typeof ReportScheduleScalarFieldEnum];
+
 export const AccidentReportScalarFieldEnum = {
   id: 'id',
   referenceId: 'referenceId',
@@ -13252,6 +14094,8 @@ export const AccidentReportScalarFieldEnum = {
   status: 'status',
   faultParty: 'faultParty',
   description: 'description',
+  damageInfo: 'damageInfo',
+  actionsTaken: 'actionsTaken',
   injury: 'injury',
   policeRef: 'policeRef',
   insuranceClaimRef: 'insuranceClaimRef',
@@ -13259,6 +14103,9 @@ export const AccidentReportScalarFieldEnum = {
   confirmedById: 'confirmedById',
   confirmedAt: 'confirmedAt',
   occurredAt: 'occurredAt',
+  inspectionNotes: 'inspectionNotes',
+  inspectedAt: 'inspectedAt',
+  inspectedById: 'inspectedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -13548,6 +14395,48 @@ export const GeofenceBreachScalarFieldEnum = {
 
 export type GeofenceBreachScalarFieldEnum =
   (typeof GeofenceBreachScalarFieldEnum)[keyof typeof GeofenceBreachScalarFieldEnum];
+
+export const TransportAuthoritySubmissionScalarFieldEnum = {
+  id: 'id',
+  referenceId: 'referenceId',
+  branchId: 'branchId',
+  submittedById: 'submittedById',
+  submissionDate: 'submissionDate',
+  status: 'status',
+  authorityName: 'authorityName',
+  authorityEmail: 'authorityEmail',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TransportAuthoritySubmissionScalarFieldEnum =
+  (typeof TransportAuthoritySubmissionScalarFieldEnum)[keyof typeof TransportAuthoritySubmissionScalarFieldEnum];
+
+export const TransportAuthoritySubmissionStudentScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  enrollmentId: 'enrollmentId',
+  traineeProfileId: 'traineeProfileId',
+  fullName: 'fullName',
+  registrationNumber: 'registrationNumber',
+  licenseClass: 'licenseClass',
+  licenseCategory: 'licenseCategory',
+  nationalId: 'nationalId',
+  dateOfBirth: 'dateOfBirth',
+  phoneNumber: 'phoneNumber',
+  email: 'email',
+  trainingCompletedAt: 'trainingCompletedAt',
+  examDate: 'examDate',
+  examResult: 'examResult',
+  examScore: 'examScore',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type TransportAuthoritySubmissionStudentScalarFieldEnum =
+  (typeof TransportAuthoritySubmissionStudentScalarFieldEnum)[keyof typeof TransportAuthoritySubmissionStudentScalarFieldEnum];
 
 export const FeatureFlagScalarFieldEnum = {
   id: 'id',
@@ -14726,6 +15615,18 @@ export type ListEnumEnrollmentPaymentOptionFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'EnrollmentPaymentOption[]'>;
 
 /**
+ * Reference to a field of type 'NationalExamResultStatus'
+ */
+export type EnumNationalExamResultStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NationalExamResultStatus'>;
+
+/**
+ * Reference to a field of type 'NationalExamResultStatus[]'
+ */
+export type ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'NationalExamResultStatus[]'>;
+
+/**
  * Reference to a field of type 'EnrollmentStatus'
  */
 export type EnumEnrollmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -15042,6 +15943,32 @@ export type ListEnumWorkOrderStatusFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'WorkOrderStatus[]'>;
 
 /**
+ * Reference to a field of type 'FuelAllocationStatus'
+ */
+export type EnumFuelAllocationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'FuelAllocationStatus'>;
+
+/**
+ * Reference to a field of type 'FuelAllocationStatus[]'
+ */
+export type ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'FuelAllocationStatus[]'>;
+
+/**
+ * Reference to a field of type 'FuelTopUpStatus'
+ */
+export type EnumFuelTopUpStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'FuelTopUpStatus'
+>;
+
+/**
+ * Reference to a field of type 'FuelTopUpStatus[]'
+ */
+export type ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'FuelTopUpStatus[]'>;
+
+/**
  * Reference to a field of type 'DsimsOperationalRole'
  */
 export type EnumDsimsOperationalRoleFieldRefInput<$PrismaModel> =
@@ -15064,6 +15991,48 @@ export type EnumTrainerDocumentTypeFieldRefInput<$PrismaModel> =
  */
 export type ListEnumTrainerDocumentTypeFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'TrainerDocumentType[]'>;
+
+/**
+ * Reference to a field of type 'ReportType'
+ */
+export type EnumReportTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'ReportType'
+>;
+
+/**
+ * Reference to a field of type 'ReportType[]'
+ */
+export type ListEnumReportTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'ReportType[]'
+>;
+
+/**
+ * Reference to a field of type 'ReportRunStatus'
+ */
+export type EnumReportRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  'ReportRunStatus'
+>;
+
+/**
+ * Reference to a field of type 'ReportRunStatus[]'
+ */
+export type ListEnumReportRunStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'ReportRunStatus[]'>;
+
+/**
+ * Reference to a field of type 'ReportScheduleFrequency'
+ */
+export type EnumReportScheduleFrequencyFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'ReportScheduleFrequency'>;
+
+/**
+ * Reference to a field of type 'ReportScheduleFrequency[]'
+ */
+export type ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'ReportScheduleFrequency[]'>;
 
 /**
  * Reference to a field of type 'AccidentSeverity'
@@ -15182,6 +16151,19 @@ export type EnumSchedulingHistoryActionFieldRefInput<$PrismaModel> =
  */
 export type ListEnumSchedulingHistoryActionFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'SchedulingHistoryAction[]'>;
+
+/**
+ * Reference to a field of type 'TransportAuthoritySubmissionStatus'
+ */
+export type EnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'TransportAuthoritySubmissionStatus'>;
+
+/**
+ * Reference to a field of type 'TransportAuthoritySubmissionStatus[]'
+ */
+export type ListEnumTransportAuthoritySubmissionStatusFieldRefInput<
+  $PrismaModel,
+> = FieldRefInputType<$PrismaModel, 'TransportAuthoritySubmissionStatus[]'>;
 
 /**
  * Reference to a field of type 'FeeRuleType'
@@ -15842,6 +16824,7 @@ export type GlobalOmitConfig = {
   lesson?: Prisma.LessonOmit;
   lessonProgress?: Prisma.LessonProgressOmit;
   resourceLibraryItem?: Prisma.ResourceLibraryItemOmit;
+  resourceProgress?: Prisma.ResourceProgressOmit;
   question?: Prisma.QuestionOmit;
   questionOption?: Prisma.QuestionOptionOmit;
   exam?: Prisma.ExamOmit;
@@ -15853,6 +16836,10 @@ export type GlobalOmitConfig = {
   partsInventory?: Prisma.PartsInventoryOmit;
   workOrderPartUsage?: Prisma.WorkOrderPartUsageOmit;
   tyreRegistry?: Prisma.TyreRegistryOmit;
+  fuelWeeklyAllocation?: Prisma.FuelWeeklyAllocationOmit;
+  fuelTopUpRequest?: Prisma.FuelTopUpRequestOmit;
+  fuelExpense?: Prisma.FuelExpenseOmit;
+  vehicleLocationPing?: Prisma.VehicleLocationPingOmit;
   branch?: Prisma.BranchOmit;
   yard?: Prisma.YardOmit;
   branchMembership?: Prisma.BranchMembershipOmit;
@@ -15862,6 +16849,8 @@ export type GlobalOmitConfig = {
   traineeAvailability?: Prisma.TraineeAvailabilityOmit;
   employeeProfile?: Prisma.EmployeeProfileOmit;
   guardianLink?: Prisma.GuardianLinkOmit;
+  reportRun?: Prisma.ReportRunOmit;
+  reportSchedule?: Prisma.ReportScheduleOmit;
   accidentReport?: Prisma.AccidentReportOmit;
   accidentPhoto?: Prisma.AccidentPhotoOmit;
   nearMissReport?: Prisma.NearMissReportOmit;
@@ -15880,6 +16869,8 @@ export type GlobalOmitConfig = {
   tripLog?: Prisma.TripLogOmit;
   geofence?: Prisma.GeofenceOmit;
   geofenceBreach?: Prisma.GeofenceBreachOmit;
+  transportAuthoritySubmission?: Prisma.TransportAuthoritySubmissionOmit;
+  transportAuthoritySubmissionStudent?: Prisma.TransportAuthoritySubmissionStudentOmit;
   featureFlag?: Prisma.FeatureFlagOmit;
   currency?: Prisma.CurrencyOmit;
   exchangeRate?: Prisma.ExchangeRateOmit;

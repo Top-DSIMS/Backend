@@ -549,6 +549,81 @@ export const SchedulingHistoryAction = {
 export type SchedulingHistoryAction =
   (typeof SchedulingHistoryAction)[keyof typeof SchedulingHistoryAction];
 
+export const FuelAllocationStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export type FuelAllocationStatus =
+  (typeof FuelAllocationStatus)[keyof typeof FuelAllocationStatus];
+
+export const FuelTopUpStatus = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  PAID: 'PAID',
+} as const;
+
+export type FuelTopUpStatus =
+  (typeof FuelTopUpStatus)[keyof typeof FuelTopUpStatus];
+
+export const ReportType = {
+  ENROLLMENT_SUMMARY: 'ENROLLMENT_SUMMARY',
+  FINANCIAL_SUMMARY: 'FINANCIAL_SUMMARY',
+  PAYMENT_OVERDUE: 'PAYMENT_OVERDUE',
+  ATTENDANCE_SUMMARY: 'ATTENDANCE_SUMMARY',
+  TRAINING_UTILIZATION: 'TRAINING_UTILIZATION',
+  FUEL_EXPENDITURE: 'FUEL_EXPENDITURE',
+  MAINTENANCE_COMPLIANCE: 'MAINTENANCE_COMPLIANCE',
+  SAFETY_ACCIDENTS: 'SAFETY_ACCIDENTS',
+  STUDENT_PROGRESS: 'STUDENT_PROGRESS',
+  TRAINER_PERFORMANCE: 'TRAINER_PERFORMANCE',
+  TRANSPORT_AUTHORITY_SUBMISSION: 'TRANSPORT_AUTHORITY_SUBMISSION',
+  AUDIT_LOG: 'AUDIT_LOG',
+} as const;
+
+export type ReportType = (typeof ReportType)[keyof typeof ReportType];
+
+export const ReportRunStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+} as const;
+
+export type ReportRunStatus =
+  (typeof ReportRunStatus)[keyof typeof ReportRunStatus];
+
+export const ReportScheduleFrequency = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+} as const;
+
+export type ReportScheduleFrequency =
+  (typeof ReportScheduleFrequency)[keyof typeof ReportScheduleFrequency];
+
+export const TransportAuthoritySubmissionStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  REJECTED: 'REJECTED',
+  COMPLETED: 'COMPLETED',
+} as const;
+
+export type TransportAuthoritySubmissionStatus =
+  (typeof TransportAuthoritySubmissionStatus)[keyof typeof TransportAuthoritySubmissionStatus];
+
+export const NationalExamResultStatus = {
+  PENDING: 'PENDING',
+  PASSED: 'PASSED',
+  FAILED: 'FAILED',
+  ABSENT: 'ABSENT',
+} as const;
+
+export type NationalExamResultStatus =
+  (typeof NationalExamResultStatus)[keyof typeof NationalExamResultStatus];
+
 export const Role = {
   USER: 'USER',
   ADMIN: 'ADMIN',
