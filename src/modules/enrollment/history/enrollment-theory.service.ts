@@ -5,12 +5,15 @@ import {
 } from '@nestjs/common';
 import {
   ContentPublishStatus,
+  EnrollmentPaymentOption,
   EnrollmentStatus,
   LicenseClass,
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { ProgressService } from '../../learning/progress/progress.service';
 import { EnrollmentRepository } from '../shared/enrollment.repository';
+import { EnrollmentPaymentService } from '../payments/enrollment-payment.service';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 
 const THEORY_ELIGIBLE_STATUSES: EnrollmentStatus[] = [
   EnrollmentStatus.ENROLLED,
@@ -23,6 +26,8 @@ export class EnrollmentTheoryService {
     private readonly prisma: PrismaService,
     private readonly enrollments: EnrollmentRepository,
     private readonly progress: ProgressService,
+    private readonly payments?: EnrollmentPaymentService,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   async markTheoryComplete(
@@ -54,10 +59,12 @@ export class EnrollmentTheoryService {
       return enrollment;
     }
 
-    return this.prisma.client.enrollment.update({
+    const updated = await this.prisma.client.enrollment.update({
       where: { id: enrollmentId },
       data: { theoryCompletedAt: new Date() },
     });
+    await this.issueRemainingInstallment(actorUserId, enrollmentId);
+    return updated;
   }
 
   async tryAutoCompleteForUser(userId: string) {
@@ -85,7 +92,49 @@ export class EnrollmentTheoryService {
           where: { id: enrollment.id },
           data: { theoryCompletedAt: new Date() },
         });
+        await this.issueRemainingInstallment(userId, enrollment.id);
       }
+    }
+  }
+
+  private async issueRemainingInstallment(
+    actorUserId: string,
+    enrollmentId: string,
+  ) {
+    const enrollment = await this.enrollments.findEnrollmentById(enrollmentId);
+    if (
+      !enrollment ||
+      enrollment.paymentOption !== EnrollmentPaymentOption.INSTALLMENT
+    ) {
+      return;
+    }
+    try {
+      const invoice = await this.payments?.createRemainingInvoice(
+        actorUserId,
+        enrollmentId,
+        {},
+        false,
+      );
+      await this.notify?.notifyUser(
+        enrollment.traineeProfile.userId,
+        'Remaining 50% payment due',
+        `Theory is complete. Pay the remaining 50% for ${enrollment.referenceId}${
+          invoice?.dueAt
+            ? ` by ${invoice.dueAt.toISOString().slice(0, 10)}`
+            : ''
+        }.`,
+        'PAYMENT',
+        invoice?.id ?? enrollmentId,
+        actorUserId,
+      );
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        /already fully paid|already exists/i.test(error.message)
+      ) {
+        return;
+      }
+      throw error;
     }
   }
 
