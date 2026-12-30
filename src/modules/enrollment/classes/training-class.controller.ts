@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -26,7 +27,10 @@ import { PermissionGuard } from '../../../common/guards/permission.guard';
 import { Audit } from '../../../common/interceptors/audit-log.interceptor';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
 import { AssignClassMemberDto } from './dto/assign-class-member.dto';
-import { CreateTrainingClassDto } from './dto/create-training-class.dto';
+import {
+  CreateTrainingClassDto,
+  UpdateTrainingClassScheduleDto,
+} from './dto/create-training-class.dto';
 import { TrainingClassService } from './training-class.service';
 
 @ApiTags('Training Classes')
@@ -81,6 +85,18 @@ export class TrainingClassController {
   @RequirePermission({ resource: 'enrollment:classes', action: 'update' })
   remove(@Param('id') id: string, @Param('enrollmentId') enrollmentId: string) {
     return this.classes.removeMember(id, enrollmentId);
+  }
+
+  @Patch(':id/schedule')
+  @Audit('UPDATE')
+  @ApiOperation({ summary: 'Set the planned class starting date' })
+  @RequirePermission({ resource: 'enrollment:classes', action: 'update' })
+  updateSchedule(
+    @AuthUser() user: AuthSession['user'],
+    @Param('id') id: string,
+    @Body() dto: UpdateTrainingClassScheduleDto,
+  ) {
+    return this.classes.updateSchedule(user.id, id, dto);
   }
 
   @Post(':id/start')
