@@ -127,11 +127,13 @@ export class InvoiceService {
       throw new BadRequestException('Only draft invoices can be issued');
     }
     await this.recalcTotals(invoiceId);
+    const dueAt = inv.dueAt ?? new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
     return this.prisma.client.invoice.update({
       where: { id: invoiceId },
       data: {
         status: 'OPEN',
         issuedAt: new Date(),
+        dueAt,
       },
       include: { chargeItems: true },
     });
