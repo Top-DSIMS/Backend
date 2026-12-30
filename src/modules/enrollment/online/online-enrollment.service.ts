@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -22,6 +23,11 @@ export class OnlineEnrollmentService {
 
   async create(userId: string, dto: CreateOnlineEnrollmentDto) {
     const profile = await this.profiles.getOrCreateProfile(userId);
+    if (profile.highestGrade == null) {
+      throw new BadRequestException(
+        'Highest completed grade is required before enrollment',
+      );
+    }
     return this.createEnrollment.createEnrollment({
       actorUserId: userId,
       traineeProfileId: profile.id,
