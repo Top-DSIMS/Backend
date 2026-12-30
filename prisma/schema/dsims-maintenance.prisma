@@ -9,10 +9,15 @@ model WorkOrder {
   estimate       Decimal?        @db.Decimal(20, 4)
   actualCost     Decimal?        @db.Decimal(20, 4)
   mechanicId     String?
+  workshopName   String?
+  serviceProvider String?
   description    String?         @db.Text
   openedAt       DateTime        @default(now())
   completedAt    DateTime?
   clearedAt      DateTime?
+  inspectionNotes String?        @db.Text
+  inspectedAt    DateTime?
+  inspectedById  String?
   createdById    String?
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
@@ -39,6 +44,8 @@ model MaintenanceRecord {
   nextDueOdo        Decimal?        @db.Decimal(12, 2)
   odometerAtService Decimal?        @db.Decimal(12, 2)
   serviceNotes      String?         @db.Text
+  workshopName      String?
+  serviceProvider   String?
   cost              Decimal?        @db.Decimal(20, 4)
   partsJson         Json?
   laborHours        Decimal?        @db.Decimal(8, 2)
