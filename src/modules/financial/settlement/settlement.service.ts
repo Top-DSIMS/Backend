@@ -39,6 +39,10 @@ export class SettlementService {
       ft.invoiceId,
       params.paidAmount,
     );
+    await tx.installmentDue.updateMany({
+      where: { invoiceId: ft.invoiceId },
+      data: { status: 'PAID', paidAt: new Date() },
+    });
 
     const fee = params.providerFee ?? money(0);
     if (fee.gt(0)) {
