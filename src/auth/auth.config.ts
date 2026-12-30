@@ -26,6 +26,15 @@ export function createAuth(prismaInstance: PrismaClient) {
     database: prismaAdapter(prismaInstance, { provider: 'postgresql' }),
     secret: Env.authSecret,
     baseURL: Env.authBaseUrl,
+    basePath: '/api/v1/auth/better-auth',
+    trustedOrigins: [
+      Env.authBaseUrl,
+      'http://localhost:3000',
+      'http://localhost:3001',
+      'http://localhost:3002',
+      'http://localhost:3003',
+      ...Env.corsOrigins,
+    ],
     emailAndPassword: { enabled: true },
     plugins: [
       bearer(),
