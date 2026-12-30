@@ -64,7 +64,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'report:runs',
-        actions: ['create', 'read', 'list'],
+        actions: ['create', 'read', 'list', 'export'],
       },
       {
         resource: 'report:schedules',
@@ -73,6 +73,37 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       {
         resource: 'transport-authority:submissions',
         actions: ['create', 'read', 'list', 'update', 'delete', 'export'],
+      },
+      {
+        resource: 'fleet:vehicles',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'delete',
+          'list',
+          'assign',
+          'upload',
+          'export',
+        ],
+      },
+      { resource: 'fleet:gps', actions: ['create', 'read', 'list'] },
+      {
+        resource: 'fuel:allocations',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'fuel:topups',
+        actions: ['read', 'list', 'approve', 'reject', 'update'],
+      },
+      { resource: 'fuel:expenses', actions: ['read', 'list'] },
+      {
+        resource: 'maintenance:records',
+        actions: ['create', 'read', 'update', 'list', 'approve'],
+      },
+      {
+        resource: 'safety:accidents',
+        actions: ['read', 'list', 'update', 'approve'],
       },
       { resource: 'finance:settings', actions: ['read', 'update'] },
       {
@@ -127,7 +158,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'enrollment:packages',
-        actions: ['read', 'list'],
+        actions: ['create', 'read', 'update', 'list'],
       },
       {
         resource: 'enrollment:walk-in',
@@ -151,7 +182,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'enrollment:pricing',
-        actions: ['read', 'list'],
+        actions: ['create', 'read', 'update', 'list'],
       },
       {
         resource: 'enrollment:history',
@@ -344,7 +375,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'invoice:own',
-        actions: ['read', 'list', 'create'],
+        actions: ['read', 'list', 'create', 'download'],
       },
       {
         resource: 'notification:inbox',
@@ -402,6 +433,11 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'training:attendance',
         actions: ['create', 'read', 'list'],
       },
+      {
+        resource: 'report:dashboard',
+        actions: ['read'],
+      },
+      { resource: 'system:announcements', actions: ['read', 'list'] },
     ],
   },
   {
@@ -458,12 +494,22 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'training:schedules',
-        actions: ['read', 'update', 'list'],
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'report:dashboard',
+        actions: ['read'],
       },
       {
         resource: 'training:attendance',
         actions: ['create', 'read', 'update', 'list'],
       },
+      { resource: 'fleet:gps', actions: ['create', 'read'] },
+      { resource: 'fuel:allocations', actions: ['read', 'list'] },
+      { resource: 'fuel:topups', actions: ['create', 'read', 'list'] },
+      { resource: 'fuel:expenses', actions: ['create', 'read', 'list'] },
+      { resource: 'safety:accidents', actions: ['create', 'read', 'list'] },
+      { resource: 'system:announcements', actions: ['read', 'list'] },
     ],
   },
   {
@@ -510,6 +556,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'learning:certificates',
         actions: ['read', 'list'],
       },
+      { resource: 'system:announcements', actions: ['read', 'list'] },
     ],
   },
   {
@@ -541,7 +588,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'enrollment:packages',
-        actions: ['read', 'list'],
+        actions: ['create', 'read', 'update', 'list'],
       },
       {
         resource: 'enrollment:profile',
@@ -561,7 +608,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'enrollment:pricing',
-        actions: ['read', 'list'],
+        actions: ['create', 'read', 'update', 'list'],
       },
       {
         resource: 'enrollment:history',
@@ -624,11 +671,46 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'report:runs',
-        actions: ['create', 'read', 'list'],
+        actions: ['create', 'read', 'list', 'export'],
       },
       {
         resource: 'transport-authority:submissions',
         actions: ['create', 'read', 'list', 'update', 'delete', 'export'],
+      },
+      {
+        resource: 'fleet:vehicles',
+        actions: [
+          'create',
+          'read',
+          'update',
+          'delete',
+          'list',
+          'assign',
+          'upload',
+          'export',
+        ],
+      },
+      { resource: 'fleet:gps', actions: ['read', 'list'] },
+      {
+        resource: 'fuel:allocations',
+        actions: ['create', 'read', 'update', 'list'],
+      },
+      {
+        resource: 'fuel:topups',
+        actions: ['read', 'list', 'approve', 'reject', 'update'],
+      },
+      { resource: 'fuel:expenses', actions: ['create', 'read', 'list'] },
+      {
+        resource: 'maintenance:records',
+        actions: ['create', 'read', 'update', 'list', 'approve'],
+      },
+      {
+        resource: 'safety:accidents',
+        actions: ['read', 'list', 'update', 'approve'],
+      },
+      {
+        resource: 'system:announcements',
+        actions: ['create', 'read', 'update', 'list'],
       },
     ],
   },
@@ -668,13 +750,18 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'learning:practical-assessments',
         actions: ['read', 'list'],
       },
+      { resource: 'learning:exam-attempts', actions: ['read', 'list'] },
+      {
+        resource: 'system:announcements',
+        actions: ['create', 'read', 'update', 'list'],
+      },
       {
         resource: 'report:dashboard',
         actions: ['read'],
       },
       {
         resource: 'report:runs',
-        actions: ['create', 'read', 'list'],
+        actions: ['create', 'read', 'list', 'export'],
       },
       {
         resource: 'report:schedules',
@@ -684,6 +771,20 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'transport-authority:submissions',
         actions: ['read', 'list', 'export'],
       },
+      { resource: 'fleet:vehicles', actions: ['read', 'list', 'export'] },
+      { resource: 'fleet:gps', actions: ['read', 'list'] },
+      { resource: 'fuel:allocations', actions: ['read', 'list'] },
+      {
+        resource: 'fuel:topups',
+        actions: ['read', 'list', 'approve', 'reject'],
+      },
+      { resource: 'fuel:expenses', actions: ['read', 'list'] },
+      { resource: 'maintenance:records', actions: ['read', 'list'] },
+      {
+        resource: 'safety:accidents',
+        actions: ['read', 'list', 'update', 'approve'],
+      },
+      { resource: 'invoice:admin', actions: ['read', 'list'] },
     ],
   },
 ];
