@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   Patch,
   Post,
@@ -29,6 +30,21 @@ import { EnrollmentDocumentService } from './enrollment-document.service';
 @Controller('enrollments/:enrollmentId/documents')
 export class EnrollmentDocumentController {
   constructor(private readonly documents: EnrollmentDocumentService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'List enrollment eligibility documents' })
+  @ApiParam({ name: 'enrollmentId' })
+  @RequirePermission({ resource: 'enrollment:documents', action: 'read' })
+  list(
+    @AuthUser() user: AuthSession['user'],
+    @Param('enrollmentId') enrollmentId: string,
+  ) {
+    const canManage = Boolean(
+      user.permissions['enrollment:documents']?.includes('approve') ||
+      user.permissions['enrollment:documents']?.includes('list'),
+    );
+    return this.documents.listDocuments(user.id, enrollmentId, canManage);
+  }
 
   @Post()
   @Audit('UPLOAD')
