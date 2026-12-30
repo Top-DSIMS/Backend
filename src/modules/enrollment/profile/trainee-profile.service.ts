@@ -85,6 +85,34 @@ export class TraineeProfileService {
       }
     }
 
+    if (dto.passportNumber) {
+      const dup = await this.prisma.client.traineeProfile.findFirst({
+        where: {
+          passportNumber: dto.passportNumber,
+          NOT: { id: profile.id },
+        },
+      });
+      if (dup) {
+        throw new ConflictException(
+          'Another trainee already uses this passport number',
+        );
+      }
+    }
+
+    if (dto.birthCertificateNumber) {
+      const dup = await this.prisma.client.traineeProfile.findFirst({
+        where: {
+          birthCertificateNumber: dto.birthCertificateNumber,
+          NOT: { id: profile.id },
+        },
+      });
+      if (dup) {
+        throw new ConflictException(
+          'Another trainee already uses this birth certificate number',
+        );
+      }
+    }
+
     if (dto.phoneNumber) {
       const phoneDup = await this.prisma.client.user.findFirst({
         where: {
