@@ -35,6 +35,42 @@ describe('Feature 1 enrollment rules', () => {
         EnrollmentDocumentType.PASSPORT,
       ),
     ).toThrow(/Exactly one identity document/);
+    expect(() =>
+      assertIdentityDocumentRules(
+        [
+          {
+            documentType: EnrollmentDocumentType.NATIONAL_ID,
+            status: DocumentVerificationStatus.REJECTED,
+          },
+        ],
+        EnrollmentDocumentType.FAYDA_ID,
+      ),
+    ).not.toThrow();
+  });
+
+  it('does not keep enrollment documents rejected after a replacement identity is approved', () => {
+    const docs = [
+      {
+        documentType: EnrollmentDocumentType.NATIONAL_ID,
+        status: DocumentVerificationStatus.REJECTED,
+      },
+      {
+        documentType: EnrollmentDocumentType.FAYDA_ID,
+        status: DocumentVerificationStatus.APPROVED,
+      },
+      {
+        documentType: EnrollmentDocumentType.PHOTOGRAPH,
+        status: DocumentVerificationStatus.APPROVED,
+      },
+      {
+        documentType: EnrollmentDocumentType.EDUCATION_CERTIFICATE,
+        status: DocumentVerificationStatus.APPROVED,
+      },
+    ];
+    expect(requiredDocumentsSatisfied(docs)).toBe(true);
+    expect(rollupRequiredDocumentsStatus(docs)).toBe(
+      DocumentVerificationStatus.APPROVED,
+    );
   });
 
   it('requires identity, photograph, and education certificate to be approved', () => {

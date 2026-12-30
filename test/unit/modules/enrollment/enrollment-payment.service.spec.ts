@@ -24,7 +24,13 @@ describe('EnrollmentPaymentService', () => {
   };
   let enrollments: {
     findEnrollmentById: jest.Mock;
-    client: { invoice: { findUniqueOrThrow: jest.Mock; update: jest.Mock } };
+    client: {
+      invoice: {
+        findFirst: jest.Mock;
+        findUniqueOrThrow: jest.Mock;
+        update: jest.Mock;
+      };
+    };
   };
   let activation: { tryActivateQuietly: jest.Mock; getPaidAmount: jest.Mock };
   let service: EnrollmentPaymentService;
@@ -43,6 +49,7 @@ describe('EnrollmentPaymentService', () => {
       findEnrollmentById: jest.fn().mockResolvedValue(enrollment),
       client: {
         invoice: {
+          findFirst: jest.fn().mockResolvedValue(null),
           findUniqueOrThrow: jest.fn().mockResolvedValue({
             id: 'inv-1',
             chargeItems: [],
