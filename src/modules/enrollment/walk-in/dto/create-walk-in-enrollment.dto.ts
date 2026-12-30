@@ -87,13 +87,15 @@ export class CreateWalkInEnrollmentDto {
   @MaxLength(64)
   birthCertificateNumber?: string;
 
-  @ApiPropertyOptional()
-  @IsOptional()
+  @ApiProperty({
+    description:
+      'Highest completed grade. Auto requires Grade 4+; Hezeb Ande requires above Grade 10.',
+  })
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(12)
-  highestGrade?: number;
+  highestGrade: number;
 
   @ApiPropertyOptional()
   @IsOptional()
