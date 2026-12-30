@@ -37,19 +37,21 @@ export class CreateAccidentReportDto {
   @IsEnum(AccidentSeverity)
   severity: AccidentSeverity;
 
-  @ApiProperty()
+  @ApiPropertyOptional()
+  @IsOptional()
   @Type(() => Number)
   @IsNumber()
   @Min(-90)
   @Max(90)
-  gpsLat: number;
+  gpsLat?: number;
 
-  @ApiProperty()
+  @ApiPropertyOptional()
+  @IsOptional()
   @Type(() => Number)
   @IsNumber()
   @Min(-180)
   @Max(180)
-  gpsLng: number;
+  gpsLng?: number;
 
   @ApiProperty()
   @IsString()
