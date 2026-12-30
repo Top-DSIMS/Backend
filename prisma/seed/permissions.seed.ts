@@ -244,7 +244,8 @@ export const RESOURCES: Array<{
     slug: 'report:dashboard',
     name: 'Reports — Management Dashboard',
     category: 'report',
-    description: 'Management, registrar, trainer, and student dashboard aggregates',
+    description:
+      'Management, registrar, trainer, and student dashboard aggregates',
     scope: PermissionScope.both,
   },
   {
@@ -265,7 +266,58 @@ export const RESOURCES: Array<{
     slug: 'transport-authority:submissions',
     name: 'Transport Authority — Submissions',
     category: 'transport-authority',
-    description: 'Qualified student lists, submissions, and national exam results',
+    description:
+      'Qualified student lists, submissions, and national exam results',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'fleet:vehicles',
+    name: 'Fleet — Vehicles',
+    category: 'fleet',
+    description:
+      'Training vehicle registration, assignment, documents, and utilization',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'fleet:gps',
+    name: 'Fleet — GPS',
+    category: 'fleet',
+    description: 'Vehicle GPS tracking pings and live locations',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'fuel:allocations',
+    name: 'Fuel — Weekly Allocations',
+    category: 'fuel',
+    description: 'Weekly Telebirr fuel allocations, balances, and expenditure',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'fuel:topups',
+    name: 'Fuel — Additional Requests',
+    category: 'fuel',
+    description: 'Trainer additional fuel requests and approvals',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'fuel:expenses',
+    name: 'Fuel — Expenses',
+    category: 'fuel',
+    description: 'Fuel expenditure records by trainer and vehicle',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'maintenance:records',
+    name: 'Maintenance — Records',
+    category: 'maintenance',
+    description: 'Work orders, maintenance history, reminders, and clearance',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'safety:accidents',
+    name: 'Safety — Accidents',
+    category: 'safety',
+    description: 'Accident reports, investigation status, and vehicle holds',
     scope: PermissionScope.both,
   },
   {
