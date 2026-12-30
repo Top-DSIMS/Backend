@@ -40,7 +40,12 @@ export const ENROLLMENT_STATUS_ORDER: EnrollmentStatus[] = [
 export const REGISTRAR_STATUS_TRANSITIONS: Partial<
   Record<EnrollmentStatus, EnrollmentStatus[]>
 > = {
-  [EnrollmentStatus.ENROLLED]: [EnrollmentStatus.IN_TRAINING],
+  [EnrollmentStatus.REGISTERED]: [EnrollmentStatus.CANCELLED],
+  [EnrollmentStatus.WAITING_FOR_CLASS]: [EnrollmentStatus.CANCELLED],
+  [EnrollmentStatus.ENROLLED]: [
+    EnrollmentStatus.IN_TRAINING,
+    EnrollmentStatus.CANCELLED,
+  ],
   [EnrollmentStatus.IN_TRAINING]: [EnrollmentStatus.TRAINING_COMPLETED],
   [EnrollmentStatus.TRAINING_COMPLETED]: [
     EnrollmentStatus.ELIGIBLE_FOR_NATIONAL_EXAM,
