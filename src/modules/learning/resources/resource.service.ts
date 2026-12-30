@@ -110,11 +110,18 @@ export class ResourceService {
       if (resource.status !== ContentPublishStatus.PUBLISHED) {
         throw new NotFoundException('Resource not found');
       }
-      const ctx = await this.access.requireTraineeLearningContext(userId);
-      if (!this.access.isResourceVisible(ctx, resource)) {
-        throw new ForbiddenException(
-          'Resource is not available for your enrollment status',
-        );
+      const trainee = await this.prisma.client.traineeProfile.findUnique({
+        where: { userId },
+        select: { id: true },
+      });
+      if (trainee) {
+        const ctx = await this.access.requireTraineeLearningContext(userId);
+        if (!this.access.isResourceVisible(ctx, resource)) {
+          throw new ForbiddenException(
+            'Resource is not available for your enrollment status',
+          );
+        }
+        await this.recordProgress(userId, resource.id, false);
       }
     }
     return resource;
@@ -126,12 +133,83 @@ export class ResourceService {
     if (!resource.downloadable || !url) {
       throw new ForbiddenException('No downloadable file for this resource');
     }
+    if (!canManage) {
+      const trainee = await this.prisma.client.traineeProfile.findUnique({
+        where: { userId },
+        select: { id: true },
+      });
+      if (trainee) {
+        await this.recordProgress(userId, resource.id, true);
+      }
+    }
     return {
       resourceId: resource.id,
       title: resource.title,
       downloadUrl: url,
       materialKind: resource.materialKind,
     };
+  }
+
+  async complete(id: string, userId: string) {
+    const resource = await this.getById(id, userId, false);
+    await this.recordProgress(userId, resource.id, false, true);
+    return { resourceId: resource.id, completed: true };
+  }
+
+  async myProgress(userId: string) {
+    const ctx = await this.access.requireTraineeLearningContext(userId);
+    return this.prisma.client.resourceProgress.findMany({
+      where: { traineeProfileId: ctx.traineeProfileId },
+      include: {
+        resource: {
+          select: {
+            id: true,
+            title: true,
+            materialKind: true,
+            downloadable: true,
+          },
+        },
+      },
+      orderBy: { accessedAt: 'desc' },
+    });
+  }
+
+  private async recordProgress(
+    userId: string,
+    resourceId: string,
+    downloaded: boolean,
+    completed = false,
+  ) {
+    const ctx = await this.access.requireTraineeLearningContext(userId);
+    const now = new Date();
+    await this.prisma.client.resourceProgress.upsert({
+      where: {
+        resourceId_traineeProfileId: {
+          resourceId,
+          traineeProfileId: ctx.traineeProfileId,
+        },
+      },
+      update: {
+        accessedAt: now,
+        ...(downloaded ? { downloadedAt: now } : {}),
+        ...(completed ? { completedAt: now } : {}),
+      },
+      create: {
+        resourceId,
+        traineeProfileId: ctx.traineeProfileId,
+        accessedAt: now,
+        downloadedAt: downloaded ? now : undefined,
+        completedAt: completed ? now : undefined,
+      },
+    });
+  }
+
+  async archive(id: string) {
+    await this.requireResource(id);
+    return this.prisma.client.resourceLibraryItem.update({
+      where: { id },
+      data: { status: ContentPublishStatus.ARCHIVED },
+    });
   }
 
   private async requireResource(id: string) {
