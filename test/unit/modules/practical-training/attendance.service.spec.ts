@@ -42,6 +42,7 @@ function makeMockPrisma() {
       findMany: jest.fn(),
     },
     schedulingHistory: { create: jest.fn() },
+    user: { findMany: jest.fn().mockResolvedValue([]) },
     $transaction: jest.fn(async (cb: (tx: any) => Promise<any>) => cb(client)),
   };
   return { client };
@@ -163,7 +164,7 @@ describe('AttendanceService', () => {
     prisma.client.trainingSession.findUnique.mockResolvedValue({
       id: 'ses-1',
       traineeUserId: 'stu-1',
-      yard: { latitude: null, longitude: null, geofenceRadiusM: 150 },
+      yard: { latitude: 9.03, longitude: 38.74, geofenceRadiusM: 150 },
       attendanceRecord: {
         id: 'att-1',
         checkInAt: checkIn30MinAgo,
@@ -172,6 +173,8 @@ describe('AttendanceService', () => {
         scheduledEndAt: schedEnd,
         isEarlyTermination: false,
         studentLocationStatus: null,
+        trainerCheckInLat: 9.03,
+        trainerCheckInLng: 38.74,
       },
     });
     prisma.client.attendanceRecord.update.mockImplementation(
@@ -180,13 +183,14 @@ describe('AttendanceService', () => {
 
     const incomplete = await service.checkOut('stu-1', {
       sessionId: 'ses-1',
-      permissionDenied: true,
+      latitude: 9.03,
+      longitude: 38.74,
     });
     expect(incomplete.attendanceRecord.status).toBe(
       PracticalAttendanceStatus.INCOMPLETE,
     );
     expect(incomplete.locationVerification.status).toBe(
-      LocationVerificationStatus.DENIED,
+      LocationVerificationStatus.VERIFIED,
     );
   });
 
@@ -201,6 +205,7 @@ describe('AttendanceService', () => {
       startAt: checkInAt,
       endAt: new Date(checkInAt.getTime() + 60 * 60 * 1000),
       attendanceRecord: { id: 'att-1', checkInAt, checkOutAt: null },
+      yard: { latitude: 9.03, longitude: 38.74, geofenceRadiusM: 200 },
     });
     prisma.client.trainingSession.update.mockResolvedValue({
       id: 'ses-1',
@@ -214,7 +219,7 @@ describe('AttendanceService', () => {
     const res = await service.terminateSessionEarly(
       'ses-1',
       'trn-1',
-      { reason: 'Heavy rainstorm' },
+      { reason: 'Heavy rainstorm', latitude: 9.03, longitude: 38.74 },
       false,
     );
 

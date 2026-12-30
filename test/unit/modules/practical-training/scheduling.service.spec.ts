@@ -18,6 +18,20 @@ jest.mock('../../../../src/utils/reference-id', () => ({
 function makeMockPrisma() {
   const client: any = {
     traineeProfile: { findFirst: jest.fn() },
+    enrollment: {
+      findFirst: jest
+        .fn()
+        .mockResolvedValue({
+          licenseClass: 'B',
+          paymentOption: 'FULL',
+          lockedPrice: 0,
+          id: 'enr-1',
+        }),
+    },
+    assetDriverAssignment: {
+      findFirst: jest.fn().mockResolvedValue({ id: 'asg-1' }),
+    },
+    invoice: { findMany: jest.fn().mockResolvedValue([]) },
     trainerProfile: {
       findFirst: jest.fn(),
       findMany: jest.fn(),
@@ -50,6 +64,7 @@ function makeMockPrisma() {
       findUnique: jest.fn(),
       update: jest.fn(),
     },
+    user: { findMany: jest.fn().mockResolvedValue([]) },
     $transaction: jest.fn(async (cb: (tx: any) => Promise<any>) => cb(client)),
   };
   return { client };
@@ -70,13 +85,27 @@ describe('SchedulingService', () => {
     prisma.client.traineeProfile.findFirst.mockResolvedValue({
       id: 'stu-p1',
       userId: 'stu-1',
-      availability: [],
+      availability: [
+        {
+          dayOfWeek: 1,
+          startTime: '08:00',
+          endTime: '17:00',
+          isAvailable: true,
+          effectiveFrom: new Date('2026-01-01T00:00:00Z'),
+          effectiveUntil: null,
+        },
+      ],
     });
     prisma.client.trainerProfile.findFirst.mockResolvedValue({
       id: 'trn-p1',
       userId: 'trn-1',
       isActive: true,
       isSafetyFlagged: false,
+      licenseNumber: 'LIC-123',
+      licenseClass: 'B',
+      licenseExpiresAt: new Date('2028-01-01T00:00:00Z'),
+      instructorPermitNo: 'PER-123',
+      permitExpiresAt: new Date('2028-01-01T00:00:00Z'),
       availability: [
         {
           dayOfWeek: 1, // Monday 2026-12-28
@@ -92,6 +121,7 @@ describe('SchedulingService', () => {
     prisma.client.vehicle.findFirst.mockResolvedValue({
       id: 'veh-1',
       plateNo: 'AA-100',
+      licenseClass: 'B',
       status: VehicleStatus.ACTIVE,
       statusSubstate: VehicleSubstatus.AVAILABLE,
     });
