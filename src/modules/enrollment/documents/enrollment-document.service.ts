@@ -4,11 +4,18 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { DocumentVerificationStatus } from '../../../../prisma/generated/client';
+import {
+  DocumentVerificationStatus,
+  EnrollmentDocumentType,
+} from '../../../../prisma/generated/client';
 import { generateReferenceId } from '../../../utils/reference-id';
 import { EnrollmentActivationService } from '../shared/enrollment-activation.service';
 import { EnrollmentRepository } from '../shared/enrollment.repository';
-import { assertIdentityDocumentRules } from '../shared/enrollment.rules';
+import {
+  assertEducationGrade,
+  assertIdentityDocumentRules,
+} from '../shared/enrollment.rules';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 import { CreateEnrollmentDocumentDto } from './dto/create-enrollment-document.dto';
 import { ReviewEnrollmentDocumentDto } from './dto/review-enrollment-document.dto';
 
@@ -17,6 +24,7 @@ export class EnrollmentDocumentService {
   constructor(
     private readonly enrollments: EnrollmentRepository,
     private readonly activation: EnrollmentActivationService,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   async addDocument(
@@ -45,28 +53,38 @@ export class EnrollmentDocumentService {
     const sameType = enrollment.documents.find(
       (d) => d.documentType === dto.documentType,
     );
-    if (sameType) {
+    if (sameType && sameType.status !== DocumentVerificationStatus.REJECTED) {
       throw new BadRequestException(
         `A ${dto.documentType} document is already uploaded for this enrollment`,
       );
     }
 
-    const referenceId = await generateReferenceId(
-      this.enrollments.client,
-      'enrollmentDocument',
-      'EDC',
-    );
-
-    const doc = await this.enrollments.client.enrollmentDocument.create({
-      data: {
-        referenceId,
-        enrollmentId,
-        documentType: dto.documentType,
-        documentId: dto.documentId,
-        fileUrl: dto.fileUrl,
-        status: DocumentVerificationStatus.PENDING,
-      },
-    });
+    const doc = sameType
+      ? await this.enrollments.client.enrollmentDocument.update({
+          where: { id: sameType.id },
+          data: {
+            documentId: dto.documentId,
+            fileUrl: dto.fileUrl,
+            status: DocumentVerificationStatus.PENDING,
+            rejectReason: null,
+            reviewedById: null,
+            reviewedAt: null,
+          },
+        })
+      : await this.enrollments.client.enrollmentDocument.create({
+          data: {
+            referenceId: await generateReferenceId(
+              this.enrollments.client,
+              'enrollmentDocument',
+              'EDC',
+            ),
+            enrollmentId,
+            documentType: dto.documentType,
+            documentId: dto.documentId,
+            fileUrl: dto.fileUrl,
+            status: DocumentVerificationStatus.PENDING,
+          },
+        });
 
     const documentsStatus =
       await this.enrollments.rollupDocumentsStatus(enrollmentId);
@@ -109,6 +127,26 @@ export class EnrollmentDocumentService {
     );
     if (!existing) throw new NotFoundException('Enrollment document not found');
 
+    if (
+      dto.status === DocumentVerificationStatus.APPROVED &&
+      existing.documentType === EnrollmentDocumentType.EDUCATION_CERTIFICATE
+    ) {
+      const grade = dto.highestGrade ?? enrollment.traineeProfile.highestGrade;
+      try {
+        assertEducationGrade(enrollment.licenseCategory, grade);
+      } catch (err) {
+        throw new BadRequestException(
+          err instanceof Error ? err.message : 'Education requirement not met',
+        );
+      }
+      if (dto.highestGrade != null) {
+        await this.enrollments.client.traineeProfile.update({
+          where: { id: enrollment.traineeProfileId },
+          data: { highestGrade: dto.highestGrade },
+        });
+      }
+    }
+
     const doc = await this.enrollments.client.enrollmentDocument.update({
       where: { id: documentId },
       data: {
@@ -131,6 +169,32 @@ export class EnrollmentDocumentService {
 
     await this.activation.tryActivateQuietly(enrollmentId, reviewerId);
 
+    await this.notify?.notifyUser(
+      enrollment.traineeProfile.userId,
+      dto.status === DocumentVerificationStatus.APPROVED
+        ? 'Enrollment document approved'
+        : 'Enrollment document rejected',
+      dto.status === DocumentVerificationStatus.APPROVED
+        ? `Your ${existing.documentType} document was approved.`
+        : `Your ${existing.documentType} document was rejected. ${dto.rejectReason ?? ''} Upload a replacement file to continue.`.trim(),
+      'ENROLLMENT',
+      enrollmentId,
+      reviewerId,
+    );
+
     return doc;
+  }
+
+  async listDocuments(
+    actorUserId: string,
+    enrollmentId: string,
+    canManage: boolean,
+  ) {
+    const enrollment = await this.enrollments.findEnrollmentById(enrollmentId);
+    if (!enrollment) throw new NotFoundException('Enrollment not found');
+    if (!canManage && enrollment.traineeProfile.userId !== actorUserId) {
+      throw new ForbiddenException('Not allowed to view these documents');
+    }
+    return enrollment.documents;
   }
 }
