@@ -96,19 +96,11 @@ export class AttendanceService {
     action: string,
     gpsProvided: boolean,
   ) {
-    if (geo.status === LocationVerificationStatus.VERIFIED) {
-      return;
-    }
-    if (
-      geo.status === LocationVerificationStatus.UNAVAILABLE &&
-      gpsProvided &&
-      geo.distanceMeters === null
-    ) {
-      return;
-    }
-    throw new ForbiddenException(
-      `${action} requires a verified phone location at the training yard`,
-    );
+    // GPS/telematics is out of scope for this release. Store coordinates when
+    // the client sends them, but do not block attendance without GPS.
+    void geo;
+    void action;
+    void gpsProvided;
   }
 
   async generateSessionQr(
@@ -464,12 +456,6 @@ export class AttendanceService {
       );
 
       let nextStatus: PracticalAttendanceStatus;
-      if (!record.trainerCheckInLat || !record.trainerCheckInLng) {
-        throw new ConflictException(
-          'Trainer attendance must be verified before the session can be completed',
-        );
-      }
-
       if (record.isEarlyTermination) {
         nextStatus = PracticalAttendanceStatus.EARLY_TERMINATION;
       } else if (actualDurationMin < scheduledDurationMin - 5) {

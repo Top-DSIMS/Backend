@@ -155,6 +155,38 @@ describe('AttendanceService', () => {
     );
   });
 
+  it('allows check-in without GPS coordinates', async () => {
+    const now = new Date();
+    const startAt = new Date(now.getTime() - 5 * 60 * 1000);
+    const endAt = new Date(startAt.getTime() + 60 * 60 * 1000);
+
+    prisma.client.qrCodeToken.findUnique.mockResolvedValue({
+      id: 'qr-1',
+      revokedAt: null,
+      expiresAt: new Date(now.getTime() + 60_000),
+      traineeUserId: 'stu-1',
+      usedForCheckInAt: null,
+      session: {
+        id: 'ses-1',
+        trainerUserId: 'trn-1',
+        traineeUserId: 'stu-1',
+        startAt,
+        endAt,
+        status: SessionStatus.SCHEDULED,
+        yard: { latitude: 9.03, longitude: 38.74, geofenceRadiusM: 150 },
+        attendanceRecord: { id: 'att-1', checkInAt: null },
+      },
+    });
+    prisma.client.attendanceRecord.update.mockResolvedValue({
+      id: 'att-1',
+      status: PracticalAttendanceStatus.PRESENT,
+      studentLocationStatus: LocationVerificationStatus.UNAVAILABLE,
+    });
+
+    const res = await service.checkIn('stu-1', { token: 'valid-token' });
+    expect(res.attendanceRecord.status).toBe(PracticalAttendanceStatus.PRESENT);
+  });
+
   it('marks session INCOMPLETE on early check-out and COMPLETED on full 1-hour check-out', async () => {
     const now = new Date();
     const checkIn30MinAgo = new Date(now.getTime() - 30 * 60 * 1000);
@@ -173,8 +205,8 @@ describe('AttendanceService', () => {
         scheduledEndAt: schedEnd,
         isEarlyTermination: false,
         studentLocationStatus: null,
-        trainerCheckInLat: 9.03,
-        trainerCheckInLng: 38.74,
+        trainerCheckInLat: null,
+        trainerCheckInLng: null,
       },
     });
     prisma.client.attendanceRecord.update.mockImplementation(
