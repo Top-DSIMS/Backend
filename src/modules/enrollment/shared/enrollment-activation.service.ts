@@ -13,12 +13,14 @@ import { PrismaService } from '../../../prisma/prisma.service';
 import { ENROLLMENT_RELATED_ENTITY } from './enrollment.constants';
 import { assertEducationGrade, firstPaymentAmount } from './enrollment.rules';
 import { EnrollmentRepository } from './enrollment.repository';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 
 @Injectable()
 export class EnrollmentActivationService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly enrollments: EnrollmentRepository,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   async getPaidAmount(enrollmentId: string): Promise<number> {
@@ -108,6 +110,15 @@ export class EnrollmentActivationService {
           : 'Documents approved and full registration payment received',
     });
 
+    await this.notify?.notifyUser(
+      enrollment.traineeProfile.userId,
+      'Waiting for class formation',
+      `Enrollment ${enrollment.referenceId} is complete. You are waiting for class formation.`,
+      'ENROLLMENT',
+      enrollmentId,
+      actorUserId,
+    );
+
     return updated;
   }
 
@@ -117,5 +128,19 @@ export class EnrollmentActivationService {
     } catch {
       return this.enrollments.findEnrollmentById(enrollmentId);
     }
+  }
+
+  async activateAfterInvoicePaid(invoiceId: string, actorUserId?: string) {
+    const invoice = await this.prisma.client.invoice.findUnique({
+      where: { id: invoiceId },
+      select: { relatedEntityType: true, relatedEntityId: true },
+    });
+    if (
+      invoice?.relatedEntityType === ENROLLMENT_RELATED_ENTITY &&
+      invoice.relatedEntityId
+    ) {
+      return this.tryActivateQuietly(invoice.relatedEntityId, actorUserId);
+    }
+    return null;
   }
 }
