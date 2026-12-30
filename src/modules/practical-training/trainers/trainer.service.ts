@@ -38,6 +38,7 @@ import {
   TrainerPerformanceQueryDto,
 } from './dto/trainer-vehicle.dto';
 import { UpdateTrainerDto } from './dto/update-trainer.dto';
+import { FleetService } from '../../fleet/fleet.service';
 
 const TRAINER_USER_SELECT = {
   id: true,
@@ -53,12 +54,25 @@ const TRAINER_USER_SELECT = {
 
 @Injectable()
 export class TrainerService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly fleet?: FleetService,
+  ) {}
 
   async registerTrainer(dto: CreateTrainerDto) {
     if (!dto.userId && (!dto.email || !dto.firstName || !dto.lastName)) {
       throw new BadRequestException(
         'Provide either userId or email, firstName, and lastName',
+      );
+    }
+    if (
+      !dto.licenseNumber ||
+      !dto.licenseExpiresAt ||
+      !dto.instructorPermitNo ||
+      !dto.permitExpiresAt
+    ) {
+      throw new BadRequestException(
+        'Trainer driving license number, license expiry, instructor permit number, and permit expiry are required',
       );
     }
 
@@ -307,7 +321,34 @@ export class TrainerService {
       );
     }
 
-    return profile;
+    const sessions = await this.prisma.client.trainingSession.findMany({
+      where: { trainerUserId: profile.userId },
+      select: {
+        trainee: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            referenceId: true,
+          },
+        },
+      },
+    });
+    const assignedStudentsMap = new Map<
+      string,
+      (typeof sessions)[number]['trainee']
+    >();
+    for (const session of sessions) {
+      if (!assignedStudentsMap.has(session.trainee.id)) {
+        assignedStudentsMap.set(session.trainee.id, session.trainee);
+      }
+    }
+
+    return {
+      ...profile,
+      assignedStudents: Array.from(assignedStudentsMap.values()),
+    };
   }
 
   async getMyTrainerProfile(actorUserId: string) {
@@ -756,6 +797,9 @@ export class TrainerService {
         throw new ConflictException(
           `Vehicle ${vehicle.plateNo} is not available for assignment (${vehicle.status}/${vehicle.statusSubstate})`,
         );
+      }
+      if (this.fleet) {
+        await this.fleet.assertSchedulable(dto.vehicleId);
       }
 
       const activeAssignment = await tx.assetDriverAssignment.findFirst({
