@@ -20,6 +20,7 @@ import {
 import { LearningAccessService } from '../shared/learning-access.service';
 import { ListExamAttemptsQueryDto } from './dto/list-exam-attempts-query.dto';
 import { SubmitExamAttemptDto } from './dto/submit-exam-attempt.dto';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 
 export interface TopicBreakdownItem {
   topic: string;
@@ -102,6 +103,7 @@ export class ExamAttemptService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly access: LearningAccessService,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   /**
@@ -324,7 +326,7 @@ export class ExamAttemptService {
   ) {
     const profile = await this.requireTraineeProfile(userId);
 
-    return this.prisma.client.$transaction(async (tx) => {
+    const result = await this.prisma.client.$transaction(async (tx) => {
       const attempt = await tx.examAttempt.findUnique({
         where: { id: attemptId },
         include: attemptDetailInclude,
@@ -338,6 +340,10 @@ export class ExamAttemptService {
       }
       if (attempt.status !== ExamAttemptStatus.IN_PROGRESS) {
         throw new ConflictException('Exam attempt has already been submitted');
+      }
+      const timing = computeTiming(attempt.startedAt, attempt.exam.durationMin);
+      if (timing.expiresAt && timing.expiresAt.getTime() < Date.now()) {
+        throw new BadRequestException('Exam time limit has expired');
       }
 
       const assignedByQuestionId = new Map(
@@ -488,6 +494,26 @@ export class ExamAttemptService {
 
       return formatScoredResult(hydrated);
     });
+
+    if (this.notify) {
+      await this.notify.notifyUser(
+        userId,
+        'Mock examination result',
+        `Your mock exam score is ${result.score}% (${result.passed ? 'Pass' : 'Fail'}).`,
+        'SYSTEM',
+        attemptId,
+      );
+      const managers = await this.notify.registrarAndManagementIds();
+      await this.notify.notifyMany(
+        managers,
+        'Mock examination result recorded',
+        `A trainee scored ${result.score}% (${result.passed ? 'Pass' : 'Fail'}) on a mock exam.`,
+        'SYSTEM',
+        attemptId,
+        userId,
+      );
+    }
+    return result;
   }
 
   /**
@@ -598,24 +624,44 @@ export class ExamAttemptService {
   private async loadEligibleQuestions(exam: {
     courseId: string | null;
     licenseClass: Prisma.QuestionWhereInput['licenseClass'];
+    licenseCategory?: Prisma.QuestionWhereInput['licenseCategory'];
     language: string;
   }) {
     const where: Prisma.QuestionWhereInput = {
       isActive: true,
       language: exam.language,
-      ...(exam.courseId
-        ? {
-            OR: [
-              { courseId: exam.courseId },
-              { module: { courseId: exam.courseId } },
-              { lesson: { module: { courseId: exam.courseId } } },
-            ],
-          }
-        : exam.licenseClass
-          ? {
-              OR: [{ licenseClass: exam.licenseClass }, { licenseClass: null }],
-            }
-          : {}),
+      AND: [
+        ...(exam.licenseCategory
+          ? [
+              {
+                OR: [
+                  { licenseCategory: exam.licenseCategory },
+                  { licenseCategory: null },
+                ],
+              },
+            ]
+          : []),
+        ...(exam.courseId
+          ? [
+              {
+                OR: [
+                  { courseId: exam.courseId },
+                  { module: { courseId: exam.courseId } },
+                  { lesson: { module: { courseId: exam.courseId } } },
+                ],
+              },
+            ]
+          : exam.licenseClass
+            ? [
+                {
+                  OR: [
+                    { licenseClass: exam.licenseClass },
+                    { licenseClass: null },
+                  ],
+                },
+              ]
+            : []),
+      ],
     };
 
     const rows = await this.prisma.client.question.findMany({
