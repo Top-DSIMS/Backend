@@ -66,6 +66,15 @@ export class LearningPortalService {
           orderBy: { title: 'asc' },
         });
 
+    const resourceProgress = await this.prisma.client.resourceProgress.findMany(
+      {
+        where: { traineeProfileId: ctx.traineeProfileId },
+      },
+    );
+    const progressByResource = new Map(
+      resourceProgress.map((row) => [row.resourceId, row]),
+    );
+
     return {
       enrollment: {
         id: ctx.enrollmentId,
@@ -78,9 +87,92 @@ export class LearningPortalService {
         officialTheory: canAccessOfficialTheory(ctx.status),
         mockExams: !introOnly,
       },
-      resources: visibleResources,
-      courses,
+      resources: visibleResources.map((resource) => ({
+        ...resource,
+        assigned: true,
+        progress: progressByResource.get(resource.id) ?? null,
+      })),
+      courses: courses.map((course) => ({
+        ...course,
+        assigned: true,
+      })),
       exams,
     };
+  }
+
+  async listTeacherStudents(teacherUserId: string) {
+    const enrollments = await this.prisma.client.enrollment.findMany({
+      where: {
+        deletedAt: null,
+        status: {
+          in: [
+            'WAITING_FOR_CLASS',
+            'ENROLLED',
+            'IN_TRAINING',
+            'TRAINING_COMPLETED',
+          ],
+        },
+      },
+      include: {
+        traineeProfile: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+                email: true,
+              },
+            },
+          },
+        },
+        classMembership: {
+          include: {
+            trainingClass: { select: { id: true, referenceId: true } },
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    const profileIds = enrollments.map((row) => row.traineeProfileId);
+    const [lessonProgress, resourceProgress] = await Promise.all([
+      this.prisma.client.lessonProgress.groupBy({
+        by: ['traineeProfileId'],
+        where: {
+          traineeProfileId: { in: profileIds },
+          completedAt: { not: null },
+        },
+        _count: { _all: true },
+      }),
+      this.prisma.client.resourceProgress.groupBy({
+        by: ['traineeProfileId'],
+        where: {
+          traineeProfileId: { in: profileIds },
+          completedAt: { not: null },
+        },
+        _count: { _all: true },
+      }),
+    ]);
+    const lessons = new Map(
+      lessonProgress.map((row) => [row.traineeProfileId, row._count._all]),
+    );
+    const resources = new Map(
+      resourceProgress.map((row) => [row.traineeProfileId, row._count._all]),
+    );
+
+    return enrollments.map((enrollment) => ({
+      enrollmentId: enrollment.id,
+      referenceId: enrollment.referenceId,
+      status: enrollment.status,
+      licenseCategory: enrollment.licenseCategory,
+      student: enrollment.traineeProfile.user,
+      classes: enrollment.classMembership
+        ? [enrollment.classMembership.trainingClass]
+        : [],
+      completedLessons: lessons.get(enrollment.traineeProfileId) ?? 0,
+      completedResources: resources.get(enrollment.traineeProfileId) ?? 0,
+      teacherUserId,
+    }));
   }
 }
