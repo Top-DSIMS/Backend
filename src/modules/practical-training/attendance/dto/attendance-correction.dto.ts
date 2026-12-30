@@ -59,6 +59,27 @@ export class EarlyTerminationDto {
   @MinLength(3)
   @MaxLength(1000)
   reason!: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(-90)
+  @Max(90)
+  latitude?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(-180)
+  @Max(180)
+  longitude?: number;
+
+  @ApiPropertyOptional({ default: false })
+  @IsOptional()
+  @IsBoolean()
+  permissionDenied?: boolean;
 }
 
 export class CreateAttendanceCorrectionDto {
