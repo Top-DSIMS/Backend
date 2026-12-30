@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -11,6 +20,10 @@ import { RequirePermission } from '../../../common/decorators/require-permission
 import { PermissionGuard } from '../../../common/guards/permission.guard';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
 import { QuoteEnrollmentDto } from './dto/quote-enrollment.dto';
+import {
+  CreatePricingRuleDto,
+  UpdatePricingRuleDto,
+} from './dto/upsert-pricing-rule.dto';
 import { EnrollmentPricingService } from './enrollment-pricing.service';
 
 @ApiTags('Enrollment Pricing')
@@ -27,6 +40,23 @@ export class EnrollmentPricingController {
   @RequirePermission({ resource: 'enrollment:pricing', action: 'list' })
   listRules(@Query('branchId') branchId?: string) {
     return this.pricing.listActiveRules(branchId);
+  }
+
+  @Post('rules')
+  @ApiOperation({ summary: 'Create a dynamic pricing rule' })
+  @RequirePermission({ resource: 'enrollment:pricing', action: 'create' })
+  createRule(
+    @AuthUser() user: AuthSession['user'],
+    @Body() dto: CreatePricingRuleDto,
+  ) {
+    return this.pricing.createRule(dto, user.id);
+  }
+
+  @Patch('rules/:id')
+  @ApiOperation({ summary: 'Update a dynamic pricing rule' })
+  @RequirePermission({ resource: 'enrollment:pricing', action: 'update' })
+  updateRule(@Param('id') id: string, @Body() dto: UpdatePricingRuleDto) {
+    return this.pricing.updateRule(id, dto);
   }
 
   @Post('quote')
