@@ -68,13 +68,17 @@ export class SchedulingController {
   @ApiCreatedResponse({ description: 'Training session scheduled' })
   @RequirePermission({
     resource: PRACTICAL_PERMISSIONS.schedules,
-    action: 'assign',
+    action: 'create',
   })
   createSession(
     @AuthUser() user: AuthSession['user'],
     @Body() dto: CreateTrainingSessionDto,
   ) {
-    return this.scheduling.createSession(user.id, dto);
+    return this.scheduling.createSession(
+      user.id,
+      dto,
+      canManageSchedules(user),
+    );
   }
 
   @Get('sessions')
@@ -203,6 +207,36 @@ export class SchedulingController {
     @Body() dto: AssignWaitlistDto,
   ) {
     return this.scheduling.assignFromWaitlist(entryId, user.id, dto);
+  }
+
+  @Post('waitlist/:entryId/accept')
+  @Audit('UPDATE')
+  @ApiOperation({ summary: 'Student accepts a waiting-list slot offer' })
+  @ApiParam({ name: 'entryId' })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.schedules,
+    action: 'create',
+  })
+  acceptWaitlist(
+    @AuthUser() user: AuthSession['user'],
+    @Param('entryId', ParseUuidPipe) entryId: string,
+  ) {
+    return this.scheduling.acceptWaitlistOffer(entryId, user.id);
+  }
+
+  @Post('waitlist/:entryId/decline')
+  @Audit('UPDATE')
+  @ApiOperation({ summary: 'Student declines a waiting-list slot offer' })
+  @ApiParam({ name: 'entryId' })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.schedules,
+    action: 'create',
+  })
+  declineWaitlist(
+    @AuthUser() user: AuthSession['user'],
+    @Param('entryId', ParseUuidPipe) entryId: string,
+  ) {
+    return this.scheduling.declineWaitlistOffer(entryId, user.id);
   }
 
   @Put('trainees/:traineeProfileId/availability')
