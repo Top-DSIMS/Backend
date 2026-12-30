@@ -1,0 +1,111 @@
+//* TOP DSIMS — MD gaps: weekly fuel money, GPS pings, extra accident/maintenance fields
+
+enum FuelAllocationStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+enum FuelTopUpStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  PAID
+}
+
+model FuelWeeklyAllocation {
+  id                      String               @id @default(uuid())
+  referenceId             String               @unique
+  trainerUserId           String
+  weekStart               DateTime
+  weekEnd                 DateTime
+  traineeCount            Int
+  amountPerTrainee        Decimal              @db.Decimal(20, 4)
+  allocatedAmount         Decimal              @db.Decimal(20, 4)
+  spentAmount             Decimal              @default(0) @db.Decimal(20, 4)
+  remainingAmount         Decimal              @db.Decimal(20, 4)
+  currencyCode            String               @default("ETB")
+  telebirrReference       String?
+  status                  FuelAllocationStatus @default(PENDING)
+  paidAt                  DateTime?
+  createdById             String?
+  notes                   String?              @db.Text
+  createdAt               DateTime             @default(now())
+  updatedAt               DateTime             @updatedAt
+
+  trainer   User  @relation("FuelAllocationTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  createdBy User? @relation("FuelAllocationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  topUps    FuelTopUpRequest[]
+  expenses  FuelExpense[]
+
+  @@unique([trainerUserId, weekStart])
+  @@index([weekStart, status])
+  @@map("fuel_weekly_allocations")
+}
+
+model FuelTopUpRequest {
+  id                 String          @id @default(uuid())
+  referenceId        String          @unique
+  allocationId       String
+  trainerUserId      String
+  vehicleId          String?
+  requestedAmount    Decimal         @db.Decimal(20, 4)
+  reason             String          @db.Text
+  status             FuelTopUpStatus @default(SUBMITTED)
+  reviewedById       String?
+  reviewedAt         DateTime?
+  reviewNote         String?         @db.Text
+  telebirrReference  String?
+  paidAt             DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  allocation FuelWeeklyAllocation @relation(fields: [allocationId], references: [id], onDelete: Restrict)
+  trainer    User                 @relation("FuelTopUpTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  reviewedBy User?                @relation("FuelTopUpReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  vehicle    Vehicle?             @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+
+  @@index([trainerUserId, status])
+  @@index([allocationId])
+  @@map("fuel_topup_requests")
+}
+
+model FuelExpense {
+  id             String   @id @default(uuid())
+  referenceId    String   @unique
+  allocationId   String?
+  trainerUserId  String
+  vehicleId      String?
+  amount         Decimal  @db.Decimal(20, 4)
+  liters         Decimal? @db.Decimal(12, 3)
+  description    String?  @db.Text
+  receiptUrl     String?
+  spentAt        DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  allocation FuelWeeklyAllocation? @relation(fields: [allocationId], references: [id], onDelete: SetNull)
+  trainer    User                  @relation("FuelExpenseTrainer", fields: [trainerUserId], references: [id], onDelete: Restrict)
+  vehicle    Vehicle?              @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+
+  @@index([trainerUserId, spentAt])
+  @@index([vehicleId, spentAt])
+  @@map("fuel_expenses")
+}
+
+model VehicleLocationPing {
+  id         String   @id @default(uuid())
+  vehicleId  String
+  latitude   Decimal  @db.Decimal(10, 7)
+  longitude  Decimal  @db.Decimal(10, 7)
+  speedKph   Decimal? @db.Decimal(8, 2)
+  heading    Decimal? @db.Decimal(6, 2)
+  source     String   @default("GPS")
+  recordedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, recordedAt])
+  @@map("vehicle_location_pings")
+}
