@@ -76,10 +76,9 @@ export function verifyLocationAgainstYard(
     input.yardLongitude === undefined ||
     input.yardLongitude === null
   ) {
-    // Yard has no configured coordinates; GPS was captured but cannot be geofence-checked
     return {
-      status: LocationVerificationStatus.VERIFIED,
-      withinGeofence: true,
+      status: LocationVerificationStatus.UNAVAILABLE,
+      withinGeofence: null,
       distanceMeters: null,
     };
   }
