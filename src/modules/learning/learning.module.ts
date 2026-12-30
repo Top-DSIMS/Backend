@@ -26,6 +26,8 @@ import { ChecklistService } from './checklists/checklist.service';
 import { CertificateController } from './certificates/certificate.controller';
 import { CertificateService } from './certificates/certificate.service';
 import { PublicCertificateController } from './certificates/public-certificate.controller';
+import { NotificationModule } from '../notification/notification.module';
+import { OpsNotifyService } from '../operations/ops-notify.service';
 import { PracticalAssessmentController } from './practical-assessments/practical-assessment.controller';
 import { PracticalAssessmentService } from './practical-assessments/practical-assessment.service';
 import { QuestionController } from './questions/question.controller';
@@ -43,6 +45,7 @@ import { LearningAccessService } from './shared/learning-access.service';
     PermissionModule,
     AuthModule,
     forwardRef(() => EnrollmentModule),
+    NotificationModule,
   ],
   controllers: [
     CourseController,
@@ -75,6 +78,7 @@ import { LearningAccessService } from './shared/learning-access.service';
     ChecklistService,
     PracticalAssessmentService,
     CertificateService,
+    OpsNotifyService,
   ],
   exports: [
     LearningAccessService,
