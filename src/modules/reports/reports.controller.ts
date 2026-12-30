@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  StreamableFile,
   UseGuards,
 } from '@nestjs/common';
 import {
@@ -40,6 +41,15 @@ export class ReportsController {
 
   // ── Dashboards ─────────────────────────────────────────────────────────────
 
+  @Get('dashboard/me')
+  @ApiOperation({
+    summary: 'Dashboard for the authenticated trainer, student, or staff user',
+  })
+  @RequirePermission({ resource: 'report:dashboard', action: 'read' })
+  myDashboard(@AuthUser() user: AuthSession['user']) {
+    return this.service.myDashboard(user.id);
+  }
+
   @Get('dashboard/management')
   @ApiOperation({ summary: 'Management dashboard aggregates' })
   @RequirePermission({ resource: 'report:dashboard', action: 'read' })
@@ -58,16 +68,34 @@ export class ReportsController {
   @ApiOperation({ summary: 'Trainer dashboard aggregates' })
   @ApiParam({ name: 'trainerProfileId', description: 'Trainer profile UUID' })
   @RequirePermission({ resource: 'report:dashboard', action: 'read' })
-  trainerDashboard(@Param('trainerProfileId', ParseUuidPipe) id: string) {
-    return this.service.trainerDashboard(id);
+  trainerDashboard(
+    @AuthUser() user: AuthSession['user'],
+    @Param('trainerProfileId', ParseUuidPipe) id: string,
+  ) {
+    const canViewAll = Boolean(
+      user.permissions['report:runs']?.includes('list') ||
+      user.permissions['enrollment:enrollments']?.includes('approve') ||
+      user.role === 'ADMIN' ||
+      user.role === 'SUPER_ADMIN',
+    );
+    return this.service.trainerDashboard(id, user.id, canViewAll);
   }
 
   @Get('dashboard/student/:traineeProfileId')
   @ApiOperation({ summary: 'Student dashboard aggregates' })
   @ApiParam({ name: 'traineeProfileId', description: 'Trainee profile UUID' })
   @RequirePermission({ resource: 'report:dashboard', action: 'read' })
-  studentDashboard(@Param('traineeProfileId', ParseUuidPipe) id: string) {
-    return this.service.studentDashboard(id);
+  studentDashboard(
+    @AuthUser() user: AuthSession['user'],
+    @Param('traineeProfileId', ParseUuidPipe) id: string,
+  ) {
+    const canViewAll = Boolean(
+      user.permissions['report:runs']?.includes('list') ||
+      user.permissions['enrollment:enrollments']?.includes('approve') ||
+      user.role === 'ADMIN' ||
+      user.role === 'SUPER_ADMIN',
+    );
+    return this.service.studentDashboard(id, user.id, canViewAll);
   }
 
   // ── Report runs ────────────────────────────────────────────────────────────
@@ -97,6 +125,51 @@ export class ReportsController {
   @RequirePermission({ resource: 'report:runs', action: 'read' })
   getRun(@Param('id', ParseUuidPipe) id: string) {
     return this.service.findRunById(id);
+  }
+
+  @Get('runs/:id/export')
+  @ApiOperation({ summary: 'Export a report run as PDF, Excel or CSV' })
+  @RequirePermission({ resource: 'report:runs', action: 'export' })
+  async exportRun(
+    @Param('id', ParseUuidPipe) id: string,
+    @Query('format') format = 'CSV',
+  ) {
+    const file = await this.service.exportRun(
+      id,
+      format.toUpperCase() as 'PDF' | 'CSV' | 'EXCEL' | 'JSON',
+    );
+    return new StreamableFile(file.body, {
+      type: file.contentType,
+      disposition: `attachment; filename="${file.fileName}"`,
+    });
+  }
+
+  @Get('students/export')
+  @ApiOperation({ summary: 'Export registered student information' })
+  @RequirePermission({ resource: 'report:runs', action: 'export' })
+  async exportStudents(@Query('format') format = 'CSV') {
+    const file = await this.service.exportStudents(
+      format.toUpperCase() as 'PDF' | 'CSV' | 'EXCEL' | 'JSON',
+    );
+    return new StreamableFile(file.body, {
+      type: file.contentType,
+      disposition: `attachment; filename="${file.fileName}"`,
+    });
+  }
+
+  @Get('students/qualified/export')
+  @ApiOperation({
+    summary: 'Export qualified students for the transport authority',
+  })
+  @RequirePermission({ resource: 'report:runs', action: 'export' })
+  async exportQualifiedStudents(@Query('format') format = 'CSV') {
+    const file = await this.service.exportQualifiedStudents(
+      format.toUpperCase() as 'PDF' | 'CSV' | 'EXCEL' | 'JSON',
+    );
+    return new StreamableFile(file.body, {
+      type: file.contentType,
+      disposition: `attachment; filename="${file.fileName}"`,
+    });
   }
 
   // ── Schedules ──────────────────────────────────────────────────────────────
