@@ -177,6 +177,8 @@ export class FuelService {
         remainingAmount: allocatedAmount,
         createdById: actorUserId,
         notes: dto.notes,
+        status: 'PAID',
+        paidAt: new Date(),
       },
     });
   }
@@ -212,15 +214,12 @@ export class FuelService {
     actorUserId: string,
   ) {
     const allocation = await this.getAllocation(id);
-    if (allocation.status === 'PAID') {
-      throw new ConflictException('Allocation is already paid');
-    }
     const updated = await this.prisma.client.fuelWeeklyAllocation.update({
       where: { id },
       data: {
         status: 'PAID',
         telebirrReference: dto.telebirrReference,
-        paidAt: new Date(),
+        paidAt: allocation.paidAt ?? new Date(),
       },
     });
     await this.notify?.notifyUser(
@@ -310,18 +309,29 @@ export class FuelService {
     const updated = await this.prisma.client.fuelTopUpRequest.update({
       where: { id },
       data: {
-        status: approve ? 'APPROVED' : 'REJECTED',
+        status: approve ? 'PAID' : 'REJECTED',
         reviewedById: actorUserId,
         reviewedAt: new Date(),
         reviewNote: dto.reviewNote,
+        paidAt: approve ? new Date() : undefined,
       },
     });
+
+    if (approve) {
+      await this.prisma.client.fuelWeeklyAllocation.update({
+        where: { id: request.allocationId },
+        data: {
+          allocatedAmount: { increment: request.requestedAmount },
+          remainingAmount: { increment: request.requestedAmount },
+        },
+      });
+    }
 
     await this.notify?.notifyUser(
       request.trainerUserId,
       approve ? 'Fuel request approved' : 'Fuel request rejected',
       approve
-        ? `Your additional fuel request of ${request.requestedAmount} ETB was approved.`
+        ? `Your additional fuel request of ${request.requestedAmount} ETB was approved. The company will handle payment outside the system.`
         : `Your additional fuel request was rejected.${dto.reviewNote ? ` ${dto.reviewNote}` : ''}`,
       'FUEL_REQUEST',
       id,
@@ -335,24 +345,27 @@ export class FuelService {
       where: { id },
     });
     if (!request) throw new NotFoundException('Fuel top-up request not found');
-    if (request.status !== 'APPROVED') {
+    if (request.status !== 'APPROVED' && request.status !== 'PAID') {
       throw new ConflictException('Only approved requests can be paid');
     }
+    const alreadyCredited = request.status === 'PAID';
     const updated = await this.prisma.client.fuelTopUpRequest.update({
       where: { id },
       data: {
         status: 'PAID',
         telebirrReference: dto.telebirrReference,
-        paidAt: new Date(),
+        paidAt: request.paidAt ?? new Date(),
       },
     });
-    await this.prisma.client.fuelWeeklyAllocation.update({
-      where: { id: request.allocationId },
-      data: {
-        allocatedAmount: { increment: request.requestedAmount },
-        remainingAmount: { increment: request.requestedAmount },
-      },
-    });
+    if (!alreadyCredited) {
+      await this.prisma.client.fuelWeeklyAllocation.update({
+        where: { id: request.allocationId },
+        data: {
+          allocatedAmount: { increment: request.requestedAmount },
+          remainingAmount: { increment: request.requestedAmount },
+        },
+      });
+    }
     await this.notify?.notifyUser(
       request.trainerUserId,
       'Additional fuel paid',
@@ -368,9 +381,9 @@ export class FuelService {
     const allocation = dto.allocationId
       ? await this.getAllocation(dto.allocationId)
       : await this.currentPaidAllocation(trainerUserId);
-    if (allocation.status !== 'PAID') {
+    if (allocation.status === 'CANCELLED') {
       throw new BadRequestException(
-        'Fuel expenses can be recorded only against a paid allocation',
+        'Fuel expenses cannot be recorded against a cancelled allocation',
       );
     }
     if (Number(allocation.remainingAmount) < dto.amount) {
@@ -509,12 +522,10 @@ export class FuelService {
   private async currentPaidAllocation(trainerUserId: string) {
     const { weekStart } = weekBounds();
     const allocation = await this.prisma.client.fuelWeeklyAllocation.findFirst({
-      where: { trainerUserId, weekStart, status: 'PAID' },
+      where: { trainerUserId, weekStart, status: { not: 'CANCELLED' } },
     });
     if (!allocation) {
-      throw new NotFoundException(
-        'No paid weekly fuel allocation for this week',
-      );
+      throw new NotFoundException('No weekly fuel allocation for this week');
     }
     return allocation;
   }

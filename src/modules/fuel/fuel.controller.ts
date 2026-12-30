@@ -73,7 +73,10 @@ export class FuelController {
   }
 
   @Post('allocations/:id/pay')
-  @ApiOperation({ summary: 'Record Telebirr payment for a weekly allocation' })
+  @ApiOperation({
+    summary:
+      'Optionally record an external payment reference for a weekly allocation',
+  })
   @RequirePermission({ resource: 'fuel:allocations', action: 'update' })
   payAllocation(
     @Param('id', ParseUuidPipe) id: string,
@@ -126,7 +129,10 @@ export class FuelController {
   }
 
   @Post('top-ups/:id/pay')
-  @ApiOperation({ summary: 'Record Telebirr payment for an approved top-up' })
+  @ApiOperation({
+    summary:
+      'Optionally record an external payment reference for an approved top-up',
+  })
   @RequirePermission({ resource: 'fuel:topups', action: 'update' })
   payTopUp(
     @Param('id', ParseUuidPipe) id: string,

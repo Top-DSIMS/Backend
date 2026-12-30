@@ -792,3 +792,53 @@ None.
 
 - **Frontend:** Accident forms must send the involved student; scheduling screens should only offer the trainer’s assigned vehicle after availability is recorded.
 - **DevOps/data:** No new migration for this pass.
+
+---
+
+## 2026-12-30 — Skip Telebirr payout and GPS integration
+
+- **Team/module:** Backend — fuel, attendance, safety
+- **Developer:** Auto (agent)
+- **Jira:** N/A
+- **Agent/task:** Keep fuel as an in-system request/approval flow and skip GPS until there is time to integrate it.
+
+### Summary of changes
+
+- Weekly fuel allocations are usable immediately. Additional fuel is credited when registrar or management approves the trainer request. The company handles Telebirr payment outside the system.
+- Attendance check-in, check-out, trainer verification, and early termination no longer require GPS.
+- Accident reports can be submitted without GPS coordinates.
+
+### Files created or modified
+
+- `src/modules/fuel/fuel.service.ts`
+- `src/modules/fuel/fuel.controller.ts`
+- `src/modules/practical-training/attendance/attendance.service.ts`
+- `src/modules/safety/dto/safety.dto.ts`
+- `prisma/schema/dsims-safety.prisma`
+- `prisma/schema/migrations/20261230190000_skip_gps_required/migration.sql`
+- Attendance unit tests and this work log.
+
+### API / interface changes
+
+- Fuel pay endpoints remain optional for recording an external reference; they are no longer required before expenses or top-up credit.
+- Accident create accepts reports without `gpsLat`/`gpsLng`.
+- Attendance endpoints accept QR/session actions without latitude and longitude.
+
+### Database changes
+
+- `accident_reports.gpsLat` and `gpsLng` are optional.
+
+### Tests executed and results
+
+- `pnpm type:check` passed.
+- Unit tests: 47 suites / 284 tests passed.
+- Applied `20261230190000_skip_gps_required` on local PostgreSQL `5434`.
+
+### Outstanding issues / blockers
+
+- Live Telebirr payout and GPS/telematics remain out of scope.
+
+### Integration notes for other teams
+
+- **Frontend:** Trainers request fuel in the app; payment is handled by the company. Attendance and accident screens can omit GPS for now.
+- **DevOps/data:** Apply `20261230190000_skip_gps_required`.

@@ -7,8 +7,8 @@ model AccidentReport {
   trainerUserId      String
   traineeUserId      String?
   sessionId          String?
-  gpsLat             Decimal              @db.Decimal(10, 7)
-  gpsLng             Decimal              @db.Decimal(10, 7)
+  gpsLat             Decimal?             @db.Decimal(10, 7)
+  gpsLng             Decimal?             @db.Decimal(10, 7)
   severity           AccidentSeverity
   status             AccidentReportStatus @default(SUBMITTED)
   faultParty         FaultParty?
