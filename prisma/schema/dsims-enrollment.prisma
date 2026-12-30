@@ -40,6 +40,9 @@ model Enrollment {
   lockedPrice          Decimal                     @default(0) @db.Decimal(20, 4)
   discountTotal        Decimal                     @default(0) @db.Decimal(20, 4)
   theoryCompletedAt    DateTime?
+  nationalExamResult   NationalExamResultStatus    @default(PENDING)
+  nationalExamAt       DateTime?
+  nationalExamScore    Decimal?                    @db.Decimal(10, 2)
   status               EnrollmentStatus            @default(REGISTERED)
   documentsStatus      DocumentVerificationStatus  @default(PENDING)
   activatedAt          DateTime?
@@ -219,6 +222,7 @@ model TrainingClass {
   name            String
   capacity        Int                 @default(25)
   status          TrainingClassStatus @default(FORMING)
+  plannedStartAt  DateTime?
   startedAt       DateTime?
   completedAt     DateTime?
   createdById     String?
