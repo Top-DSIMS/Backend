@@ -629,3 +629,166 @@ None.
 
 - **Frontend:** Consume new report and transport-authority endpoints; financial and notifications remain under existing `/financial` and `/notifications` routes.
 - **DevOps/data:** Apply migration `20261228120000_reports_transport_authority` and re-run seed.
+
+---
+
+## 2026-12-30 — Local stack run and DS-IMS main-features gap analysis
+
+- **Team/module:** Full stack local review — Backend, admin-dashboard, app-dashboard, top-website
+- **Developer:** Auto (agent)
+- **Jira:** N/A
+- **Agent/task:** Run the local apps after pulling latest main, and compare implementation against `docs/backlog/DS-IMS_Main_Features.md`.
+
+### Summary of changes
+
+- Recreated local PostgreSQL on `localhost:5434`, applied all 11 Prisma migrations, and seeded demo users plus LMS catalog.
+- Started Backend on `3001`, admin-dashboard on `3000`, app-dashboard on `3002`, and top-website on `3003`.
+- Confirmed admin operations pages exist, while student/trainer/public apps remain auth + generic admin boilerplate.
+- Completed a 14-feature gap analysis: Features 1–6 have the strongest backend; Features 7–10 are schema/stubs and are not mounted in `AppModule`; admin UI calls `/api/admin/*` while Backend serves `/api/v1/*`.
+
+### Files created or modified
+
+- Modified `docs/agent-work-log.md` (this entry)
+- Local-only: `Backend/.pgdata`, frontend `.env` files, `admin-dashboard/.env` development flags
+
+### API / interface changes
+
+None.
+
+### Database changes
+
+- Applied migrations through `20261228120000_reports_transport_authority` on `localhost:5434/top_ds_ims` and ran `pnpm prisma:seed`.
+
+### Tests executed and results
+
+- Live HTTP: admin login, app-dashboard, top-website, and Swagger returned 200. Backend `/api/v1/health` returns 503 because SMTP/FCM/Redis are unavailable locally; database check is ok.
+- Confirmed `GET /api/admin/dashboard/overview/` returns 404. Fleet/fuel/maintenance/safety modules are not imported in `AppModule`.
+
+### Outstanding issues / blockers
+
+- Admin UI and Backend API contracts are not aligned.
+- Features 7–10 modules exist on disk but are not registered in `AppModule`.
+- Trainee/trainer LMS, exam, scheduling, and QR attendance UIs are missing.
+- Local Redis (`6379`), SMTP, and FCM are not healthy.
+
+### Integration notes for other teams
+
+- **Frontend:** Point admin screens at `/api/v1` enrollment, learning, practical-training, reports, financial, and transport-authority routes after those backends are complete.
+- **DevOps/data:** Keep the local cluster on 5434; `Backend/.env` still lists 5432.
+
+---
+
+## 2026-12-30 — Close remaining DS-IMS backend gaps against main features
+
+- **Team/module:** Backend — enrollment, LMS, exams, scheduling, attendance, fleet, fuel, maintenance, safety, finance, reports, transport authority
+- **Developer:** Auto (agent)
+- **Jira:** N/A
+- **Agent/task:** Implement remaining backend gaps from `docs/backlog/DS-IMS_Main_Features.md` while leaving frontend UI unchanged.
+
+### Summary of changes
+
+- Closed leftover backend gaps across all 14 MD features: active-enrollment uniqueness, identity uniqueness, richer enrollment history, education-grade capture on certificate review, inviter rewards after the inviter is fully paid, installment due settlement/refund restore, lesson/resource access and progress, mock-exam timeout and category sampling, 60-minute sessions, trainer license fields, waitlist offer expiry, vehicle create requirements, fuel pay-before-credit, inspection evidence before returning a vehicle, announcement permissions/notifications, management dashboard class/attendance/utilization, TA registered-student roster, and CSV email attachments.
+- Applied migration `20261230180000_md_wave2_gaps` on local PostgreSQL `5434` and re-seeded authority bundles.
+- Frontend work was left for the other teams.
+
+### Files created or modified
+
+- Enrollment, learning, exams, practical-training, fleet, fuel, maintenance, safety, finance, reports, operations reminders, mailer, and transport-authority backend modules.
+- Prisma schema/migration for resource progress and inspection evidence.
+- Authority-bundle seed grants for announcements and management exam-attempt reads.
+- Unit tests covering the tightened backend rules.
+- This work log.
+
+### API / interface changes
+
+- `GET /api/v1/enrollments/:id/history` now returns documents, locked price, and invoices.
+- `GET /api/v1/learning/portal/students`, `GET /api/v1/learning/resources/progress/me`, `POST /api/v1/learning/resources/:id/complete`.
+- `GET /api/v1/transport-authority/registered-students` and `/export`.
+- Maintenance and accident clear endpoints now require inspection notes.
+- Vehicle create requires model, type, year, insurance expiry, and registration expiry.
+- Trainer create requires license and instructor-permit details.
+
+### Database changes
+
+- Added `resource_progress`.
+- Added inspection fields on `work_orders` and `accident_reports`.
+- Applied `20261230180000_md_wave2_gaps` on `localhost:5434/top_ds_ims`.
+
+### Tests executed and results
+
+- `pnpm type:check` passed.
+- Unit tests: 47 suites / 283 tests passed.
+- `pnpm lint:check`: 0 errors, 96 pre-existing warnings.
+- `pnpm build` passed.
+- Live smoke on `:3001`: login 201/token, Better Auth 200 with Origin, dashboard/fleet/fuel/maintenance/safety/TA/LMS/export routes 200. Admin `GET /financial/payments/status/me` remains 403 because PLATFORM_ADMIN lacks `invoice:own`; staff use `/payments/status/:userId` (200).
+
+### Outstanding issues / blockers
+
+- Local Redis (`6379`), SMTP, and FCM remain unavailable; `/health` can still return 503 while `/health/live` is 200.
+- Telebirr live payout API, telematics hardware, and parts inventory remain recorded-reference/manual GPS.
+- Changes are local and uncommitted.
+
+### Integration notes for other teams
+
+- **Frontend:** Consume the new roster, LMS progress, inspection-note, and required vehicle/trainer fields when UI work resumes.
+- **DevOps/data:** Apply `20261230180000_md_wave2_gaps` and re-run seed so announcement and exam-attempt permissions land.
+
+---
+
+## 2026-12-30 — Close remaining scheduling, attendance, referral, and utilization gaps
+
+- **Team/module:** Backend — scheduling, attendance, fleet, safety, enrollment, reports
+- **Developer:** Auto (agent)
+- **Jira:** N/A
+- **Agent/task:** Finish leftover backend rules that later audits still listed after the main MD pass.
+
+### Summary of changes
+
+- Practical sessions now require recorded trainer and student availability, a vehicle assigned to that trainer, and matching license classes.
+- Auto-match uses the same license, permit, leave, and fleet eligibility rules and only recommends the trainer’s assigned vehicle.
+- Vehicle replacement checks replacement-vehicle booking conflicts before rewriting future sessions.
+- Student checkout now requires trainer attendance verification first.
+- Accident reports require the involved student.
+- A fully paid inviter now receives a local refund record for the referral discount.
+- Management dashboard utilization now uses completed session hours.
+
+### Files created or modified
+
+- `src/modules/practical-training/shared/availability.helper.ts`
+- `src/modules/practical-training/scheduling/scheduling.service.ts`
+- `src/modules/practical-training/attendance/attendance.service.ts`
+- `src/modules/fleet/fleet.service.ts`
+- `src/modules/safety/dto/safety.dto.ts`
+- `src/modules/safety/safety.service.ts`
+- `src/modules/enrollment/shared/enrollment-create.service.ts`
+- `src/modules/reports/reports.service.ts`
+- Related unit tests and this work log.
+
+### API / interface changes
+
+- Accident create now requires `traineeUserId`.
+- Session create/reschedule reject unassigned vehicles, missing availability, and license-class mismatches.
+- Checkout rejects completion until trainer GPS verification exists.
+- Management dashboard `utilization` now includes `hoursUsed`.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `pnpm type:check` passed.
+- Unit tests: 47 suites / 283 tests passed.
+- `pnpm build` passed.
+- Live smoke: login token, `/health/live` 200, management dashboard 200 with `hoursUsed`, fleet list 200.
+
+### Outstanding issues / blockers
+
+- Local Redis, SMTP, and FCM remain unavailable.
+- Telebirr live payout API, telematics hardware, and parts inventory remain recorded-reference/manual GPS.
+- Changes are local and uncommitted.
+
+### Integration notes for other teams
+
+- **Frontend:** Accident forms must send the involved student; scheduling screens should only offer the trainer’s assigned vehicle after availability is recorded.
+- **DevOps/data:** No new migration for this pass.
