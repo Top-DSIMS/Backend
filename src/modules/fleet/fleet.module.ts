@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
-import { AuditModule } from '../audit/audit.module';
+import { NotificationModule } from '../notification/notification.module';
+import { PermissionModule } from '../permission/permission.module';
+import { OpsNotifyService } from '../operations/ops-notify.service';
 import { FleetController } from './fleet.controller';
 import { FleetService } from './fleet.service';
 
 @Module({
-  imports: [AuditModule],
+  imports: [PermissionModule, NotificationModule],
   controllers: [FleetController],
-  providers: [FleetService],
+  providers: [FleetService, OpsNotifyService],
   exports: [FleetService],
 })
 export class FleetModule {}
