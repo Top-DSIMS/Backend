@@ -1,44 +1,88 @@
 import {
-  BadRequestException,
   Body,
   Controller,
+  Get,
   Param,
+  Patch,
   Post,
-  Req,
+  Query,
+  UseGuards,
 } from '@nestjs/common';
-import { CreateAccidentReportSchema } from './dto/accident-report.dto';
-import { ReviewAccidentSchema } from './dto/safety-review.dto';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
+import { AuthUser } from '../../common/decorators/auth-user.decorator';
+import { RequirePermission } from '../../common/decorators/require-permission.decorator';
+import { PermissionGuard } from '../../common/guards/permission.guard';
+import { ParseUuidPipe } from '../../common/pipes/parse-uuid.pipe';
+import type { AuthSession } from '../../auth/auth.service';
 import { SafetyService } from './safety.service';
+import {
+  ClearAccidentVehicleDto,
+  CreateAccidentReportDto,
+  UpdateAccidentReportDto,
+} from './dto/safety.dto';
 
-@Controller('api/v2/safety')
+@ApiTags('Safety')
+@ApiBearerAuth('access-token')
+@ApiStandardAuthResponses()
+@UseGuards(PermissionGuard)
+@Controller('safety')
 export class SafetyController {
-  constructor(private readonly safetyService: SafetyService) {}
+  constructor(private readonly safety: SafetyService) {}
 
   @Post('accidents')
-  async create(@Req() req: any) {
-    const fields: Record<string, string> = {};
-    const photos: Buffer[] = [];
-
-    for await (const part of req.parts()) {
-      if (part.type === 'field')
-        fields[part.fieldname] = String(part.value ?? '');
-      if (part.type === 'file') photos.push(await part.toBuffer());
-    }
-
-    const parsed = CreateAccidentReportSchema.parse(fields);
-    if (!photos.length)
-      throw new BadRequestException('At least one accident photo is required');
-
-    return this.safetyService.reportAccident({ ...parsed, photos });
+  @ApiOperation({ summary: 'Trainer reports a vehicle accident' })
+  @RequirePermission({ resource: 'safety:accidents', action: 'create' })
+  create(
+    @Body() dto: CreateAccidentReportDto,
+    @AuthUser() user: AuthSession['user'],
+  ) {
+    return this.safety.reportAccident({ ...dto, trainerUserId: user.id });
   }
 
-  @Post('accidents/:id/review')
-  review(@Param('id') id: string, @Body() body: unknown) {
-    const parsed = ReviewAccidentSchema.parse(body);
-    return this.safetyService.reviewFault(
-      id,
-      parsed.trainerId,
-      parsed.decision,
-    );
+  @Get('accidents')
+  @ApiOperation({ summary: 'List accident reports' })
+  @RequirePermission({ resource: 'safety:accidents', action: 'list' })
+  list(@Query('vehicleId') vehicleId?: string) {
+    return this.safety.listAccidents(vehicleId);
+  }
+
+  @Get('accidents/:id')
+  @ApiOperation({ summary: 'Get an accident report' })
+  @RequirePermission({ resource: 'safety:accidents', action: 'read' })
+  get(@Param('id', ParseUuidPipe) id: string) {
+    return this.safety.getAccident(id);
+  }
+
+  @Patch('accidents/:id')
+  @ApiOperation({ summary: 'Update accident investigation status and details' })
+  @RequirePermission({ resource: 'safety:accidents', action: 'update' })
+  update(
+    @Param('id', ParseUuidPipe) id: string,
+    @Body() dto: UpdateAccidentReportDto,
+    @AuthUser() user: AuthSession['user'],
+  ) {
+    return this.safety.updateAccident(id, dto, user.id);
+  }
+
+  @Post('accidents/:id/hold')
+  @ApiOperation({ summary: 'Mark the involved vehicle unavailable' })
+  @RequirePermission({ resource: 'safety:accidents', action: 'update' })
+  hold(
+    @Param('id', ParseUuidPipe) id: string,
+    @AuthUser() user: AuthSession['user'],
+  ) {
+    return this.safety.holdVehicle(id, user.id);
+  }
+
+  @Post('accidents/:id/clear')
+  @ApiOperation({ summary: 'Clear a vehicle after inspection' })
+  @RequirePermission({ resource: 'safety:accidents', action: 'approve' })
+  clear(
+    @Param('id', ParseUuidPipe) id: string,
+    @Body() dto: ClearAccidentVehicleDto,
+    @AuthUser() user: AuthSession['user'],
+  ) {
+    return this.safety.clearVehicle(id, user.id, dto);
   }
 }
