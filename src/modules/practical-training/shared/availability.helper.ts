@@ -36,7 +36,7 @@ export interface RecurringAvailabilityWindow {
 
 /**
  * Checks whether `[startAt, endAt)` is permitted by a set of recurring availability windows.
- * - If `windows.length === 0`, returns `true` (no recurring restrictions configured).
+ * - If `windows.length === 0`, returns `false` (availability must be recorded).
  * - If `windows` has any `isAvailable: true` entries, `[startAt, endAt)` must fall
  *   within at least one active `isAvailable: true` window on `startAt.getUTCDay()`.
  * - Any active `isAvailable: false` window that overlaps `[startAt, endAt)` rejects it.
@@ -47,7 +47,7 @@ export function isWithinRecurringAvailability(
   endAt: Date,
 ): boolean {
   if (windows.length === 0) {
-    return true;
+    return false;
   }
 
   const day = startAt.getUTCDay();

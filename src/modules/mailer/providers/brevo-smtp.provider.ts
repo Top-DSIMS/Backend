@@ -22,6 +22,11 @@ export class BrevoSmtpProvider implements MailerProvider {
       subject: payload.subject,
       html: payload.html,
       text: payload.text,
+      attachments: payload.attachments?.map((file) => ({
+        filename: file.filename,
+        content: file.content,
+        contentType: file.contentType,
+      })),
     });
   }
 }

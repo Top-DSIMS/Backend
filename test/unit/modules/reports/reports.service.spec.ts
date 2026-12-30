@@ -29,19 +29,28 @@ describe('ReportsService', () => {
   };
 
   const prismaClient = {
-    enrollment: { count: jest.fn(), groupBy: jest.fn() },
-    traineeProfile: { count: jest.fn() },
-    trainerProfile: { count: jest.fn(), findUnique: jest.fn() },
+    enrollment: { count: jest.fn(), groupBy: jest.fn(), findMany: jest.fn() },
+    traineeProfile: { count: jest.fn(), findUnique: jest.fn() },
+    trainerProfile: {
+      count: jest.fn(),
+      findUnique: jest.fn(),
+      findMany: jest.fn(),
+    },
     vehicle: { count: jest.fn() },
     invoice: { count: jest.fn(), groupBy: jest.fn(), findMany: jest.fn() },
     trainingClass: { count: jest.fn() },
-    trainingSession: { count: jest.fn() },
+    trainingSession: {
+      count: jest.fn(),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
     attendanceRecord: { count: jest.fn() },
     fuelRequest: { count: jest.fn() },
     workOrder: { count: jest.fn() },
     accidentReport: { count: jest.fn() },
     lessonProgress: { count: jest.fn() },
+    examAttempt: { count: jest.fn() },
     auditLog: { count: jest.fn() },
+    transportAuthoritySubmission: { findMany: jest.fn() },
   };
 
   const buildService = () =>
@@ -52,6 +61,7 @@ describe('ReportsService', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    prismaClient.trainingSession.findMany.mockResolvedValue([]);
   });
 
   // ── Dashboards ────────────────────────────────────────────────────────────
@@ -66,10 +76,16 @@ describe('ReportsService', () => {
       prismaClient.traineeProfile.count.mockResolvedValue(100);
       prismaClient.trainerProfile.count.mockResolvedValue(12);
       prismaClient.vehicle.count.mockResolvedValue(8);
+      prismaClient.workOrder.count.mockResolvedValue(3);
+      prismaClient.accidentReport.count.mockResolvedValue(1);
       prismaClient.invoice.count
         .mockResolvedValueOnce(50) // total
         .mockResolvedValueOnce(30) // PAID
         .mockResolvedValueOnce(20); // OPEN
+      prismaClient.attendanceRecord.count.mockResolvedValue(0);
+      prismaClient.examAttempt.count.mockResolvedValue(0);
+      prismaClient.lessonProgress.count.mockResolvedValue(0);
+      prismaClient.trainingClass.count.mockResolvedValue(0);
 
       const result = await buildService().managementDashboard();
 
@@ -87,6 +103,41 @@ describe('ReportsService', () => {
           { status: 'ENROLLED', count: 80 },
           { status: 'TRAINING_COMPLETED', count: 40 },
         ],
+        operations: {
+          vehiclesAvailable: 8,
+          openWorkOrders: 3,
+          openAccidents: 1,
+          outstandingBalance: 0,
+        },
+        academics: {
+          examAttempts: 0,
+          examPassed: 0,
+          examPassRate: 0,
+          lessonCompletions: 0,
+        },
+        attendance: {
+          present: 0,
+          late: 0,
+          absent: 0,
+        },
+        enrollmentFunnel: {
+          waitingForClass: 120,
+          classesForming: 0,
+          classesInTraining: 0,
+        },
+        trainerAttendance: {
+          verifiedSessions: 0,
+        },
+        fuel: {
+          allocated: 0,
+          spent: 0,
+        },
+        utilization: {
+          vehiclesAvailable: 8,
+          vehiclesTotal: 8,
+          hoursUsed: 0,
+          utilizationPct: 0,
+        },
       });
       expect(prismaClient.invoice.count).toHaveBeenCalledWith({
         where: { status: 'PAID' },
@@ -101,8 +152,12 @@ describe('ReportsService', () => {
     it('counts enrollments, pending documents and classes', async () => {
       prismaClient.enrollment.count
         .mockResolvedValueOnce(15) // total
-        .mockResolvedValueOnce(4); // documents PENDING
+        .mockResolvedValueOnce(4) // documents PENDING
+        .mockResolvedValueOnce(1) // waiting for class
+        .mockResolvedValueOnce(6); // in training
       prismaClient.trainingClass.count.mockResolvedValue(3);
+      prismaClient.attendanceRecord.count.mockResolvedValue(9);
+      prismaClient.invoice.count.mockResolvedValue(2);
 
       const result = await buildService().registrarDashboard();
 
@@ -110,6 +165,12 @@ describe('ReportsService', () => {
         enrollmentsTotal: 15,
         pendingDocuments: 4,
         classesTotal: 3,
+        attendanceRecords: 9,
+        outstandingInvoices: 2,
+        waitingForClass: 1,
+        inTraining: 6,
+        attendanceLate: 9,
+        attendanceAbsent: 9,
       });
       expect(prismaClient.enrollment.count).toHaveBeenCalledWith({
         where: { documentsStatus: 'PENDING' },
@@ -133,7 +194,9 @@ describe('ReportsService', () => {
       });
       prismaClient.trainingSession.count
         .mockResolvedValueOnce(20)
-        .mockResolvedValueOnce(14);
+        .mockResolvedValueOnce(14)
+        .mockResolvedValueOnce(3);
+      prismaClient.attendanceRecord.count.mockResolvedValue(11);
 
       const result = await buildService().trainerDashboard('trainer-1');
 
@@ -141,6 +204,10 @@ describe('ReportsService', () => {
         trainerProfileId: 'trainer-1',
         sessionsTotal: 20,
         sessionsCompleted: 14,
+        attendanceRecords: 11,
+        assignedStudents: 0,
+        upcomingSessions: 3,
+        attendance: { present: 11, late: 11, absent: 11 },
       });
       expect(prismaClient.trainingSession.count).toHaveBeenCalledWith({
         where: { trainerUserId: 'user-1' },
@@ -154,10 +221,27 @@ describe('ReportsService', () => {
   describe('studentDashboard', () => {
     it('counts enrollments for the trainee profile', async () => {
       prismaClient.enrollment.count.mockResolvedValue(2);
+      prismaClient.traineeProfile.findUnique.mockResolvedValue({
+        userId: 'user-1',
+      });
+      prismaClient.examAttempt.count.mockResolvedValue(3);
+      prismaClient.lessonProgress.count.mockResolvedValue(8);
+      prismaClient.attendanceRecord.count.mockResolvedValue(4);
 
       const result = await buildService().studentDashboard('trainee-1');
 
-      expect(result).toEqual({ traineeProfileId: 'trainee-1', enrollments: 2 });
+      expect(result).toEqual({
+        traineeProfileId: 'trainee-1',
+        enrollments: 2,
+        examAttempts: 3,
+        lessonProgress: 8,
+        attendanceRecords: 4,
+        enrollmentStatus: null,
+        enrollmentReferenceId: null,
+        latestExam: null,
+        attendance: { present: 4, late: 4, absent: 4 },
+        outstandingBalance: 0,
+      });
       expect(prismaClient.enrollment.count).toHaveBeenCalledWith({
         where: { traineeProfileId: 'trainee-1' },
       });
@@ -210,7 +294,7 @@ describe('ReportsService', () => {
     });
 
     it('defaults requester to null and format to JSON', async () => {
-      prismaClient.trainerProfile.count.mockResolvedValue(9);
+      prismaClient.trainerProfile.findMany.mockResolvedValue([]);
 
       await buildService().runReport(
         ReportType.TRAINER_PERFORMANCE,
@@ -222,7 +306,7 @@ describe('ReportsService', () => {
           requestedById: null,
           scope: null,
           format: 'JSON',
-          resultSummary: { trainers: 9 },
+          resultSummary: { trainers: [] },
         }),
       );
       expect(repo.createRun.mock.calls[0][0].completedAt).toBeInstanceOf(Date);
@@ -249,11 +333,7 @@ describe('ReportsService', () => {
       });
     });
 
-    type ReportCase = [
-      ReportType,
-      () => void,
-      Record<string, unknown>,
-    ];
+    type ReportCase = [ReportType, () => void, Record<string, unknown>];
     const reportCases: ReportCase[] = [
       [
         ReportType.ENROLLMENT_SUMMARY,
@@ -272,9 +352,9 @@ describe('ReportsService', () => {
           ]);
         },
         {
-          invoices: [
-            { status: 'PAID', count: 2, total: 1000 },
-          ],
+          invoices: [{ status: 'PAID', count: 2, total: 1000 }],
+          transactions: [],
+          refunds: 0,
         },
       ],
       [
@@ -291,49 +371,60 @@ describe('ReportsService', () => {
         () => {
           prismaClient.attendanceRecord.count.mockResolvedValue(11);
         },
-        { attendanceRecords: 11 },
+        { attendanceRecords: 11, byStatus: [] },
       ],
       [
         ReportType.TRAINING_UTILIZATION,
         () => {
           prismaClient.trainingSession.count.mockResolvedValue(6);
+          prismaClient.trainingSession.findMany.mockResolvedValue([]);
+          prismaClient.vehicle.count.mockResolvedValue(4);
+          prismaClient.workOrder.count.mockResolvedValue(0);
         },
-        { sessions: 6 },
+        {
+          sessions: 6,
+          completed: 6,
+          vehicles: 4,
+          available: 4,
+          hoursUsed: 0,
+          maintenance: 0,
+          utilizationPct: 0,
+        },
       ],
       [
         ReportType.FUEL_EXPENDITURE,
         () => {
           prismaClient.fuelRequest.count.mockResolvedValue(4);
         },
-        { fuelRequests: 4 },
+        { fuelRequests: 4, allocations: [] },
       ],
       [
         ReportType.MAINTENANCE_COMPLIANCE,
         () => {
           prismaClient.workOrder.count.mockResolvedValue(3);
         },
-        { workOrders: 3 },
+        { workOrders: 3, overdueVehicles: [] },
       ],
       [
         ReportType.SAFETY_ACCIDENTS,
         () => {
           prismaClient.accidentReport.count.mockResolvedValue(1);
         },
-        { accidents: 1 },
+        { accidents: 1, byStatus: [] },
       ],
       [
         ReportType.STUDENT_PROGRESS,
         () => {
           prismaClient.lessonProgress.count.mockResolvedValue(25);
         },
-        { lessonProgressRecords: 25 },
+        { lessonProgressRecords: 25, examResults: [] },
       ],
       [
         ReportType.TRAINER_PERFORMANCE,
         () => {
-          prismaClient.trainerProfile.count.mockResolvedValue(8);
+          prismaClient.trainerProfile.findMany.mockResolvedValue([]);
         },
-        { trainers: 8 },
+        { trainers: [] },
       ],
       [
         ReportType.AUDIT_LOG,
@@ -345,15 +436,18 @@ describe('ReportsService', () => {
       [ReportType.TRANSPORT_AUTHORITY_SUBMISSION, () => undefined, {}],
     ];
 
-    it.each(reportCases)('builds the %s report', async (type, arrange, expected) => {
-      arrange();
+    it.each(reportCases)(
+      'builds the %s report',
+      async (type, arrange, expected) => {
+        arrange();
 
-      await buildService().runReport(type, runDto(type));
+        await buildService().runReport(type, runDto(type));
 
-      expect(repo.createRun).toHaveBeenCalledWith(
-        expect.objectContaining({ resultSummary: expected }),
-      );
-    });
+        expect(repo.createRun).toHaveBeenCalledWith(
+          expect.objectContaining({ resultSummary: expected }),
+        );
+      },
+    );
 
     it('marks overdue invoices with an OPEN status filter', async () => {
       prismaClient.invoice.findMany.mockResolvedValue([]);
@@ -364,7 +458,10 @@ describe('ReportsService', () => {
       );
 
       expect(prismaClient.invoice.findMany).toHaveBeenCalledWith({
-        where: { status: 'OPEN', createdAt: undefined },
+        where: {
+          status: { in: ['OPEN', 'PARTIALLY_PAID'] },
+          createdAt: undefined,
+        },
         take: 100,
         orderBy: { createdAt: 'desc' },
       });
@@ -374,9 +471,9 @@ describe('ReportsService', () => {
   describe('findRunById', () => {
     it('throws when the run does not exist', async () => {
       repo.findRunById.mockResolvedValue(null);
-      await expect(buildService().findRunById('missing')).rejects.toBeInstanceOf(
-        NotFoundException,
-      );
+      await expect(
+        buildService().findRunById('missing'),
+      ).rejects.toBeInstanceOf(NotFoundException);
     });
 
     it('returns the run when found', async () => {

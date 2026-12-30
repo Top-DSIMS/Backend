@@ -9,7 +9,9 @@ import { PrismaService } from '../../prisma/prisma.service';
 export class TransportAuthorityRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  createSubmission(data: Prisma.TransportAuthoritySubmissionUncheckedCreateInput) {
+  createSubmission(
+    data: Prisma.TransportAuthoritySubmissionUncheckedCreateInput,
+  ) {
     return this.prisma.client.transportAuthoritySubmission.create({
       data,
       include: { students: true },
@@ -90,7 +92,8 @@ export class TransportAuthorityRepository {
 
   findQualifiedStudents(branchId?: string) {
     const where: Prisma.EnrollmentWhereInput = {
-      status: { in: ['TRAINING_COMPLETED', 'ELIGIBLE_FOR_NATIONAL_EXAM'] },
+      deletedAt: null,
+      status: 'ELIGIBLE_FOR_NATIONAL_EXAM',
     };
     if (branchId) where.branchId = branchId;
 
@@ -111,9 +114,56 @@ export class TransportAuthorityRepository {
           },
         },
         branch: { select: { id: true, name: true, code: true } },
+        statusHistory: {
+          where: { toStatus: 'TRAINING_COMPLETED' },
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+        },
       },
       orderBy: { createdAt: 'desc' },
-      take: 200,
+    });
+  }
+
+  findRegisteredStudents(branchId?: string) {
+    const where: Prisma.EnrollmentWhereInput = {
+      deletedAt: null,
+      status: {
+        in: [
+          'REGISTERED',
+          'WAITING_FOR_CLASS',
+          'ENROLLED',
+          'IN_TRAINING',
+          'TRAINING_COMPLETED',
+          'ELIGIBLE_FOR_NATIONAL_EXAM',
+        ],
+      },
+    };
+    if (branchId) where.branchId = branchId;
+
+    return this.prisma.client.enrollment.findMany({
+      where,
+      include: {
+        traineeProfile: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+                email: true,
+                phoneNumber: true,
+              },
+            },
+          },
+        },
+        branch: { select: { id: true, name: true, code: true } },
+        statusHistory: {
+          where: { toStatus: 'TRAINING_COMPLETED' },
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+        },
+      },
+      orderBy: { createdAt: 'desc' },
     });
   }
 }

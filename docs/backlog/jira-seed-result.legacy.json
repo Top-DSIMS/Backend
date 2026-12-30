@@ -1,0 +1,1031 @@
+{
+  "project": "KAN",
+  "issues": [
+    {
+      "externalId": "EPIC-01",
+      "jiraKey": "KAN-1",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-02",
+      "jiraKey": "KAN-2",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-03",
+      "jiraKey": "KAN-3",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-04",
+      "jiraKey": "KAN-4",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-05",
+      "jiraKey": "KAN-5",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-06",
+      "jiraKey": "KAN-6",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-07",
+      "jiraKey": "KAN-7",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-08",
+      "jiraKey": "KAN-8",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-09",
+      "jiraKey": "KAN-9",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-10",
+      "jiraKey": "KAN-10",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-11",
+      "jiraKey": "KAN-11",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-12",
+      "jiraKey": "KAN-12",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-13",
+      "jiraKey": "KAN-13",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-14",
+      "jiraKey": "KAN-14",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "EPIC-15",
+      "jiraKey": "KAN-15",
+      "issueType": "Epic",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-01",
+      "jiraKey": "KAN-297",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-02",
+      "jiraKey": "KAN-298",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-03",
+      "jiraKey": "KAN-299",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-01",
+      "jiraKey": "KAN-300",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-02",
+      "jiraKey": "KAN-301",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-03",
+      "jiraKey": "KAN-302",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-04",
+      "jiraKey": "KAN-303",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-01",
+      "jiraKey": "KAN-304",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-02",
+      "jiraKey": "KAN-305",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-03",
+      "jiraKey": "KAN-306",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-04",
+      "jiraKey": "KAN-307",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-01",
+      "jiraKey": "KAN-308",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-02",
+      "jiraKey": "KAN-309",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-03",
+      "jiraKey": "KAN-310",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-04",
+      "jiraKey": "KAN-311",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-05",
+      "jiraKey": "KAN-312",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-01",
+      "jiraKey": "KAN-313",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-02",
+      "jiraKey": "KAN-314",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-03",
+      "jiraKey": "KAN-315",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-04",
+      "jiraKey": "KAN-316",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-06-01",
+      "jiraKey": "KAN-317",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-06-02",
+      "jiraKey": "KAN-318",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-01",
+      "jiraKey": "KAN-319",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-02",
+      "jiraKey": "KAN-320",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-03",
+      "jiraKey": "KAN-321",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-04",
+      "jiraKey": "KAN-322",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-01",
+      "jiraKey": "KAN-323",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-02",
+      "jiraKey": "KAN-324",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-03",
+      "jiraKey": "KAN-325",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-01",
+      "jiraKey": "KAN-326",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-02",
+      "jiraKey": "KAN-327",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-03",
+      "jiraKey": "KAN-328",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-01",
+      "jiraKey": "KAN-329",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-02",
+      "jiraKey": "KAN-330",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-03",
+      "jiraKey": "KAN-331",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-01",
+      "jiraKey": "KAN-332",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-02",
+      "jiraKey": "KAN-333",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-03",
+      "jiraKey": "KAN-334",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-01",
+      "jiraKey": "KAN-335",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-02",
+      "jiraKey": "KAN-336",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-03",
+      "jiraKey": "KAN-337",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-04",
+      "jiraKey": "KAN-338",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-01",
+      "jiraKey": "KAN-339",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-02",
+      "jiraKey": "KAN-340",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-03",
+      "jiraKey": "KAN-341",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-04",
+      "jiraKey": "KAN-342",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-01",
+      "jiraKey": "KAN-343",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-02",
+      "jiraKey": "KAN-344",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-03",
+      "jiraKey": "KAN-345",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-01",
+      "jiraKey": "KAN-346",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-02",
+      "jiraKey": "KAN-347",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-03",
+      "jiraKey": "KAN-348",
+      "issueType": "Story",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-01-BE",
+      "jiraKey": "KAN-349",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-01-FE",
+      "jiraKey": "KAN-350",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-02-BE",
+      "jiraKey": "KAN-351",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-02-FE",
+      "jiraKey": "KAN-352",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-03-BE",
+      "jiraKey": "KAN-353",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-01-03-FE",
+      "jiraKey": "KAN-354",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-01-BE",
+      "jiraKey": "KAN-355",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-01-FE",
+      "jiraKey": "KAN-356",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-02-BE",
+      "jiraKey": "KAN-357",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-02-FE",
+      "jiraKey": "KAN-358",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-03-BE",
+      "jiraKey": "KAN-359",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-03-FE",
+      "jiraKey": "KAN-360",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-04-BE",
+      "jiraKey": "KAN-361",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-02-04-FE",
+      "jiraKey": "KAN-362",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-01-BE",
+      "jiraKey": "KAN-363",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-01-FE",
+      "jiraKey": "KAN-364",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-02-BE",
+      "jiraKey": "KAN-365",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-02-FE",
+      "jiraKey": "KAN-366",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-03-BE",
+      "jiraKey": "KAN-367",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-03-FE",
+      "jiraKey": "KAN-368",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-04-BE",
+      "jiraKey": "KAN-369",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-03-04-FE",
+      "jiraKey": "KAN-370",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-01-BE",
+      "jiraKey": "KAN-371",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-01-FE",
+      "jiraKey": "KAN-372",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-02-BE",
+      "jiraKey": "KAN-373",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-02-FE",
+      "jiraKey": "KAN-374",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-03-BE",
+      "jiraKey": "KAN-375",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-03-FE",
+      "jiraKey": "KAN-376",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-04-BE",
+      "jiraKey": "KAN-377",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-04-FE",
+      "jiraKey": "KAN-378",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-05-BE",
+      "jiraKey": "KAN-379",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-04-05-FE",
+      "jiraKey": "KAN-380",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-01-BE",
+      "jiraKey": "KAN-381",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-01-FE",
+      "jiraKey": "KAN-382",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-02-BE",
+      "jiraKey": "KAN-383",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-02-FE",
+      "jiraKey": "KAN-384",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-03-BE",
+      "jiraKey": "KAN-385",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-03-FE",
+      "jiraKey": "KAN-386",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-04-BE",
+      "jiraKey": "KAN-387",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-05-04-FE",
+      "jiraKey": "KAN-388",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-06-01-BE",
+      "jiraKey": "KAN-389",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-06-01-FE",
+      "jiraKey": "KAN-390",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-06-02-BE",
+      "jiraKey": "KAN-391",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-06-02-FE",
+      "jiraKey": "KAN-392",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-01-BE",
+      "jiraKey": "KAN-393",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-01-FE",
+      "jiraKey": "KAN-394",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-02-BE",
+      "jiraKey": "KAN-395",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-02-FE",
+      "jiraKey": "KAN-396",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-03-BE",
+      "jiraKey": "KAN-397",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-03-FE",
+      "jiraKey": "KAN-398",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-04-BE",
+      "jiraKey": "KAN-399",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-07-04-FE",
+      "jiraKey": "KAN-400",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-01-BE",
+      "jiraKey": "KAN-401",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-01-FE",
+      "jiraKey": "KAN-402",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-02-BE",
+      "jiraKey": "KAN-403",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-02-FE",
+      "jiraKey": "KAN-404",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-03-BE",
+      "jiraKey": "KAN-405",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-08-03-FE",
+      "jiraKey": "KAN-406",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-01-BE",
+      "jiraKey": "KAN-407",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-01-FE",
+      "jiraKey": "KAN-408",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-02-BE",
+      "jiraKey": "KAN-409",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-02-FE",
+      "jiraKey": "KAN-410",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-03-BE",
+      "jiraKey": "KAN-411",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-09-03-FE",
+      "jiraKey": "KAN-412",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-01-BE",
+      "jiraKey": "KAN-413",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-01-FE",
+      "jiraKey": "KAN-414",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-02-BE",
+      "jiraKey": "KAN-415",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-02-FE",
+      "jiraKey": "KAN-416",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-03-BE",
+      "jiraKey": "KAN-417",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-10-03-FE",
+      "jiraKey": "KAN-418",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-01-BE",
+      "jiraKey": "KAN-419",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-01-FE",
+      "jiraKey": "KAN-420",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-02-BE",
+      "jiraKey": "KAN-421",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-02-FE",
+      "jiraKey": "KAN-422",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-03-BE",
+      "jiraKey": "KAN-423",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-11-03-FE",
+      "jiraKey": "KAN-424",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-01-BE",
+      "jiraKey": "KAN-425",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-01-FE",
+      "jiraKey": "KAN-426",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-02-BE",
+      "jiraKey": "KAN-427",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-02-FE",
+      "jiraKey": "KAN-428",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-03-BE",
+      "jiraKey": "KAN-429",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-03-FE",
+      "jiraKey": "KAN-430",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-04-BE",
+      "jiraKey": "KAN-431",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-12-04-FE",
+      "jiraKey": "KAN-432",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-01-BE",
+      "jiraKey": "KAN-433",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-01-FE",
+      "jiraKey": "KAN-434",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-02-BE",
+      "jiraKey": "KAN-435",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-02-FE",
+      "jiraKey": "KAN-436",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-03-BE",
+      "jiraKey": "KAN-437",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-03-FE",
+      "jiraKey": "KAN-438",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-04-BE",
+      "jiraKey": "KAN-439",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-13-04-FE",
+      "jiraKey": "KAN-440",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-01-BE",
+      "jiraKey": "KAN-441",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-01-FE",
+      "jiraKey": "KAN-442",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-02-BE",
+      "jiraKey": "KAN-443",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-02-FE",
+      "jiraKey": "KAN-444",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-03-BE",
+      "jiraKey": "KAN-445",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-14-03-FE",
+      "jiraKey": "KAN-446",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-01-BE",
+      "jiraKey": "KAN-447",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-01-FE",
+      "jiraKey": "KAN-448",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-02-BE",
+      "jiraKey": "KAN-449",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-02-FE",
+      "jiraKey": "KAN-450",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-03-BE",
+      "jiraKey": "KAN-451",
+      "issueType": "Task",
+      "status": "legacy"
+    },
+    {
+      "externalId": "STORY-15-03-FE",
+      "jiraKey": "KAN-452",
+      "issueType": "Task",
+      "status": "legacy"
+    }
+  ]
+}

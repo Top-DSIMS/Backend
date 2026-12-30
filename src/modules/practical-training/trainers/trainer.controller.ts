@@ -143,6 +143,25 @@ export class TrainerController {
     return this.trainers.getTrainerById(id, user.id, canViewAllTrainers(user));
   }
 
+  @Get(':id/students')
+  @ApiOperation({ summary: 'List students assigned to a trainer' })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.trainers,
+    action: 'read',
+  })
+  async assignedStudents(
+    @AuthUser() user: AuthSession['user'],
+    @Param('id', ParseUuidPipe) id: string,
+  ) {
+    const profile = await this.trainers.getTrainerById(
+      id,
+      user.id,
+      canViewAllTrainers(user),
+    );
+    return profile.assignedStudents;
+  }
+
   @Patch(':id')
   @Audit('UPDATE')
   @ApiOperation({ summary: 'Update a trainer profile' })

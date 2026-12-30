@@ -19,4 +19,17 @@ describe('evaluateFleetEligibility', () => {
     expect(result.schedulable).toBe(false);
     expect(result.reasons.length).toBeGreaterThanOrEqual(2);
   });
+
+  it('maps assigned vehicles to the MD Assigned status', () => {
+    const {
+      toMdVehicleStatus,
+    } = require('../../../../src/modules/fleet/fleet.rules');
+    expect(
+      toMdVehicleStatus({
+        status: 'ACTIVE',
+        statusSubstate: 'AVAILABLE',
+        assigned: true,
+      }),
+    ).toBe('Assigned');
+  });
 });

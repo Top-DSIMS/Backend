@@ -22,6 +22,7 @@ model TraineeProfile {
   enrollments    Enrollment[]
   certificates   Certificate[]
   lessonProgress LessonProgress[]
+  resourceProgress ResourceProgress[]
   examAttempts   ExamAttempt[]
   skillScores    SkillScore[]
   practicalAssessments PracticalAssessment[]

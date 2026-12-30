@@ -92,6 +92,9 @@ describe('TrainerService', () => {
       firstName: 'Abebe',
       lastName: 'Kebede',
       licenseNumber: 'LIC-123',
+      licenseExpiresAt: '2028-01-01',
+      instructorPermitNo: 'PER-123',
+      permitExpiresAt: '2028-01-01',
     });
 
     expect(res.id).toBe('tp-1');
@@ -105,9 +108,15 @@ describe('TrainerService', () => {
       id: 'tp-existing',
     });
 
-    await expect(service.registerTrainer({ userId: 'user-1' })).rejects.toThrow(
-      ConflictException,
-    );
+    await expect(
+      service.registerTrainer({
+        userId: 'user-1',
+        licenseNumber: 'LIC-123',
+        licenseExpiresAt: '2028-01-01',
+        instructorPermitNo: 'PER-123',
+        permitExpiresAt: '2028-01-01',
+      }),
+    ).rejects.toThrow(ConflictException);
   });
 
   it('blocks non-manager trainer from updating privileged license fields', async () => {

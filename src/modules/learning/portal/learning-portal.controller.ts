@@ -28,4 +28,16 @@ export class LearningPortalController {
   get(@AuthUser() user: AuthSession['user']) {
     return this.portal.getPortal(user.id);
   }
+
+  @Get('students')
+  @ApiOperation({
+    summary: 'Theory teacher list of students and assigned learning progress',
+  })
+  @RequirePermission({
+    resource: LEARNING_PERMISSIONS.progress,
+    action: 'list',
+  })
+  students(@AuthUser() user: AuthSession['user']) {
+    return this.portal.listTeacherStudents(user.id);
+  }
 }

@@ -4,6 +4,8 @@ import { PrismaModule } from '../../prisma/prisma.module';
 import { PermissionModule } from '../permission/permission.module';
 import { FinancialLedgerOpsModule } from '../financial/financial-ledger-ops.module';
 import { LearningModule } from '../learning/learning.module';
+import { NotificationModule } from '../notification/notification.module';
+import { OpsNotifyService } from '../operations/ops-notify.service';
 import { TrainingPackageController } from './catalog/training-package.controller';
 import { TrainingPackageService } from './catalog/training-package.service';
 import { TrainingClassController } from './classes/training-class.controller';
@@ -41,6 +43,7 @@ import { WalkInEnrollmentService } from './walk-in/walk-in-enrollment.service';
     AuthModule,
     FinancialLedgerOpsModule,
     forwardRef(() => LearningModule),
+    NotificationModule,
   ],
   controllers: [
     TraineeProfileController,
@@ -69,6 +72,7 @@ import { WalkInEnrollmentService } from './walk-in/walk-in-enrollment.service';
     ReferralService,
     EnrollmentStatusService,
     EnrollmentTheoryService,
+    OpsNotifyService,
   ],
   exports: [
     EnrollmentRepository,

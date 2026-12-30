@@ -1,4 +1,5 @@
 import { FuelService } from '../../../../src/modules/fuel/fuel.service';
+import { calculateWeeklyFuelAmount } from '../../../../src/modules/operations/ops.constants';
 
 describe('FuelService.calculateEntitlement', () => {
   it('computes 25.60 L for 320 km at 12.5 km/L and flags >15% variance', () => {
@@ -26,5 +27,11 @@ describe('FuelService.calculateEntitlement', () => {
       gaugeBuffer: gauge,
     });
     expect(flagged.flaggedOver15Pct).toBe(true);
+  });
+});
+
+describe('weekly fuel allocation', () => {
+  it('calculates allocation from trainee count', () => {
+    expect(calculateWeeklyFuelAmount(4, 500)).toBe(2000);
   });
 });

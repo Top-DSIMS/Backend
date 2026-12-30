@@ -51,6 +51,8 @@ export type MaintenanceRecordMinAggregateOutputType = {
   nextDueOdo: runtime.Decimal | null;
   odometerAtService: runtime.Decimal | null;
   serviceNotes: string | null;
+  workshopName: string | null;
+  serviceProvider: string | null;
   cost: runtime.Decimal | null;
   laborHours: runtime.Decimal | null;
   warrantyUntil: Date | null;
@@ -70,6 +72,8 @@ export type MaintenanceRecordMaxAggregateOutputType = {
   nextDueOdo: runtime.Decimal | null;
   odometerAtService: runtime.Decimal | null;
   serviceNotes: string | null;
+  workshopName: string | null;
+  serviceProvider: string | null;
   cost: runtime.Decimal | null;
   laborHours: runtime.Decimal | null;
   warrantyUntil: Date | null;
@@ -89,6 +93,8 @@ export type MaintenanceRecordCountAggregateOutputType = {
   nextDueOdo: number;
   odometerAtService: number;
   serviceNotes: number;
+  workshopName: number;
+  serviceProvider: number;
   cost: number;
   partsJson: number;
   laborHours: number;
@@ -124,6 +130,8 @@ export type MaintenanceRecordMinAggregateInputType = {
   nextDueOdo?: true;
   odometerAtService?: true;
   serviceNotes?: true;
+  workshopName?: true;
+  serviceProvider?: true;
   cost?: true;
   laborHours?: true;
   warrantyUntil?: true;
@@ -143,6 +151,8 @@ export type MaintenanceRecordMaxAggregateInputType = {
   nextDueOdo?: true;
   odometerAtService?: true;
   serviceNotes?: true;
+  workshopName?: true;
+  serviceProvider?: true;
   cost?: true;
   laborHours?: true;
   warrantyUntil?: true;
@@ -162,6 +172,8 @@ export type MaintenanceRecordCountAggregateInputType = {
   nextDueOdo?: true;
   odometerAtService?: true;
   serviceNotes?: true;
+  workshopName?: true;
+  serviceProvider?: true;
   cost?: true;
   partsJson?: true;
   laborHours?: true;
@@ -282,6 +294,8 @@ export type MaintenanceRecordGroupByOutputType = {
   nextDueOdo: runtime.Decimal | null;
   odometerAtService: runtime.Decimal | null;
   serviceNotes: string | null;
+  workshopName: string | null;
+  serviceProvider: string | null;
   cost: runtime.Decimal | null;
   partsJson: runtime.JsonValue | null;
   laborHours: runtime.Decimal | null;
@@ -353,6 +367,14 @@ export type MaintenanceRecordWhereInput = {
     | Prisma.StringNullableFilter<'MaintenanceRecord'>
     | string
     | null;
+  workshopName?:
+    | Prisma.StringNullableFilter<'MaintenanceRecord'>
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.StringNullableFilter<'MaintenanceRecord'>
+    | string
+    | null;
   cost?:
     | Prisma.DecimalNullableFilter<'MaintenanceRecord'>
     | runtime.Decimal
@@ -404,6 +426,8 @@ export type MaintenanceRecordOrderByWithRelationInput = {
   nextDueOdo?: Prisma.SortOrderInput | Prisma.SortOrder;
   odometerAtService?: Prisma.SortOrderInput | Prisma.SortOrder;
   serviceNotes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workshopName?: Prisma.SortOrderInput | Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrderInput | Prisma.SortOrder;
   cost?: Prisma.SortOrderInput | Prisma.SortOrder;
   partsJson?: Prisma.SortOrderInput | Prisma.SortOrder;
   laborHours?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -456,6 +480,14 @@ export type MaintenanceRecordWhereUniqueInput = Prisma.AtLeast<
       | string
       | null;
     serviceNotes?:
+      | Prisma.StringNullableFilter<'MaintenanceRecord'>
+      | string
+      | null;
+    workshopName?:
+      | Prisma.StringNullableFilter<'MaintenanceRecord'>
+      | string
+      | null;
+    serviceProvider?:
       | Prisma.StringNullableFilter<'MaintenanceRecord'>
       | string
       | null;
@@ -512,6 +544,8 @@ export type MaintenanceRecordOrderByWithAggregationInput = {
   nextDueOdo?: Prisma.SortOrderInput | Prisma.SortOrder;
   odometerAtService?: Prisma.SortOrderInput | Prisma.SortOrder;
   serviceNotes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workshopName?: Prisma.SortOrderInput | Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrderInput | Prisma.SortOrder;
   cost?: Prisma.SortOrderInput | Prisma.SortOrder;
   partsJson?: Prisma.SortOrderInput | Prisma.SortOrder;
   laborHours?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -571,6 +605,14 @@ export type MaintenanceRecordScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'MaintenanceRecord'>
     | string
     | null;
+  workshopName?:
+    | Prisma.StringNullableWithAggregatesFilter<'MaintenanceRecord'>
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.StringNullableWithAggregatesFilter<'MaintenanceRecord'>
+    | string
+    | null;
   cost?:
     | Prisma.DecimalNullableWithAggregatesFilter<'MaintenanceRecord'>
     | runtime.Decimal
@@ -619,6 +661,8 @@ export type MaintenanceRecordCreateInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -646,6 +690,8 @@ export type MaintenanceRecordUncheckedCreateInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -682,6 +728,14 @@ export type MaintenanceRecordUpdateInput = {
     | string
     | null;
   serviceNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -744,6 +798,14 @@ export type MaintenanceRecordUncheckedUpdateInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -785,6 +847,8 @@ export type MaintenanceRecordCreateManyInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -821,6 +885,14 @@ export type MaintenanceRecordUpdateManyMutationInput = {
     | string
     | null;
   serviceNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -880,6 +952,14 @@ export type MaintenanceRecordUncheckedUpdateManyInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -926,6 +1006,8 @@ export type MaintenanceRecordCountOrderByAggregateInput = {
   nextDueOdo?: Prisma.SortOrder;
   odometerAtService?: Prisma.SortOrder;
   serviceNotes?: Prisma.SortOrder;
+  workshopName?: Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrder;
   cost?: Prisma.SortOrder;
   partsJson?: Prisma.SortOrder;
   laborHours?: Prisma.SortOrder;
@@ -953,6 +1035,8 @@ export type MaintenanceRecordMaxOrderByAggregateInput = {
   nextDueOdo?: Prisma.SortOrder;
   odometerAtService?: Prisma.SortOrder;
   serviceNotes?: Prisma.SortOrder;
+  workshopName?: Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrder;
   cost?: Prisma.SortOrder;
   laborHours?: Prisma.SortOrder;
   warrantyUntil?: Prisma.SortOrder;
@@ -972,6 +1056,8 @@ export type MaintenanceRecordMinOrderByAggregateInput = {
   nextDueOdo?: Prisma.SortOrder;
   odometerAtService?: Prisma.SortOrder;
   serviceNotes?: Prisma.SortOrder;
+  workshopName?: Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrder;
   cost?: Prisma.SortOrder;
   laborHours?: Prisma.SortOrder;
   warrantyUntil?: Prisma.SortOrder;
@@ -1331,6 +1417,8 @@ export type MaintenanceRecordCreateWithoutVehicleInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1356,6 +1444,8 @@ export type MaintenanceRecordUncheckedCreateWithoutVehicleInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1450,6 +1540,14 @@ export type MaintenanceRecordScalarWhereInput = {
     | Prisma.StringNullableFilter<'MaintenanceRecord'>
     | string
     | null;
+  workshopName?:
+    | Prisma.StringNullableFilter<'MaintenanceRecord'>
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.StringNullableFilter<'MaintenanceRecord'>
+    | string
+    | null;
   cost?:
     | Prisma.DecimalNullableFilter<'MaintenanceRecord'>
     | runtime.Decimal
@@ -1492,6 +1590,8 @@ export type MaintenanceRecordCreateWithoutWorkOrderInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1517,6 +1617,8 @@ export type MaintenanceRecordUncheckedCreateWithoutWorkOrderInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1583,6 +1685,8 @@ export type MaintenanceRecordCreateWithoutClearedByInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1609,6 +1713,8 @@ export type MaintenanceRecordUncheckedCreateWithoutClearedByInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1675,6 +1781,8 @@ export type MaintenanceRecordCreateManyVehicleInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1711,6 +1819,14 @@ export type MaintenanceRecordUpdateWithoutVehicleInput = {
     | string
     | null;
   serviceNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -1771,6 +1887,14 @@ export type MaintenanceRecordUncheckedUpdateWithoutVehicleInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1827,6 +1951,14 @@ export type MaintenanceRecordUncheckedUpdateManyWithoutVehicleInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -1867,6 +1999,8 @@ export type MaintenanceRecordCreateManyWorkOrderInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -1903,6 +2037,14 @@ export type MaintenanceRecordUpdateWithoutWorkOrderInput = {
     | string
     | null;
   serviceNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -1963,6 +2105,14 @@ export type MaintenanceRecordUncheckedUpdateWithoutWorkOrderInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -2019,6 +2169,14 @@ export type MaintenanceRecordUncheckedUpdateManyWithoutWorkOrderInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -2060,6 +2218,8 @@ export type MaintenanceRecordCreateManyClearedByInput = {
     | string
     | null;
   serviceNotes?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   cost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   partsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
   laborHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
@@ -2095,6 +2255,14 @@ export type MaintenanceRecordUpdateWithoutClearedByInput = {
     | string
     | null;
   serviceNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
@@ -2156,6 +2324,14 @@ export type MaintenanceRecordUncheckedUpdateWithoutClearedByInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -2212,6 +2388,14 @@ export type MaintenanceRecordUncheckedUpdateManyWithoutClearedByInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   cost?:
     | Prisma.NullableDecimalFieldUpdateOperationsInput
     | runtime.Decimal
@@ -2251,6 +2435,8 @@ export type MaintenanceRecordSelect<
     nextDueOdo?: boolean;
     odometerAtService?: boolean;
     serviceNotes?: boolean;
+    workshopName?: boolean;
+    serviceProvider?: boolean;
     cost?: boolean;
     partsJson?: boolean;
     laborHours?: boolean;
@@ -2280,6 +2466,8 @@ export type MaintenanceRecordSelectCreateManyAndReturn<
     nextDueOdo?: boolean;
     odometerAtService?: boolean;
     serviceNotes?: boolean;
+    workshopName?: boolean;
+    serviceProvider?: boolean;
     cost?: boolean;
     partsJson?: boolean;
     laborHours?: boolean;
@@ -2309,6 +2497,8 @@ export type MaintenanceRecordSelectUpdateManyAndReturn<
     nextDueOdo?: boolean;
     odometerAtService?: boolean;
     serviceNotes?: boolean;
+    workshopName?: boolean;
+    serviceProvider?: boolean;
     cost?: boolean;
     partsJson?: boolean;
     laborHours?: boolean;
@@ -2334,6 +2524,8 @@ export type MaintenanceRecordSelectScalar = {
   nextDueOdo?: boolean;
   odometerAtService?: boolean;
   serviceNotes?: boolean;
+  workshopName?: boolean;
+  serviceProvider?: boolean;
   cost?: boolean;
   partsJson?: boolean;
   laborHours?: boolean;
@@ -2357,6 +2549,8 @@ export type MaintenanceRecordOmit<
   | 'nextDueOdo'
   | 'odometerAtService'
   | 'serviceNotes'
+  | 'workshopName'
+  | 'serviceProvider'
   | 'cost'
   | 'partsJson'
   | 'laborHours'
@@ -2413,6 +2607,8 @@ export type $MaintenanceRecordPayload<
       nextDueOdo: runtime.Decimal | null;
       odometerAtService: runtime.Decimal | null;
       serviceNotes: string | null;
+      workshopName: string | null;
+      serviceProvider: string | null;
       cost: runtime.Decimal | null;
       partsJson: runtime.JsonValue | null;
       laborHours: runtime.Decimal | null;
@@ -3084,6 +3280,8 @@ export interface MaintenanceRecordFieldRefs {
   readonly nextDueOdo: Prisma.FieldRef<'MaintenanceRecord', 'Decimal'>;
   readonly odometerAtService: Prisma.FieldRef<'MaintenanceRecord', 'Decimal'>;
   readonly serviceNotes: Prisma.FieldRef<'MaintenanceRecord', 'String'>;
+  readonly workshopName: Prisma.FieldRef<'MaintenanceRecord', 'String'>;
+  readonly serviceProvider: Prisma.FieldRef<'MaintenanceRecord', 'String'>;
   readonly cost: Prisma.FieldRef<'MaintenanceRecord', 'Decimal'>;
   readonly partsJson: Prisma.FieldRef<'MaintenanceRecord', 'Json'>;
   readonly laborHours: Prisma.FieldRef<'MaintenanceRecord', 'Decimal'>;

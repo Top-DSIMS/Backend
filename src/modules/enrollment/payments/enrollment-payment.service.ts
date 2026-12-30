@@ -4,15 +4,21 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import {
   EnrollmentPaymentOption,
   EnrollmentStatus,
+  FinancialPaymentMethod,
+  FinancialTransactionIntent,
+  FinancialTransactionStatus,
   InvoiceStatus,
 } from '../../../../prisma/generated/client';
 import { InvoiceService } from '../../financial/invoice/invoice.service';
 import { FinancialTransactionService } from '../../financial/financial-transaction/financial-transaction.service';
+import { makeReferenceId } from '../../financial/common/reference-id.util';
 import { EnrollmentActivationService } from '../shared/enrollment-activation.service';
 import { ENROLLMENT_RELATED_ENTITY } from '../shared/enrollment.constants';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 import {
   firstPaymentAmount,
   remainingPaymentAmount,
@@ -28,6 +34,7 @@ export class EnrollmentPaymentService {
     private readonly invoices: InvoiceService,
     private readonly transactions: FinancialTransactionService,
     private readonly activation: EnrollmentActivationService,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   async createFirstInvoice(
@@ -46,6 +53,40 @@ export class EnrollmentPaymentService {
       throw new BadRequestException('Cannot invoice a cancelled enrollment');
     }
 
+    const existingFirst = await this.enrollments.client.invoice.findFirst({
+      where: {
+        relatedEntityType: ENROLLMENT_RELATED_ENTITY,
+        relatedEntityId: enrollment.id,
+        status: {
+          in: [
+            InvoiceStatus.OPEN,
+            InvoiceStatus.PARTIALLY_PAID,
+            InvoiceStatus.PAID,
+          ],
+        },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+    if (existingFirst) {
+      if (dto.markPaid) {
+        if (!canMarkPaid) {
+          throw new ForbiddenException('Only registrars can mark payment paid');
+        }
+        if (existingFirst.status !== InvoiceStatus.PAID) {
+          await this.markInvoicePaid(
+            existingFirst.id,
+            existingFirst.amountDue,
+            actorUserId,
+          );
+          await this.activation.tryActivateQuietly(enrollmentId, actorUserId);
+        }
+      }
+      return this.enrollments.client.invoice.findUniqueOrThrow({
+        where: { id: existingFirst.id },
+        include: { chargeItems: true },
+      });
+    }
+
     const amount = firstPaymentAmount(
       Number(enrollment.lockedPrice),
       enrollment.paymentOption,
@@ -61,11 +102,19 @@ export class EnrollmentPaymentService {
       amount,
     });
 
+    await this.enrollments.client.installmentDue?.updateMany({
+      where: {
+        installmentPlan: { enrollmentId: enrollment.id },
+        sequence: 1,
+      },
+      data: { invoiceId: invoice.id, status: 'DUE' },
+    });
+
     if (dto.markPaid) {
       if (!canMarkPaid) {
         throw new ForbiddenException('Only registrars can mark payment paid');
       }
-      await this.markInvoicePaid(invoice.id, invoice.total);
+      await this.markInvoicePaid(invoice.id, invoice.total, actorUserId);
       await this.activation.tryActivateQuietly(enrollmentId, actorUserId);
     }
 
@@ -97,6 +146,29 @@ export class EnrollmentPaymentService {
       );
     }
 
+    const existingRemaining = await this.enrollments.client.invoice.findFirst({
+      where: {
+        relatedEntityType: ENROLLMENT_RELATED_ENTITY,
+        relatedEntityId: enrollment.id,
+        status: {
+          in: [
+            InvoiceStatus.OPEN,
+            InvoiceStatus.PARTIALLY_PAID,
+            InvoiceStatus.PAID,
+          ],
+        },
+        chargeItems: {
+          some: { description: { contains: 'remaining 50%' } },
+        },
+      },
+    });
+    if (existingRemaining) {
+      return this.enrollments.client.invoice.findUniqueOrThrow({
+        where: { id: existingRemaining.id },
+        include: { chargeItems: true },
+      });
+    }
+
     const paid = await this.activation.getPaidAmount(enrollmentId);
     const remaining = remainingPaymentAmount(
       Number(enrollment.lockedPrice),
@@ -115,11 +187,23 @@ export class EnrollmentPaymentService {
       amount: remaining,
     });
 
+    await this.enrollments.client.installmentDue?.updateMany({
+      where: {
+        installmentPlan: { enrollmentId: enrollment.id },
+        sequence: 2,
+      },
+      data: {
+        invoiceId: invoice.id,
+        dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+        status: 'DUE',
+      },
+    });
+
     if (dto.markPaid) {
       if (!canMarkPaid) {
         throw new ForbiddenException('Only registrars can mark payment paid');
       }
-      await this.markInvoicePaid(invoice.id, invoice.total);
+      await this.markInvoicePaid(invoice.id, invoice.total, actorUserId);
     }
 
     return this.enrollments.client.invoice.findUniqueOrThrow({
@@ -145,7 +229,7 @@ export class EnrollmentPaymentService {
         relatedEntityType: ENROLLMENT_RELATED_ENTITY,
         relatedEntityId: enrollment.id,
         userId: enrollment.traineeProfile.userId,
-        status: InvoiceStatus.OPEN,
+        status: { in: [InvoiceStatus.OPEN, InvoiceStatus.PARTIALLY_PAID] },
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -196,6 +280,7 @@ export class EnrollmentPaymentService {
       currencyCode: params.currencyCode,
       relatedEntityType: ENROLLMENT_RELATED_ENTITY,
       relatedEntityId: params.enrollmentId,
+      dueAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
     });
     await this.invoices.addChargeItem({
       invoiceId: invoice.id,
@@ -208,16 +293,54 @@ export class EnrollmentPaymentService {
     return this.invoices.issueOpen(invoice.id, params.userId);
   }
 
-  private async markInvoicePaid(invoiceId: string, total: unknown) {
-    await this.enrollments.client.invoice.update({
+  private async markInvoicePaid(
+    invoiceId: string,
+    total: unknown,
+    actorUserId: string,
+  ) {
+    const invoice = await this.enrollments.client.invoice.findUniqueOrThrow({
       where: { id: invoiceId },
-      data: {
-        status: InvoiceStatus.PAID,
-        amountPaid: total as never,
-        amountDue: 0,
-        paidAt: new Date(),
-      },
     });
+    const amount = Number(total);
+    const tx = await this.enrollments.client.$transaction(async (db) => {
+      const created = await db.financialTransaction.create({
+        data: {
+          referenceId: makeReferenceId('TXN'),
+          userId: invoice.userId,
+          invoiceId: invoice.id,
+          currencyCode: invoice.currencyCode,
+          amount,
+          netAmount: amount,
+          paymentMethod: FinancialPaymentMethod.MANUAL,
+          status: FinancialTransactionStatus.SUCCESS,
+          intent: FinancialTransactionIntent.PAY_INVOICE,
+          idempotencyKey: randomUUID(),
+          paidAt: new Date(),
+          settlementEntityType: 'INVOICE',
+          settlementEntityId: invoice.id,
+          metadata: { recordedBy: actorUserId, method: 'CASH' },
+        },
+      });
+      await this.invoices.markPaidFromPayment(
+        db,
+        invoice.id,
+        amount.toFixed(4),
+      );
+      await db.installmentDue.updateMany({
+        where: { invoiceId: invoice.id },
+        data: { status: 'PAID', paidAt: new Date() },
+      });
+      return created;
+    });
+
+    await this.notify?.notifyUser(
+      invoice.userId,
+      'Payment recorded',
+      `A cash payment of ${amount} ${invoice.currencyCode} was recorded for invoice ${invoice.referenceId}.`,
+      'PAYMENT',
+      tx.id,
+      actorUserId,
+    );
   }
 
   private async requireEnrollmentAccess(

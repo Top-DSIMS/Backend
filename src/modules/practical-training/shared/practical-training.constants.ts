@@ -15,6 +15,9 @@ export const ASSET_ASSIGNMENT_PREFIX = 'ASG';
 /** Standard practical training session duration in minutes (1 hour). */
 export const STANDARD_SESSION_DURATION_MINUTES = 60;
 
+/** Hours a student has to accept a waitlist offer. */
+export const WAITLIST_OFFER_HOURS = 24;
+
 /** Grace period in minutes after scheduledStartAt before marking arrival as LATE. */
 export const DEFAULT_LATE_GRACE_MINUTES = 10;
 

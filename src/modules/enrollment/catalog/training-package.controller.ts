@@ -1,4 +1,13 @@
-import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -15,6 +24,10 @@ import { RequirePermission } from '../../../common/decorators/require-permission
 import { PermissionGuard } from '../../../common/guards/permission.guard';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
 import { TrainingPackageService } from './training-package.service';
+import {
+  CreateTrainingPackageDto,
+  UpdateTrainingPackageDto,
+} from './dto/upsert-training-package.dto';
 
 @ApiTags('Training Packages')
 @ApiBearerAuth('access-token')
@@ -55,5 +68,19 @@ export class TrainingPackageController {
   @RequirePermission({ resource: 'enrollment:packages', action: 'read' })
   get(@Param('id') id: string) {
     return this.packages.findById(id);
+  }
+
+  @Post()
+  @ApiOperation({ summary: 'Create a training package and base price' })
+  @RequirePermission({ resource: 'enrollment:packages', action: 'create' })
+  create(@Body() dto: CreateTrainingPackageDto) {
+    return this.packages.create(dto);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Update a training package or price' })
+  @RequirePermission({ resource: 'enrollment:packages', action: 'update' })
+  update(@Param('id') id: string, @Body() dto: UpdateTrainingPackageDto) {
+    return this.packages.update(id, dto);
   }
 }

@@ -375,6 +375,11 @@ export type LessonProgress = Prisma.LessonProgressModel;
  */
 export type ResourceLibraryItem = Prisma.ResourceLibraryItemModel;
 /**
+ * Model ResourceProgress
+ *
+ */
+export type ResourceProgress = Prisma.ResourceProgressModel;
+/**
  * Model Question
  *
  */
@@ -430,6 +435,26 @@ export type WorkOrderPartUsage = Prisma.WorkOrderPartUsageModel;
  */
 export type TyreRegistry = Prisma.TyreRegistryModel;
 /**
+ * Model FuelWeeklyAllocation
+ *
+ */
+export type FuelWeeklyAllocation = Prisma.FuelWeeklyAllocationModel;
+/**
+ * Model FuelTopUpRequest
+ *
+ */
+export type FuelTopUpRequest = Prisma.FuelTopUpRequestModel;
+/**
+ * Model FuelExpense
+ *
+ */
+export type FuelExpense = Prisma.FuelExpenseModel;
+/**
+ * Model VehicleLocationPing
+ *
+ */
+export type VehicleLocationPing = Prisma.VehicleLocationPingModel;
+/**
  * Model Branch
  *
  */
@@ -474,6 +499,16 @@ export type EmployeeProfile = Prisma.EmployeeProfileModel;
  *
  */
 export type GuardianLink = Prisma.GuardianLinkModel;
+/**
+ * Model ReportRun
+ *
+ */
+export type ReportRun = Prisma.ReportRunModel;
+/**
+ * Model ReportSchedule
+ *
+ */
+export type ReportSchedule = Prisma.ReportScheduleModel;
 /**
  * Model AccidentReport
  *
@@ -564,6 +599,18 @@ export type Geofence = Prisma.GeofenceModel;
  *
  */
 export type GeofenceBreach = Prisma.GeofenceBreachModel;
+/**
+ * Model TransportAuthoritySubmission
+ *
+ */
+export type TransportAuthoritySubmission =
+  Prisma.TransportAuthoritySubmissionModel;
+/**
+ * Model TransportAuthoritySubmissionStudent
+ *
+ */
+export type TransportAuthoritySubmissionStudent =
+  Prisma.TransportAuthoritySubmissionStudentModel;
 /**
  * Model FeatureFlag
  *

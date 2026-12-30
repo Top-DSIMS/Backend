@@ -5,8 +5,14 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+import {
+  createLocalJWKSet,
+  jwtVerify,
+  type JSONWebKeySet,
+  type JWK,
+} from 'jose';
 import { IS_PUBLIC_KEY } from '../common/decorators/public.decorator';
+import { PrismaService } from '../prisma/prisma.service';
 import { Env } from '../utils/env';
 import { AuthService, AuthSession } from './auth.service';
 import { AuthUserLoaderService } from './auth-user.loader';
@@ -19,16 +25,12 @@ export type RequestWithUser = {
 
 @Injectable()
 export class BetterAuthGuard implements CanActivate {
-  private readonly jwks: ReturnType<typeof createRemoteJWKSet>;
-
   constructor(
     private readonly reflector: Reflector,
     private readonly authService: AuthService,
     private readonly authUserLoader: AuthUserLoaderService,
-  ) {
-    const baseUrl = Env.authBaseUrl.replace(/\/$/, '');
-    this.jwks = createRemoteJWKSet(new URL(`${baseUrl}/jwks`));
-  }
+    private readonly prisma: PrismaService,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
@@ -76,7 +78,9 @@ export class BetterAuthGuard implements CanActivate {
   ): Promise<AuthSession['user'] | null> {
     try {
       const baseUrl = Env.authBaseUrl.replace(/\/$/, '');
-      const { payload } = await jwtVerify(token, this.jwks, {
+      const jwks = await this.loadLocalJwks();
+      if (!jwks) return null;
+      const { payload } = await jwtVerify(token, jwks, {
         issuer: baseUrl,
         audience: baseUrl,
       });
@@ -86,5 +90,25 @@ export class BetterAuthGuard implements CanActivate {
     } catch {
       return null;
     }
+  }
+
+  private async loadLocalJwks() {
+    const rows = await this.prisma.client.jwks.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
+    const keys: JWK[] = [];
+    for (const row of rows) {
+      try {
+        const parsed =
+          typeof row.publicKey === 'string'
+            ? (JSON.parse(row.publicKey) as JWK)
+            : (row.publicKey as unknown as JWK);
+        keys.push({ ...parsed, kid: parsed.kid ?? row.id });
+      } catch {
+        // Skip malformed JWKS rows rather than failing all bearer auth.
+      }
+    }
+    if (!keys.length) return null;
+    return createLocalJWKSet({ keys } as JSONWebKeySet);
   }
 }

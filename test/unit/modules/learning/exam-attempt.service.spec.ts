@@ -91,7 +91,7 @@ function makeAttemptRecord(overrides: Record<string, unknown> = {}) {
     passed: null,
     topicBreakdown: null,
     focusLossCount: 0,
-    startedAt: new Date('2026-12-20T10:00:00Z'),
+    startedAt: new Date(),
     submittedAt: null,
     scoredAt: null,
     exam: {

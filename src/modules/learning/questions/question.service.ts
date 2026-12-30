@@ -222,6 +222,7 @@ export class QuestionService {
           topic: dto.topic !== undefined ? dto.topic.trim() : undefined,
           difficulty: dto.difficulty,
           licenseClass: dto.licenseClass,
+          licenseCategory: dto.licenseCategory,
           language: dto.language,
           prompt: dto.prompt !== undefined ? dto.prompt.trim() : undefined,
           explanation:

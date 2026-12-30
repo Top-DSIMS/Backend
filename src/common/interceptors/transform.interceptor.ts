@@ -3,6 +3,7 @@ import {
   ExecutionContext,
   Injectable,
   NestInterceptor,
+  StreamableFile,
 } from '@nestjs/common';
 import { FastifyReply } from 'fastify';
 import { Observable } from 'rxjs';
@@ -29,12 +30,17 @@ export class TransformInterceptor<T> implements NestInterceptor<
       .getResponse<FastifyReply & { statusCode: number }>();
 
     return next.handle().pipe(
-      map((data) => ({
-        success: true as const,
-        data,
-        statusCode: response.statusCode ?? 200,
-        timestamp: new Date().toISOString(),
-      })),
+      map((data) => {
+        if (data instanceof StreamableFile) {
+          return data as unknown as ApiResponse<T>;
+        }
+        return {
+          success: true as const,
+          data,
+          statusCode: response.statusCode ?? 200,
+          timestamp: new Date().toISOString(),
+        };
+      }),
     );
   }
 }

@@ -85,7 +85,7 @@ export class LessonController {
     @AuthUser() user: AuthSession['user'],
     @Param('id', ParseUuidPipe) id: string,
   ) {
-    return this.lessons.getById(id, canManageLearning(user));
+    return this.lessons.getById(id, canManageLearning(user), user.id);
   }
 
   @Patch('lessons/:id')

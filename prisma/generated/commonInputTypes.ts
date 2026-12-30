@@ -1600,6 +1600,21 @@ export type EnumEnrollmentPaymentOptionFilter<$PrismaModel = never> = {
     | $Enums.EnrollmentPaymentOption;
 };
 
+export type EnumNationalExamResultStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NationalExamResultStatus
+    | Prisma.EnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNationalExamResultStatusFilter<$PrismaModel>
+    | $Enums.NationalExamResultStatus;
+};
+
 export type EnumEnrollmentStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.EnrollmentStatus
@@ -1667,6 +1682,26 @@ export type EnumEnrollmentPaymentOptionWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumEnrollmentPaymentOptionFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumEnrollmentPaymentOptionFilter<$PrismaModel>;
+};
+
+export type EnumNationalExamResultStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NationalExamResultStatus
+    | Prisma.EnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNationalExamResultStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.NationalExamResultStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNationalExamResultStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNationalExamResultStatusFilter<$PrismaModel>;
 };
 
 export type EnumEnrollmentStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -2687,6 +2722,73 @@ export type EnumWorkOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumWorkOrderStatusFilter<$PrismaModel>;
 };
 
+export type EnumFuelAllocationStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.FuelAllocationStatus
+    | Prisma.EnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelAllocationStatus[]
+    | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelAllocationStatus[]
+    | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelAllocationStatusFilter<$PrismaModel>
+    | $Enums.FuelAllocationStatus;
+};
+
+export type EnumFuelAllocationStatusWithAggregatesFilter<$PrismaModel = never> =
+  {
+    equals?:
+      | $Enums.FuelAllocationStatus
+      | Prisma.EnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+    in?:
+      | $Enums.FuelAllocationStatus[]
+      | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+    notIn?:
+      | $Enums.FuelAllocationStatus[]
+      | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+    not?:
+      | Prisma.NestedEnumFuelAllocationStatusWithAggregatesFilter<$PrismaModel>
+      | $Enums.FuelAllocationStatus;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumFuelAllocationStatusFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumFuelAllocationStatusFilter<$PrismaModel>;
+  };
+
+export type EnumFuelTopUpStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.FuelTopUpStatus
+    | Prisma.EnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelTopUpStatusFilter<$PrismaModel>
+    | $Enums.FuelTopUpStatus;
+};
+
+export type EnumFuelTopUpStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.FuelTopUpStatus
+    | Prisma.EnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelTopUpStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.FuelTopUpStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumFuelTopUpStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumFuelTopUpStatusFilter<$PrismaModel>;
+};
+
 export type EnumDsimsOperationalRoleFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.DsimsOperationalRole
@@ -2754,6 +2856,101 @@ export type EnumTrainerDocumentTypeWithAggregatesFilter<$PrismaModel = never> =
     _min?: Prisma.NestedEnumTrainerDocumentTypeFilter<$PrismaModel>;
     _max?: Prisma.NestedEnumTrainerDocumentTypeFilter<$PrismaModel>;
   };
+
+export type EnumReportTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportType | Prisma.EnumReportTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedEnumReportTypeFilter<$PrismaModel> | $Enums.ReportType;
+};
+
+export type EnumReportRunStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.ReportRunStatus
+    | Prisma.EnumReportRunStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportRunStatusFilter<$PrismaModel>
+    | $Enums.ReportRunStatus;
+};
+
+export type EnumReportTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportType | Prisma.EnumReportTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportTypeWithAggregatesFilter<$PrismaModel>
+    | $Enums.ReportType;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumReportTypeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumReportTypeFilter<$PrismaModel>;
+};
+
+export type EnumReportRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.ReportRunStatus
+    | Prisma.EnumReportRunStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportRunStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.ReportRunStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumReportRunStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumReportRunStatusFilter<$PrismaModel>;
+};
+
+export type EnumReportScheduleFrequencyFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.ReportScheduleFrequency
+    | Prisma.EnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportScheduleFrequencyFilter<$PrismaModel>
+    | $Enums.ReportScheduleFrequency;
+};
+
+export type EnumReportScheduleFrequencyWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.ReportScheduleFrequency
+    | Prisma.EnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportScheduleFrequencyWithAggregatesFilter<$PrismaModel>
+    | $Enums.ReportScheduleFrequency;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumReportScheduleFrequencyFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumReportScheduleFrequencyFilter<$PrismaModel>;
+};
 
 export type EnumAccidentSeverityFilter<$PrismaModel = never> = {
   equals?:
@@ -3109,6 +3306,42 @@ export type EnumSchedulingHistoryActionWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumSchedulingHistoryActionFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumSchedulingHistoryActionFilter<$PrismaModel>;
+};
+
+export type EnumTransportAuthoritySubmissionStatusFilter<$PrismaModel = never> =
+  {
+    equals?:
+      | $Enums.TransportAuthoritySubmissionStatus
+      | Prisma.EnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+    in?:
+      | $Enums.TransportAuthoritySubmissionStatus[]
+      | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+    notIn?:
+      | $Enums.TransportAuthoritySubmissionStatus[]
+      | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+    not?:
+      | Prisma.NestedEnumTransportAuthoritySubmissionStatusFilter<$PrismaModel>
+      | $Enums.TransportAuthoritySubmissionStatus;
+  };
+
+export type EnumTransportAuthoritySubmissionStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.TransportAuthoritySubmissionStatus
+    | Prisma.EnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TransportAuthoritySubmissionStatus[]
+    | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TransportAuthoritySubmissionStatus[]
+    | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTransportAuthoritySubmissionStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.TransportAuthoritySubmissionStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumTransportAuthoritySubmissionStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumTransportAuthoritySubmissionStatusFilter<$PrismaModel>;
 };
 
 export type EnumFeeRuleTypeFilter<$PrismaModel = never> = {
@@ -5898,6 +6131,21 @@ export type NestedEnumEnrollmentPaymentOptionFilter<$PrismaModel = never> = {
     | $Enums.EnrollmentPaymentOption;
 };
 
+export type NestedEnumNationalExamResultStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.NationalExamResultStatus
+    | Prisma.EnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNationalExamResultStatusFilter<$PrismaModel>
+    | $Enums.NationalExamResultStatus;
+};
+
 export type NestedEnumEnrollmentStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.EnrollmentStatus
@@ -5966,6 +6214,26 @@ export type NestedEnumEnrollmentPaymentOptionWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumEnrollmentPaymentOptionFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumEnrollmentPaymentOptionFilter<$PrismaModel>;
+};
+
+export type NestedEnumNationalExamResultStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.NationalExamResultStatus
+    | Prisma.EnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.NationalExamResultStatus[]
+    | Prisma.ListEnumNationalExamResultStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumNationalExamResultStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.NationalExamResultStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumNationalExamResultStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumNationalExamResultStatusFilter<$PrismaModel>;
 };
 
 export type NestedEnumEnrollmentStatusWithAggregatesFilter<
@@ -7015,6 +7283,76 @@ export type NestedEnumWorkOrderStatusWithAggregatesFilter<
   _max?: Prisma.NestedEnumWorkOrderStatusFilter<$PrismaModel>;
 };
 
+export type NestedEnumFuelAllocationStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.FuelAllocationStatus
+    | Prisma.EnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelAllocationStatus[]
+    | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelAllocationStatus[]
+    | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelAllocationStatusFilter<$PrismaModel>
+    | $Enums.FuelAllocationStatus;
+};
+
+export type NestedEnumFuelAllocationStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.FuelAllocationStatus
+    | Prisma.EnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelAllocationStatus[]
+    | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelAllocationStatus[]
+    | Prisma.ListEnumFuelAllocationStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelAllocationStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.FuelAllocationStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumFuelAllocationStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumFuelAllocationStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumFuelTopUpStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.FuelTopUpStatus
+    | Prisma.EnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelTopUpStatusFilter<$PrismaModel>
+    | $Enums.FuelTopUpStatus;
+};
+
+export type NestedEnumFuelTopUpStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.FuelTopUpStatus
+    | Prisma.EnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.FuelTopUpStatus[]
+    | Prisma.ListEnumFuelTopUpStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumFuelTopUpStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.FuelTopUpStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumFuelTopUpStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumFuelTopUpStatusFilter<$PrismaModel>;
+};
+
 export type NestedEnumDsimsOperationalRoleFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.DsimsOperationalRole
@@ -7083,6 +7421,103 @@ export type NestedEnumTrainerDocumentTypeWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumTrainerDocumentTypeFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumTrainerDocumentTypeFilter<$PrismaModel>;
+};
+
+export type NestedEnumReportTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportType | Prisma.EnumReportTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedEnumReportTypeFilter<$PrismaModel> | $Enums.ReportType;
+};
+
+export type NestedEnumReportRunStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.ReportRunStatus
+    | Prisma.EnumReportRunStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportRunStatusFilter<$PrismaModel>
+    | $Enums.ReportRunStatus;
+};
+
+export type NestedEnumReportTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportType | Prisma.EnumReportTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportType[]
+    | Prisma.ListEnumReportTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportTypeWithAggregatesFilter<$PrismaModel>
+    | $Enums.ReportType;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumReportTypeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumReportTypeFilter<$PrismaModel>;
+};
+
+export type NestedEnumReportRunStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.ReportRunStatus
+    | Prisma.EnumReportRunStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportRunStatus[]
+    | Prisma.ListEnumReportRunStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportRunStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.ReportRunStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumReportRunStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumReportRunStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumReportScheduleFrequencyFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.ReportScheduleFrequency
+    | Prisma.EnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportScheduleFrequencyFilter<$PrismaModel>
+    | $Enums.ReportScheduleFrequency;
+};
+
+export type NestedEnumReportScheduleFrequencyWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.ReportScheduleFrequency
+    | Prisma.EnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.ReportScheduleFrequency[]
+    | Prisma.ListEnumReportScheduleFrequencyFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumReportScheduleFrequencyWithAggregatesFilter<$PrismaModel>
+    | $Enums.ReportScheduleFrequency;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumReportScheduleFrequencyFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumReportScheduleFrequencyFilter<$PrismaModel>;
 };
 
 export type NestedEnumAccidentSeverityFilter<$PrismaModel = never> = {
@@ -7448,6 +7883,43 @@ export type NestedEnumSchedulingHistoryActionWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumSchedulingHistoryActionFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumSchedulingHistoryActionFilter<$PrismaModel>;
+};
+
+export type NestedEnumTransportAuthoritySubmissionStatusFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.TransportAuthoritySubmissionStatus
+    | Prisma.EnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TransportAuthoritySubmissionStatus[]
+    | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TransportAuthoritySubmissionStatus[]
+    | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTransportAuthoritySubmissionStatusFilter<$PrismaModel>
+    | $Enums.TransportAuthoritySubmissionStatus;
+};
+
+export type NestedEnumTransportAuthoritySubmissionStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.TransportAuthoritySubmissionStatus
+    | Prisma.EnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.TransportAuthoritySubmissionStatus[]
+    | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.TransportAuthoritySubmissionStatus[]
+    | Prisma.ListEnumTransportAuthoritySubmissionStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumTransportAuthoritySubmissionStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.TransportAuthoritySubmissionStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumTransportAuthoritySubmissionStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumTransportAuthoritySubmissionStatusFilter<$PrismaModel>;
 };
 
 export type NestedEnumFeeRuleTypeFilter<$PrismaModel = never> = {

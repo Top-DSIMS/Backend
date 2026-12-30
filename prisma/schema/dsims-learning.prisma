@@ -118,11 +118,30 @@ model ResourceLibraryItem {
   createdBy    User?                 @relation("ResourceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   supersededBy ResourceLibraryItem?  @relation("ResourceSupersede", fields: [supersededById], references: [id], onDelete: SetNull)
   supersedes   ResourceLibraryItem[] @relation("ResourceSupersede")
+  progress     ResourceProgress[]
 
   @@index([licenseClass, language, status])
   @@index([licenseCategory, status])
   @@index([materialKind, status])
   @@map("resource_library_items")
+}
+
+model ResourceProgress {
+  id               String    @id @default(uuid())
+  resourceId       String
+  traineeProfileId String
+  accessedAt       DateTime  @default(now())
+  downloadedAt     DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  resource       ResourceLibraryItem @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  traineeProfile TraineeProfile      @relation(fields: [traineeProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([resourceId, traineeProfileId])
+  @@index([traineeProfileId])
+  @@map("resource_progress")
 }
 
 model Question {

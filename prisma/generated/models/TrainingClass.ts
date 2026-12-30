@@ -42,6 +42,7 @@ export type TrainingClassMinAggregateOutputType = {
   name: string | null;
   capacity: number | null;
   status: $Enums.TrainingClassStatus | null;
+  plannedStartAt: Date | null;
   startedAt: Date | null;
   completedAt: Date | null;
   createdById: string | null;
@@ -58,6 +59,7 @@ export type TrainingClassMaxAggregateOutputType = {
   name: string | null;
   capacity: number | null;
   status: $Enums.TrainingClassStatus | null;
+  plannedStartAt: Date | null;
   startedAt: Date | null;
   completedAt: Date | null;
   createdById: string | null;
@@ -74,6 +76,7 @@ export type TrainingClassCountAggregateOutputType = {
   name: number;
   capacity: number;
   status: number;
+  plannedStartAt: number;
   startedAt: number;
   completedAt: number;
   createdById: number;
@@ -99,6 +102,7 @@ export type TrainingClassMinAggregateInputType = {
   name?: true;
   capacity?: true;
   status?: true;
+  plannedStartAt?: true;
   startedAt?: true;
   completedAt?: true;
   createdById?: true;
@@ -115,6 +119,7 @@ export type TrainingClassMaxAggregateInputType = {
   name?: true;
   capacity?: true;
   status?: true;
+  plannedStartAt?: true;
   startedAt?: true;
   completedAt?: true;
   createdById?: true;
@@ -131,6 +136,7 @@ export type TrainingClassCountAggregateInputType = {
   name?: true;
   capacity?: true;
   status?: true;
+  plannedStartAt?: true;
   startedAt?: true;
   completedAt?: true;
   createdById?: true;
@@ -245,6 +251,7 @@ export type TrainingClassGroupByOutputType = {
   name: string;
   capacity: number;
   status: $Enums.TrainingClassStatus;
+  plannedStartAt: Date | null;
   startedAt: Date | null;
   completedAt: Date | null;
   createdById: string | null;
@@ -287,6 +294,11 @@ export type TrainingClassWhereInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFilter<'TrainingClass'>
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.DateTimeNullableFilter<'TrainingClass'>
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.DateTimeNullableFilter<'TrainingClass'>
     | Date
@@ -324,6 +336,7 @@ export type TrainingClassOrderByWithRelationInput = {
   name?: Prisma.SortOrder;
   capacity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  plannedStartAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -351,6 +364,11 @@ export type TrainingClassWhereUniqueInput = Prisma.AtLeast<
     status?:
       | Prisma.EnumTrainingClassStatusFilter<'TrainingClass'>
       | $Enums.TrainingClassStatus;
+    plannedStartAt?:
+      | Prisma.DateTimeNullableFilter<'TrainingClass'>
+      | Date
+      | string
+      | null;
     startedAt?:
       | Prisma.DateTimeNullableFilter<'TrainingClass'>
       | Date
@@ -390,6 +408,7 @@ export type TrainingClassOrderByWithAggregationInput = {
   name?: Prisma.SortOrder;
   capacity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  plannedStartAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -422,6 +441,11 @@ export type TrainingClassScalarWhereWithAggregatesInput = {
   status?:
     | Prisma.EnumTrainingClassStatusWithAggregatesFilter<'TrainingClass'>
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'TrainingClass'>
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.DateTimeNullableWithAggregatesFilter<'TrainingClass'>
     | Date
@@ -458,6 +482,7 @@ export type TrainingClassCreateInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdAt?: Date | string;
@@ -476,6 +501,7 @@ export type TrainingClassUncheckedCreateInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdById?: string | null;
@@ -496,6 +522,11 @@ export type TrainingClassUpdateInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -530,6 +561,11 @@ export type TrainingClassUncheckedUpdateInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -559,6 +595,7 @@ export type TrainingClassCreateManyInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdById?: string | null;
@@ -578,6 +615,11 @@ export type TrainingClassUpdateManyMutationInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -609,6 +651,11 @@ export type TrainingClassUncheckedUpdateManyInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -637,6 +684,7 @@ export type TrainingClassCountOrderByAggregateInput = {
   name?: Prisma.SortOrder;
   capacity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  plannedStartAt?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
@@ -657,6 +705,7 @@ export type TrainingClassMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder;
   capacity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  plannedStartAt?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
@@ -673,6 +722,7 @@ export type TrainingClassMinOrderByAggregateInput = {
   name?: Prisma.SortOrder;
   capacity?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  plannedStartAt?: Prisma.SortOrder;
   startedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
@@ -957,6 +1007,7 @@ export type TrainingClassCreateWithoutMembersInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdAt?: Date | string;
@@ -974,6 +1025,7 @@ export type TrainingClassUncheckedCreateWithoutMembersInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdById?: string | null;
@@ -1021,6 +1073,11 @@ export type TrainingClassUpdateWithoutMembersInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1054,6 +1111,11 @@ export type TrainingClassUncheckedUpdateWithoutMembersInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1081,6 +1143,7 @@ export type TrainingClassCreateWithoutBranchInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdAt?: Date | string;
@@ -1097,6 +1160,7 @@ export type TrainingClassUncheckedCreateWithoutBranchInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdById?: string | null;
@@ -1168,6 +1232,11 @@ export type TrainingClassScalarWhereInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFilter<'TrainingClass'>
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.DateTimeNullableFilter<'TrainingClass'>
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.DateTimeNullableFilter<'TrainingClass'>
     | Date
@@ -1195,6 +1264,7 @@ export type TrainingClassCreateWithoutCreatedByInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdAt?: Date | string;
@@ -1212,6 +1282,7 @@ export type TrainingClassUncheckedCreateWithoutCreatedByInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdAt?: Date | string;
@@ -1270,6 +1341,7 @@ export type TrainingClassCreateManyBranchInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdById?: string | null;
@@ -1289,6 +1361,11 @@ export type TrainingClassUpdateWithoutBranchInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1321,6 +1398,11 @@ export type TrainingClassUncheckedUpdateWithoutBranchInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1353,6 +1435,11 @@ export type TrainingClassUncheckedUpdateManyWithoutBranchInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1381,6 +1468,7 @@ export type TrainingClassCreateManyCreatedByInput = {
   name: string;
   capacity?: number;
   status?: $Enums.TrainingClassStatus;
+  plannedStartAt?: Date | string | null;
   startedAt?: Date | string | null;
   completedAt?: Date | string | null;
   createdAt?: Date | string;
@@ -1399,6 +1487,11 @@ export type TrainingClassUpdateWithoutCreatedByInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1432,6 +1525,11 @@ export type TrainingClassUncheckedUpdateWithoutCreatedByInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1464,6 +1562,11 @@ export type TrainingClassUncheckedUpdateManyWithoutCreatedByInput = {
   status?:
     | Prisma.EnumTrainingClassStatusFieldUpdateOperationsInput
     | $Enums.TrainingClassStatus;
+  plannedStartAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
   startedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1533,6 +1636,7 @@ export type TrainingClassSelect<
     name?: boolean;
     capacity?: boolean;
     status?: boolean;
+    plannedStartAt?: boolean;
     startedAt?: boolean;
     completedAt?: boolean;
     createdById?: boolean;
@@ -1559,6 +1663,7 @@ export type TrainingClassSelectCreateManyAndReturn<
     name?: boolean;
     capacity?: boolean;
     status?: boolean;
+    plannedStartAt?: boolean;
     startedAt?: boolean;
     completedAt?: boolean;
     createdById?: boolean;
@@ -1583,6 +1688,7 @@ export type TrainingClassSelectUpdateManyAndReturn<
     name?: boolean;
     capacity?: boolean;
     status?: boolean;
+    plannedStartAt?: boolean;
     startedAt?: boolean;
     completedAt?: boolean;
     createdById?: boolean;
@@ -1603,6 +1709,7 @@ export type TrainingClassSelectScalar = {
   name?: boolean;
   capacity?: boolean;
   status?: boolean;
+  plannedStartAt?: boolean;
   startedAt?: boolean;
   completedAt?: boolean;
   createdById?: boolean;
@@ -1622,6 +1729,7 @@ export type TrainingClassOmit<
   | 'name'
   | 'capacity'
   | 'status'
+  | 'plannedStartAt'
   | 'startedAt'
   | 'completedAt'
   | 'createdById'
@@ -1673,6 +1781,7 @@ export type $TrainingClassPayload<
       name: string;
       capacity: number;
       status: $Enums.TrainingClassStatus;
+      plannedStartAt: Date | null;
       startedAt: Date | null;
       completedAt: Date | null;
       createdById: string | null;
@@ -2325,6 +2434,7 @@ export interface TrainingClassFieldRefs {
   readonly name: Prisma.FieldRef<'TrainingClass', 'String'>;
   readonly capacity: Prisma.FieldRef<'TrainingClass', 'Int'>;
   readonly status: Prisma.FieldRef<'TrainingClass', 'TrainingClassStatus'>;
+  readonly plannedStartAt: Prisma.FieldRef<'TrainingClass', 'DateTime'>;
   readonly startedAt: Prisma.FieldRef<'TrainingClass', 'DateTime'>;
   readonly completedAt: Prisma.FieldRef<'TrainingClass', 'DateTime'>;
   readonly createdById: Prisma.FieldRef<'TrainingClass', 'String'>;

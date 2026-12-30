@@ -49,6 +49,8 @@ export type AccidentReportMinAggregateOutputType = {
   status: $Enums.AccidentReportStatus | null;
   faultParty: $Enums.FaultParty | null;
   description: string | null;
+  damageInfo: string | null;
+  actionsTaken: string | null;
   injury: boolean | null;
   policeRef: string | null;
   insuranceClaimRef: string | null;
@@ -56,6 +58,9 @@ export type AccidentReportMinAggregateOutputType = {
   confirmedById: string | null;
   confirmedAt: Date | null;
   occurredAt: Date | null;
+  inspectionNotes: string | null;
+  inspectedAt: Date | null;
+  inspectedById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -73,6 +78,8 @@ export type AccidentReportMaxAggregateOutputType = {
   status: $Enums.AccidentReportStatus | null;
   faultParty: $Enums.FaultParty | null;
   description: string | null;
+  damageInfo: string | null;
+  actionsTaken: string | null;
   injury: boolean | null;
   policeRef: string | null;
   insuranceClaimRef: string | null;
@@ -80,6 +87,9 @@ export type AccidentReportMaxAggregateOutputType = {
   confirmedById: string | null;
   confirmedAt: Date | null;
   occurredAt: Date | null;
+  inspectionNotes: string | null;
+  inspectedAt: Date | null;
+  inspectedById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -97,6 +107,8 @@ export type AccidentReportCountAggregateOutputType = {
   status: number;
   faultParty: number;
   description: number;
+  damageInfo: number;
+  actionsTaken: number;
   injury: number;
   policeRef: number;
   insuranceClaimRef: number;
@@ -104,6 +116,9 @@ export type AccidentReportCountAggregateOutputType = {
   confirmedById: number;
   confirmedAt: number;
   occurredAt: number;
+  inspectionNotes: number;
+  inspectedAt: number;
+  inspectedById: number;
   createdAt: number;
   updatedAt: number;
   _all: number;
@@ -132,6 +147,8 @@ export type AccidentReportMinAggregateInputType = {
   status?: true;
   faultParty?: true;
   description?: true;
+  damageInfo?: true;
+  actionsTaken?: true;
   injury?: true;
   policeRef?: true;
   insuranceClaimRef?: true;
@@ -139,6 +156,9 @@ export type AccidentReportMinAggregateInputType = {
   confirmedById?: true;
   confirmedAt?: true;
   occurredAt?: true;
+  inspectionNotes?: true;
+  inspectedAt?: true;
+  inspectedById?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -156,6 +176,8 @@ export type AccidentReportMaxAggregateInputType = {
   status?: true;
   faultParty?: true;
   description?: true;
+  damageInfo?: true;
+  actionsTaken?: true;
   injury?: true;
   policeRef?: true;
   insuranceClaimRef?: true;
@@ -163,6 +185,9 @@ export type AccidentReportMaxAggregateInputType = {
   confirmedById?: true;
   confirmedAt?: true;
   occurredAt?: true;
+  inspectionNotes?: true;
+  inspectedAt?: true;
+  inspectedById?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -180,6 +205,8 @@ export type AccidentReportCountAggregateInputType = {
   status?: true;
   faultParty?: true;
   description?: true;
+  damageInfo?: true;
+  actionsTaken?: true;
   injury?: true;
   policeRef?: true;
   insuranceClaimRef?: true;
@@ -187,6 +214,9 @@ export type AccidentReportCountAggregateInputType = {
   confirmedById?: true;
   confirmedAt?: true;
   occurredAt?: true;
+  inspectionNotes?: true;
+  inspectedAt?: true;
+  inspectedById?: true;
   createdAt?: true;
   updatedAt?: true;
   _all?: true;
@@ -302,6 +332,8 @@ export type AccidentReportGroupByOutputType = {
   status: $Enums.AccidentReportStatus;
   faultParty: $Enums.FaultParty | null;
   description: string;
+  damageInfo: string | null;
+  actionsTaken: string | null;
   injury: boolean;
   policeRef: string | null;
   insuranceClaimRef: string | null;
@@ -309,6 +341,9 @@ export type AccidentReportGroupByOutputType = {
   confirmedById: string | null;
   confirmedAt: Date | null;
   occurredAt: Date;
+  inspectionNotes: string | null;
+  inspectedAt: Date | null;
+  inspectedById: string | null;
   createdAt: Date;
   updatedAt: Date;
   _count: AccidentReportCountAggregateOutputType | null;
@@ -365,6 +400,8 @@ export type AccidentReportWhereInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFilter<'AccidentReport'> | string;
+  damageInfo?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
+  actionsTaken?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   injury?: Prisma.BoolFilter<'AccidentReport'> | boolean;
   policeRef?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   insuranceClaimRef?:
@@ -379,6 +416,16 @@ export type AccidentReportWhereInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
+  inspectionNotes?:
+    | Prisma.StringNullableFilter<'AccidentReport'>
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.DateTimeNullableFilter<'AccidentReport'>
+    | Date
+    | string
+    | null;
+  inspectedById?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
   vehicle?: Prisma.XOR<
@@ -414,6 +461,8 @@ export type AccidentReportOrderByWithRelationInput = {
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrderInput | Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  damageInfo?: Prisma.SortOrderInput | Prisma.SortOrder;
+  actionsTaken?: Prisma.SortOrderInput | Prisma.SortOrder;
   injury?: Prisma.SortOrder;
   policeRef?: Prisma.SortOrderInput | Prisma.SortOrder;
   insuranceClaimRef?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -421,6 +470,9 @@ export type AccidentReportOrderByWithRelationInput = {
   confirmedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   occurredAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   vehicle?: Prisma.VehicleOrderByWithRelationInput;
@@ -468,6 +520,11 @@ export type AccidentReportWhereUniqueInput = Prisma.AtLeast<
       | $Enums.FaultParty
       | null;
     description?: Prisma.StringFilter<'AccidentReport'> | string;
+    damageInfo?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
+    actionsTaken?:
+      | Prisma.StringNullableFilter<'AccidentReport'>
+      | string
+      | null;
     injury?: Prisma.BoolFilter<'AccidentReport'> | boolean;
     policeRef?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
     insuranceClaimRef?:
@@ -485,6 +542,19 @@ export type AccidentReportWhereUniqueInput = Prisma.AtLeast<
       | string
       | null;
     occurredAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
+    inspectionNotes?:
+      | Prisma.StringNullableFilter<'AccidentReport'>
+      | string
+      | null;
+    inspectedAt?:
+      | Prisma.DateTimeNullableFilter<'AccidentReport'>
+      | Date
+      | string
+      | null;
+    inspectedById?:
+      | Prisma.StringNullableFilter<'AccidentReport'>
+      | string
+      | null;
     createdAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
     vehicle?: Prisma.XOR<
@@ -525,6 +595,8 @@ export type AccidentReportOrderByWithAggregationInput = {
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrderInput | Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  damageInfo?: Prisma.SortOrderInput | Prisma.SortOrder;
+  actionsTaken?: Prisma.SortOrderInput | Prisma.SortOrder;
   injury?: Prisma.SortOrder;
   policeRef?: Prisma.SortOrderInput | Prisma.SortOrder;
   insuranceClaimRef?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -532,6 +604,9 @@ export type AccidentReportOrderByWithAggregationInput = {
   confirmedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   occurredAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   _count?: Prisma.AccidentReportCountOrderByAggregateInput;
@@ -584,6 +659,14 @@ export type AccidentReportScalarWhereWithAggregatesInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringWithAggregatesFilter<'AccidentReport'> | string;
+  damageInfo?:
+    | Prisma.StringNullableWithAggregatesFilter<'AccidentReport'>
+    | string
+    | null;
+  actionsTaken?:
+    | Prisma.StringNullableWithAggregatesFilter<'AccidentReport'>
+    | string
+    | null;
   injury?: Prisma.BoolWithAggregatesFilter<'AccidentReport'> | boolean;
   policeRef?:
     | Prisma.StringNullableWithAggregatesFilter<'AccidentReport'>
@@ -609,6 +692,19 @@ export type AccidentReportScalarWhereWithAggregatesInput = {
     | Prisma.DateTimeWithAggregatesFilter<'AccidentReport'>
     | Date
     | string;
+  inspectionNotes?:
+    | Prisma.StringNullableWithAggregatesFilter<'AccidentReport'>
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'AccidentReport'>
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.StringNullableWithAggregatesFilter<'AccidentReport'>
+    | string
+    | null;
   createdAt?:
     | Prisma.DateTimeWithAggregatesFilter<'AccidentReport'>
     | Date
@@ -628,12 +724,17 @@ export type AccidentReportCreateInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutAccidentReportsInput;
@@ -657,6 +758,8 @@ export type AccidentReportUncheckedCreateInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -664,6 +767,9 @@ export type AccidentReportUncheckedCreateInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   photos?: Prisma.AccidentPhotoUncheckedCreateNestedManyWithoutAccidentReportInput;
@@ -695,6 +801,11 @@ export type AccidentReportUpdateInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -708,6 +819,19 @@ export type AccidentReportUpdateInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutAccidentReportsNestedInput;
@@ -751,6 +875,11 @@ export type AccidentReportUncheckedUpdateInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -768,6 +897,19 @@ export type AccidentReportUncheckedUpdateInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   photos?: Prisma.AccidentPhotoUncheckedUpdateManyWithoutAccidentReportNestedInput;
@@ -786,6 +928,8 @@ export type AccidentReportCreateManyInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -793,6 +937,9 @@ export type AccidentReportCreateManyInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -823,6 +970,11 @@ export type AccidentReportUpdateManyMutationInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -836,6 +988,19 @@ export type AccidentReportUpdateManyMutationInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -873,6 +1038,11 @@ export type AccidentReportUncheckedUpdateManyInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -890,6 +1060,19 @@ export type AccidentReportUncheckedUpdateManyInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -917,6 +1100,8 @@ export type AccidentReportCountOrderByAggregateInput = {
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  damageInfo?: Prisma.SortOrder;
+  actionsTaken?: Prisma.SortOrder;
   injury?: Prisma.SortOrder;
   policeRef?: Prisma.SortOrder;
   insuranceClaimRef?: Prisma.SortOrder;
@@ -924,6 +1109,9 @@ export type AccidentReportCountOrderByAggregateInput = {
   confirmedById?: Prisma.SortOrder;
   confirmedAt?: Prisma.SortOrder;
   occurredAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -946,6 +1134,8 @@ export type AccidentReportMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  damageInfo?: Prisma.SortOrder;
+  actionsTaken?: Prisma.SortOrder;
   injury?: Prisma.SortOrder;
   policeRef?: Prisma.SortOrder;
   insuranceClaimRef?: Prisma.SortOrder;
@@ -953,6 +1143,9 @@ export type AccidentReportMaxOrderByAggregateInput = {
   confirmedById?: Prisma.SortOrder;
   confirmedAt?: Prisma.SortOrder;
   occurredAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -970,6 +1163,8 @@ export type AccidentReportMinOrderByAggregateInput = {
   status?: Prisma.SortOrder;
   faultParty?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
+  damageInfo?: Prisma.SortOrder;
+  actionsTaken?: Prisma.SortOrder;
   injury?: Prisma.SortOrder;
   policeRef?: Prisma.SortOrder;
   insuranceClaimRef?: Prisma.SortOrder;
@@ -977,6 +1172,9 @@ export type AccidentReportMinOrderByAggregateInput = {
   confirmedById?: Prisma.SortOrder;
   confirmedAt?: Prisma.SortOrder;
   occurredAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -1588,12 +1786,17 @@ export type AccidentReportCreateWithoutVehicleInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   trainer: Prisma.UserCreateNestedOneWithoutAccidentsAsTrainerInput;
@@ -1615,6 +1818,8 @@ export type AccidentReportUncheckedCreateWithoutVehicleInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -1622,6 +1827,9 @@ export type AccidentReportUncheckedCreateWithoutVehicleInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   photos?: Prisma.AccidentPhotoUncheckedCreateNestedManyWithoutAccidentReportInput;
@@ -1707,6 +1915,8 @@ export type AccidentReportScalarWhereInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFilter<'AccidentReport'> | string;
+  damageInfo?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
+  actionsTaken?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   injury?: Prisma.BoolFilter<'AccidentReport'> | boolean;
   policeRef?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   insuranceClaimRef?:
@@ -1721,6 +1931,16 @@ export type AccidentReportScalarWhereInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
+  inspectionNotes?:
+    | Prisma.StringNullableFilter<'AccidentReport'>
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.DateTimeNullableFilter<'AccidentReport'>
+    | Date
+    | string
+    | null;
+  inspectedById?: Prisma.StringNullableFilter<'AccidentReport'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'AccidentReport'> | Date | string;
 };
@@ -1734,12 +1954,17 @@ export type AccidentReportCreateWithoutPhotosInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutAccidentReportsInput;
@@ -1762,6 +1987,8 @@ export type AccidentReportUncheckedCreateWithoutPhotosInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -1769,6 +1996,9 @@ export type AccidentReportUncheckedCreateWithoutPhotosInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -1827,6 +2057,11 @@ export type AccidentReportUpdateWithoutPhotosInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -1840,6 +2075,19 @@ export type AccidentReportUpdateWithoutPhotosInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutAccidentReportsNestedInput;
@@ -1882,6 +2130,11 @@ export type AccidentReportUncheckedUpdateWithoutPhotosInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -1899,6 +2152,19 @@ export type AccidentReportUncheckedUpdateWithoutPhotosInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -1912,12 +2178,17 @@ export type AccidentReportCreateWithoutSessionInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutAccidentReportsInput;
@@ -1939,6 +2210,8 @@ export type AccidentReportUncheckedCreateWithoutSessionInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -1946,6 +2219,9 @@ export type AccidentReportUncheckedCreateWithoutSessionInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   photos?: Prisma.AccidentPhotoUncheckedCreateNestedManyWithoutAccidentReportInput;
@@ -2003,12 +2279,17 @@ export type AccidentReportCreateWithoutTrainerInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutAccidentReportsInput;
@@ -2030,6 +2311,8 @@ export type AccidentReportUncheckedCreateWithoutTrainerInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -2037,6 +2320,9 @@ export type AccidentReportUncheckedCreateWithoutTrainerInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   photos?: Prisma.AccidentPhotoUncheckedCreateNestedManyWithoutAccidentReportInput;
@@ -2066,12 +2352,17 @@ export type AccidentReportCreateWithoutTraineeInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutAccidentReportsInput;
@@ -2093,6 +2384,8 @@ export type AccidentReportUncheckedCreateWithoutTraineeInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -2100,6 +2393,9 @@ export type AccidentReportUncheckedCreateWithoutTraineeInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   photos?: Prisma.AccidentPhotoUncheckedCreateNestedManyWithoutAccidentReportInput;
@@ -2129,12 +2425,17 @@ export type AccidentReportCreateWithoutConfirmedByInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutAccidentReportsInput;
@@ -2157,12 +2458,17 @@ export type AccidentReportUncheckedCreateWithoutConfirmedByInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   photos?: Prisma.AccidentPhotoUncheckedCreateNestedManyWithoutAccidentReportInput;
@@ -2279,6 +2585,8 @@ export type AccidentReportCreateManyVehicleInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -2286,6 +2594,9 @@ export type AccidentReportCreateManyVehicleInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -2316,6 +2627,11 @@ export type AccidentReportUpdateWithoutVehicleInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2329,6 +2645,19 @@ export type AccidentReportUpdateWithoutVehicleInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   trainer?: Prisma.UserUpdateOneRequiredWithoutAccidentsAsTrainerNestedInput;
@@ -2370,6 +2699,11 @@ export type AccidentReportUncheckedUpdateWithoutVehicleInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2387,6 +2721,19 @@ export type AccidentReportUncheckedUpdateWithoutVehicleInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   photos?: Prisma.AccidentPhotoUncheckedUpdateManyWithoutAccidentReportNestedInput;
@@ -2424,6 +2771,11 @@ export type AccidentReportUncheckedUpdateManyWithoutVehicleInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2441,6 +2793,19 @@ export type AccidentReportUncheckedUpdateManyWithoutVehicleInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -2457,6 +2822,8 @@ export type AccidentReportCreateManySessionInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -2464,6 +2831,9 @@ export type AccidentReportCreateManySessionInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -2494,6 +2864,11 @@ export type AccidentReportUpdateWithoutSessionInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2507,6 +2882,19 @@ export type AccidentReportUpdateWithoutSessionInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutAccidentReportsNestedInput;
@@ -2548,6 +2936,11 @@ export type AccidentReportUncheckedUpdateWithoutSessionInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2565,6 +2958,19 @@ export type AccidentReportUncheckedUpdateWithoutSessionInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   photos?: Prisma.AccidentPhotoUncheckedUpdateManyWithoutAccidentReportNestedInput;
@@ -2602,6 +3008,11 @@ export type AccidentReportUncheckedUpdateManyWithoutSessionInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2619,6 +3030,19 @@ export type AccidentReportUncheckedUpdateManyWithoutSessionInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -2635,6 +3059,8 @@ export type AccidentReportCreateManyTrainerInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -2642,6 +3068,9 @@ export type AccidentReportCreateManyTrainerInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -2658,6 +3087,8 @@ export type AccidentReportCreateManyTraineeInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
@@ -2665,6 +3096,9 @@ export type AccidentReportCreateManyTraineeInput = {
   confirmedById?: string | null;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -2682,12 +3116,17 @@ export type AccidentReportCreateManyConfirmedByInput = {
   status?: $Enums.AccidentReportStatus;
   faultParty?: $Enums.FaultParty | null;
   description: string;
+  damageInfo?: string | null;
+  actionsTaken?: string | null;
   injury?: boolean;
   policeRef?: string | null;
   insuranceClaimRef?: string | null;
   countsTowardFlag?: boolean;
   confirmedAt?: Date | string | null;
   occurredAt: Date | string;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -2718,6 +3157,11 @@ export type AccidentReportUpdateWithoutTrainerInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2731,6 +3175,19 @@ export type AccidentReportUpdateWithoutTrainerInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutAccidentReportsNestedInput;
@@ -2772,6 +3229,11 @@ export type AccidentReportUncheckedUpdateWithoutTrainerInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2789,6 +3251,19 @@ export type AccidentReportUncheckedUpdateWithoutTrainerInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   photos?: Prisma.AccidentPhotoUncheckedUpdateManyWithoutAccidentReportNestedInput;
@@ -2826,6 +3301,11 @@ export type AccidentReportUncheckedUpdateManyWithoutTrainerInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2843,6 +3323,19 @@ export type AccidentReportUncheckedUpdateManyWithoutTrainerInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -2873,6 +3366,11 @@ export type AccidentReportUpdateWithoutTraineeInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2886,6 +3384,19 @@ export type AccidentReportUpdateWithoutTraineeInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutAccidentReportsNestedInput;
@@ -2924,6 +3435,11 @@ export type AccidentReportUncheckedUpdateWithoutTraineeInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2941,6 +3457,19 @@ export type AccidentReportUncheckedUpdateWithoutTraineeInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   photos?: Prisma.AccidentPhotoUncheckedUpdateManyWithoutAccidentReportNestedInput;
@@ -2975,6 +3504,11 @@ export type AccidentReportUncheckedUpdateManyWithoutTraineeInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -2992,6 +3526,19 @@ export type AccidentReportUncheckedUpdateManyWithoutTraineeInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -3022,6 +3569,11 @@ export type AccidentReportUpdateWithoutConfirmedByInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -3035,6 +3587,19 @@ export type AccidentReportUpdateWithoutConfirmedByInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutAccidentReportsNestedInput;
@@ -3077,6 +3642,11 @@ export type AccidentReportUncheckedUpdateWithoutConfirmedByInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -3090,6 +3660,19 @@ export type AccidentReportUncheckedUpdateWithoutConfirmedByInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   photos?: Prisma.AccidentPhotoUncheckedUpdateManyWithoutAccidentReportNestedInput;
@@ -3128,6 +3711,11 @@ export type AccidentReportUncheckedUpdateManyWithoutConfirmedByInput = {
     | $Enums.FaultParty
     | null;
   description?: Prisma.StringFieldUpdateOperationsInput | string;
+  damageInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  actionsTaken?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   injury?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   policeRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   insuranceClaimRef?:
@@ -3141,6 +3729,19 @@ export type AccidentReportUncheckedUpdateManyWithoutConfirmedByInput = {
     | string
     | null;
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -3200,6 +3801,8 @@ export type AccidentReportSelect<
     status?: boolean;
     faultParty?: boolean;
     description?: boolean;
+    damageInfo?: boolean;
+    actionsTaken?: boolean;
     injury?: boolean;
     policeRef?: boolean;
     insuranceClaimRef?: boolean;
@@ -3207,6 +3810,9 @@ export type AccidentReportSelect<
     confirmedById?: boolean;
     confirmedAt?: boolean;
     occurredAt?: boolean;
+    inspectionNotes?: boolean;
+    inspectedAt?: boolean;
+    inspectedById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
@@ -3237,6 +3843,8 @@ export type AccidentReportSelectCreateManyAndReturn<
     status?: boolean;
     faultParty?: boolean;
     description?: boolean;
+    damageInfo?: boolean;
+    actionsTaken?: boolean;
     injury?: boolean;
     policeRef?: boolean;
     insuranceClaimRef?: boolean;
@@ -3244,6 +3852,9 @@ export type AccidentReportSelectCreateManyAndReturn<
     confirmedById?: boolean;
     confirmedAt?: boolean;
     occurredAt?: boolean;
+    inspectionNotes?: boolean;
+    inspectedAt?: boolean;
+    inspectedById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
@@ -3272,6 +3883,8 @@ export type AccidentReportSelectUpdateManyAndReturn<
     status?: boolean;
     faultParty?: boolean;
     description?: boolean;
+    damageInfo?: boolean;
+    actionsTaken?: boolean;
     injury?: boolean;
     policeRef?: boolean;
     insuranceClaimRef?: boolean;
@@ -3279,6 +3892,9 @@ export type AccidentReportSelectUpdateManyAndReturn<
     confirmedById?: boolean;
     confirmedAt?: boolean;
     occurredAt?: boolean;
+    inspectionNotes?: boolean;
+    inspectedAt?: boolean;
+    inspectedById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>;
@@ -3303,6 +3919,8 @@ export type AccidentReportSelectScalar = {
   status?: boolean;
   faultParty?: boolean;
   description?: boolean;
+  damageInfo?: boolean;
+  actionsTaken?: boolean;
   injury?: boolean;
   policeRef?: boolean;
   insuranceClaimRef?: boolean;
@@ -3310,6 +3928,9 @@ export type AccidentReportSelectScalar = {
   confirmedById?: boolean;
   confirmedAt?: boolean;
   occurredAt?: boolean;
+  inspectionNotes?: boolean;
+  inspectedAt?: boolean;
+  inspectedById?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
 };
@@ -3330,6 +3951,8 @@ export type AccidentReportOmit<
   | 'status'
   | 'faultParty'
   | 'description'
+  | 'damageInfo'
+  | 'actionsTaken'
   | 'injury'
   | 'policeRef'
   | 'insuranceClaimRef'
@@ -3337,6 +3960,9 @@ export type AccidentReportOmit<
   | 'confirmedById'
   | 'confirmedAt'
   | 'occurredAt'
+  | 'inspectionNotes'
+  | 'inspectedAt'
+  | 'inspectedById'
   | 'createdAt'
   | 'updatedAt',
   ExtArgs['result']['accidentReport']
@@ -3401,6 +4027,8 @@ export type $AccidentReportPayload<
       status: $Enums.AccidentReportStatus;
       faultParty: $Enums.FaultParty | null;
       description: string;
+      damageInfo: string | null;
+      actionsTaken: string | null;
       injury: boolean;
       policeRef: string | null;
       insuranceClaimRef: string | null;
@@ -3408,6 +4036,9 @@ export type $AccidentReportPayload<
       confirmedById: string | null;
       confirmedAt: Date | null;
       occurredAt: Date;
+      inspectionNotes: string | null;
+      inspectedAt: Date | null;
+      inspectedById: string | null;
       createdAt: Date;
       updatedAt: Date;
     },
@@ -4104,6 +4735,8 @@ export interface AccidentReportFieldRefs {
   readonly status: Prisma.FieldRef<'AccidentReport', 'AccidentReportStatus'>;
   readonly faultParty: Prisma.FieldRef<'AccidentReport', 'FaultParty'>;
   readonly description: Prisma.FieldRef<'AccidentReport', 'String'>;
+  readonly damageInfo: Prisma.FieldRef<'AccidentReport', 'String'>;
+  readonly actionsTaken: Prisma.FieldRef<'AccidentReport', 'String'>;
   readonly injury: Prisma.FieldRef<'AccidentReport', 'Boolean'>;
   readonly policeRef: Prisma.FieldRef<'AccidentReport', 'String'>;
   readonly insuranceClaimRef: Prisma.FieldRef<'AccidentReport', 'String'>;
@@ -4111,6 +4744,9 @@ export interface AccidentReportFieldRefs {
   readonly confirmedById: Prisma.FieldRef<'AccidentReport', 'String'>;
   readonly confirmedAt: Prisma.FieldRef<'AccidentReport', 'DateTime'>;
   readonly occurredAt: Prisma.FieldRef<'AccidentReport', 'DateTime'>;
+  readonly inspectionNotes: Prisma.FieldRef<'AccidentReport', 'String'>;
+  readonly inspectedAt: Prisma.FieldRef<'AccidentReport', 'DateTime'>;
+  readonly inspectedById: Prisma.FieldRef<'AccidentReport', 'String'>;
   readonly createdAt: Prisma.FieldRef<'AccidentReport', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'AccidentReport', 'DateTime'>;
 }

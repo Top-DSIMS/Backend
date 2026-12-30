@@ -153,6 +153,28 @@ export class WalkInEnrollmentController {
     return this.statuses.patchStatus(user.id, id, dto);
   }
 
+  @Get(':id/national-exam-eligibility')
+  @ApiOperation({
+    summary:
+      'Check whether the student meets school conditions for the national examination',
+  })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({ resource: 'enrollment:enrollments', action: 'read' })
+  nationalExamEligibility(
+    @AuthUser() user: AuthSession['user'],
+    @Param('id') id: string,
+  ) {
+    const canManage = Boolean(
+      user.permissions['enrollment:enrollments']?.includes('approve') ||
+      user.permissions['enrollment:walk-in']?.includes('create'),
+    );
+    return this.statuses.evaluateNationalExamEligibility(
+      id,
+      user.id,
+      canManage,
+    );
+  }
+
   @Get(':id/history')
   @ApiOperation({ summary: 'Enrollment registration and status history' })
   @ApiParam({ name: 'id' })

@@ -96,7 +96,13 @@ describe('ResourceService', () => {
       findUnique: jest.fn().mockResolvedValue(resource),
     };
     const prisma = {
-      client: { resourceLibraryItem },
+      client: {
+        resourceLibraryItem,
+        traineeProfile: {
+          findUnique: jest.fn().mockResolvedValue({ id: 'tp-1' }),
+        },
+        resourceProgress: { upsert: jest.fn().mockResolvedValue({}) },
+      },
     } as unknown as PrismaService;
     const service = new ResourceService(prisma, makeAccess(true));
 
@@ -121,7 +127,13 @@ describe('ResourceService', () => {
       }),
     };
     const prisma = {
-      client: { resourceLibraryItem },
+      client: {
+        resourceLibraryItem,
+        traineeProfile: {
+          findUnique: jest.fn().mockResolvedValue({ id: 'tp-1' }),
+        },
+        resourceProgress: { upsert: jest.fn().mockResolvedValue({}) },
+      },
     } as unknown as PrismaService;
     const service = new ResourceService(prisma, makeAccess(false));
 

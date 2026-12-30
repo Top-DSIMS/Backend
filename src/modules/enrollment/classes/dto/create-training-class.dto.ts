@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  IsDateString,
   IsEnum,
   IsInt,
   IsOptional,
@@ -34,4 +35,19 @@ export class CreateTrainingClassDto {
   @Min(1)
   @Max(TRAINING_CLASS_CAPACITY)
   capacity?: number;
+
+  @ApiPropertyOptional({
+    description: 'Planned class starting date announced to assigned students',
+  })
+  @IsOptional()
+  @IsDateString()
+  plannedStartAt?: string;
+}
+
+export class UpdateTrainingClassScheduleDto {
+  @ApiProperty({
+    description: 'Planned class starting date announced to assigned students',
+  })
+  @IsDateString()
+  plannedStartAt: string;
 }

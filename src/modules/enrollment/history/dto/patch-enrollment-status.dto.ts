@@ -8,6 +8,7 @@ export class PatchEnrollmentStatusDto {
       EnrollmentStatus.IN_TRAINING,
       EnrollmentStatus.TRAINING_COMPLETED,
       EnrollmentStatus.ELIGIBLE_FOR_NATIONAL_EXAM,
+      EnrollmentStatus.CANCELLED,
     ],
   })
   @IsEnum(EnrollmentStatus)

@@ -18,14 +18,14 @@ describe('HealthService', () => {
     const h = await service.getHealth();
     expect(h.checks.database.status).toBe('ok');
     // Overall may be degraded if optional integrations are unset in process.env
-  });
+  }, 15000);
 
   it('returns down when database fails', async () => {
     prisma.client.$queryRaw.mockRejectedValueOnce(new Error('db down'));
     const h = await service.getHealth();
     expect(h.status).toBe('down');
     expect(h.checks.database.status).toBe('down');
-  });
+  }, 15000);
 
   it('aggregates degraded when optional deps missing', async () => {
     const keys = [

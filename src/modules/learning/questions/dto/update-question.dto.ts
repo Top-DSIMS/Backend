@@ -15,6 +15,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import {
+  LicenseCategory,
   LicenseClass,
   QuestionDifficulty,
 } from '../../../../../prisma/generated/client';
@@ -37,6 +38,11 @@ export class UpdateQuestionDto {
   @IsOptional()
   @IsEnum(LicenseClass)
   licenseClass?: LicenseClass | null;
+
+  @ApiPropertyOptional({ enum: LicenseCategory, nullable: true })
+  @IsOptional()
+  @IsEnum(LicenseCategory)
+  licenseCategory?: LicenseCategory | null;
 
   @ApiPropertyOptional()
   @IsOptional()

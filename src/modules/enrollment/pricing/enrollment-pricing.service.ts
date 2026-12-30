@@ -5,10 +5,16 @@ import {
 } from '@nestjs/common';
 import {
   LicenseCategory,
+  Prisma,
   ReferralInvitationStatus,
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
+import { generateReferenceId } from '../../../utils/reference-id';
 import { applyDiscount, applyPricingFormula } from '../shared/enrollment.rules';
+import {
+  CreatePricingRuleDto,
+  UpdatePricingRuleDto,
+} from './dto/upsert-pricing-rule.dto';
 
 export type PriceQuote = {
   packageId: string;
@@ -32,10 +38,52 @@ export class EnrollmentPricingService {
       where: {
         isActive: true,
         effectiveFrom: { lte: now },
-        OR: [{ effectiveUntil: null }, { effectiveUntil: { gte: now } }],
-        ...(branchId ? { OR: [{ branchId }, { branchId: null }] } : {}),
+        AND: [
+          { OR: [{ effectiveUntil: null }, { effectiveUntil: { gte: now } }] },
+          ...(branchId ? [{ OR: [{ branchId }, { branchId: null }] }] : []),
+        ],
       },
       orderBy: [{ version: 'desc' }, { effectiveFrom: 'desc' }],
+    });
+  }
+
+  async createRule(dto: CreatePricingRuleDto, actorUserId: string) {
+    const referenceId = await generateReferenceId(
+      this.prisma.client,
+      'pricingRule',
+      'PRC',
+    );
+    return this.prisma.client.pricingRule.create({
+      data: {
+        referenceId,
+        name: dto.name,
+        version: dto.version,
+        formulaJson: dto.formulaJson as Prisma.InputJsonValue,
+        effectiveFrom: new Date(dto.effectiveFrom),
+        effectiveUntil: dto.effectiveUntil
+          ? new Date(dto.effectiveUntil)
+          : undefined,
+        branchId: dto.branchId,
+        createdById: actorUserId,
+      },
+    });
+  }
+
+  async updateRule(id: string, dto: UpdatePricingRuleDto) {
+    const existing = await this.prisma.client.pricingRule.findUnique({
+      where: { id },
+    });
+    if (!existing) throw new NotFoundException('Pricing rule not found');
+    return this.prisma.client.pricingRule.update({
+      where: { id },
+      data: {
+        name: dto.name,
+        formulaJson: dto.formulaJson as Prisma.InputJsonValue | undefined,
+        effectiveUntil: dto.effectiveUntil
+          ? new Date(dto.effectiveUntil)
+          : undefined,
+        isActive: dto.isActive,
+      },
     });
   }
 

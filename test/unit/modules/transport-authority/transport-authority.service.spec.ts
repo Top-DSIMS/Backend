@@ -29,7 +29,11 @@ describe('TransportAuthorityService', () => {
   };
 
   const prismaClient = {
-    enrollment: { findMany: jest.fn() },
+    enrollment: {
+      findMany: jest.fn(),
+      update: jest.fn(),
+      findUnique: jest.fn(),
+    },
   };
 
   const buildService = () =>
@@ -55,7 +59,12 @@ describe('TransportAuthorityService', () => {
           branchId: 'br-1',
           branch: { id: 'br-1', name: 'HQ', code: 'HQ' },
           theoryCompletedAt: new Date('2026-05-01T00:00:00.000Z'),
+          nationalExamResult: 'PENDING',
+          nationalExamAt: null,
+          nationalExamScore: null,
           traineeProfile: {
+            nationalId: 'NID-9',
+            dateOfBirth: new Date('1999-01-01T00:00:00.000Z'),
             user: {
               firstName: 'Abebe',
               lastName: 'Kebede',
@@ -82,7 +91,12 @@ describe('TransportAuthorityService', () => {
           status: 'TRAINING_COMPLETED',
           branchId: 'br-1',
           branch: { id: 'br-1', name: 'HQ', code: 'HQ' },
+          nationalId: 'NID-9',
+          dateOfBirth: new Date('1999-01-01T00:00:00.000Z'),
           trainingCompletedAt: new Date('2026-05-01T00:00:00.000Z'),
+          nationalExamResult: 'PENDING',
+          nationalExamAt: null,
+          nationalExamScore: null,
         },
       ]);
     });
@@ -119,6 +133,7 @@ describe('TransportAuthorityService', () => {
           traineeProfileId: 'tp-1',
           licenseClass: LicenseClass.C,
           licenseCategory: LicenseCategory.HEZEB_ANDE,
+          status: 'ELIGIBLE_FOR_NATIONAL_EXAM',
           theoryCompletedAt: new Date('2026-06-01T00:00:00.000Z'),
           traineeProfile: {
             nationalId: 'NID-1',
@@ -140,8 +155,19 @@ describe('TransportAuthorityService', () => {
       await buildService().createSubmission(dto);
 
       expect(prismaClient.enrollment.findMany).toHaveBeenCalledWith({
-        where: { id: { in: ['enr-1'] } },
-        include: { traineeProfile: { include: { user: true } } },
+        where: {
+          id: { in: ['enr-1'] },
+          deletedAt: null,
+          status: 'ELIGIBLE_FOR_NATIONAL_EXAM',
+        },
+        include: {
+          traineeProfile: { include: { user: true } },
+          statusHistory: {
+            where: { toStatus: 'TRAINING_COMPLETED' },
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+          },
+        },
       });
       expect(repo.createSubmission).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -247,11 +273,9 @@ describe('TransportAuthorityService', () => {
       });
 
       await expect(
-        buildService().updateStudent(
-          'sub-1',
-          'student-1',
-          { examResult: NationalExamResultStatus.PASSED } as UpdateSubmissionStudentDto,
-        ),
+        buildService().updateStudent('sub-1', 'student-1', {
+          examResult: NationalExamResultStatus.PASSED,
+        } as UpdateSubmissionStudentDto),
       ).rejects.toBeInstanceOf(NotFoundException);
       expect(repo.updateStudent).not.toHaveBeenCalled();
     });
@@ -273,8 +297,14 @@ describe('TransportAuthorityService', () => {
       repo.findStudentById.mockResolvedValue({
         id: 'student-1',
         submissionId: 'sub-1',
+        enrollmentId: 'enr-1',
       });
       repo.updateStudent.mockResolvedValue({ id: 'student-1' });
+      prismaClient.enrollment.update.mockResolvedValue({ id: 'enr-1' });
+      prismaClient.enrollment.findUnique.mockResolvedValue({
+        id: 'enr-1',
+        traineeProfile: { userId: 'user-1' },
+      });
 
       await buildService().updateStudent('sub-1', 'student-1', {
         examResult: NationalExamResultStatus.PASSED,

@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import type {
   Prisma,
   TransportAuthoritySubmissionStatus,
@@ -9,17 +13,46 @@ import { TransportAuthorityRepository } from './transport-authority.repository';
 import { CreateTransportAuthoritySubmissionDto } from './dto/create-transport-authority-submission.dto';
 import { UpdateTransportAuthoritySubmissionDto } from './dto/update-transport-authority-submission.dto';
 import { UpdateSubmissionStudentDto } from './dto/update-submission-student.dto';
+import { MailerService } from '../mailer/mailer.service';
+import { toCsv, toExcelXml, toPdf } from '../reports/report-export.util';
+import { OpsNotifyService } from '../operations/ops-notify.service';
 
 @Injectable()
 export class TransportAuthorityService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly repo: TransportAuthorityRepository,
+    private readonly mailer?: MailerService,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
-  async listQualifiedStudents(branchId?: string) {
-    const enrollments = await this.repo.findQualifiedStudents(branchId);
-    return enrollments.map((e) => ({
+  private mapStudentRow(e: {
+    id: string;
+    referenceId: string;
+    traineeProfileId: string;
+    licenseClass: unknown;
+    licenseCategory: unknown;
+    status: unknown;
+    branchId: string | null;
+    branch: unknown;
+    traineeProfile: {
+      nationalId: string | null;
+      dateOfBirth: Date | null;
+      user: {
+        firstName: string | null;
+        lastName: string | null;
+        email: string;
+        phoneNumber: string | null;
+      };
+    };
+    theoryCompletedAt: Date | null;
+    updatedAt: Date;
+    nationalExamResult: unknown;
+    nationalExamAt: Date | null;
+    nationalExamScore: unknown;
+    statusHistory?: Array<{ createdAt: Date }>;
+  }) {
+    return {
       enrollmentId: e.id,
       referenceId: e.referenceId,
       traineeProfileId: e.traineeProfileId,
@@ -32,8 +65,24 @@ export class TransportAuthorityService {
       status: e.status,
       branchId: e.branchId,
       branch: e.branch,
-      trainingCompletedAt: e.theoryCompletedAt,
-    }));
+      nationalId: e.traineeProfile.nationalId,
+      dateOfBirth: e.traineeProfile.dateOfBirth,
+      trainingCompletedAt:
+        e.statusHistory?.[0]?.createdAt ?? e.theoryCompletedAt ?? e.updatedAt,
+      nationalExamResult: e.nationalExamResult,
+      nationalExamAt: e.nationalExamAt,
+      nationalExamScore: e.nationalExamScore,
+    };
+  }
+
+  async listRegisteredStudents(branchId?: string) {
+    const enrollments = await this.repo.findRegisteredStudents(branchId);
+    return enrollments.map((e) => this.mapStudentRow(e));
+  }
+
+  async listQualifiedStudents(branchId?: string) {
+    const enrollments = await this.repo.findQualifiedStudents(branchId);
+    return enrollments.map((e) => this.mapStudentRow(e));
   }
 
   async createSubmission(
@@ -50,16 +99,31 @@ export class TransportAuthorityService {
       [];
     if (dto.enrollmentIds?.length) {
       const enrollments = await this.prisma.client.enrollment.findMany({
-        where: { id: { in: dto.enrollmentIds } },
-        include: { traineeProfile: { include: { user: true } } },
+        where: {
+          id: { in: dto.enrollmentIds },
+          deletedAt: null,
+          status: 'ELIGIBLE_FOR_NATIONAL_EXAM',
+        },
+        include: {
+          traineeProfile: { include: { user: true } },
+          statusHistory: {
+            where: { toStatus: 'TRAINING_COMPLETED' },
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+          },
+        },
       });
+      if (enrollments.length !== dto.enrollmentIds.length) {
+        throw new BadRequestException(
+          'Only students eligible for the national examination can be submitted',
+        );
+      }
       for (const e of enrollments) {
         const user = e.traineeProfile.user;
         students.push({
           enrollmentId: e.id,
           traineeProfileId: e.traineeProfileId,
-          fullName:
-            `${user.firstName} ${user.lastName}`.trim() || 'Unknown',
+          fullName: `${user.firstName} ${user.lastName}`.trim() || 'Unknown',
           registrationNumber: e.referenceId,
           licenseClass: e.licenseClass,
           licenseCategory: e.licenseCategory,
@@ -67,7 +131,10 @@ export class TransportAuthorityService {
           dateOfBirth: e.traineeProfile.dateOfBirth,
           phoneNumber: user.phoneNumber,
           email: user.email,
-          trainingCompletedAt: e.theoryCompletedAt,
+          trainingCompletedAt:
+            e.statusHistory?.[0]?.createdAt ??
+            e.theoryCompletedAt ??
+            e.updatedAt,
         });
       }
     }
@@ -147,7 +214,122 @@ export class TransportAuthorityService {
         examDate: dto.examDate ? new Date(dto.examDate) : undefined,
         notes: dto.notes,
       };
-    return this.repo.updateStudent(studentId, data);
+    const updated = await this.repo.updateStudent(studentId, data);
+    if (student.enrollmentId && dto.examResult) {
+      await this.prisma.client.enrollment.update({
+        where: { id: student.enrollmentId },
+        data: {
+          nationalExamResult: dto.examResult,
+          nationalExamAt: dto.examDate ? new Date(dto.examDate) : new Date(),
+          nationalExamScore: dto.examScore,
+        },
+      });
+      const enrollment = await this.prisma.client.enrollment.findUnique({
+        where: { id: student.enrollmentId },
+        include: { traineeProfile: { select: { userId: true } } },
+      });
+      if (enrollment) {
+        await this.notify?.notifyUser(
+          enrollment.traineeProfile.userId,
+          'National examination result recorded',
+          `Your national examination result is ${dto.examResult}.`,
+          'ENROLLMENT',
+          enrollment.id,
+        );
+      }
+    }
+    return updated;
+  }
+
+  async exportRegisteredStudents(branchId?: string, format = 'CSV') {
+    const students = await this.listRegisteredStudents(branchId);
+    const normalized = format.toUpperCase();
+    if (normalized === 'PDF') {
+      return {
+        fileName: 'registered-students.pdf',
+        contentType: 'application/pdf',
+        body: await toPdf('Registered students', students),
+      };
+    }
+    if (normalized === 'EXCEL') {
+      return {
+        fileName: 'registered-students.xls',
+        contentType: 'application/vnd.ms-excel',
+        body: Buffer.from(toExcelXml(students), 'utf8'),
+      };
+    }
+    return {
+      fileName: 'registered-students.csv',
+      contentType: 'text/csv',
+      body: Buffer.from(toCsv(students), 'utf8'),
+    };
+  }
+
+  async exportQualifiedStudentsCsv(branchId?: string) {
+    return this.exportQualifiedStudents(branchId, 'CSV');
+  }
+
+  async exportQualifiedStudents(branchId?: string, format = 'CSV') {
+    const students = await this.listQualifiedStudents(branchId);
+    const normalized = format.toUpperCase();
+    if (normalized === 'PDF') {
+      return {
+        fileName: 'qualified-students.pdf',
+        contentType: 'application/pdf',
+        body: await toPdf('Qualified students', students),
+      };
+    }
+    if (normalized === 'EXCEL') {
+      return {
+        fileName: 'qualified-students.xls',
+        contentType: 'application/vnd.ms-excel',
+        body: Buffer.from(toExcelXml(students), 'utf8'),
+      };
+    }
+    return {
+      fileName: 'qualified-students.csv',
+      contentType: 'text/csv',
+      body: Buffer.from(toCsv(students), 'utf8'),
+    };
+  }
+
+  async emailSubmission(id: string) {
+    const submission = await this.findSubmissionById(id);
+    if (!submission.authorityEmail) {
+      throw new BadRequestException(
+        'Submission does not have a transport authority email address',
+      );
+    }
+    const exported = await this.exportSubmission(id);
+    const csv = toCsv(exported.students);
+    if (this.mailer) {
+      await this.mailer.send({
+        to: submission.authorityEmail,
+        subject: `Qualified driving students ${submission.referenceId}`,
+        text: `Please find the qualified student list for ${submission.referenceId}.`,
+        html: `<p>Qualified student submission <strong>${submission.referenceId}</strong> is attached.</p>`,
+        attachments: [
+          {
+            filename: `${submission.referenceId}.csv`,
+            content: csv,
+            contentType: 'text/csv',
+          },
+        ],
+      });
+    }
+    const updated = await this.repo.updateSubmission(id, {
+      status: 'SUBMITTED',
+      submissionDate: new Date(),
+    });
+    const recipients = (await this.notify?.registrarAndManagementIds()) ?? [];
+    await this.notify?.notifyMany(
+      recipients,
+      'Transport authority submission sent',
+      `Submission ${submission.referenceId} was emailed to ${submission.authorityEmail}.`,
+      'ENROLLMENT',
+      submission.id,
+    );
+    return updated;
   }
 
   async exportSubmission(id: string) {
@@ -173,6 +355,15 @@ export class TransportAuthorityService {
         examResult: s.examResult,
         examScore: s.examScore,
       })),
+    };
+  }
+
+  async exportSubmissionCsv(id: string) {
+    const exported = await this.exportSubmission(id);
+    return {
+      fileName: `${exported.submission.referenceId}.csv`,
+      contentType: 'text/csv',
+      body: Buffer.from(toCsv(exported.students), 'utf8'),
     };
   }
 }

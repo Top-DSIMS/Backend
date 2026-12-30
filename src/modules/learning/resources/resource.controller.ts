@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
@@ -53,6 +54,16 @@ export class ResourceController {
     @Body() dto: CreateResourceDto,
   ) {
     return this.resources.create(dto, user.id);
+  }
+
+  @Get('progress/me')
+  @ApiOperation({ summary: 'My assigned learning resource progress' })
+  @RequirePermission({
+    resource: LEARNING_PERMISSIONS.progress,
+    action: 'read',
+  })
+  myProgress(@AuthUser() user: AuthSession['user']) {
+    return this.resources.myProgress(user.id);
   }
 
   @Get()
@@ -109,6 +120,20 @@ export class ResourceController {
     return this.resources.getDownload(id, user.id, canManageResources(user));
   }
 
+  @Post(':id/complete')
+  @ApiOperation({ summary: 'Mark an assigned learning resource as completed' })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({
+    resource: LEARNING_PERMISSIONS.progress,
+    action: 'update',
+  })
+  complete(
+    @AuthUser() user: AuthSession['user'],
+    @Param('id', ParseUuidPipe) id: string,
+  ) {
+    return this.resources.complete(id, user.id);
+  }
+
   @Patch(':id')
   @Audit('UPDATE')
   @ApiOperation({ summary: 'Update a resource (theory teacher)' })
@@ -122,5 +147,17 @@ export class ResourceController {
     @Body() dto: UpdateResourceDto,
   ) {
     return this.resources.update(id, dto);
+  }
+
+  @Delete(':id')
+  @Audit('DELETE')
+  @ApiOperation({ summary: 'Archive a learning resource' })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({
+    resource: LEARNING_PERMISSIONS.resources,
+    action: 'update',
+  })
+  remove(@Param('id', ParseUuidPipe) id: string) {
+    return this.resources.archive(id);
   }
 }

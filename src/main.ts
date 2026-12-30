@@ -6,7 +6,6 @@ import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
-import { toNodeHandler } from 'better-auth/node';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { AppModule } from './app.module';
 import { AUTH_INSTANCE } from './auth/auth.config';
@@ -179,7 +178,6 @@ async function bootstrap() {
   });
 
   const auth = app.get(AUTH_INSTANCE);
-  const betterAuthHandler = toNodeHandler(auth);
   const betterAuthRateLimit = app.get(BetterAuthRateLimitService);
   fastify.all(`${BETTER_AUTH_MOUNT_PATH}/*`, async (req, reply) => {
     const ip =
@@ -197,7 +195,52 @@ async function bootstrap() {
       });
       return;
     }
-    void betterAuthHandler(req.raw, reply.raw);
+    try {
+      const host = req.headers.host ?? 'localhost:3001';
+      const url = `http://${host}${req.url}`;
+      const headers = new Headers();
+      for (const [key, value] of Object.entries(req.headers)) {
+        if (value === undefined || value === '') continue;
+        headers.set(
+          key,
+          Array.isArray(value) ? value.join(', ') : String(value),
+        );
+      }
+      const method = req.method.toUpperCase();
+      const hasBody = method !== 'GET' && method !== 'HEAD';
+      const body = hasBody
+        ? typeof req.body === 'string'
+          ? req.body
+          : JSON.stringify(req.body ?? {})
+        : undefined;
+      const response = await auth.handler(
+        new Request(url, { method, headers, body }),
+      );
+      void reply.status(response.status);
+      response.headers.forEach((value: string, key: string) => {
+        if (key.toLowerCase() === 'set-cookie') return;
+        void reply.header(key, value);
+      });
+      const setCookies = response.headers.getSetCookie?.() ?? [];
+      for (const cookie of setCookies) {
+        void reply.header('set-cookie', cookie);
+      }
+      return reply.send(await response.text());
+    } catch (error) {
+      const logger = app.get(LoggerService);
+      logger.error(
+        `Better Auth handler failed: ${
+          error instanceof Error
+            ? (error.stack ?? error.message)
+            : String(error)
+        }`,
+      );
+      return reply.status(500).send({
+        success: false,
+        statusCode: 500,
+        message: 'Authentication handler failed',
+      });
+    }
   });
 
   const logger = app.get(LoggerService);

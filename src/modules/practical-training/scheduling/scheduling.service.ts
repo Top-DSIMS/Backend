@@ -22,6 +22,7 @@ import {
   NotificationChannel,
   NotificationDispatcherService,
 } from '../../notification/notification-dispatcher.service';
+import { FleetService } from '../../fleet/fleet.service';
 import {
   isWithinRecurringAvailability,
   toMinutesOfDay,
@@ -33,6 +34,7 @@ import {
   STANDARD_SESSION_DURATION_MINUTES,
   TRAINING_SESSION_PREFIX,
   WAITLIST_ENTRY_PREFIX,
+  WAITLIST_OFFER_HOURS,
 } from '../shared/practical-training.constants';
 import {
   CreateTrainingSessionDto,
@@ -75,6 +77,7 @@ export class SchedulingService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationDispatcherService,
+    private readonly fleet?: FleetService,
   ) {}
 
   private resolveEndAt(startAt: Date, endAtStr?: string): Date {
@@ -128,6 +131,14 @@ export class SchedulingService {
     if (startAt >= endAt) {
       throw new BadRequestException('startAt must be earlier than endAt');
     }
+    const durationMinutes = Math.round(
+      (endAt.getTime() - startAt.getTime()) / 60000,
+    );
+    if (durationMinutes !== STANDARD_SESSION_DURATION_MINUTES) {
+      throw new BadRequestException(
+        'Practical training sessions must last exactly one hour',
+      );
+    }
 
     await this.acquireResourceLocks(tx, [
       `trainer:${trainerUserId}`,
@@ -176,6 +187,80 @@ export class SchedulingService {
         'Trainer is currently safety-flagged and cannot be assigned sessions',
       );
     }
+    if (tx.trainerDocument?.findMany) {
+      const expiredDocs = await tx.trainerDocument.findMany({
+        where: {
+          trainerProfileId: trainerProfile.id,
+          deletedAt: null,
+          documentType: { in: ['DRIVING_LICENSE', 'INSTRUCTOR_PERMIT'] },
+          expiresAt: { lte: new Date() },
+        },
+        select: { documentType: true },
+      });
+      if (expiredDocs.length) {
+        throw new ConflictException(
+          'Trainer driving license or instructor permit has expired',
+        );
+      }
+    }
+    const now = new Date();
+    if (
+      trainerProfile.licenseExpiresAt &&
+      trainerProfile.licenseExpiresAt <= now
+    ) {
+      throw new ConflictException('Trainer driving license has expired');
+    }
+    if (
+      trainerProfile.permitExpiresAt &&
+      trainerProfile.permitExpiresAt <= now
+    ) {
+      throw new ConflictException('Trainer instructor permit has expired');
+    }
+    if (
+      !trainerProfile.licenseNumber ||
+      !trainerProfile.licenseExpiresAt ||
+      !trainerProfile.instructorPermitNo ||
+      !trainerProfile.permitExpiresAt
+    ) {
+      throw new ConflictException(
+        'Trainer driving license and instructor permit details are required before scheduling',
+      );
+    }
+    if (tx.enrollment?.findFirst) {
+      const enrollment = await tx.enrollment.findFirst({
+        where: {
+          traineeProfileId: traineeProfile.id,
+          deletedAt: null,
+          status: { in: ['ENROLLED', 'IN_TRAINING'] },
+        },
+      });
+      if (!enrollment) {
+        throw new ConflictException(
+          'Student must be enrolled in a class before practical training can be scheduled',
+        );
+      }
+      if (enrollment.paymentOption === 'INSTALLMENT') {
+        const paidInvoices = tx.invoice?.findMany
+          ? await tx.invoice.findMany({
+              where: {
+                relatedEntityType: 'Enrollment',
+                relatedEntityId: enrollment.id,
+                status: { in: ['PAID', 'PARTIALLY_PAID'] },
+              },
+            })
+          : [];
+        const paid = paidInvoices.reduce(
+          (sum: number, inv: { amountPaid: unknown }) =>
+            sum + Number(inv.amountPaid),
+          0,
+        );
+        if (paid + 1e-9 < Number(enrollment.lockedPrice) * 0.5) {
+          throw new ConflictException(
+            'Student must complete the first installment before practical scheduling',
+          );
+        }
+      }
+    }
     if (!vehicle) {
       throw new NotFoundException(`Vehicle ${vehicleId} not found`);
     }
@@ -186,6 +271,45 @@ export class SchedulingService {
       throw new ConflictException(
         `Vehicle ${vehicle.plateNo} is unavailable (${vehicle.status}/${vehicle.statusSubstate})`,
       );
+    }
+    if (this.fleet) {
+      await this.fleet.assertSchedulable(vehicleId);
+    }
+    if (tx.assetDriverAssignment?.findFirst) {
+      const custody = await tx.assetDriverAssignment.findFirst({
+        where: {
+          vehicleId,
+          trainerProfileId: trainerProfile.id,
+          custodyStatus: 'ASSIGNED',
+        },
+        select: { id: true },
+      });
+      if (!custody) {
+        throw new ConflictException(
+          'Session vehicle must be assigned to the session trainer',
+        );
+      }
+    }
+    if (tx.enrollment?.findFirst) {
+      const enrollment = await tx.enrollment.findFirst({
+        where: {
+          traineeProfileId: traineeProfile.id,
+          deletedAt: null,
+          status: { in: ['ENROLLED', 'IN_TRAINING'] },
+        },
+        select: { licenseClass: true },
+      });
+      if (
+        enrollment?.licenseClass &&
+        ((trainerProfile.licenseClass &&
+          trainerProfile.licenseClass !== enrollment.licenseClass) ||
+          (vehicle.licenseClass &&
+            vehicle.licenseClass !== enrollment.licenseClass))
+      ) {
+        throw new ConflictException(
+          'Trainee, trainer, and vehicle license classes must match',
+        );
+      }
     }
     if (!yard) {
       throw new NotFoundException(`Active yard ${yardId} not found`);
@@ -289,6 +413,35 @@ export class SchedulingService {
     return { yard, vehicle, trainerProfile, traineeProfile };
   }
 
+  private async notifyRegistrars(
+    senderId: string | undefined,
+    title: string,
+    content: string,
+    entityId: string,
+  ) {
+    const registrars = await this.prisma.client.user.findMany({
+      where: {
+        deletedAt: null,
+        authorityBundle: {
+          name: { in: ['REGISTRAR', 'MANAGEMENT', 'PLATFORM_ADMIN'] },
+        },
+      },
+      select: { id: true },
+    });
+    await Promise.all(
+      registrars.map((user) =>
+        this.safeNotify(
+          user.id,
+          senderId,
+          title,
+          content,
+          NotificationEntityType.SESSION,
+          entityId,
+        ),
+      ),
+    );
+  }
+
   private async safeNotify(
     recipientId: string,
     senderId: string | undefined,
@@ -312,7 +465,20 @@ export class SchedulingService {
     }
   }
 
-  async createSession(actorUserId: string, dto: CreateTrainingSessionDto) {
+  async createSession(
+    actorUserId: string,
+    dto: CreateTrainingSessionDto,
+    canManage = true,
+  ) {
+    if (
+      !canManage &&
+      actorUserId !== dto.traineeUserId &&
+      actorUserId !== dto.trainerUserId
+    ) {
+      throw new ForbiddenException(
+        'Students and trainers may only schedule their own practical sessions',
+      );
+    }
     const startAt = new Date(dto.startAt);
     const endAt = this.resolveEndAt(startAt, dto.endAt);
 
@@ -413,6 +579,12 @@ export class SchedulingService {
         session.id,
       ),
     ]);
+    await this.notifyRegistrars(
+      actorUserId,
+      'Practical Training Scheduled',
+      `Session ${session.referenceId} was scheduled for ${session.startAt.toISOString()}.`,
+      session.id,
+    );
 
     return session;
   }
@@ -626,6 +798,12 @@ export class SchedulingService {
         updated.id,
       ),
     ]);
+    await this.notifyRegistrars(
+      actorUserId,
+      'Training Schedule Updated',
+      `Session ${updated.referenceId} was updated to ${updated.startAt.toISOString()}.`,
+      updated.id,
+    );
 
     return updated;
   }
@@ -825,14 +1003,31 @@ export class SchedulingService {
       }
     }
 
+    const now = new Date();
     const availableTrainers = trainers.filter(
       (t) =>
         !busyTrainerIds.has(t.userId) &&
         t.unavailability.length === 0 &&
+        Boolean(t.licenseNumber) &&
+        Boolean(t.licenseExpiresAt) &&
+        Boolean(t.instructorPermitNo) &&
+        Boolean(t.permitExpiresAt) &&
+        (!t.licenseExpiresAt || t.licenseExpiresAt > now) &&
+        (!t.permitExpiresAt || t.permitExpiresAt > now) &&
         isWithinRecurringAvailability(t.availability, startAt, endAt),
     );
 
-    const availableVehicles = vehicles.filter((v) => !busyVehicleIds.has(v.id));
+    const availableVehicles = [];
+    for (const vehicle of vehicles.filter((v) => !busyVehicleIds.has(v.id))) {
+      if (this.fleet) {
+        try {
+          await this.fleet.assertSchedulable(vehicle.id);
+        } catch {
+          continue;
+        }
+      }
+      availableVehicles.push(vehicle);
+    }
 
     const recommendations: Array<{
       trainer: (typeof availableTrainers)[number]['user'];
@@ -847,6 +1042,9 @@ export class SchedulingService {
         trainer.assignments.map((a) => a.vehicleId),
       );
       for (const vehicle of availableVehicles) {
+        if (!preferredVehicleIds.has(vehicle.id)) {
+          continue;
+        }
         const yard =
           yards.find(
             (y) => y.branchId === (trainer.branchId ?? vehicle.branchId),
@@ -1073,6 +1271,12 @@ export class SchedulingService {
       NotificationEntityType.SESSION,
       session.id,
     );
+    await this.notifyRegistrars(
+      actorUserId,
+      'Reschedule Requested',
+      `A reschedule was requested for session ${session.referenceId}.`,
+      session.id,
+    );
 
     return req;
   }
@@ -1234,6 +1438,12 @@ export class SchedulingService {
         result.session.id,
       ),
     ]);
+    await this.notifyRegistrars(
+      actorUserId,
+      `Reschedule ${verb}`,
+      `Reschedule request for session ${result.session.referenceId} was ${verb.toLowerCase()}.`,
+      result.session.id,
+    );
 
     return result;
   }
@@ -1312,6 +1522,12 @@ export class SchedulingService {
         cancelled.id,
       ),
     ]);
+    await this.notifyRegistrars(
+      actorUserId,
+      'Training Session Cancelled',
+      `Session ${cancelled.referenceId} was cancelled. Reason: ${dto.reason.trim()}`,
+      cancelled.id,
+    );
 
     // Notify eligible waiting-list students about newly available slot
     const waitlistMatches = await this.prisma.client.waitlistEntry.findMany({
@@ -1327,16 +1543,26 @@ export class SchedulingService {
     });
 
     await Promise.all(
-      waitlistMatches.map((entry) =>
-        this.safeNotify(
+      waitlistMatches.map(async (entry) => {
+        await this.prisma.client.waitlistEntry.update({
+          where: { id: entry.id },
+          data: {
+            status: WaitlistOfferStatus.OFFERED,
+            offeredAt: new Date(),
+            expiresAt: new Date(
+              Date.now() + WAITLIST_OFFER_HOURS * 60 * 60 * 1000,
+            ),
+          },
+        });
+        await this.safeNotify(
           entry.traineeUserId,
           actorUserId,
           'Training Slot Available',
-          `A practical training slot at ${cancelled.startAt.toISOString()} has opened up.`,
+          `A practical training slot at ${cancelled.startAt.toISOString()} has opened up. Accept or decline the offer.`,
           NotificationEntityType.BOOKING,
           entry.id,
-        ),
-      ),
+        );
+      }),
     );
 
     return cancelled;
@@ -1405,7 +1631,8 @@ export class SchedulingService {
     }
     if (
       entry.status !== WaitlistOfferStatus.WAITING &&
-      entry.status !== WaitlistOfferStatus.OFFERED
+      entry.status !== WaitlistOfferStatus.OFFERED &&
+      entry.status !== WaitlistOfferStatus.ACCEPTED
     ) {
       throw new ConflictException(`Waitlist entry is already ${entry.status}`);
     }
@@ -1433,6 +1660,62 @@ export class SchedulingService {
     });
 
     return { waitlistEntry: updatedEntry, session };
+  }
+
+  async acceptWaitlistOffer(entryId: string, actorUserId: string) {
+    const entry = await this.prisma.client.waitlistEntry.findUnique({
+      where: { id: entryId },
+    });
+    if (!entry) {
+      throw new NotFoundException(`Waitlist entry ${entryId} not found`);
+    }
+    if (entry.traineeUserId !== actorUserId) {
+      throw new ForbiddenException(
+        'You may only accept your own waitlist offer',
+      );
+    }
+    if (entry.status !== WaitlistOfferStatus.OFFERED) {
+      throw new ConflictException('Waitlist offer is not available to accept');
+    }
+    if (entry.expiresAt && entry.expiresAt.getTime() < Date.now()) {
+      await this.prisma.client.waitlistEntry.update({
+        where: { id: entryId },
+        data: { status: WaitlistOfferStatus.EXPIRED },
+      });
+      throw new ConflictException('Waitlist offer has expired');
+    }
+    const updated = await this.prisma.client.waitlistEntry.update({
+      where: { id: entryId },
+      data: { status: WaitlistOfferStatus.ACCEPTED },
+    });
+    await this.notifyRegistrars(
+      actorUserId,
+      'Waitlist offer accepted',
+      `A student accepted waitlist offer ${entry.referenceId}. Assign a practical session.`,
+      entry.id,
+    );
+    return updated;
+  }
+
+  async declineWaitlistOffer(entryId: string, actorUserId: string) {
+    const entry = await this.prisma.client.waitlistEntry.findUnique({
+      where: { id: entryId },
+    });
+    if (!entry) {
+      throw new NotFoundException(`Waitlist entry ${entryId} not found`);
+    }
+    if (entry.traineeUserId !== actorUserId) {
+      throw new ForbiddenException(
+        'You may only decline your own waitlist offer',
+      );
+    }
+    if (entry.status !== WaitlistOfferStatus.OFFERED) {
+      throw new ConflictException('Waitlist offer is not available to decline');
+    }
+    return this.prisma.client.waitlistEntry.update({
+      where: { id: entryId },
+      data: { status: WaitlistOfferStatus.WAITING, offeredAt: null },
+    });
   }
 
   async suggestReplacementVehicles(sessionId: string) {
@@ -1467,10 +1750,24 @@ export class SchedulingService {
     ]);
 
     const busySet = new Set(busyVehicles.map((b) => b.vehicleId));
+    const free = candidates.filter((c) => !busySet.has(c.id));
+    const availableReplacements = [];
+    for (const candidate of free) {
+      if (this.fleet) {
+        try {
+          await this.fleet.assertSchedulable(candidate.id);
+          availableReplacements.push(candidate);
+        } catch {
+          // Skip vehicles blocked by documents, maintenance, or accidents.
+        }
+      } else {
+        availableReplacements.push(candidate);
+      }
+    }
     return {
       sessionId,
       originalVehicleId: session.vehicleId,
-      availableReplacements: candidates.filter((c) => !busySet.has(c.id)),
+      availableReplacements,
     };
   }
 
@@ -1566,6 +1863,12 @@ export class SchedulingService {
         result.session.vehicleId,
       ),
     ]);
+    await this.notifyRegistrars(
+      actorUserId,
+      'Training Vehicle Replaced',
+      `Vehicle for session ${result.session.referenceId} has been replaced.`,
+      result.session.id,
+    );
 
     return result;
   }

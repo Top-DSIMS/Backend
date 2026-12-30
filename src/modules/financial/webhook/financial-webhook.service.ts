@@ -5,6 +5,8 @@ import { StripePaymentService } from '../payment-provider/stripe/stripe-payment.
 import { SettlementService } from '../settlement/settlement.service';
 import { money } from '../common/money.util';
 import { Env } from '../../../utils/env';
+import { EnrollmentActivationService } from '../../enrollment/shared/enrollment-activation.service';
+import { OpsNotifyService } from '../../operations/ops-notify.service';
 import type { ChapaVerifyOtpDto } from './dto/chapa-verify-otp.dto';
 import { resolveChapaTransferWebhookSecurity } from './chapa-webhook-security.util';
 
@@ -17,14 +19,18 @@ export class FinancialWebhookService {
     private readonly chapa: ChapaService,
     private readonly stripe: StripePaymentService,
     private readonly settlement: SettlementService,
+    private readonly activation?: EnrollmentActivationService,
+    private readonly notify?: OpsNotifyService,
   ) {}
 
   async handleChapaTrxRef(trxRef: string): Promise<void> {
     const verified = await this.chapa.verifyTransaction(trxRef);
+    if (verified.status === 'pending') {
+      this.logger.log(`Chapa trx ${trxRef} is still pending`);
+      return;
+    }
     const ok =
-      verified.status === 'success' ||
-      verified.status === 'successful' ||
-      verified.status === 'pending';
+      verified.status === 'success' || verified.status === 'successful';
     if (!ok) {
       throw new Error(`Chapa verify failed: ${verified.status}`);
     }
@@ -49,6 +55,16 @@ export class FinancialWebhookService {
           providerFee: fee,
         });
       });
+      if (ft.invoiceId) {
+        await this.activation?.activateAfterInvoicePaid(ft.invoiceId);
+      }
+      await this.notify?.notifyUser(
+        ft.userId,
+        'Payment recorded',
+        `An online payment of ${ft.amount} ${ft.currencyCode} was received.`,
+        'PAYMENT',
+        ft.id,
+      );
       return;
     }
 
@@ -132,5 +148,15 @@ export class FinancialWebhookService {
         providerFee: money(0),
       });
     });
+    if (ft.invoiceId) {
+      await this.activation?.activateAfterInvoicePaid(ft.invoiceId);
+    }
+    await this.notify?.notifyUser(
+      ft.userId,
+      'Payment recorded',
+      `An online payment of ${ft.amount} ${ft.currencyCode} was received.`,
+      'PAYMENT',
+      ft.id,
+    );
   }
 }

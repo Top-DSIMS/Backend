@@ -40,7 +40,7 @@ export class LessonService {
         durationMin: dto.durationMin,
         sortOrder,
         status: dto.status ?? parent.status,
-        downloadable: dto.downloadable ?? false,
+        downloadable: dto.downloadable ?? true,
         offlineFileUrl: dto.offlineFileUrl,
         createdById,
       },
@@ -70,7 +70,7 @@ export class LessonService {
     });
   }
 
-  async getById(id: string, includeUnpublished: boolean) {
+  async getById(id: string, includeUnpublished: boolean, userId?: string) {
     const lesson = await this.prisma.client.lesson.findFirst({
       where: {
         id,
@@ -111,6 +111,25 @@ export class LessonService {
       throw new NotFoundException('Lesson not found');
     }
 
+    if (!includeUnpublished && userId) {
+      const trainee = await this.prisma.client.traineeProfile.findUnique({
+        where: { userId },
+        select: { id: true },
+      });
+      if (trainee) {
+        const ctx = await this.access.requireTraineeLearningContext(userId);
+        this.access.assertMaterialKindAccess(
+          ctx,
+          lesson.module.course.materialKind,
+        );
+        this.access.assertCategoryMatch(
+          ctx,
+          lesson.module.course.licenseCategory,
+          lesson.module.course.licenseClass,
+        );
+      }
+    }
+
     return lesson;
   }
 
@@ -143,18 +162,24 @@ export class LessonService {
   }
 
   async getDownload(id: string, userId: string, canManage: boolean) {
-    const lesson = await this.getById(id, canManage);
+    const lesson = await this.getById(id, canManage, userId);
     if (!canManage) {
-      const ctx = await this.access.requireTraineeLearningContext(userId);
-      this.access.assertMaterialKindAccess(
-        ctx,
-        lesson.module.course.materialKind,
-      );
-      this.access.assertCategoryMatch(
-        ctx,
-        lesson.module.course.licenseCategory,
-        lesson.module.course.licenseClass,
-      );
+      const trainee = await this.prisma.client.traineeProfile.findUnique({
+        where: { userId },
+        select: { id: true },
+      });
+      if (trainee) {
+        const ctx = await this.access.requireTraineeLearningContext(userId);
+        this.access.assertMaterialKindAccess(
+          ctx,
+          lesson.module.course.materialKind,
+        );
+        this.access.assertCategoryMatch(
+          ctx,
+          lesson.module.course.licenseCategory,
+          lesson.module.course.licenseClass,
+        );
+      }
     }
     const url = lesson.offlineFileUrl || lesson.contentUrl;
     if (!lesson.downloadable || !url) {

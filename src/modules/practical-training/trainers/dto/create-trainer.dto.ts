@@ -59,32 +59,28 @@ export class CreateTrainerDto {
   @IsEnum(LicenseClass)
   licenseClass?: LicenseClass;
 
-  @ApiPropertyOptional()
-  @IsOptional()
+  @ApiProperty()
   @IsString()
   @MaxLength(100)
-  licenseNumber?: string;
+  licenseNumber: string;
 
   @ApiPropertyOptional({ enum: LicenseCategory })
   @IsOptional()
   @IsEnum(LicenseCategory)
   licenseCategory?: LicenseCategory;
 
-  @ApiPropertyOptional()
-  @IsOptional()
+  @ApiProperty()
   @IsDateString()
-  licenseExpiresAt?: string;
+  licenseExpiresAt: string;
 
-  @ApiPropertyOptional()
-  @IsOptional()
+  @ApiProperty()
   @IsString()
   @MaxLength(100)
-  instructorPermitNo?: string;
+  instructorPermitNo: string;
 
-  @ApiPropertyOptional()
-  @IsOptional()
+  @ApiProperty()
   @IsDateString()
-  permitExpiresAt?: string;
+  permitExpiresAt: string;
 
   @ApiPropertyOptional()
   @IsOptional()

@@ -34,20 +34,8 @@ export class WalkInEnrollmentService {
     const existing = await this.enrollments.client.user.findUnique({
       where: { email: dto.email },
     });
-    if (existing) {
-      throw new ConflictException('A user with this email already exists');
-    }
 
-    if (dto.nationalId) {
-      const dup = await this.enrollments.client.traineeProfile.findFirst({
-        where: { nationalId: dto.nationalId },
-      });
-      if (dup) {
-        throw new ConflictException(
-          'Another trainee already uses this national ID',
-        );
-      }
-    }
+    await this.assertUniqueIdentity(dto, existing?.id);
 
     if (dto.documents?.length) {
       try {
@@ -67,17 +55,37 @@ export class WalkInEnrollmentService {
     const branchId = dto.branchId ?? pkg.branchId ?? undefined;
     const password = dto.password ?? randomTempPassword();
 
-    const { data: signup } = await this.auth.signUpTrainee({
-      email: dto.email,
-      password,
-      name: dto.name,
-      phoneNumber: dto.phoneNumber,
-      branchId,
-    });
+    let traineeUserId: string;
+    let traineeUser: { id: string; email: string };
+    let createdAccount = false;
+    if (existing) {
+      const existingProfile =
+        await this.enrollments.client.traineeProfile.findUnique({
+          where: { userId: existing.id },
+        });
+      if (!existingProfile) {
+        throw new ConflictException(
+          'A user with this email already exists and is not a trainee',
+        );
+      }
+      traineeUserId = existing.id;
+      traineeUser = { id: existing.id, email: existing.email };
+    } else {
+      const { data: signup } = await this.auth.signUpTrainee({
+        email: dto.email,
+        password,
+        name: dto.name,
+        phoneNumber: dto.phoneNumber,
+        branchId,
+      });
+      traineeUserId = signup.user.id;
+      traineeUser = { id: signup.user.id, email: signup.user.email };
+      createdAccount = true;
+    }
 
     const profile =
       await this.enrollments.client.traineeProfile.findUniqueOrThrow({
-        where: { userId: signup.user.id },
+        where: { userId: traineeUserId },
       });
 
     await this.enrollments.client.traineeProfile.update({
@@ -97,14 +105,14 @@ export class WalkInEnrollmentService {
         where: {
           branchId_userId_role: {
             branchId,
-            userId: signup.user.id,
+            userId: traineeUserId,
             role: DsimsOperationalRole.TRAINEE,
           },
         },
         update: { isActive: true },
         create: {
           branchId,
-          userId: signup.user.id,
+          userId: traineeUserId,
           role: DsimsOperationalRole.TRAINEE,
           isPrimary: true,
           isActive: true,
@@ -115,7 +123,7 @@ export class WalkInEnrollmentService {
     const enrollment = await this.createEnrollment.createEnrollment({
       actorUserId: registrarUserId,
       traineeProfileId: profile.id,
-      traineeUserId: signup.user.id,
+      traineeUserId,
       packageId: dto.packageId,
       branchId,
       licenseCategory: dto.licenseCategory,
@@ -161,12 +169,47 @@ export class WalkInEnrollmentService {
     const full = await this.enrollments.findEnrollmentById(enrollment.id);
     return {
       enrollment: full,
-      temporaryPassword: dto.password ? undefined : password,
-      user: signup.user,
+      temporaryPassword: createdAccount && !dto.password ? password : undefined,
+      user: traineeUser,
     };
   }
 
   activate(enrollmentId: string, actorUserId?: string) {
     return this.activation.tryActivate(enrollmentId, actorUserId);
+  }
+
+  private async assertUniqueIdentity(
+    dto: CreateWalkInEnrollmentDto,
+    existingUserId?: string,
+  ) {
+    const exclude = existingUserId
+      ? { userId: { not: existingUserId } }
+      : undefined;
+    const checks: Array<[string | undefined, Record<string, string>, string]> =
+      [
+        [dto.nationalId, { nationalId: dto.nationalId ?? '' }, 'national ID'],
+        [dto.faydaId, { faydaId: dto.faydaId ?? '' }, 'Fayda ID'],
+        [
+          dto.passportNumber,
+          { passportNumber: dto.passportNumber ?? '' },
+          'passport number',
+        ],
+        [
+          dto.birthCertificateNumber,
+          { birthCertificateNumber: dto.birthCertificateNumber ?? '' },
+          'birth certificate number',
+        ],
+      ];
+    for (const [value, where, label] of checks) {
+      if (!value) continue;
+      const dup = await this.enrollments.client.traineeProfile.findFirst({
+        where: { ...where, ...exclude },
+      });
+      if (dup) {
+        throw new ConflictException(
+          `Another trainee already uses this ${label}`,
+        );
+      }
+    }
   }
 }

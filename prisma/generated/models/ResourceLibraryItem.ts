@@ -351,6 +351,7 @@ export type ResourceLibraryItemWhereInput = {
     Prisma.ResourceLibraryItemWhereInput
   > | null;
   supersedes?: Prisma.ResourceLibraryItemListRelationFilter;
+  progress?: Prisma.ResourceProgressListRelationFilter;
 };
 
 export type ResourceLibraryItemOrderByWithRelationInput = {
@@ -377,6 +378,7 @@ export type ResourceLibraryItemOrderByWithRelationInput = {
   createdBy?: Prisma.UserOrderByWithRelationInput;
   supersededBy?: Prisma.ResourceLibraryItemOrderByWithRelationInput;
   supersedes?: Prisma.ResourceLibraryItemOrderByRelationAggregateInput;
+  progress?: Prisma.ResourceProgressOrderByRelationAggregateInput;
 };
 
 export type ResourceLibraryItemWhereUniqueInput = Prisma.AtLeast<
@@ -448,6 +450,7 @@ export type ResourceLibraryItemWhereUniqueInput = Prisma.AtLeast<
       Prisma.ResourceLibraryItemWhereInput
     > | null;
     supersedes?: Prisma.ResourceLibraryItemListRelationFilter;
+    progress?: Prisma.ResourceProgressListRelationFilter;
   },
   'id' | 'referenceId'
 >;
@@ -576,6 +579,7 @@ export type ResourceLibraryItemCreateInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
   supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
   supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
+  progress?: Prisma.ResourceProgressCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemUncheckedCreateInput = {
@@ -602,6 +606,7 @@ export type ResourceLibraryItemUncheckedCreateInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
+  progress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemUpdateInput = {
@@ -647,6 +652,7 @@ export type ResourceLibraryItemUpdateInput = {
   createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
   supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
   supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
+  progress?: Prisma.ResourceProgressUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUncheckedUpdateInput = {
@@ -695,6 +701,7 @@ export type ResourceLibraryItemUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
+  progress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemCreateManyInput = {
@@ -911,6 +918,11 @@ export type ResourceLibraryItemMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder;
 };
 
+export type ResourceLibraryItemScalarRelationFilter = {
+  is?: Prisma.ResourceLibraryItemWhereInput;
+  isNot?: Prisma.ResourceLibraryItemWhereInput;
+};
+
 export type ResourceLibraryItemCreateaudienceStatusesInput = {
   set: $Enums.EnrollmentStatus[];
 };
@@ -1064,6 +1076,32 @@ export type ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput
       | Prisma.ResourceLibraryItemScalarWhereInput[];
   };
 
+export type ResourceLibraryItemCreateNestedOneWithoutProgressInput = {
+  create?: Prisma.XOR<
+    Prisma.ResourceLibraryItemCreateWithoutProgressInput,
+    Prisma.ResourceLibraryItemUncheckedCreateWithoutProgressInput
+  >;
+  connectOrCreate?: Prisma.ResourceLibraryItemCreateOrConnectWithoutProgressInput;
+  connect?: Prisma.ResourceLibraryItemWhereUniqueInput;
+};
+
+export type ResourceLibraryItemUpdateOneRequiredWithoutProgressNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.ResourceLibraryItemCreateWithoutProgressInput,
+    Prisma.ResourceLibraryItemUncheckedCreateWithoutProgressInput
+  >;
+  connectOrCreate?: Prisma.ResourceLibraryItemCreateOrConnectWithoutProgressInput;
+  upsert?: Prisma.ResourceLibraryItemUpsertWithoutProgressInput;
+  connect?: Prisma.ResourceLibraryItemWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.ResourceLibraryItemUpdateToOneWithWhereWithoutProgressInput,
+      Prisma.ResourceLibraryItemUpdateWithoutProgressInput
+    >,
+    Prisma.ResourceLibraryItemUncheckedUpdateWithoutProgressInput
+  >;
+};
+
 export type ResourceLibraryItemCreateNestedManyWithoutCreatedByInput = {
   create?:
     | Prisma.XOR<
@@ -1199,6 +1237,7 @@ export type ResourceLibraryItemCreateWithoutSupersedesInput = {
   updatedAt?: Date | string;
   createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
   supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
+  progress?: Prisma.ResourceProgressCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemUncheckedCreateWithoutSupersedesInput = {
@@ -1224,6 +1263,7 @@ export type ResourceLibraryItemUncheckedCreateWithoutSupersedesInput = {
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  progress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemCreateOrConnectWithoutSupersedesInput = {
@@ -1257,6 +1297,7 @@ export type ResourceLibraryItemCreateWithoutSupersededByInput = {
   updatedAt?: Date | string;
   createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
   supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
+  progress?: Prisma.ResourceProgressCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemUncheckedCreateWithoutSupersededByInput = {
@@ -1282,6 +1323,7 @@ export type ResourceLibraryItemUncheckedCreateWithoutSupersededByInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
+  progress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemCreateOrConnectWithoutSupersededByInput = {
@@ -1361,6 +1403,7 @@ export type ResourceLibraryItemUpdateWithoutSupersedesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
   supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
+  progress?: Prisma.ResourceProgressUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUncheckedUpdateWithoutSupersedesInput = {
@@ -1408,6 +1451,7 @@ export type ResourceLibraryItemUncheckedUpdateWithoutSupersedesInput = {
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  progress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUpsertWithWhereUniqueWithoutSupersededByInput = {
@@ -1496,6 +1540,179 @@ export type ResourceLibraryItemScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<'ResourceLibraryItem'> | Date | string;
 };
 
+export type ResourceLibraryItemCreateWithoutProgressInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  topic?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  language?: string;
+  fileUrl?: string | null;
+  documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?: Date | string | null;
+  status?: $Enums.ContentPublishStatus;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  createdBy?: Prisma.UserCreateNestedOneWithoutResourcesCreatedInput;
+  supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
+  supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
+};
+
+export type ResourceLibraryItemUncheckedCreateWithoutProgressInput = {
+  id?: string;
+  referenceId: string;
+  title: string;
+  topic?: string | null;
+  licenseClass?: $Enums.LicenseClass | null;
+  licenseCategory?: $Enums.LicenseCategory | null;
+  language?: string;
+  fileUrl?: string | null;
+  documentId?: string | null;
+  offlineFileUrl?: string | null;
+  downloadable?: boolean;
+  materialKind?: $Enums.LearningMaterialKind;
+  availableFromStatus?: $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemCreateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?: Date | string | null;
+  status?: $Enums.ContentPublishStatus;
+  supersededById?: string | null;
+  createdById?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
+};
+
+export type ResourceLibraryItemCreateOrConnectWithoutProgressInput = {
+  where: Prisma.ResourceLibraryItemWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ResourceLibraryItemCreateWithoutProgressInput,
+    Prisma.ResourceLibraryItemUncheckedCreateWithoutProgressInput
+  >;
+};
+
+export type ResourceLibraryItemUpsertWithoutProgressInput = {
+  update: Prisma.XOR<
+    Prisma.ResourceLibraryItemUpdateWithoutProgressInput,
+    Prisma.ResourceLibraryItemUncheckedUpdateWithoutProgressInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ResourceLibraryItemCreateWithoutProgressInput,
+    Prisma.ResourceLibraryItemUncheckedCreateWithoutProgressInput
+  >;
+  where?: Prisma.ResourceLibraryItemWhereInput;
+};
+
+export type ResourceLibraryItemUpdateToOneWithWhereWithoutProgressInput = {
+  where?: Prisma.ResourceLibraryItemWhereInput;
+  data: Prisma.XOR<
+    Prisma.ResourceLibraryItemUpdateWithoutProgressInput,
+    Prisma.ResourceLibraryItemUncheckedUpdateWithoutProgressInput
+  >;
+};
+
+export type ResourceLibraryItemUpdateWithoutProgressInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
+  supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
+  supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
+};
+
+export type ResourceLibraryItemUncheckedUpdateWithoutProgressInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.StringFieldUpdateOperationsInput | string;
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  licenseClass?:
+    | Prisma.NullableEnumLicenseClassFieldUpdateOperationsInput
+    | $Enums.LicenseClass
+    | null;
+  licenseCategory?:
+    | Prisma.NullableEnumLicenseCategoryFieldUpdateOperationsInput
+    | $Enums.LicenseCategory
+    | null;
+  language?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  documentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  offlineFileUrl?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  downloadable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  materialKind?:
+    | Prisma.EnumLearningMaterialKindFieldUpdateOperationsInput
+    | $Enums.LearningMaterialKind;
+  availableFromStatus?:
+    | Prisma.EnumEnrollmentStatusFieldUpdateOperationsInput
+    | $Enums.EnrollmentStatus;
+  audienceStatuses?:
+    | Prisma.ResourceLibraryItemUpdateaudienceStatusesInput
+    | $Enums.EnrollmentStatus[];
+  effectiveDate?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  status?:
+    | Prisma.EnumContentPublishStatusFieldUpdateOperationsInput
+    | $Enums.ContentPublishStatus;
+  supersededById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
+};
+
 export type ResourceLibraryItemCreateWithoutCreatedByInput = {
   id?: string;
   referenceId: string;
@@ -1519,6 +1736,7 @@ export type ResourceLibraryItemCreateWithoutCreatedByInput = {
   updatedAt?: Date | string;
   supersededBy?: Prisma.ResourceLibraryItemCreateNestedOneWithoutSupersedesInput;
   supersedes?: Prisma.ResourceLibraryItemCreateNestedManyWithoutSupersededByInput;
+  progress?: Prisma.ResourceProgressCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemUncheckedCreateWithoutCreatedByInput = {
@@ -1544,6 +1762,7 @@ export type ResourceLibraryItemUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedCreateNestedManyWithoutSupersededByInput;
+  progress?: Prisma.ResourceProgressUncheckedCreateNestedManyWithoutResourceInput;
 };
 
 export type ResourceLibraryItemCreateOrConnectWithoutCreatedByInput = {
@@ -1655,6 +1874,7 @@ export type ResourceLibraryItemUpdateWithoutSupersededByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   createdBy?: Prisma.UserUpdateOneWithoutResourcesCreatedNestedInput;
   supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
+  progress?: Prisma.ResourceProgressUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUncheckedUpdateWithoutSupersededByInput = {
@@ -1699,6 +1919,7 @@ export type ResourceLibraryItemUncheckedUpdateWithoutSupersededByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
+  progress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByInput = {
@@ -1810,6 +2031,7 @@ export type ResourceLibraryItemUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   supersededBy?: Prisma.ResourceLibraryItemUpdateOneWithoutSupersedesNestedInput;
   supersedes?: Prisma.ResourceLibraryItemUpdateManyWithoutSupersededByNestedInput;
+  progress?: Prisma.ResourceProgressUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUncheckedUpdateWithoutCreatedByInput = {
@@ -1857,6 +2079,7 @@ export type ResourceLibraryItemUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   supersedes?: Prisma.ResourceLibraryItemUncheckedUpdateManyWithoutSupersededByNestedInput;
+  progress?: Prisma.ResourceProgressUncheckedUpdateManyWithoutResourceNestedInput;
 };
 
 export type ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1911,6 +2134,7 @@ export type ResourceLibraryItemUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type ResourceLibraryItemCountOutputType = {
   supersedes: number;
+  progress: number;
 };
 
 export type ResourceLibraryItemCountOutputTypeSelect<
@@ -1918,6 +2142,7 @@ export type ResourceLibraryItemCountOutputTypeSelect<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   supersedes?: boolean | ResourceLibraryItemCountOutputTypeCountSupersedesArgs;
+  progress?: boolean | ResourceLibraryItemCountOutputTypeCountProgressArgs;
 };
 
 /**
@@ -1941,6 +2166,16 @@ export type ResourceLibraryItemCountOutputTypeCountSupersedesArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = {
   where?: Prisma.ResourceLibraryItemWhereInput;
+};
+
+/**
+ * ResourceLibraryItemCountOutputType without action
+ */
+export type ResourceLibraryItemCountOutputTypeCountProgressArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.ResourceProgressWhereInput;
 };
 
 export type ResourceLibraryItemSelect<
@@ -1973,6 +2208,7 @@ export type ResourceLibraryItemSelect<
       | boolean
       | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
     supersedes?: boolean | Prisma.ResourceLibraryItem$supersedesArgs<ExtArgs>;
+    progress?: boolean | Prisma.ResourceLibraryItem$progressArgs<ExtArgs>;
     _count?:
       | boolean
       | Prisma.ResourceLibraryItemCountOutputTypeDefaultArgs<ExtArgs>;
@@ -2102,6 +2338,7 @@ export type ResourceLibraryItemInclude<
   createdBy?: boolean | Prisma.ResourceLibraryItem$createdByArgs<ExtArgs>;
   supersededBy?: boolean | Prisma.ResourceLibraryItem$supersededByArgs<ExtArgs>;
   supersedes?: boolean | Prisma.ResourceLibraryItem$supersedesArgs<ExtArgs>;
+  progress?: boolean | Prisma.ResourceLibraryItem$progressArgs<ExtArgs>;
   _count?:
     | boolean
     | Prisma.ResourceLibraryItemCountOutputTypeDefaultArgs<ExtArgs>;
@@ -2130,6 +2367,7 @@ export type $ResourceLibraryItemPayload<
     createdBy: Prisma.$UserPayload<ExtArgs> | null;
     supersededBy: Prisma.$ResourceLibraryItemPayload<ExtArgs> | null;
     supersedes: Prisma.$ResourceLibraryItemPayload<ExtArgs>[];
+    progress: Prisma.$ResourceProgressPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -2767,6 +3005,17 @@ export interface Prisma__ResourceLibraryItemClient<
       >
     | Null
   >;
+  progress<T extends Prisma.ResourceLibraryItem$progressArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.ResourceLibraryItem$progressArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$ResourceProgressPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3387,6 +3636,37 @@ export type ResourceLibraryItem$supersedesArgs<
   distinct?:
     | Prisma.ResourceLibraryItemScalarFieldEnum
     | Prisma.ResourceLibraryItemScalarFieldEnum[];
+};
+
+/**
+ * ResourceLibraryItem.progress
+ */
+export type ResourceLibraryItem$progressArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ResourceProgress
+   */
+  select?: Prisma.ResourceProgressSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ResourceProgress
+   */
+  omit?: Prisma.ResourceProgressOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResourceProgressInclude<ExtArgs> | null;
+  where?: Prisma.ResourceProgressWhereInput;
+  orderBy?:
+    | Prisma.ResourceProgressOrderByWithRelationInput
+    | Prisma.ResourceProgressOrderByWithRelationInput[];
+  cursor?: Prisma.ResourceProgressWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.ResourceProgressScalarFieldEnum
+    | Prisma.ResourceProgressScalarFieldEnum[];
 };
 
 /**

@@ -45,10 +45,15 @@ export type WorkOrderMinAggregateOutputType = {
   estimate: runtime.Decimal | null;
   actualCost: runtime.Decimal | null;
   mechanicId: string | null;
+  workshopName: string | null;
+  serviceProvider: string | null;
   description: string | null;
   openedAt: Date | null;
   completedAt: Date | null;
   clearedAt: Date | null;
+  inspectionNotes: string | null;
+  inspectedAt: Date | null;
+  inspectedById: string | null;
   createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
@@ -63,10 +68,15 @@ export type WorkOrderMaxAggregateOutputType = {
   estimate: runtime.Decimal | null;
   actualCost: runtime.Decimal | null;
   mechanicId: string | null;
+  workshopName: string | null;
+  serviceProvider: string | null;
   description: string | null;
   openedAt: Date | null;
   completedAt: Date | null;
   clearedAt: Date | null;
+  inspectionNotes: string | null;
+  inspectedAt: Date | null;
+  inspectedById: string | null;
   createdById: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
@@ -81,10 +91,15 @@ export type WorkOrderCountAggregateOutputType = {
   estimate: number;
   actualCost: number;
   mechanicId: number;
+  workshopName: number;
+  serviceProvider: number;
   description: number;
   openedAt: number;
   completedAt: number;
   clearedAt: number;
+  inspectionNotes: number;
+  inspectedAt: number;
+  inspectedById: number;
   createdById: number;
   createdAt: number;
   updatedAt: number;
@@ -110,10 +125,15 @@ export type WorkOrderMinAggregateInputType = {
   estimate?: true;
   actualCost?: true;
   mechanicId?: true;
+  workshopName?: true;
+  serviceProvider?: true;
   description?: true;
   openedAt?: true;
   completedAt?: true;
   clearedAt?: true;
+  inspectionNotes?: true;
+  inspectedAt?: true;
+  inspectedById?: true;
   createdById?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -128,10 +148,15 @@ export type WorkOrderMaxAggregateInputType = {
   estimate?: true;
   actualCost?: true;
   mechanicId?: true;
+  workshopName?: true;
+  serviceProvider?: true;
   description?: true;
   openedAt?: true;
   completedAt?: true;
   clearedAt?: true;
+  inspectionNotes?: true;
+  inspectedAt?: true;
+  inspectedById?: true;
   createdById?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -146,10 +171,15 @@ export type WorkOrderCountAggregateInputType = {
   estimate?: true;
   actualCost?: true;
   mechanicId?: true;
+  workshopName?: true;
+  serviceProvider?: true;
   description?: true;
   openedAt?: true;
   completedAt?: true;
   clearedAt?: true;
+  inspectionNotes?: true;
+  inspectedAt?: true;
+  inspectedById?: true;
   createdById?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -258,10 +288,15 @@ export type WorkOrderGroupByOutputType = {
   estimate: runtime.Decimal | null;
   actualCost: runtime.Decimal | null;
   mechanicId: string | null;
+  workshopName: string | null;
+  serviceProvider: string | null;
   description: string | null;
   openedAt: Date;
   completedAt: Date | null;
   clearedAt: Date | null;
+  inspectionNotes: string | null;
+  inspectedAt: Date | null;
+  inspectedById: string | null;
   createdById: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -311,6 +346,8 @@ export type WorkOrderWhereInput = {
     | string
     | null;
   mechanicId?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+  workshopName?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+  serviceProvider?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   description?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   openedAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
   completedAt?:
@@ -319,6 +356,13 @@ export type WorkOrderWhereInput = {
     | string
     | null;
   clearedAt?: Prisma.DateTimeNullableFilter<'WorkOrder'> | Date | string | null;
+  inspectionNotes?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+  inspectedAt?:
+    | Prisma.DateTimeNullableFilter<'WorkOrder'>
+    | Date
+    | string
+    | null;
+  inspectedById?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   createdById?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
@@ -347,10 +391,15 @@ export type WorkOrderOrderByWithRelationInput = {
   estimate?: Prisma.SortOrderInput | Prisma.SortOrder;
   actualCost?: Prisma.SortOrderInput | Prisma.SortOrder;
   mechanicId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workshopName?: Prisma.SortOrderInput | Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrderInput | Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
   openedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   clearedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -390,6 +439,8 @@ export type WorkOrderWhereUniqueInput = Prisma.AtLeast<
       | string
       | null;
     mechanicId?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+    workshopName?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+    serviceProvider?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
     description?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
     openedAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
     completedAt?:
@@ -402,6 +453,13 @@ export type WorkOrderWhereUniqueInput = Prisma.AtLeast<
       | Date
       | string
       | null;
+    inspectionNotes?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+    inspectedAt?:
+      | Prisma.DateTimeNullableFilter<'WorkOrder'>
+      | Date
+      | string
+      | null;
+    inspectedById?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
     createdById?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
@@ -432,10 +490,15 @@ export type WorkOrderOrderByWithAggregationInput = {
   estimate?: Prisma.SortOrderInput | Prisma.SortOrder;
   actualCost?: Prisma.SortOrderInput | Prisma.SortOrder;
   mechanicId?: Prisma.SortOrderInput | Prisma.SortOrder;
+  workshopName?: Prisma.SortOrderInput | Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrderInput | Prisma.SortOrder;
   description?: Prisma.SortOrderInput | Prisma.SortOrder;
   openedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   clearedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -481,6 +544,14 @@ export type WorkOrderScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'WorkOrder'>
     | string
     | null;
+  workshopName?:
+    | Prisma.StringNullableWithAggregatesFilter<'WorkOrder'>
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.StringNullableWithAggregatesFilter<'WorkOrder'>
+    | string
+    | null;
   description?:
     | Prisma.StringNullableWithAggregatesFilter<'WorkOrder'>
     | string
@@ -494,6 +565,19 @@ export type WorkOrderScalarWhereWithAggregatesInput = {
   clearedAt?:
     | Prisma.DateTimeNullableWithAggregatesFilter<'WorkOrder'>
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.StringNullableWithAggregatesFilter<'WorkOrder'>
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<'WorkOrder'>
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.StringNullableWithAggregatesFilter<'WorkOrder'>
     | string
     | null;
   createdById?:
@@ -511,10 +595,15 @@ export type WorkOrderCreateInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutWorkOrdersInput;
@@ -533,10 +622,15 @@ export type WorkOrderUncheckedCreateInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -567,6 +661,14 @@ export type WorkOrderUpdateInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -577,6 +679,19 @@ export type WorkOrderUpdateInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -613,6 +728,14 @@ export type WorkOrderUncheckedUpdateInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -623,6 +746,19 @@ export type WorkOrderUncheckedUpdateInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -641,10 +777,15 @@ export type WorkOrderCreateManyInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -673,6 +814,14 @@ export type WorkOrderUpdateManyMutationInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -683,6 +832,19 @@ export type WorkOrderUpdateManyMutationInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -714,6 +876,14 @@ export type WorkOrderUncheckedUpdateManyInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -724,6 +894,19 @@ export type WorkOrderUncheckedUpdateManyInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -750,10 +933,15 @@ export type WorkOrderCountOrderByAggregateInput = {
   estimate?: Prisma.SortOrder;
   actualCost?: Prisma.SortOrder;
   mechanicId?: Prisma.SortOrder;
+  workshopName?: Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
   openedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrder;
   clearedAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -773,10 +961,15 @@ export type WorkOrderMaxOrderByAggregateInput = {
   estimate?: Prisma.SortOrder;
   actualCost?: Prisma.SortOrder;
   mechanicId?: Prisma.SortOrder;
+  workshopName?: Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
   openedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrder;
   clearedAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -791,10 +984,15 @@ export type WorkOrderMinOrderByAggregateInput = {
   estimate?: Prisma.SortOrder;
   actualCost?: Prisma.SortOrder;
   mechanicId?: Prisma.SortOrder;
+  workshopName?: Prisma.SortOrder;
+  serviceProvider?: Prisma.SortOrder;
   description?: Prisma.SortOrder;
   openedAt?: Prisma.SortOrder;
   completedAt?: Prisma.SortOrder;
   clearedAt?: Prisma.SortOrder;
+  inspectionNotes?: Prisma.SortOrder;
+  inspectedAt?: Prisma.SortOrder;
+  inspectedById?: Prisma.SortOrder;
   createdById?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -1202,10 +1400,15 @@ export type WorkOrderCreateWithoutVehicleInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   mechanic?: Prisma.EmployeeProfileCreateNestedOneWithoutWorkOrdersAsMechanicInput;
@@ -1222,10 +1425,15 @@ export type WorkOrderUncheckedCreateWithoutVehicleInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1302,6 +1510,8 @@ export type WorkOrderScalarWhereInput = {
     | string
     | null;
   mechanicId?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+  workshopName?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+  serviceProvider?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   description?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   openedAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
   completedAt?:
@@ -1310,6 +1520,13 @@ export type WorkOrderScalarWhereInput = {
     | string
     | null;
   clearedAt?: Prisma.DateTimeNullableFilter<'WorkOrder'> | Date | string | null;
+  inspectionNotes?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
+  inspectedAt?:
+    | Prisma.DateTimeNullableFilter<'WorkOrder'>
+    | Date
+    | string
+    | null;
+  inspectedById?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   createdById?: Prisma.StringNullableFilter<'WorkOrder'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'WorkOrder'> | Date | string;
@@ -1322,10 +1539,15 @@ export type WorkOrderCreateWithoutRecordsInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutWorkOrdersInput;
@@ -1343,10 +1565,15 @@ export type WorkOrderUncheckedCreateWithoutRecordsInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1404,6 +1631,14 @@ export type WorkOrderUpdateWithoutRecordsInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1414,6 +1649,19 @@ export type WorkOrderUpdateWithoutRecordsInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1449,6 +1697,14 @@ export type WorkOrderUncheckedUpdateWithoutRecordsInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1459,6 +1715,19 @@ export type WorkOrderUncheckedUpdateWithoutRecordsInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1474,10 +1743,15 @@ export type WorkOrderCreateWithoutPartUsagesInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutWorkOrdersInput;
@@ -1495,10 +1769,15 @@ export type WorkOrderUncheckedCreateWithoutPartUsagesInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1556,6 +1835,14 @@ export type WorkOrderUpdateWithoutPartUsagesInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1566,6 +1853,19 @@ export type WorkOrderUpdateWithoutPartUsagesInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1601,6 +1901,14 @@ export type WorkOrderUncheckedUpdateWithoutPartUsagesInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1611,6 +1919,19 @@ export type WorkOrderUncheckedUpdateWithoutPartUsagesInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1626,10 +1947,15 @@ export type WorkOrderCreateWithoutMechanicInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutWorkOrdersInput;
@@ -1646,10 +1972,15 @@ export type WorkOrderUncheckedCreateWithoutMechanicInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1707,10 +2038,15 @@ export type WorkOrderCreateWithoutCreatedByInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   vehicle: Prisma.VehicleCreateNestedOneWithoutWorkOrdersInput;
@@ -1728,10 +2064,15 @@ export type WorkOrderUncheckedCreateWithoutCreatedByInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   records?: Prisma.MaintenanceRecordUncheckedCreateNestedManyWithoutWorkOrderInput;
@@ -1789,10 +2130,15 @@ export type WorkOrderCreateManyVehicleInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1821,6 +2167,14 @@ export type WorkOrderUpdateWithoutVehicleInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1831,6 +2185,19 @@ export type WorkOrderUpdateWithoutVehicleInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1865,6 +2232,14 @@ export type WorkOrderUncheckedUpdateWithoutVehicleInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1875,6 +2250,19 @@ export type WorkOrderUncheckedUpdateWithoutVehicleInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1908,6 +2296,14 @@ export type WorkOrderUncheckedUpdateManyWithoutVehicleInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1918,6 +2314,19 @@ export type WorkOrderUncheckedUpdateManyWithoutVehicleInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1933,10 +2342,15 @@ export type WorkOrderCreateManyMechanicInput = {
   status?: $Enums.WorkOrderStatus;
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1965,6 +2379,14 @@ export type WorkOrderUpdateWithoutMechanicInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -1975,6 +2397,19 @@ export type WorkOrderUpdateWithoutMechanicInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2009,6 +2444,14 @@ export type WorkOrderUncheckedUpdateWithoutMechanicInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -2019,6 +2462,19 @@ export type WorkOrderUncheckedUpdateWithoutMechanicInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -2052,6 +2508,14 @@ export type WorkOrderUncheckedUpdateManyWithoutMechanicInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -2062,6 +2526,19 @@ export type WorkOrderUncheckedUpdateManyWithoutMechanicInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -2078,10 +2555,15 @@ export type WorkOrderCreateManyCreatedByInput = {
   estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   actualCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null;
   mechanicId?: string | null;
+  workshopName?: string | null;
+  serviceProvider?: string | null;
   description?: string | null;
   openedAt?: Date | string;
   completedAt?: Date | string | null;
   clearedAt?: Date | string | null;
+  inspectionNotes?: string | null;
+  inspectedAt?: Date | string | null;
+  inspectedById?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -2109,6 +2591,14 @@ export type WorkOrderUpdateWithoutCreatedByInput = {
     | number
     | string
     | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -2119,6 +2609,19 @@ export type WorkOrderUpdateWithoutCreatedByInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2154,6 +2657,14 @@ export type WorkOrderUncheckedUpdateWithoutCreatedByInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -2164,6 +2675,19 @@ export type WorkOrderUncheckedUpdateWithoutCreatedByInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2197,6 +2721,14 @@ export type WorkOrderUncheckedUpdateManyWithoutCreatedByInput = {
     | string
     | null;
   mechanicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  workshopName?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  serviceProvider?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   completedAt?:
@@ -2207,6 +2739,19 @@ export type WorkOrderUncheckedUpdateManyWithoutCreatedByInput = {
   clearedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
+    | string
+    | null;
+  inspectionNotes?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  inspectedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  inspectedById?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2276,10 +2821,15 @@ export type WorkOrderSelect<
     estimate?: boolean;
     actualCost?: boolean;
     mechanicId?: boolean;
+    workshopName?: boolean;
+    serviceProvider?: boolean;
     description?: boolean;
     openedAt?: boolean;
     completedAt?: boolean;
     clearedAt?: boolean;
+    inspectionNotes?: boolean;
+    inspectedAt?: boolean;
+    inspectedById?: boolean;
     createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -2306,10 +2856,15 @@ export type WorkOrderSelectCreateManyAndReturn<
     estimate?: boolean;
     actualCost?: boolean;
     mechanicId?: boolean;
+    workshopName?: boolean;
+    serviceProvider?: boolean;
     description?: boolean;
     openedAt?: boolean;
     completedAt?: boolean;
     clearedAt?: boolean;
+    inspectionNotes?: boolean;
+    inspectedAt?: boolean;
+    inspectedById?: boolean;
     createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -2333,10 +2888,15 @@ export type WorkOrderSelectUpdateManyAndReturn<
     estimate?: boolean;
     actualCost?: boolean;
     mechanicId?: boolean;
+    workshopName?: boolean;
+    serviceProvider?: boolean;
     description?: boolean;
     openedAt?: boolean;
     completedAt?: boolean;
     clearedAt?: boolean;
+    inspectionNotes?: boolean;
+    inspectedAt?: boolean;
+    inspectedById?: boolean;
     createdById?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -2356,10 +2916,15 @@ export type WorkOrderSelectScalar = {
   estimate?: boolean;
   actualCost?: boolean;
   mechanicId?: boolean;
+  workshopName?: boolean;
+  serviceProvider?: boolean;
   description?: boolean;
   openedAt?: boolean;
   completedAt?: boolean;
   clearedAt?: boolean;
+  inspectionNotes?: boolean;
+  inspectedAt?: boolean;
+  inspectedById?: boolean;
   createdById?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
@@ -2377,10 +2942,15 @@ export type WorkOrderOmit<
   | 'estimate'
   | 'actualCost'
   | 'mechanicId'
+  | 'workshopName'
+  | 'serviceProvider'
   | 'description'
   | 'openedAt'
   | 'completedAt'
   | 'clearedAt'
+  | 'inspectionNotes'
+  | 'inspectedAt'
+  | 'inspectedById'
   | 'createdById'
   | 'createdAt'
   | 'updatedAt',
@@ -2436,10 +3006,15 @@ export type $WorkOrderPayload<
       estimate: runtime.Decimal | null;
       actualCost: runtime.Decimal | null;
       mechanicId: string | null;
+      workshopName: string | null;
+      serviceProvider: string | null;
       description: string | null;
       openedAt: Date;
       completedAt: Date | null;
       clearedAt: Date | null;
+      inspectionNotes: string | null;
+      inspectedAt: Date | null;
+      inspectedById: string | null;
       createdById: string | null;
       createdAt: Date;
       updatedAt: Date;
@@ -3105,10 +3680,15 @@ export interface WorkOrderFieldRefs {
   readonly estimate: Prisma.FieldRef<'WorkOrder', 'Decimal'>;
   readonly actualCost: Prisma.FieldRef<'WorkOrder', 'Decimal'>;
   readonly mechanicId: Prisma.FieldRef<'WorkOrder', 'String'>;
+  readonly workshopName: Prisma.FieldRef<'WorkOrder', 'String'>;
+  readonly serviceProvider: Prisma.FieldRef<'WorkOrder', 'String'>;
   readonly description: Prisma.FieldRef<'WorkOrder', 'String'>;
   readonly openedAt: Prisma.FieldRef<'WorkOrder', 'DateTime'>;
   readonly completedAt: Prisma.FieldRef<'WorkOrder', 'DateTime'>;
   readonly clearedAt: Prisma.FieldRef<'WorkOrder', 'DateTime'>;
+  readonly inspectionNotes: Prisma.FieldRef<'WorkOrder', 'String'>;
+  readonly inspectedAt: Prisma.FieldRef<'WorkOrder', 'DateTime'>;
+  readonly inspectedById: Prisma.FieldRef<'WorkOrder', 'String'>;
   readonly createdById: Prisma.FieldRef<'WorkOrder', 'String'>;
   readonly createdAt: Prisma.FieldRef<'WorkOrder', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'WorkOrder', 'DateTime'>;

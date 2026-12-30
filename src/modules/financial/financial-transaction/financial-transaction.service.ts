@@ -54,7 +54,7 @@ export class FinancialTransactionService {
       where: {
         referenceId: params.invoiceReferenceId,
         userId: params.userId,
-        status: 'OPEN',
+        status: { in: ['OPEN', 'PARTIALLY_PAID'] },
       },
     });
     if (!inv) {
