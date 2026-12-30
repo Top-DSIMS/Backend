@@ -90,7 +90,12 @@ export class AnnouncementService {
     content: string,
   ): Promise<void> {
     const members = await this.prisma.client.user.findMany({
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        authorityBundle: {
+          name: { in: ['TRAINEE', 'TRAINER', 'THEORY_TEACHER'] },
+        },
+      },
       select: { id: true },
     });
 
