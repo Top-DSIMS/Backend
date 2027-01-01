@@ -1,8 +1,11 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
+  InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
+import { assertAdmin } from '../../common/utils/assert-admin.util';
 import { paginatedResponse } from '../../utils/paginate';
 import { AuthService } from '../../auth/auth.service';
 import type { AuthSession } from '../../auth/auth.service';
@@ -14,6 +17,13 @@ import { AdminCreateUserDto } from './dto/admin-create-user.dto';
 import { AdminUpdateUserDto } from './dto/admin-update-user.dto';
 import { SystemRole } from './dto/admin-update-role.dto';
 import { UpdateStatusDto } from '../user/dto/update-status.dto';
+
+/** Same mapping as the seed (`mapUsersToAuthorityBundles`). */
+const BUNDLE_SLUG_BY_ROLE: Record<SystemRole, string> = {
+  [SystemRole.USER]: 'staff',
+  [SystemRole.ADMIN]: 'platform_admin',
+  [SystemRole.SUPER_ADMIN]: 'super_admin',
+};
 
 @Injectable()
 export class AdminUserService {
@@ -52,7 +62,9 @@ export class AdminUserService {
     dto: AdminCreateUserDto,
     actor: AuthSession['user'],
   ): Promise<{ user: AuthSession['user'] }> {
-    const actorRole = (actor as unknown as { role?: string }).role ?? 'USER';
+    assertAdmin(actor, 'create staff accounts');
+    const actorRole = actor.role;
+    const role = dto.role ?? SystemRole.USER;
     if (
       dto.role === SystemRole.SUPER_ADMIN &&
       actorRole !== SystemRole.SUPER_ADMIN
@@ -62,15 +74,27 @@ export class AdminUserService {
       );
     }
 
+    if (dto.staffRole && role !== SystemRole.USER) {
+      throw new BadRequestException(
+        'staffRole cannot be combined with an admin role',
+      );
+    }
+
+    const bundleSlug = dto.staffRole ?? BUNDLE_SLUG_BY_ROLE[role];
+    const bundle = await this.adminRepository.findBundleBySlug(bundleSlug);
+    if (!bundle) {
+      throw new InternalServerErrorException(
+        `Authority bundle ${bundleSlug} is missing`,
+      );
+    }
+
     const { data } = await this.authService.signUpEmail({
       name: dto.name,
       email: dto.email,
       password: dto.password,
     });
 
-    if (dto.role && dto.role !== SystemRole.USER) {
-      await this.adminRepository.updateUserRole(data.user.id, dto.role);
-    }
+    await this.adminRepository.grantStaffRole(data.user.id, role, bundle.id);
 
     if (dto.verifyEmail) {
       await this.adminRepository.verifyUserEmail(data.user.id);

@@ -1,5 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import type { AuthSession } from '../../auth/auth.service';
+import { assertAdmin } from '../../common/utils/assert-admin.util';
 import { paginatedResponse } from '../../utils/paginate';
 import { PrismaService } from '../../prisma/prisma.service';
 import { resolveUserId } from '../../utils/resolve-user-id';
@@ -43,15 +49,38 @@ export class AdminService {
     return admin;
   }
 
-  async create(userIdOrRef: string, isSuperAdmin = false) {
+  async create(
+    userIdOrRef: string,
+    isSuperAdmin = false,
+    actor: AuthSession['user'],
+  ) {
+    assertAdmin(actor, 'promote users');
+    this.assertMaySetSuperAdmin(isSuperAdmin, actor);
     const userId = await resolveUserId(this.prisma.client, userIdOrRef);
     const referenceId = `VID-ADM-${randomUUID().slice(0, 8).toUpperCase()}`;
     return this.adminRepository.create({ userId, isSuperAdmin, referenceId });
   }
 
-  async update(idOrRef: string, dto: UpdateAdminDto) {
+  async update(
+    idOrRef: string,
+    dto: UpdateAdminDto,
+    actor: AuthSession['user'],
+  ) {
+    assertAdmin(actor, 'change admin privileges');
+    this.assertMaySetSuperAdmin(dto.isSuperAdmin, actor);
     const admin = await this.findById(idOrRef);
     return this.adminRepository.update(admin.id, dto);
+  }
+
+  private assertMaySetSuperAdmin(
+    isSuperAdmin: boolean | undefined,
+    actor: AuthSession['user'],
+  ) {
+    if (isSuperAdmin && actor.role !== 'SUPER_ADMIN') {
+      throw new ForbiddenException(
+        'Only SUPER_ADMIN can grant super-admin privileges',
+      );
+    }
   }
 
   async remove(idOrRef: string) {

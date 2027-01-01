@@ -119,6 +119,10 @@ export class AuthService {
     private readonly authUserLoader: AuthUserLoaderService,
   ) {}
 
+  /**
+   * Creates the account only. It always starts with the student bundle; callers
+   * that create staff must check the actor and then grant the staff role.
+   */
   async signUpEmail(body: {
     email: string;
     password: string;
@@ -131,7 +135,8 @@ export class AuthService {
     let result: any;
     try {
       result = await this.auth.api.signUpEmail({
-        body,
+        // Better Auth accepts plain objects only, not DTO class instances.
+        body: { name: body.name, email: body.email, password: body.password },
         returnHeaders: true,
       });
     } catch (err) {

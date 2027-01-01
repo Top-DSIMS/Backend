@@ -51,7 +51,10 @@ interface EntityContext {
   workspaceId?: string;
 }
 
-/** Bundles given by public sign-up (`/auth/signup`, `/auth/trainee/signup`). */
+/**
+ * Bundles without an operational role. `staff` stays listed because public
+ * sign-up used to grant it, so existing holders are not necessarily employees.
+ */
 const SELF_REGISTERED_BUNDLES = ['trainee', 'staff'];
 
 @Injectable()

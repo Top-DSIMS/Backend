@@ -82,6 +82,18 @@ const folders = [
     name: 'Registrar and Management',
     item: [
       {
+        name: 'Create staff account (admin only)',
+        method: 'POST',
+        path: '/api/v1/admins/users',
+        auth: 'bearer',
+        body: {
+          name: 'Staff Person',
+          staffRole: 'registrar',
+          email: 'staff@example.com',
+          password: 'S3cur3P@ss!',
+        },
+      },
+      {
         name: 'Students',
         method: 'GET',
         path: '/api/v1/students',

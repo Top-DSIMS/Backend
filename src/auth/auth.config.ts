@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
+import { APIError } from 'better-auth/api';
 import { bearer, jwt } from 'better-auth/plugins';
 import { PrismaClient } from '../../prisma/generated/client';
 import { prisma } from '../prisma/prisma.client';
@@ -122,7 +123,7 @@ export function createAuth(
         },
         authorityBundleId: {
           type: 'string',
-          required: false, // populated in databaseHooks before create (default: staff bundle)
+          required: false, // populated in databaseHooks before create (always the trainee bundle)
           input: false,
         },
       },
@@ -130,7 +131,24 @@ export function createAuth(
     databaseHooks: {
       user: {
         create: {
-          before: async (userData) => {
+          /**
+           * Every new account starts as a student, whichever route created it.
+           * Staff access is only ever granted afterwards, by an admin
+           * (`AdminUserService.createUser`) or a seed script.
+           */
+          before: async (userData, context) => {
+            // Set for calls over HTTP, absent for server-side `auth.api` calls.
+            const isPublicRequest = Boolean(context?.request);
+            if (isPublicRequest) {
+              const settings = await prismaInstance.systemSettings.findFirst({
+                select: { allowRegistration: true },
+              });
+              if (settings?.allowRegistration === false) {
+                throw new APIError('FORBIDDEN', {
+                  message: 'Public registration is currently disabled',
+                });
+              }
+            }
             const { firstName, lastName } = splitName(
               (userData as { name?: string }).name ?? '',
             );
@@ -139,19 +157,40 @@ export function createAuth(
               'user',
               'USR',
             );
-            const staffBundle = await prismaInstance.authorityBundle.findFirst({
-              where: { slug: 'staff' },
-              select: { id: true },
-            });
+            const traineeBundle =
+              await prismaInstance.authorityBundle.findFirst({
+                where: { slug: 'trainee' },
+                select: { id: true },
+              });
+            if (isPublicRequest && !traineeBundle) {
+              // Without a bundle the seed would later map the account to STAFF.
+              throw new APIError('SERVICE_UNAVAILABLE', {
+                message: 'Registration is not available',
+              });
+            }
             return {
               data: {
                 ...userData,
                 referenceId,
                 firstName,
                 lastName,
-                ...(staffBundle && { authorityBundleId: staffBundle.id }),
+                ...(traineeBundle && { authorityBundleId: traineeBundle.id }),
               },
             };
+          },
+          /** Server-side callers create the profile themselves when they need one. */
+          after: async (user, context) => {
+            if (!context?.request) return;
+            await prismaInstance.traineeProfile.create({
+              data: {
+                userId: user.id,
+                referenceId: await generateReferenceId(
+                  prismaInstance,
+                  'traineeProfile',
+                  'TRN',
+                ),
+              },
+            });
           },
         },
       },

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { buildOrderBy, type SortOrder } from '../../common/dto/pagination.dto';
 import { isUuid } from '../../common/utils/uuid.util';
+import { SystemRole } from './dto/admin-update-role.dto';
 import { PrismaService } from '../../prisma/prisma.service';
 
 const ADMIN_SORT_FIELDS = ['createdAt', 'updatedAt'] as const;
@@ -98,6 +99,22 @@ export class AdminRepository {
   findUserById(userId: string) {
     return this.prisma.client.user.findUnique({
       where: { id: userId },
+      select: { id: true },
+    });
+  }
+
+  /** Turns a new account (created as a student) into staff with the given role. */
+  grantStaffRole(userId: string, role: SystemRole, authorityBundleId: string) {
+    return this.prisma.client.user.update({
+      where: { id: userId },
+      data: { role, authorityBundleId },
+      select: { id: true },
+    });
+  }
+
+  findBundleBySlug(slug: string) {
+    return this.prisma.client.authorityBundle.findUnique({
+      where: { slug },
       select: { id: true },
     });
   }

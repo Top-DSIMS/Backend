@@ -67,14 +67,21 @@ export class TrainerController {
 
   @Post()
   @Audit('CREATE')
-  @ApiOperation({ summary: 'Register a driving trainer (Registrar/Admin)' })
+  @ApiOperation({
+    summary: 'Register a driving trainer (Registrar/Admin)',
+    description:
+      'With `userId`, adds a trainer profile to an existing account. Without it a new staff account is created, which only an admin may do.',
+  })
   @ApiCreatedResponse({ description: 'Trainer profile created' })
   @RequirePermission({
     resource: PRACTICAL_PERMISSIONS.trainers,
     action: 'create',
   })
-  register(@Body() dto: CreateTrainerDto) {
-    return this.trainers.registerTrainer(dto);
+  register(
+    @Body() dto: CreateTrainerDto,
+    @AuthUser() actor: AuthSession['user'],
+  ) {
+    return this.trainers.registerTrainer(dto, actor);
   }
 
   @Get()

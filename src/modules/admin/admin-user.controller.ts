@@ -165,10 +165,10 @@ export class AdminUserController {
   @UseGuards(PermissionGuard)
   @RequirePermission({ resource: 'system:users', action: 'create' })
   @ApiOperation({
-    summary: 'Create a new user',
+    summary: 'Create a staff account (ADMIN or SUPER_ADMIN only)',
     description:
       'Creates a user via Better Auth (auto-generates referenceId, splits name). ' +
-      'Optionally assigns a role and/or immediately verifies the email.',
+      '`staffRole` chooses what the person may do (registrar, management, trainer, ...). Optionally assigns a system role and/or immediately verifies the email.',
   })
   @ApiCreatedResponse({
     description: 'User created successfully',

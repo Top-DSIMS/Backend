@@ -15,6 +15,7 @@ import {
   TrainerUnavailabilityType,
   UserStatus,
 } from '../../../../prisma/generated/client';
+import { assertAdmin } from '../../../common/utils/assert-admin.util';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { generateReferenceId } from '../../../utils/reference-id';
 import { toMinutesOfDay } from '../shared/availability.helper';
@@ -60,7 +61,11 @@ export class TrainerService {
     private readonly fleet?: FleetService,
   ) {}
 
-  async registerTrainer(dto: CreateTrainerDto) {
+  async registerTrainer(
+    dto: CreateTrainerDto,
+    actor: { role?: string | null },
+  ) {
+    if (!dto.userId) assertAdmin(actor, 'create a new trainer account');
     if (!dto.userId && (!dto.email || !dto.firstName || !dto.lastName)) {
       throw new BadRequestException(
         'Provide either userId or email, firstName, and lastName',

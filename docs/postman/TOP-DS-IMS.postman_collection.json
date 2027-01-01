@@ -161,6 +161,34 @@
       "name": "Registrar and Management",
       "item": [
         {
+          "name": "Create staff account (admin only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admins/users",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Staff Person\",\n  \"staffRole\": \"registrar\",\n  \"email\": \"staff@example.com\",\n  \"password\": \"S3cur3P@ss!\"\n}"
+            }
+          }
+        },
+        {
           "name": "Students",
           "request": {
             "method": "GET",
