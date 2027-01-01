@@ -46,7 +46,7 @@ import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     AppCacheModule,
-    QueueModule,
+    QueueModule.register(),
     MailerModule,
     FeatureFlagModule,
     // Global Nest cap (100/min). Auth uses stricter `@Throttle` + Better Auth mount limiter — README "Rate limiting (layered)".

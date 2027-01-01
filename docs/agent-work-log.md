@@ -1042,3 +1042,47 @@ None.
 
 - **Frontend:** the portal sign-up page now creates student accounts. The trainer form fails with 403 for registrars when it creates a new account.
 - **DevOps/data:** run `npx prisma migrate deploy`.
+
+---
+
+## 2027-01-01 — Skip job queues when Redis is not configured
+
+- **Team/module:** Backend — `src/modules/queue`
+- **Developer:** agent
+- **Jira:** N/A
+- **Agent/task:** Stop the endless Redis connection errors in the Render deployment and diagnose its logs.
+
+### Summary of changes
+
+- The BullMQ queues are registered only when `REDIS_HOST` is set. Before, they fell back to `127.0.0.1:6379` and logged a refused connection on every retry. No code produces or consumes jobs yet, so nothing else changes.
+
+### Files created or modified
+
+- `src/modules/queue/queue.module.ts`, `src/app.module.ts`
+- `test/unit/modules/queue/queue.module.spec.ts` (new)
+
+### API / interface changes
+
+- None for HTTP. `QueueModule` is now imported as `QueueModule.register()`.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `pnpm type:check`, `pnpm format:check`, `pnpm check:permission-metadata`, `pnpm build` — passed.
+- Unit tests (`jest --config ./test/jest-unit.json --maxWorkers=1`) — passed (56 suites, 355 tests).
+- `pnpm lint:check` — 0 errors, 105 warnings (same count as before).
+- E2E and integration suites were not run. The change was not exercised against a real Redis or deployed.
+
+### Outstanding issues / blockers
+
+- The Render deployment first could not reach PostgreSQL. After a redeploy on 2027-01-01, `GET /api/v1/health` answers 200 with `database: ok`. Whether all migrations and the seed were applied there was not verified.
+- `/health/live` does not check the database, so Render reports the service as live during a database outage.
+- Uploads are stored on the local disk in that deployment and are lost on redeploy without a persistent disk or S3.
+
+### Integration notes for other teams
+
+- **Frontend:** None.
+- **DevOps/data:** confirm that `npx prisma migrate deploy` and the seed ran on the Render database. Set `REDIS_HOST` only when a Redis instance exists. Code that injects a queue needs `REDIS_HOST` to be set.
