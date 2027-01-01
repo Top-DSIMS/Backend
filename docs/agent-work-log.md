@@ -887,3 +887,48 @@ None.
 
 - **Frontend:** None.
 - **DevOps/data:** None.
+
+---
+
+## 2027-01-01 — Fix pre-push OOM and unit test failures
+
+- **Team/module:** Backend — tooling, approval, storage
+- **Developer:** Antigravity (agent)
+- **Jira:** N/A
+- **Agent/task:** Resolve `husky` pre-push failures (`eslint .` / `nest build` heap OOM and 2 failing unit test suites).
+
+### Summary of changes
+
+- Updated `package.json` scripts (`build`, `lint`, `lint:check`, `lint:fix`, `type:check`) to pass `NODE_OPTIONS=--max-old-space-size=4096` so TypeScript, ESLint, and `nest build` do not exhaust the default 2 GB Node heap.
+- Updated `src/modules/approval/approval.service.ts` (`create`) to validate the mutually exclusive `approverId` / `approvalWorkflowId` constraint before calling `resolveUserId`.
+- Updated `test/unit/modules/storage/storage-save.service.spec.ts` to mock `usesS3` instead of the removed `isS3Available` method on `StorageConfigService`.
+
+### Files created or modified
+
+- `package.json`
+- `src/modules/approval/approval.service.ts`
+- `test/unit/modules/storage/storage-save.service.spec.ts`
+- `docs/agent-work-log.md`
+
+### API / interface changes
+
+- None.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `pnpm run lint:check` (with 4 GB heap) — passed (0 errors, 104 warnings).
+- `pnpm run test` — passed (49 suites, 311 tests).
+- `pnpm run build` (with 4 GB heap) — passed.
+
+### Outstanding issues / blockers
+
+- None.
+
+### Integration notes for other teams
+
+- **Frontend:** None.
+- **DevOps/data:** None.

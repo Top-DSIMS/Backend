@@ -62,6 +62,16 @@ export class ApprovalService {
   }
 
   async create(dto: CreateApprovalDto, requesterId: string) {
+    if (dto.approvalWorkflowId && dto.approverId) {
+      throw new BadRequestException(
+        'Provide either approverId (single approver) or approvalWorkflowId (multi-stage), not both.',
+      );
+    }
+    if (!dto.approvalWorkflowId && !dto.approverId) {
+      throw new BadRequestException(
+        'Provide either approverId or approvalWorkflowId.',
+      );
+    }
     const referenceId = await generateReferenceId(
       this.prisma.client,
       'approvalRequest',
@@ -70,16 +80,6 @@ export class ApprovalService {
     const accepterId = dto.approverId
       ? await resolveUserId(this.prisma.client, dto.approverId)
       : undefined;
-    if (dto.approvalWorkflowId && accepterId) {
-      throw new BadRequestException(
-        'Provide either approverId (single approver) or approvalWorkflowId (multi-stage), not both.',
-      );
-    }
-    if (!dto.approvalWorkflowId && !accepterId) {
-      throw new BadRequestException(
-        'Provide either approverId or approvalWorkflowId.',
-      );
-    }
     if (dto.entityType === 'DOCUMENT' && !dto.entityId) {
       throw new BadRequestException(
         'entityId is required when entityType is DOCUMENT.',

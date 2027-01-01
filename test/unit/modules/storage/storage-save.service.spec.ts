@@ -7,7 +7,7 @@ import { StorageUtilityService } from '@/modules/storage/storage-utility.service
 describe('StorageSaveService', () => {
   let service: StorageSaveService;
   let storageConfig: {
-    isS3Available: jest.Mock;
+    usesS3: jest.Mock;
     getS3Client: jest.Mock;
     getBucket: jest.Mock;
     getUploadPath: jest.Mock;
@@ -15,7 +15,7 @@ describe('StorageSaveService', () => {
 
   beforeEach(async () => {
     storageConfig = {
-      isS3Available: jest.fn(),
+      usesS3: jest.fn(),
       getS3Client: jest.fn(),
       getBucket: jest.fn(),
       getUploadPath: jest.fn(),
@@ -40,7 +40,7 @@ describe('StorageSaveService', () => {
   };
 
   it('execute uses S3 when available', async () => {
-    storageConfig.isS3Available.mockReturnValue(true);
+    storageConfig.usesS3.mockReturnValue(true);
     storageConfig.getS3Client.mockReturnValue({
       send: jest.fn().mockResolvedValue({}),
     });
@@ -52,7 +52,7 @@ describe('StorageSaveService', () => {
   });
 
   it('execute uses local path when S3 unavailable', async () => {
-    storageConfig.isS3Available.mockReturnValue(false);
+    storageConfig.usesS3.mockReturnValue(false);
     storageConfig.getUploadPath.mockReturnValue('uploads');
 
     const url = await service.execute(pdfFile as never, 'docs');
@@ -60,7 +60,7 @@ describe('StorageSaveService', () => {
   });
 
   it('execute rejects shell script MIME type', async () => {
-    storageConfig.isS3Available.mockReturnValue(false);
+    storageConfig.usesS3.mockReturnValue(false);
     storageConfig.getUploadPath.mockReturnValue('uploads');
     await expect(
       service.execute(
@@ -77,7 +77,7 @@ describe('StorageSaveService', () => {
   });
 
   it('execute accepts application/pdf', async () => {
-    storageConfig.isS3Available.mockReturnValue(false);
+    storageConfig.usesS3.mockReturnValue(false);
     storageConfig.getUploadPath.mockReturnValue('uploads');
     const url = await service.execute(pdfFile as never, 'docs');
     expect(url).toMatch(/^\/uploads\//);
