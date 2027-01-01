@@ -14,7 +14,10 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
-import { enforceIdempotency } from './common/middleware/idempotency.middleware';
+import {
+  enforceIdempotency,
+  releaseIdempotencyOnFailure,
+} from './common/middleware/idempotency.middleware';
 import { correlationIdMiddleware } from './logger/correlation-id.middleware';
 import { LoggerService } from './logger/logger.service';
 import { localUploadRequestAllowed } from './modules/storage/local-upload-url.util';
@@ -142,7 +145,7 @@ async function bootstrap() {
     require('@fastify/static'),
     {
       // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
-      root: require('path').resolve(process.cwd(), 'uploads'),
+      root: require('path').resolve(process.cwd(), Env.localUploadPath),
       prefix: '/uploads/',
       decorateReply: false,
     },
@@ -176,6 +179,9 @@ async function bootstrap() {
   fastify.addHook('onRequest', async (req, reply) => {
     const allowed = await enforceIdempotency(req as any, reply as any);
     if (!allowed) return reply;
+  });
+  fastify.addHook('onResponse', async (req, reply) => {
+    await releaseIdempotencyOnFailure(req as any, reply.statusCode);
   });
 
   const auth = app.get(AUTH_INSTANCE);

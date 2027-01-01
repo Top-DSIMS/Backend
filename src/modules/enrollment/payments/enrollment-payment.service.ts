@@ -15,6 +15,7 @@ import {
 } from '../../../../prisma/generated/client';
 import { InvoiceService } from '../../financial/invoice/invoice.service';
 import { FinancialTransactionService } from '../../financial/financial-transaction/financial-transaction.service';
+import { claimInvoiceForPayment } from '../../financial/common/claim-invoice.util';
 import { makeReferenceId } from '../../financial/common/reference-id.util';
 import { EnrollmentActivationService } from '../shared/enrollment-activation.service';
 import { ENROLLMENT_RELATED_ENTITY } from '../shared/enrollment.constants';
@@ -163,6 +164,18 @@ export class EnrollmentPaymentService {
       },
     });
     if (existingRemaining) {
+      if (dto.markPaid) {
+        if (!canMarkPaid) {
+          throw new ForbiddenException('Only registrars can mark payment paid');
+        }
+        if (existingRemaining.status !== InvoiceStatus.PAID) {
+          await this.markInvoicePaid(
+            existingRemaining.id,
+            existingRemaining.amountDue,
+            actorUserId,
+          );
+        }
+      }
       return this.enrollments.client.invoice.findUniqueOrThrow({
         where: { id: existingRemaining.id },
         include: { chargeItems: true },
@@ -224,7 +237,37 @@ export class EnrollmentPaymentService {
       false,
     );
 
-    let invoice = await this.enrollments.client.invoice.findFirst({
+    const invoice = await this.ensurePayableInvoice(
+      actorUserId,
+      actorEmail,
+      enrollmentId,
+      false,
+    );
+
+    return this.transactions.createInvoiceCheckoutSession({
+      userId: enrollment.traineeProfile.userId,
+      userEmail: enrollment.traineeProfile.user.email ?? actorEmail,
+      invoiceReferenceId: invoice.referenceId,
+      returnUrl: dto.returnUrl,
+    });
+  }
+
+  /**
+   * The invoice the next payment belongs to: the open one, else the first or
+   * remaining invoice that the payment plan allows to be issued now.
+   */
+  async ensurePayableInvoice(
+    actorUserId: string,
+    actorEmail: string,
+    enrollmentId: string,
+    canManage: boolean,
+  ) {
+    const enrollment = await this.requireEnrollmentAccess(
+      actorUserId,
+      enrollmentId,
+      canManage,
+    );
+    const open = await this.enrollments.client.invoice.findFirst({
       where: {
         relatedEntityType: ENROLLMENT_RELATED_ENTITY,
         relatedEntityId: enrollment.id,
@@ -233,39 +276,26 @@ export class EnrollmentPaymentService {
       },
       orderBy: { createdAt: 'desc' },
     });
+    if (open) return open;
 
-    if (!invoice) {
-      const paid = await this.activation.getPaidAmount(enrollmentId);
-      const firstDue = firstPaymentAmount(
-        Number(enrollment.lockedPrice),
-        enrollment.paymentOption,
-      );
-      const created =
-        enrollment.paymentOption === EnrollmentPaymentOption.INSTALLMENT &&
-        enrollment.theoryCompletedAt &&
-        paid + 1e-9 >= firstDue
-          ? await this.createRemainingInvoice(
-              actorUserId,
-              enrollmentId,
-              {},
-              false,
-            )
-          : await this.createFirstInvoice(
-              actorUserId,
-              actorEmail,
-              enrollmentId,
-              {},
-              false,
-            );
-      invoice = created;
-    }
-
-    return this.transactions.createInvoiceCheckoutSession({
-      userId: enrollment.traineeProfile.userId,
-      userEmail: enrollment.traineeProfile.user.email ?? actorEmail,
-      invoiceReferenceId: invoice.referenceId,
-      returnUrl: dto.returnUrl,
-    });
+    const paid = await this.activation.getPaidAmount(enrollmentId);
+    const firstDue = firstPaymentAmount(
+      Number(enrollment.lockedPrice),
+      enrollment.paymentOption,
+    );
+    const remainingIsDue =
+      enrollment.paymentOption === EnrollmentPaymentOption.INSTALLMENT &&
+      enrollment.theoryCompletedAt &&
+      paid + 1e-9 >= firstDue;
+    return remainingIsDue
+      ? this.createRemainingInvoice(actorUserId, enrollmentId, {}, canManage)
+      : this.createFirstInvoice(
+          actorUserId,
+          actorEmail,
+          enrollmentId,
+          {},
+          canManage,
+        );
   }
 
   private async issueEnrollmentInvoice(params: {
@@ -303,6 +333,7 @@ export class EnrollmentPaymentService {
     });
     const amount = Number(total);
     const tx = await this.enrollments.client.$transaction(async (db) => {
+      await claimInvoiceForPayment(db, invoice.id, amount);
       const created = await db.financialTransaction.create({
         data: {
           referenceId: makeReferenceId('TXN'),

@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto';
 import {
   BadRequestException,
   ConflictException,
@@ -18,7 +19,7 @@ import { assertIdentityDocumentRules } from '../shared/enrollment.rules';
 import { CreateWalkInEnrollmentDto } from './dto/create-walk-in-enrollment.dto';
 
 function randomTempPassword(): string {
-  return `Tmp!${Math.random().toString(36).slice(2, 10)}A1`;
+  return `Tmp!${randomBytes(9).toString('base64url')}A1`;
 }
 
 @Injectable()

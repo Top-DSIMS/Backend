@@ -50,6 +50,44 @@ export class EnrollmentActivationService {
     return paid + 1e-9 >= Number(enrollment.lockedPrice);
   }
 
+  /**
+   * Requirements still missing before a registered student can be activated, in
+   * the order the registrar has to resolve them. Empty means eligible.
+   */
+  async activationBlockers(
+    enrollment: NonNullable<
+      Awaited<ReturnType<EnrollmentRepository['findEnrollmentById']>>
+    >,
+  ): Promise<string[]> {
+    const blockers: string[] = [];
+    if (enrollment.documentsStatus !== DocumentVerificationStatus.APPROVED) {
+      blockers.push(
+        'All required enrollment documents must be approved before class wait',
+      );
+    }
+    try {
+      assertEducationGrade(
+        enrollment.licenseCategory,
+        enrollment.traineeProfile.highestGrade,
+      );
+    } catch (err) {
+      blockers.push(
+        err instanceof Error ? err.message : 'Education requirement not met',
+      );
+    }
+    const required = firstPaymentAmount(
+      Number(enrollment.lockedPrice),
+      enrollment.paymentOption,
+    );
+    const paid = await this.getPaidAmount(enrollment.id);
+    if (paid + 1e-9 < required) {
+      blockers.push(
+        `First payment not met. Required ${required.toFixed(2)}, paid ${paid.toFixed(2)}`,
+      );
+    }
+    return blockers;
+  }
+
   async tryActivate(enrollmentId: string, actorUserId?: string) {
     const enrollment = await this.enrollments.findEnrollmentById(enrollmentId);
     if (!enrollment) throw new NotFoundException('Enrollment not found');
@@ -61,30 +99,8 @@ export class EnrollmentActivationService {
         `Cannot move enrollment in status ${enrollment.status} to waiting for class`,
       );
     }
-    if (enrollment.documentsStatus !== DocumentVerificationStatus.APPROVED) {
-      throw new BadRequestException(
-        'All required enrollment documents must be approved before class wait',
-      );
-    }
-
-    try {
-      assertEducationGrade(
-        enrollment.licenseCategory,
-        enrollment.traineeProfile.highestGrade,
-      );
-    } catch (err) {
-      throw new BadRequestException(
-        err instanceof Error ? err.message : 'Education requirement not met',
-      );
-    }
-
-    const required = await this.requiredFirstPayment(enrollmentId);
-    const paid = await this.getPaidAmount(enrollmentId);
-    if (paid + 1e-9 < required) {
-      throw new BadRequestException(
-        `First payment not met. Required ${required.toFixed(2)}, paid ${paid.toFixed(2)}`,
-      );
-    }
+    const [blocker] = await this.activationBlockers(enrollment);
+    if (blocker) throw new BadRequestException(blocker);
 
     const updated = await this.prisma.client.enrollment.update({
       where: { id: enrollmentId },

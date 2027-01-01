@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform, Type } from 'class-transformer';
+import { Type } from 'class-transformer';
 import {
   IsBoolean,
   IsEnum,
@@ -12,6 +12,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+import { QueryBoolean } from '../../../../common/decorators/query-boolean.decorator';
 import { LicenseClass } from '../../../../../prisma/generated/client';
 
 export class ListChecklistsQueryDto {
@@ -21,11 +22,7 @@ export class ListChecklistsQueryDto {
   licenseClass?: LicenseClass;
 
   @ApiPropertyOptional()
-  @IsOptional()
-  @Transform(({ value }) =>
-    value === 'true' ? true : value === 'false' ? false : value,
-  )
-  @IsBoolean()
+  @QueryBoolean()
   isActive?: boolean;
 
   @ApiPropertyOptional()

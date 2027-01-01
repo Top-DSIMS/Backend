@@ -82,6 +82,7 @@ import { WalkInEnrollmentService } from './walk-in/walk-in-enrollment.service';
   ],
   exports: [
     EnrollmentRepository,
+    EnrollmentPaymentService,
     EnrollmentActivationService,
     TraineeProfileService,
     OnlineEnrollmentService,

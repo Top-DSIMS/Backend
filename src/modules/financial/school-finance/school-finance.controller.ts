@@ -13,6 +13,7 @@ import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-r
 import { AuthUser } from '../../../common/decorators/auth-user.decorator';
 import { RequirePermission } from '../../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../../common/guards/permission.guard';
+import { Audit } from '../../../common/interceptors/audit-log.interceptor';
 import type { AuthSession } from '../../../auth/auth.service';
 import { SchoolFinanceService } from './school-finance.service';
 import {
@@ -29,6 +30,7 @@ export class SchoolFinanceController {
   constructor(private readonly finance: SchoolFinanceService) {}
 
   @Post('payments/record')
+  @Audit('PAYMENT')
   @ApiOperation({ summary: 'Record a cash, mobile money or bank payment' })
   @RequirePermission({ resource: 'invoice:admin', action: 'update' })
   record(
@@ -120,6 +122,7 @@ export class SchoolFinanceController {
   }
 
   @Post('refunds')
+  @Audit('PAYMENT')
   @ApiOperation({ summary: 'Record a refund or payment reversal' })
   @RequirePermission({ resource: 'invoice:admin', action: 'update' })
   refund(@Body() dto: CreateRefundDto, @AuthUser() user: AuthSession['user']) {

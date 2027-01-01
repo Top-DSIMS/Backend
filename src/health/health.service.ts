@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
 import * as admin from 'firebase-admin';
 import { PrismaService } from '../prisma/prisma.service';
+import { activeSmtpSettings } from '../modules/mailer/active-smtp.util';
 import { Env } from '../utils/env';
 
 export type CheckStatus = 'ok' | 'degraded' | 'down';
@@ -68,44 +69,41 @@ export class HealthService {
     try {
       await this.prisma.client.$queryRaw`SELECT 1`;
       return { status: 'ok', latencyMs: Date.now() - start };
-    } catch (err) {
+    } catch {
       return {
         status: 'down',
         latencyMs: Date.now() - start,
-        message: err instanceof Error ? err.message : 'Unknown database error',
+        // Public route: driver messages can name hosts and users.
+        message: 'Database is unreachable',
       };
     }
   }
 
   private async checkSmtp(): Promise<ServiceCheck> {
     const start = Date.now();
-    const host = process.env.BREVO_SMTP_HOST?.trim() ?? 'smtp-relay.brevo.com';
-    const port = parseInt(process.env.BREVO_SMTP_PORT ?? '587', 10);
-    const user = process.env.BREVO_SMTP_USERNAME?.trim() ?? '';
-    const pass = process.env.BREVO_SMTP_PASSWORD?.trim() ?? '';
+    const smtp = activeSmtpSettings();
 
-    if (!user || !pass) {
+    if (!smtp) {
       return { status: 'degraded', message: 'SMTP credentials not configured' };
     }
 
     try {
       const transporter = nodemailer.createTransport({
-        host,
-        port,
-        secure: false,
-        auth: { user, pass },
+        host: smtp.host,
+        port: smtp.port,
+        secure: smtp.port === 465,
+        auth: { user: smtp.user, pass: smtp.pass },
         connectionTimeout: 5000,
         greetingTimeout: 5000,
       });
       await transporter.verify();
       transporter.close();
       return { status: 'ok', latencyMs: Date.now() - start };
-    } catch (err) {
+    } catch {
       return {
         status: 'down',
         latencyMs: Date.now() - start,
-        message:
-          err instanceof Error ? err.message : 'SMTP verification failed',
+        message: 'SMTP verification failed',
       };
     }
   }
@@ -142,11 +140,11 @@ export class HealthService {
         latencyMs: Date.now() - start,
         message: `AfroSMS API returned HTTP ${res.status}`,
       };
-    } catch (err) {
+    } catch {
       return {
         status: 'down',
         latencyMs: Date.now() - start,
-        message: err instanceof Error ? err.message : 'AfroSMS unreachable',
+        message: 'AfroSMS unreachable',
       };
     }
   }
@@ -179,13 +177,10 @@ export class HealthService {
         status: 'ok',
         message: 'Credential parseable (app not yet initialized)',
       };
-    } catch (err) {
+    } catch {
       return {
         status: 'down',
-        message:
-          err instanceof Error
-            ? err.message
-            : 'Firebase credential invalid or unparseable',
+        message: 'Firebase credential invalid or unparseable',
       };
     }
   }
@@ -200,7 +195,7 @@ export class HealthService {
 
       if (!hasKey || !hasSecret || !hasBucket) {
         return Promise.resolve({
-          status: 'degraded',
+          status: 'down',
           message:
             'S3 storage — missing AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, or AWS_STORAGE_BUCKET_NAME',
         });
@@ -208,14 +203,14 @@ export class HealthService {
 
       return Promise.resolve({
         status: 'ok',
-        message: `s3 (${Env.awsBucket})`,
+        message: 's3',
       });
     }
 
     // local storage — just confirm the upload path is set
     return Promise.resolve({
       status: 'ok',
-      message: `local (${Env.localUploadPath})`,
+      message: 'local',
     });
   }
 }

@@ -5,7 +5,7 @@ import { SmtpProvider, SmtpSettings } from './smtp.provider';
 /** SendGrid's SMTP relay: the user name is literally `apikey`. */
 @Injectable()
 export class SendgridProvider extends SmtpProvider {
-  protected settings(): SmtpSettings {
+  settings(): SmtpSettings {
     return {
       host: 'smtp.sendgrid.net',
       port: 587,

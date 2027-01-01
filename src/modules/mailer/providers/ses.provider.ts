@@ -5,7 +5,7 @@ import { SmtpProvider, SmtpSettings } from './smtp.provider';
 /** Amazon SES SMTP interface (SMTP credentials, not IAM access keys). */
 @Injectable()
 export class SesProvider extends SmtpProvider {
-  protected settings(): SmtpSettings {
+  settings(): SmtpSettings {
     return {
       host: Env.sesSmtpHost,
       port: 587,

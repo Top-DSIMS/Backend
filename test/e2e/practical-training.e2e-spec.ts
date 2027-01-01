@@ -14,6 +14,7 @@ import { AttendanceService } from '../../src/modules/practical-training/attendan
 import { SchedulingController } from '../../src/modules/practical-training/scheduling/scheduling.controller';
 import { SchedulingService } from '../../src/modules/practical-training/scheduling/scheduling.service';
 import { TrainerController } from '../../src/modules/practical-training/trainers/trainer.controller';
+import { TrainerRatingService } from '../../src/modules/practical-training/trainers/trainer-rating.service';
 import { TrainerService } from '../../src/modules/practical-training/trainers/trainer.service';
 import { PermissionResolverService } from '../../src/modules/permission/permission-resolver.service';
 
@@ -80,6 +81,7 @@ describe('Practical Training Management (e2e-style HTTP)', () => {
       ],
       providers: [
         { provide: TrainerService, useValue: trainerService },
+        { provide: TrainerRatingService, useValue: {} },
         { provide: SchedulingService, useValue: schedulingService },
         { provide: AttendanceService, useValue: attendanceService },
         {
@@ -137,7 +139,7 @@ describe('Practical Training Management (e2e-style HTTP)', () => {
       method: 'POST',
       url: '/practical-training/schedules/sessions',
       payload: {
-        traineeUserId: 'not-a-uuid',
+        traineeUserId: 'not a user id!',
         trainerUserId: UUID_2,
         vehicleId: UUID_3,
         yardId: UUID_4,
@@ -163,6 +165,19 @@ describe('Practical Training Management (e2e-style HTTP)', () => {
     });
     expect(createRes.statusCode).toBe(201);
     expect(schedulingService.createSession).toHaveBeenCalledTimes(1);
+
+    const betterAuthIdRes = await app.inject({
+      method: 'POST',
+      url: '/practical-training/schedules/sessions',
+      payload: {
+        traineeUserId: 'FYlpm4hwUeefywxwm30I7OHa3b6TOVwI',
+        trainerUserId: UUID_2,
+        vehicleId: UUID_3,
+        yardId: UUID_4,
+        startAt: '2026-12-28T09:00:00Z',
+      },
+    });
+    expect(betterAuthIdRes.statusCode).toBe(201);
 
     const checkInRes = await app.inject({
       method: 'POST',

@@ -18,7 +18,7 @@ export interface SmtpSettings {
 export abstract class SmtpProvider implements MailerProvider {
   private transport: Transporter | null = null;
 
-  protected abstract settings(): SmtpSettings;
+  abstract settings(): SmtpSettings;
 
   isConfigured(): boolean {
     const { host, user, pass } = this.settings();

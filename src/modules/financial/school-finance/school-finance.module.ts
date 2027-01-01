@@ -5,6 +5,8 @@ import { OpsNotifyService } from '../../operations/ops-notify.service';
 import { EnrollmentModule } from '../../enrollment/enrollment.module';
 import { InvoiceService } from '../invoice/invoice.service';
 import { FeeCalculatorService } from '../common/fee-calculator.service';
+import { EnrollmentPaymentStatusController } from './enrollment-payment-status.controller';
+import { EnrollmentPaymentStatusService } from './enrollment-payment-status.service';
 import { SchoolFinanceController } from './school-finance.controller';
 import { SchoolFinanceService } from './school-finance.service';
 
@@ -14,9 +16,10 @@ import { SchoolFinanceService } from './school-finance.service';
     NotificationModule,
     forwardRef(() => EnrollmentModule),
   ],
-  controllers: [SchoolFinanceController],
+  controllers: [SchoolFinanceController, EnrollmentPaymentStatusController],
   providers: [
     SchoolFinanceService,
+    EnrollmentPaymentStatusService,
     OpsNotifyService,
     InvoiceService,
     FeeCalculatorService,

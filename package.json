@@ -22,6 +22,7 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:integration": "node --test test/integration/portals.integration.mjs",
     "test:scripts": "jest --config scripts/jest.config.cjs --runInBand",
     "check:permission-metadata": "node scripts/check-permission-guard-metadata.mjs",
     "prisma:generate": "prisma generate --schema=./prisma/schema",

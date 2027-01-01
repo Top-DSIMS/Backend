@@ -932,3 +932,58 @@ None.
 
 - **Frontend:** None.
 - **DevOps/data:** None.
+
+---
+
+## 2027-01-01 — Production fixes for the Registrar and Management portals
+
+- **Team/module:** Backend — auth, enrollment, financial, practical training, operations, learning, documents, notifications
+- **Developer:** Claude Code (agent)
+- **Jira:** N/A
+- **Agent/task:** Fix the backend problems found while integrating the Registrar and Management portals.
+
+### Summary of changes
+
+- **Student identity:** `User.id` (a Better Auth id, not a UUID) is accepted everywhere a user is referenced, and the student profile and enrollment are checked in the database for scheduling, waitlist, accidents and attendance.
+- **Rate limits:** per user, per session and per account instead of one shared limit per IP.
+- **Payments:** registrars see payment status and what still blocks activation, and record money received. Concurrent payments and refunds can no longer exceed the balance. Refunds count earlier refunds. A part payment no longer marks an installment as paid. An account without invoices reads `Unpaid`, not `Paid`.
+- **Documents:** students see only their own, about-them or shared documents (before, any student could read all). Uploads can no longer write outside the upload folder.
+- **Operations:** cancelling a work order releases the vehicle only when nothing else holds it. Transport authority submissions become `SUBMITTED` only after the mail provider accepted the email.
+- **Notifications:** every channel reports `SENT`, `SKIPPED` or `FAILED`. Mail provider is configurable. Password reset works when one is configured.
+- **Hardening:** `/health` returns 503 only for the database or storage and no longer shows driver messages; idempotency keys are per caller and freed after a failed request; audit records no longer keep new passwords or device and access tokens; temporary passwords use a secure generator; `isActive=false` list filters work.
+
+### Files created or modified
+
+- `src/auth`, `src/common`, `src/config`, `src/health`, `src/main.ts`, `src/app.module.ts`, `src/utils`
+- `src/modules/`: `document`, `enrollment`, `financial/school-finance`, `financial/common`, `learning`, `mailer`, `maintenance`, `notification*`, `operations`, `organization` (new), `permission`, `practical-training`, `safety`, `storage`, `transport-authority`, `user`
+- `prisma/schema`, `prisma/seed`, `prisma/generated`, `test/unit`, `test/e2e`, `test/integration` (new), `scripts`, `README.md`, `.env.example`, `docs/postman`
+
+### API / interface changes
+
+- New: `GET /enrollments/:id/payment-status`, `POST /enrollments/:id/payments`, `GET /financial/enrollments/payment-status`, `GET /students`, `GET|PATCH /students/:traineeProfileId`, `GET /branches`, `GET /branches/:id`, `GET /yards`, `GET /learning/exam-attempts`, `GET /documents/:id/download`, `GET /enrollments/:enrollmentId/documents/:documentId/download`, `DELETE /practical-training/trainers/:id`, `POST /practical-training/trainers/ratings`, `GET /practical-training/trainers/ratings/summary`, `GET /practical-training/trainers/:id/ratings`, `GET|PATCH /users/me/preferences`.
+- Changed: `/health` status code (above). `PATCH /maintenance/work-orders/:id` refuses `COMPLETED` and `CLEARED`; use the `complete` and `clear` routes. Emailing a submission answers 503 without a mail provider and 502 when it refuses the message. `POST /notifications/bulk` returns per-channel results.
+
+### Database changes
+
+- Migration `20270101090000_production_backend_fixes`: email delivery columns on transport authority submissions, one rating per student and session, new permissions and grants. The unique rating index fails if duplicates already exist; check before deploying.
+- Permission and bundle seeds updated to match.
+
+### Tests executed and results
+
+- `pnpm type:check`, `pnpm build`, `pnpm format:check`, `pnpm check:permission-metadata`, `prisma validate` — passed. `pnpm lint:check` — 0 errors, 105 warnings.
+- `pnpm test` — passed (54 suites, 335 tests). `pnpm test:scripts` — passed (9 tests).
+- `pnpm test:integration` (new; built server, isolated PostgreSQL 16, migrations and seed applied from scratch) — passed (15 tests).
+- `pnpm test:e2e` — 9 of 10 suites and 37 of 38 tests passed. `financial.e2e-spec.ts` fails because Jest cannot load the ESM build of `better-auth`; it failed before this work too. Its endpoint is covered by the integration suite.
+- One e2e assertion changed: `not-a-uuid` is no longer an invalid user id, so the test now sends a malformed id.
+
+### Outstanding issues / blockers
+
+- Better Auth's public sign-up route gives new accounts the `STAFF` bundle and ignores the registration setting. `POST /auth/register` always answers 400 (was so before this work). Both wait for a decision on who may register staff.
+- Service-ready hours are not reported: no working-hours rule is defined.
+- Only platform and super admins can remove trainers. Two-factor sign-in is not implemented.
+- Real email, SMS, push, S3 and payment gateways were not exercised.
+
+### Integration notes for other teams
+
+- **Frontend:** use the endpoints above. Students need availability on file before a session can be booked. The forgot-password form calls an older route and there is no reset page yet.
+- **DevOps/data:** set `CORS_ORIGINS` and `TRUST_PROXY`; run `npx prisma migrate deploy`; keep `LOCAL_UPLOAD_PATH` on a persistent volume or use S3. See `README.md` and `.env.example`.
