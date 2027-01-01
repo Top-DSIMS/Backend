@@ -1086,3 +1086,92 @@ None.
 
 - **Frontend:** None.
 - **DevOps/data:** confirm that `npx prisma migrate deploy` and the seed ran on the Render database. Set `REDIS_HOST` only when a Redis instance exists. Code that injects a queue needs `REDIS_HOST` to be set.
+
+---
+
+## 2027-01-01 — Safe first super admin and staff role in the user list
+
+- **Team/module:** Backend — `prisma/seed`, `src/modules/user`
+- **Developer:** agent
+- **Jira:** N/A
+- **Agent/task:** Prepare the first production sign-in and support staff account creation in the admin portal.
+
+### Summary of changes
+
+- With `NODE_ENV=production` the seed refuses to create a super admin without `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD`, or with the development password. Before, it silently used the public default password.
+- The address is stored and looked up in lower case. An address that belongs to another account is reported and left unchanged. The seed no longer prints the address.
+- User lists include the staff role.
+
+### Files created or modified
+
+- `prisma/seed/super-admin.seed.ts`, `src/modules/user/user.repository.ts`, `.env.example`, `README.md`
+- `test/unit/prisma/seed/super-admin.seed.spec.ts` (new)
+
+### API / interface changes
+
+- `GET /users` and `GET /admins/users`: each row has `authorityBundle: { name, slug } | null`.
+
+### Database changes
+
+- None. Seed behaviour as above.
+
+### Tests executed and results
+
+- `pnpm test` — passed (58 suites, 373 tests), run on the combined working tree with the entries dated the same day.
+- `pnpm type:check`, `pnpm format:check`, `pnpm check:permission-metadata` — passed. `pnpm lint:check` — 0 errors, 105 warnings.
+- `pnpm build` — passed.
+- E2E and integration suites were not run. The seed was not run against a real PostgreSQL in this verification pass.
+
+### Outstanding issues / blockers
+
+- Trainers created with `POST /practical-training/trainers` have no password and cannot sign in. Trainers created with `POST /admins/users` can sign in but have no trainer profile until one is added with `userId`.
+- Running the full seed again resets starter packages, the promo code, currencies, provider settings and starter lessons.
+
+### Integration notes for other teams
+
+- **Frontend:** show `authorityBundle.name` as the role; `role` is `USER` for all non-admin staff.
+- **DevOps/data:** see "First super admin" in `README.md`.
+
+---
+
+## 2027-01-01 — Admin-only account administration and unit test timeout
+
+- **Team/module:** Backend — `src/modules/admin`, `test`
+- **Developer:** agent
+- **Jira:** N/A
+- **Agent/task:** Stop non-admins from changing their own access, and stop a slow machine from failing the pre-push unit tests.
+
+### Summary of changes
+
+- Changing a role, assigning custom roles, changing status, verifying an email and restoring an account now require an admin in the service. The permission layer lets everyone update their own user record, so it did not cover these on its own.
+- The unit test timeout is 30 seconds instead of the 5 second default. The attendance QR code test timed out once during a pre-push run that took 662 seconds; alone it passes in 390 ms.
+
+### Files created or modified
+
+- `src/modules/admin/admin-user.controller.ts`, `src/modules/admin/admin-user.service.ts`
+- `test/integration/portals.integration.mjs`, `test/jest-unit.json`
+- `test/unit/modules/admin/account-administration.spec.ts` (new)
+
+### API / interface changes
+
+- The role, custom roles, status, email verification and restore operations under `/admins/users/:id` answer 403 to non-admins, including on their own account. Request and response shapes are unchanged.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `pnpm test` — passed (58 suites, 373 tests), run on the combined working tree with the entries dated the same day.
+- `pnpm type:check`, `pnpm format:check`, `pnpm check:permission-metadata` — passed. `pnpm lint:check` — 0 errors, 105 warnings.
+- `pnpm build` — passed.
+- E2E and integration suites were not run, so the new integration assertions are unverified.
+
+### Outstanding issues / blockers
+
+- None.
+
+### Integration notes for other teams
+
+- **Frontend:** offer these account actions to admins only.
+- **DevOps/data:** None.

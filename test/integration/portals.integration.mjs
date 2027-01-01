@@ -348,6 +348,15 @@ test('only an admin creates staff accounts', async () => {
       body('sneaky', { role: 'ADMIN' }),
     );
     await expectStatus(403, who, 'POST', '/admins', { userId: users[who] });
+    // Everyone may update their own record, but never their own access.
+    const self = `/admins/users/${users[who]}`;
+    await expectStatus(403, who, 'PATCH', `${self}/role`, { role: 'ADMIN' });
+    await expectStatus(403, who, 'POST', `${self}/roles`, {
+      customRoleIds: [crypto.randomUUID()],
+    });
+    await expectStatus(403, who, 'PATCH', `${self}/status`, {
+      status: 'ACTIVE',
+    });
     await expectStatus(
       403,
       who,

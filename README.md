@@ -130,6 +130,8 @@ pnpm prisma:push
 
 Migration `20270101090000_production_backend_fixes` adds the email delivery columns, the one-rating-per-student-and-session rule and the new permissions. It grants those permissions itself; re-running the seed is not required.
 
+**First super admin:** with `NODE_ENV=production`, `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` set, and after `pnpm build` and the migrations, run `node dist/prisma/seed/main.js` once. It never deletes rows and never changes an existing account's password, but it does reset the starter packages, promo code, currencies, provider settings and starter lessons to their defaults, so do not run it again after editing those. With any other `NODE_ENV` it also creates demo users with public passwords. Remove `SUPER_ADMIN_PASSWORD` afterwards and create all other staff from the admin portal.
+
 **Uploads:** with `STORAGE_TYPE=local`, mount a persistent volume at `LOCAL_UPLOAD_PATH` or files disappear on redeploy. Use `STORAGE_TYPE=s3` when running more than one instance.
 
 ### Run

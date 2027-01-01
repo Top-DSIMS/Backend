@@ -42,5 +42,6 @@
     }
   },
   "workerIdleMemoryLimit": "512MB",
+  "testTimeout": 30000,
   "testEnvironment": "node"
 }

@@ -52,6 +52,7 @@ export class UserRepository {
         orderBy,
         omit: SENSITIVE_USER_FIELDS,
         include: {
+          authorityBundle: { select: { name: true, slug: true } },
           customRoles: {
             include: { customRole: true },
           },
