@@ -14,6 +14,12 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { generateReferenceId } from '../../utils/reference-id';
 import { OpsNotifyService } from '../operations/ops-notify.service';
 import {
+  applyVehicleState,
+  findVehicleBlocker,
+  OPEN_WORK_ORDER_STATUSES,
+  stateAfterCancelledWorkOrder,
+} from '../operations/vehicle-availability.util';
+import {
   CompleteWorkOrderDto,
   CreateMaintenanceRecordDto,
   CreateWorkOrderDto,
@@ -50,6 +56,15 @@ export class MaintenanceService {
     }
 
     return this.prisma.client.$transaction(async (tx) => {
+      const vehicle = await tx.vehicle.findUnique({
+        where: { id: input.vehicleId },
+      });
+      if (!vehicle || vehicle.deletedAt) {
+        throw new NotFoundException('Vehicle not found');
+      }
+      if (vehicle.status === VehicleStatus.RETIRED) {
+        throw new ConflictException('Vehicle is retired');
+      }
       const referenceId = await generateReferenceId(
         tx as unknown as typeof this.prisma.client,
         'workOrder',
@@ -69,9 +84,6 @@ export class MaintenanceService {
         },
       });
 
-      const vehicle = await tx.vehicle.findUnique({
-        where: { id: input.vehicleId },
-      });
       await tx.vehicle.update({
         where: { id: input.vehicleId },
         data: {
@@ -79,20 +91,18 @@ export class MaintenanceService {
           statusSubstate: VehicleSubstatus.IN_WORKSHOP,
         },
       });
-      if (vehicle) {
-        await tx.vehicleStatusHistory.create({
-          data: {
-            vehicleId: input.vehicleId,
-            fromStatus: vehicle.status,
-            toStatus: VehicleStatus.OUT_OF_SERVICE,
-            fromSubstate: vehicle.statusSubstate,
-            toSubstate: VehicleSubstatus.IN_WORKSHOP,
-            reason: input.description ?? 'Maintenance work order opened',
-            actorUserId: input.createdById,
-            isSystem: !input.createdById,
-          },
-        });
-      }
+      await tx.vehicleStatusHistory.create({
+        data: {
+          vehicleId: input.vehicleId,
+          fromStatus: vehicle.status,
+          toStatus: VehicleStatus.OUT_OF_SERVICE,
+          fromSubstate: vehicle.statusSubstate,
+          toSubstate: VehicleSubstatus.IN_WORKSHOP,
+          reason: input.description ?? 'Maintenance work order opened',
+          actorUserId: input.createdById,
+          isSystem: !input.createdById,
+        },
+      });
       return workOrder;
     });
   }
@@ -147,17 +157,61 @@ export class MaintenanceService {
     return row;
   }
 
-  async updateWorkOrder(id: string, dto: UpdateWorkOrderDto) {
-    await this.getWorkOrder(id);
-    return this.prisma.client.workOrder.update({
-      where: { id },
-      data: {
-        status: dto.status,
-        workshopName: dto.workshopName,
-        serviceProvider: dto.serviceProvider,
-        description: dto.description,
-        actualCost: dto.actualCost,
-      },
+  /**
+   * Edits an open work order. Completing and clearing have their own endpoints
+   * because they require a service record and an inspection. Cancelling releases
+   * the vehicle unless something else still holds it.
+   */
+  async updateWorkOrder(
+    id: string,
+    dto: UpdateWorkOrderDto,
+    actorUserId: string,
+  ) {
+    if (dto.status === WorkOrderStatus.COMPLETED) {
+      throw new BadRequestException(
+        'Use the complete action to finish a work order',
+      );
+    }
+    if (dto.status === WorkOrderStatus.CLEARED) {
+      throw new BadRequestException(
+        'Use the clear action to return the vehicle to training',
+      );
+    }
+    const existing = await this.getWorkOrder(id);
+
+    return this.prisma.client.$transaction(async (tx) => {
+      // The status condition makes a concurrent complete/cancel lose cleanly.
+      const { count } = await tx.workOrder.updateMany({
+        where: { id, status: { in: OPEN_WORK_ORDER_STATUSES } },
+        data: {
+          status: dto.status,
+          workshopName: dto.workshopName,
+          serviceProvider: dto.serviceProvider,
+          description: dto.description,
+          actualCost: dto.actualCost,
+        },
+      });
+      if (count === 0) {
+        throw new ConflictException('Work order is already closed');
+      }
+      if (dto.status === WorkOrderStatus.CANCELLED) {
+        const state = await stateAfterCancelledWorkOrder(
+          tx,
+          existing.vehicleId,
+          id,
+        );
+        await applyVehicleState(
+          tx,
+          existing.vehicleId,
+          state,
+          `Work order ${existing.referenceId} cancelled`,
+          actorUserId,
+        );
+      }
+      return tx.workOrder.findUniqueOrThrow({
+        where: { id },
+        include: { vehicle: true },
+      });
     });
   }
 
@@ -167,10 +221,7 @@ export class MaintenanceService {
     actorUserId: string,
   ) {
     const workOrder = await this.getWorkOrder(id);
-    if (
-      workOrder.status === WorkOrderStatus.CLEARED ||
-      workOrder.status === WorkOrderStatus.CANCELLED
-    ) {
+    if (!OPEN_WORK_ORDER_STATUSES.includes(workOrder.status)) {
       throw new ConflictException('Work order is already closed');
     }
 
@@ -187,14 +238,17 @@ export class MaintenanceService {
     );
 
     await this.prisma.client.$transaction(async (tx) => {
-      await tx.workOrder.update({
-        where: { id },
+      const { count } = await tx.workOrder.updateMany({
+        where: { id, status: { in: OPEN_WORK_ORDER_STATUSES } },
         data: {
           status: WorkOrderStatus.COMPLETED,
           completedAt: new Date(),
           actualCost: dto.cost ?? workOrder.actualCost,
         },
       });
+      if (count === 0) {
+        throw new ConflictException('Work order is already closed');
+      }
       await tx.maintenanceRecord.create({
         data: {
           referenceId: recordRef,
@@ -214,7 +268,6 @@ export class MaintenanceService {
       await tx.vehicle.update({
         where: { id: workOrder.vehicleId },
         data: {
-          statusSubstate: VehicleSubstatus.NEEDS_INSPECTION,
           lastServiceDate: serviceDate,
           lastServiceOdo: dto.odometerAtService,
           nextServiceDueDate: dto.nextDueDate
@@ -223,6 +276,18 @@ export class MaintenanceService {
           nextServiceDueOdo: dto.nextDueOdo,
         },
       });
+      await applyVehicleState(
+        tx,
+        workOrder.vehicleId,
+        {
+          status: VehicleStatus.OUT_OF_SERVICE,
+          statusSubstate:
+            (await findVehicleBlocker(tx, workOrder.vehicleId)) ??
+            VehicleSubstatus.NEEDS_INSPECTION,
+        },
+        `Work order ${workOrder.referenceId} completed`,
+        actorUserId,
+      );
     });
 
     const reviewers = await this.notify.registrarAndManagementIds();
@@ -255,8 +320,8 @@ export class MaintenanceService {
     }
 
     await this.prisma.client.$transaction(async (tx) => {
-      await tx.workOrder.update({
-        where: { id },
+      const { count } = await tx.workOrder.updateMany({
+        where: { id, status: WorkOrderStatus.COMPLETED },
         data: {
           status: WorkOrderStatus.CLEARED,
           clearedAt: new Date(),
@@ -265,28 +330,28 @@ export class MaintenanceService {
           inspectedById: actorUserId,
         },
       });
+      if (count === 0) {
+        throw new ConflictException('Work order is already closed');
+      }
       await tx.maintenanceRecord.updateMany({
         where: { workOrderId: id },
         data: { clearedById: actorUserId },
       });
-      await tx.vehicle.update({
-        where: { id: workOrder.vehicleId },
-        data: {
-          status: VehicleStatus.ACTIVE,
-          statusSubstate: VehicleSubstatus.AVAILABLE,
-        },
+      const blocker = await findVehicleBlocker(tx, workOrder.vehicleId, {
+        workOrderId: id,
       });
-      await tx.vehicleStatusHistory.create({
-        data: {
-          vehicleId: workOrder.vehicleId,
-          fromStatus: VehicleStatus.OUT_OF_SERVICE,
-          toStatus: VehicleStatus.ACTIVE,
-          fromSubstate: VehicleSubstatus.NEEDS_INSPECTION,
-          toSubstate: VehicleSubstatus.AVAILABLE,
-          reason: 'Maintenance inspected and cleared',
-          actorUserId,
-        },
-      });
+      await applyVehicleState(
+        tx,
+        workOrder.vehicleId,
+        blocker
+          ? { status: VehicleStatus.OUT_OF_SERVICE, statusSubstate: blocker }
+          : {
+              status: VehicleStatus.ACTIVE,
+              statusSubstate: VehicleSubstatus.AVAILABLE,
+            },
+        'Maintenance inspected and cleared',
+        actorUserId,
+      );
     });
     return this.getWorkOrder(id);
   }

@@ -30,6 +30,9 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'enrollment:students', actions: ['read', 'list', 'update'] },
+      { resource: 'organization:branches', actions: ['read', 'list'] },
+      { resource: 'training:ratings', actions: ['read', 'list'] },
       {
         resource: 'system:users',
         actions: ['create', 'read', 'update', 'delete', 'list'],
@@ -56,7 +59,10 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'document:folders',
         actions: ['create', 'read', 'update', 'delete', 'list'],
       },
-      { resource: 'notification:inbox', actions: ['read', 'list', 'create'] },
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'create', 'update'],
+      },
       { resource: 'page:admin', actions: ['read'] },
       {
         resource: 'report:dashboard',
@@ -345,6 +351,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'training:ratings', actions: ['create'] },
       {
         resource: 'enrollment:profile',
         actions: ['read', 'update', 'create'],
@@ -566,6 +573,8 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'enrollment:students', actions: ['read', 'list', 'update'] },
+      { resource: 'organization:branches', actions: ['read', 'list'] },
       {
         resource: 'enrollment:walk-in',
         actions: ['create', 'read', 'list'],
@@ -628,7 +637,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'notification:inbox',
-        actions: ['read', 'list', 'create'],
+        actions: ['read', 'list', 'create', 'update'],
       },
       {
         resource: 'system:users',
@@ -722,6 +731,9 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'enrollment:students', actions: ['read', 'list', 'update'] },
+      { resource: 'organization:branches', actions: ['read', 'list'] },
+      { resource: 'training:ratings', actions: ['read', 'list'] },
       {
         resource: 'notification:inbox',
         actions: ['read', 'list', 'update'],

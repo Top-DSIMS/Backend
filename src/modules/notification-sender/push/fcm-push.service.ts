@@ -44,6 +44,10 @@ export class FcmPushService implements OnModuleInit {
     }
   }
 
+  isConfigured(): boolean {
+    return this.app !== null;
+  }
+
   async send(
     fcmToken: string,
     title: string,
@@ -51,11 +55,7 @@ export class FcmPushService implements OnModuleInit {
     data?: Record<string, string>,
   ): Promise<void> {
     if (!this.app) {
-      this.logger.warn(
-        'FCM push skipped — Firebase not initialized',
-        this.context,
-      );
-      return;
+      throw new Error('FCM push is not configured');
     }
 
     try {

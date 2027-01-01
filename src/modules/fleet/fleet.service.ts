@@ -5,16 +5,18 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import {
-  AccidentReportStatus,
   CustodyStatus,
   Prisma,
   VehicleStatus,
   VehicleSubstatus,
-  WorkOrderStatus,
 } from '../../../prisma/generated/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { generateReferenceId } from '../../utils/reference-id';
 import { OpsNotifyService } from '../operations/ops-notify.service';
+import {
+  OPEN_ACCIDENT_STATUSES,
+  OPEN_WORK_ORDER_STATUSES,
+} from '../operations/vehicle-availability.util';
 import { evaluateFleetEligibility, toMdVehicleStatus } from './fleet.rules';
 import {
   AssignVehicleDto,
@@ -25,19 +27,6 @@ import {
   ReplaceVehicleDto,
   UpdateVehicleDto,
 } from './dto/fleet.dto';
-
-const OPEN_WORK_ORDERS: WorkOrderStatus[] = [
-  WorkOrderStatus.OPENED,
-  WorkOrderStatus.DIAGNOSED,
-  WorkOrderStatus.APPROVED,
-  WorkOrderStatus.IN_PROGRESS,
-];
-
-const OPEN_ACCIDENTS: AccidentReportStatus[] = [
-  AccidentReportStatus.SUBMITTED,
-  AccidentReportStatus.UNDER_REVIEW,
-  AccidentReportStatus.CONFIRMED,
-];
 
 @Injectable()
 export class FleetService {
@@ -218,10 +207,10 @@ export class FleetService {
         orderBy: { inspectedAt: 'desc' },
       }),
       this.prisma.client.workOrder.count({
-        where: { vehicleId, status: { in: OPEN_WORK_ORDERS } },
+        where: { vehicleId, status: { in: OPEN_WORK_ORDER_STATUSES } },
       }),
       this.prisma.client.accidentReport.count({
-        where: { vehicleId, status: { in: OPEN_ACCIDENTS } },
+        where: { vehicleId, status: { in: OPEN_ACCIDENT_STATUSES } },
       }),
     ]);
 

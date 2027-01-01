@@ -3,6 +3,8 @@ import { AuthModule } from '../../auth/auth.module';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { PermissionModule } from '../permission/permission.module';
 import { FinancialLedgerOpsModule } from '../financial/financial-ledger-ops.module';
+import { DocumentModule } from '../document/document.module';
+import { StorageModule } from '../storage/storage.module';
 import { LearningModule } from '../learning/learning.module';
 import { NotificationModule } from '../notification/notification.module';
 import { OpsNotifyService } from '../operations/ops-notify.service';
@@ -19,6 +21,7 @@ import { OnlineEnrollmentService } from './online/online-enrollment.service';
 import { EnrollmentPaymentService } from './payments/enrollment-payment.service';
 import { EnrollmentPricingController } from './pricing/enrollment-pricing.controller';
 import { EnrollmentPricingService } from './pricing/enrollment-pricing.service';
+import { StudentController } from './profile/student.controller';
 import { TraineeProfileController } from './profile/trainee-profile.controller';
 import { TraineeProfileService } from './profile/trainee-profile.service';
 import { PromoController } from './promos/promo.controller';
@@ -44,9 +47,12 @@ import { WalkInEnrollmentService } from './walk-in/walk-in-enrollment.service';
     FinancialLedgerOpsModule,
     forwardRef(() => LearningModule),
     NotificationModule,
+    DocumentModule,
+    StorageModule,
   ],
   controllers: [
     TraineeProfileController,
+    StudentController,
     TrainingPackageController,
     OnlineEnrollmentController,
     WalkInEnrollmentController,

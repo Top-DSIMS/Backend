@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import {
   BadRequestException,
   ForbiddenException,
@@ -9,6 +10,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { DsimsOperationalRole } from '../../prisma/generated/client';
+import { maskEmail } from '../common/utils/mask-email.util';
 import { LoggerService } from '../logger/logger.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { generateReferenceId } from '../utils/reference-id';
@@ -104,6 +106,11 @@ export interface AuthSession {
 
 @Injectable()
 export class AuthService {
+  private readonly pendingSessions = new Map<
+    string,
+    Promise<AuthSession | null>
+  >();
+
   constructor(
     @Inject(AUTH_INSTANCE) private readonly auth: AuthInstance,
     private readonly logger: LoggerService,
@@ -129,7 +136,7 @@ export class AuthService {
       });
     } catch (err) {
       this.logger.error(
-        `Sign-up failed for ${body.email}: ${err instanceof Error ? err.message : String(err)}`,
+        `Sign-up failed for ${maskEmail(body.email)}: ${err instanceof Error ? err.message : String(err)}`,
         undefined,
         'AuthService',
       );
@@ -148,7 +155,7 @@ export class AuthService {
       throw new Error('Could not obtain session token from sign-up response');
     }
     const accessToken = await fetchAccessToken(this.auth, sessionToken);
-    this.logger.log(`User registered: ${user.email}`, 'AuthService');
+    this.logger.log(`User registered: ${user.id}`, 'AuthService');
 
     const fullUser = await this.authUserLoader.getAuthUserById(user.id);
     if (!fullUser) {
@@ -172,7 +179,7 @@ export class AuthService {
       })
       .catch((err) =>
         this.logger.error(
-          `Welcome notification failed for ${user.email}: ${String(err)}`,
+          `Welcome notification failed for ${user.id}: ${String(err)}`,
           undefined,
           'AuthService',
         ),
@@ -307,7 +314,10 @@ export class AuthService {
         returnHeaders: true,
       });
     } catch (err) {
-      this.logger.warn(`Failed login attempt: ${body.email}`, 'AuthService');
+      this.logger.warn(
+        `Failed login attempt: ${maskEmail(body.email)}`,
+        'AuthService',
+      );
       throw toHttpException(err);
     }
 
@@ -323,6 +333,16 @@ export class AuthService {
       throw new Error('Could not obtain session token from sign-in response');
     }
 
+    const fullUser = await this.authUserLoader.getAuthUserById(user.id);
+    if (!fullUser) {
+      await this.auth.api
+        .signOut({
+          headers: new Headers({ Authorization: `Bearer ${sessionToken}` }),
+        })
+        .catch(() => undefined);
+      throw new ForbiddenException('This account is not active');
+    }
+
     if (body.fcmToken) {
       await this.prisma.client.user.update({
         where: { id: user.id },
@@ -331,12 +351,7 @@ export class AuthService {
     }
 
     const accessToken = await fetchAccessToken(this.auth, sessionToken);
-    this.logger.log(`Successful login: ${user.email}`, 'AuthService');
-
-    const fullUser = await this.authUserLoader.getAuthUserById(user.id);
-    if (!fullUser) {
-      throw new Error('User not found after sign-in');
-    }
+    this.logger.log(`Successful login: ${user.id}`, 'AuthService');
 
     return {
       data: {
@@ -359,7 +374,27 @@ export class AuthService {
     return result.headers;
   }
 
-  async getSession(headers: Headers): Promise<AuthSession | null> {
+  /**
+   * Loads the session and its user. A dashboard opens with a burst of parallel
+   * requests carrying the same credentials; those share one in-flight lookup.
+   * Nothing is kept once it settles, so revocation still applies immediately.
+   */
+  getSession(headers: Headers): Promise<AuthSession | null> {
+    const key = createHash('sha256')
+      .update(
+        `${headers.get('authorization') ?? ''}\n${headers.get('cookie') ?? ''}`,
+      )
+      .digest('hex');
+    const pending = this.pendingSessions.get(key);
+    if (pending) return pending;
+    const lookup = this.loadSession(headers).finally(() =>
+      this.pendingSessions.delete(key),
+    );
+    this.pendingSessions.set(key, lookup);
+    return lookup;
+  }
+
+  private async loadSession(headers: Headers): Promise<AuthSession | null> {
     const session = await this.auth.api.getSession({ headers });
     if (!session?.session?.userId) return null;
     const dbUser = await this.authUserLoader.getAuthUserById(

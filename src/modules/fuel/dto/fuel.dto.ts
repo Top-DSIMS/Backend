@@ -9,6 +9,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { IsUserId } from '../../../common/decorators/is-user-id.decorator';
 
 export class GenerateWeeklyAllocationsDto {
   @ApiPropertyOptional()
@@ -26,7 +27,7 @@ export class GenerateWeeklyAllocationsDto {
 
 export class CreateFuelAllocationDto {
   @ApiProperty()
-  @IsUUID()
+  @IsUserId()
   trainerUserId: string;
 
   @ApiPropertyOptional()

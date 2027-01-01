@@ -842,3 +842,48 @@ None.
 
 - **Frontend:** Trainers request fuel in the app; payment is handled by the company. Attendance and accident screens can omit GPS for now.
 - **DevOps/data:** Apply `20261230190000_skip_gps_required`.
+
+---
+
+## 2027-01-01 — Fix pre-commit lint-staged failures
+
+- **Team/module:** Backend — practical-training / tooling
+- **Developer:** Antigravity (agent)
+- **Jira:** N/A
+- **Agent/task:** Fix ESLint parse error and Prettier SIGKILL blocking `git commit` pre-commit hook.
+
+### Summary of changes
+
+- Removed the stray `},` in `src/modules/practical-training/trainers/trainer.service.ts` around the `Prisma.TrainerProfileInclude` object literal.
+- Added `.prettierignore` to exclude `prisma/generated/`, `dist/`, `coverage/`, `node_modules/`, and `uploads/` so `lint-staged` Prettier runs do not process generated Prisma client files and get `SIGKILL`ed.
+
+### Files created or modified
+
+- `src/modules/practical-training/trainers/trainer.service.ts`
+- `.prettierignore` (created)
+- `docs/agent-work-log.md`
+
+### API / interface changes
+
+- None.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `NODE_OPTIONS=--max-old-space-size=4096 pnpm type:check` — passed (default 2GB heap OOMed).
+- `pnpm format:check` — passed.
+- `pnpm test -- test/unit/modules/practical-training/trainer.service.spec.ts` — passed (1 suite, 8 tests).
+- `pnpm lint-staged` — passed (227 staged files, Prettier + ESLint).
+- `pnpm lint:check` across the entire repo OOMed at the default 2GB heap limit; `npx eslint src/modules/practical-training/trainers/trainer.service.ts` passed.
+
+### Outstanding issues / blockers
+
+- Full-repo `pnpm type:check` and `pnpm lint:check` require `NODE_OPTIONS=--max-old-space-size=4096` due to the size of the codebase and generated Prisma types.
+
+### Integration notes for other teams
+
+- **Frontend:** None.
+- **DevOps/data:** None.

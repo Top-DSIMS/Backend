@@ -21,7 +21,38 @@ function splitName(name: string): { firstName: string; lastName: string } {
   return { firstName, lastName };
 }
 
-export function createAuth(prismaInstance: PrismaClient) {
+/**
+ * Link placed in the email: the portal page when `PASSWORD_RESET_URL` is set,
+ * otherwise Better Auth's own callback (which redirects to the `redirectTo` the
+ * client supplied, limited to trusted origins).
+ */
+function passwordResetLink(defaultUrl: string, token: string): string {
+  if (!Env.passwordResetUrl) return defaultUrl;
+  const link = new URL(Env.passwordResetUrl);
+  link.searchParams.set('token', token);
+  return link.toString();
+}
+
+/** Sends the reset link. Absent when no mail provider is configured. */
+export type SendPasswordResetEmail = (params: {
+  email: string;
+  name: string;
+  url: string;
+}) => void;
+
+const PASSWORD_RESET_TTL_SECONDS = 30 * 60;
+
+const LOCAL_ORIGINS = [
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:3002',
+  'http://localhost:3003',
+];
+
+export function createAuth(
+  prismaInstance: PrismaClient,
+  sendPasswordResetEmail?: SendPasswordResetEmail,
+) {
   return betterAuth({
     database: prismaAdapter(prismaInstance, { provider: 'postgresql' }),
     secret: Env.authSecret,
@@ -29,13 +60,30 @@ export function createAuth(prismaInstance: PrismaClient) {
     basePath: '/api/v1/auth/better-auth',
     trustedOrigins: [
       Env.authBaseUrl,
-      'http://localhost:3000',
-      'http://localhost:3001',
-      'http://localhost:3002',
-      'http://localhost:3003',
+      ...(isProduction ? [] : LOCAL_ORIGINS),
       ...Env.corsOrigins,
     ],
-    emailAndPassword: { enabled: true },
+    // Limits are enforced in BetterAuthRateLimitService. The built-in limiter keys on
+    // IP alone (3 sign-ins per 10s), which locks out everyone behind the portal proxy.
+    rateLimit: { enabled: false },
+    emailAndPassword: {
+      enabled: true,
+      resetPasswordTokenExpiresIn: PASSWORD_RESET_TTL_SECONDS,
+      revokeSessionsOnPasswordReset: true,
+      // Left undefined without a mail provider, so the endpoint answers
+      // "Reset password isn't enabled" instead of promising an email.
+      ...(sendPasswordResetEmail && {
+        sendResetPassword: async ({ user, url, token }) => {
+          // Not awaited: response time and status must not reveal whether the
+          // address has an account.
+          sendPasswordResetEmail({
+            email: user.email,
+            name: user.name,
+            url: passwordResetLink(url, token),
+          });
+        },
+      }),
+    },
     plugins: [
       bearer(),
       jwt({

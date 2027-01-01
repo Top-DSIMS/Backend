@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Header,
   HttpCode,
   HttpStatus,
   Param,
@@ -33,6 +34,7 @@ import {
   UploadBody,
   UploadedFiles,
 } from '../../common/decorators/uploaded-files.decorator';
+import { toFileDownload } from '../../common/utils/file-download.util';
 import { Audit } from '../../common/interceptors/audit-log.interceptor';
 import { FileUploadInterceptor } from '../../common/interceptors/file-upload.interceptor';
 import type { AuthSession } from '../../auth/auth.service';
@@ -214,6 +216,34 @@ export class DocumentController {
   })
   getVersions(@Param('id') id: string, @AuthUser() user: AuthSession['user']) {
     return this.documentService.getVersions(id, user.id);
+  }
+
+  @Get(':id/download')
+  @Header('X-Content-Type-Options', 'nosniff')
+  @Header('Cache-Control', 'private, no-store')
+  @ApiOperation({
+    summary: 'Download the latest version of a document, or a named version',
+  })
+  @ApiParam({ name: 'id', description: 'Document UUID' })
+  @ApiQuery({ name: 'versionId', required: false })
+  @ApiOkResponse({ description: 'The file, sent as an attachment' })
+  @ApiNotFoundResponse({ description: 'Document or stored file not found' })
+  @RequirePermission({
+    resource: 'document:files',
+    action: 'download',
+    resourceIdParam: 'id',
+  })
+  async download(
+    @Param('id') id: string,
+    @AuthUser() user: AuthSession['user'],
+    @Query('versionId') versionId?: string,
+  ) {
+    const { file, fileName } = await this.documentService.download(
+      id,
+      user.id,
+      versionId,
+    );
+    return toFileDownload(file, fileName);
   }
 
   @Get(':id/shares')

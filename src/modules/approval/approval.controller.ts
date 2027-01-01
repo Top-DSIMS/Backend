@@ -17,6 +17,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { queryInt } from '../../common/utils/query-int.util';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
@@ -82,9 +83,8 @@ export class ApprovalController {
     @Query('dateFrom') dateFrom?: string,
     @Query('dateTo') dateTo?: string,
   ) {
-    const limitNum =
-      limit != null ? Math.min(Math.max(1, Number(limit)), 100) : 20;
-    const offsetNum = offset != null ? Math.max(0, Number(offset)) : 0;
+    const limitNum = queryInt(limit, { min: 1, max: 100 }) ?? 20;
+    const offsetNum = queryInt(offset) ?? 0;
     return this.approvalService.findAll(
       {
         requesterId,

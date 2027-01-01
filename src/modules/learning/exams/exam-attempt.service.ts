@@ -18,7 +18,10 @@ import {
   EXAM_ATTEMPT_REFERENCE_PREFIX,
 } from '../shared/learning.constants';
 import { LearningAccessService } from '../shared/learning-access.service';
-import { ListExamAttemptsQueryDto } from './dto/list-exam-attempts-query.dto';
+import {
+  ListAllExamAttemptsQueryDto,
+  ListExamAttemptsQueryDto,
+} from './dto/list-exam-attempts-query.dto';
 import { SubmitExamAttemptDto } from './dto/submit-exam-attempt.dto';
 import { OpsNotifyService } from '../../operations/ops-notify.service';
 
@@ -568,6 +571,64 @@ export class ExamAttemptService {
     return {
       traineeProfileId: target.id,
       ...result,
+    };
+  }
+
+  /** Staff list of attempts across trainees, newest first. */
+  async listAll(query: ListAllExamAttemptsQueryDto) {
+    const limit = Math.min(query.limit ?? 20, 100);
+    const offset = query.offset ?? 0;
+    const where: Prisma.ExamAttemptWhereInput = {
+      ...(query.traineeProfileId
+        ? { traineeProfileId: query.traineeProfileId }
+        : {}),
+      ...(query.examId ? { examId: query.examId } : {}),
+      ...(query.status ? { status: query.status } : {}),
+      ...(query.courseId ? { exam: { courseId: query.courseId } } : {}),
+    };
+    const [rows, total] = await this.prisma.client.$transaction([
+      this.prisma.client.examAttempt.findMany({
+        where,
+        select: {
+          id: true,
+          referenceId: true,
+          examId: true,
+          status: true,
+          score: true,
+          passed: true,
+          startedAt: true,
+          submittedAt: true,
+          scoredAt: true,
+          exam: {
+            select: { id: true, title: true, licenseCategory: true },
+          },
+          traineeProfile: {
+            select: {
+              id: true,
+              user: { select: { id: true, name: true, referenceId: true } },
+            },
+          },
+        },
+        orderBy: { startedAt: 'desc' },
+        take: limit,
+        skip: offset,
+      }),
+      this.prisma.client.examAttempt.count({ where }),
+    ]);
+    return {
+      data: rows.map(({ traineeProfile, score, ...row }) => ({
+        ...row,
+        score: score !== null ? Number(score) : null,
+        trainee: {
+          traineeProfileId: traineeProfile.id,
+          userId: traineeProfile.user.id,
+          referenceId: traineeProfile.user.referenceId,
+          name: traineeProfile.user.name,
+        },
+      })),
+      total,
+      limit,
+      offset,
     };
   }
 

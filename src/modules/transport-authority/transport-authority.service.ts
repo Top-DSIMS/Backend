@@ -1,7 +1,10 @@
 import {
+  BadGatewayException,
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import type {
   Prisma,
@@ -19,6 +22,8 @@ import { OpsNotifyService } from '../operations/ops-notify.service';
 
 @Injectable()
 export class TransportAuthorityService {
+  private readonly logger = new Logger(TransportAuthorityService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly repo: TransportAuthorityRepository,
@@ -97,10 +102,11 @@ export class TransportAuthorityService {
 
     const students: Prisma.TransportAuthoritySubmissionStudentUncheckedCreateWithoutSubmissionInput[] =
       [];
-    if (dto.enrollmentIds?.length) {
+    const enrollmentIds = [...new Set(dto.enrollmentIds ?? [])];
+    if (enrollmentIds.length) {
       const enrollments = await this.prisma.client.enrollment.findMany({
         where: {
-          id: { in: dto.enrollmentIds },
+          id: { in: enrollmentIds },
           deletedAt: null,
           status: 'ELIGIBLE_FOR_NATIONAL_EXAM',
         },
@@ -113,7 +119,7 @@ export class TransportAuthorityService {
           },
         },
       });
-      if (enrollments.length !== dto.enrollmentIds.length) {
+      if (enrollments.length !== enrollmentIds.length) {
         throw new BadRequestException(
           'Only students eligible for the national examination can be submitted',
         );
@@ -300,9 +306,18 @@ export class TransportAuthorityService {
         'Submission does not have a transport authority email address',
       );
     }
+    if (!submission.students.length) {
+      throw new BadRequestException('Submission has no students to send');
+    }
+    if (!this.mailer?.isConfigured()) {
+      throw new ServiceUnavailableException(
+        'Email delivery is not configured. The submission was not sent.',
+      );
+    }
+
     const exported = await this.exportSubmission(id);
-    const csv = toCsv(exported.students);
-    if (this.mailer) {
+    const attemptedAt = new Date();
+    try {
       await this.mailer.send({
         to: submission.authorityEmail,
         subject: `Qualified driving students ${submission.referenceId}`,
@@ -311,15 +326,38 @@ export class TransportAuthorityService {
         attachments: [
           {
             filename: `${submission.referenceId}.csv`,
-            content: csv,
+            content: toCsv(exported.students),
             contentType: 'text/csv',
           },
         ],
       });
+    } catch (error) {
+      this.logger.error(
+        `Submission ${submission.referenceId} email failed: ${
+          error instanceof Error ? error.message : 'unknown error'
+        }`,
+      );
+      await this.repo.updateSubmission(id, {
+        emailStatus: 'FAILED',
+        emailLastAttemptAt: attemptedAt,
+        emailError: 'The mail provider did not accept the message',
+      });
+      throw new BadGatewayException(
+        'The email could not be delivered to the mail provider. The submission was not sent.',
+      );
     }
+
+    // A resend must not pull a submission the authority already answered back
+    // to SUBMITTED.
+    const firstSend = submission.status === 'DRAFT';
     const updated = await this.repo.updateSubmission(id, {
-      status: 'SUBMITTED',
-      submissionDate: new Date(),
+      ...(firstSend
+        ? { status: 'SUBMITTED', submissionDate: attemptedAt }
+        : {}),
+      emailStatus: 'SENT',
+      emailedAt: attemptedAt,
+      emailLastAttemptAt: attemptedAt,
+      emailError: null,
     });
     const recipients = (await this.notify?.registrarAndManagementIds()) ?? [];
     await this.notify?.notifyMany(

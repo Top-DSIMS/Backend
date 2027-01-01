@@ -111,6 +111,27 @@ export const RESOURCES: Array<{
     scope: PermissionScope.both,
   },
   {
+    slug: 'enrollment:students',
+    name: 'Student Records',
+    category: 'enrollment',
+    description: 'Staff view and correction of student personal details',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'organization:branches',
+    name: 'Branches & Yards',
+    category: 'organization',
+    description: 'Branch and training yard directory',
+    scope: PermissionScope.both,
+  },
+  {
+    slug: 'training:ratings',
+    name: 'Practical Training — Ratings',
+    category: 'training',
+    description: 'Trainee ratings of trainers (read by Management only)',
+    scope: PermissionScope.both,
+  },
+  {
     slug: 'enrollment:classes',
     name: 'Training Classes',
     category: 'enrollment',

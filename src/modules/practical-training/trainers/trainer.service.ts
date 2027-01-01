@@ -37,6 +37,7 @@ import {
   AssignTrainerVehicleDto,
   TrainerPerformanceQueryDto,
 } from './dto/trainer-vehicle.dto';
+import { NO_RATINGS, summarizeTrainerRatings } from './trainer-rating.util';
 import { UpdateTrainerDto } from './dto/update-trainer.dto';
 import { FleetService } from '../../fleet/fleet.service';
 
@@ -174,36 +175,100 @@ export class TrainerService {
         TRAINER_PROFILE_PREFIX,
       );
 
+      // `userId` is unique, so someone who was removed earlier gets the same
+      // profile back with the new details instead of a second one.
+      const removed = await tx.trainerProfile.findFirst({
+        where: { userId: targetUserId, deletedAt: { not: null } },
+        select: { id: true, referenceId: true },
+      });
+      const details = {
+        branchId: dto.branchId ?? null,
+        licenseClass: dto.licenseClass ?? null,
+        licenseNumber: dto.licenseNumber?.trim() ?? null,
+        licenseCategory: dto.licenseCategory ?? null,
+        licenseExpiresAt: dto.licenseExpiresAt
+          ? new Date(dto.licenseExpiresAt)
+          : null,
+        instructorPermitNo: dto.instructorPermitNo?.trim() ?? null,
+        permitExpiresAt: dto.permitExpiresAt
+          ? new Date(dto.permitExpiresAt)
+          : null,
+        qualifications: dto.qualifications?.trim() ?? null,
+        employmentType: dto.employmentType?.trim() ?? null,
+        hireDate: dto.hireDate ? new Date(dto.hireDate) : null,
+        preferredLanguage: dto.preferredLanguage ?? 'en',
+        isActive: dto.isActive ?? true,
+      };
+      const include = {
+        user: { select: TRAINER_USER_SELECT },
+        branch: { select: { id: true, name: true, code: true } },
+      } satisfies Prisma.TrainerProfileInclude;
+      if (removed) {
+        return tx.trainerProfile.update({
+          where: { id: removed.id },
+          data: { ...details, deletedAt: null },
+          include,
+        });
+      }
       return tx.trainerProfile.create({
-        data: {
-          referenceId: profileRef,
-          userId: targetUserId,
-          branchId: dto.branchId ?? null,
-          licenseClass: dto.licenseClass ?? null,
-          licenseNumber: dto.licenseNumber?.trim() ?? null,
-          licenseCategory: dto.licenseCategory ?? null,
-          licenseExpiresAt: dto.licenseExpiresAt
-            ? new Date(dto.licenseExpiresAt)
-            : null,
-          instructorPermitNo: dto.instructorPermitNo?.trim() ?? null,
-          permitExpiresAt: dto.permitExpiresAt
-            ? new Date(dto.permitExpiresAt)
-            : null,
-          qualifications: dto.qualifications?.trim() ?? null,
-          employmentType: dto.employmentType?.trim() ?? null,
-          hireDate: dto.hireDate ? new Date(dto.hireDate) : null,
-          preferredLanguage: dto.preferredLanguage ?? 'en',
-          isActive: dto.isActive ?? true,
-        },
-        include: {
-          user: { select: TRAINER_USER_SELECT },
-          branch: { select: { id: true, name: true, code: true } },
-        },
+        data: { ...details, referenceId: profileRef, userId: targetUserId },
+        include,
       });
     });
   }
 
-  async listTrainers(query: ListTrainersQueryDto) {
+  /**
+   * Removes a trainer from the roster. History (sessions, attendance, safety
+   * reviews) stays; upcoming work and vehicles must be handed over first.
+   */
+  async removeTrainer(trainerProfileId: string) {
+    return this.prisma.client.$transaction(async (tx) => {
+      const trainer = await tx.trainerProfile.findFirst({
+        where: { id: trainerProfileId, deletedAt: null },
+        select: { id: true, userId: true },
+      });
+      if (!trainer) {
+        throw new NotFoundException(`Trainer ${trainerProfileId} not found`);
+      }
+      const upcoming = await tx.trainingSession.count({
+        where: {
+          trainerUserId: trainer.userId,
+          OR: [
+            { status: SessionStatus.CHECKED_IN },
+            { status: SessionStatus.SCHEDULED, endAt: { gte: new Date() } },
+          ],
+        },
+      });
+      if (upcoming > 0) {
+        throw new ConflictException(
+          `Trainer still has ${upcoming} upcoming or running session(s). Reassign or cancel them first.`,
+        );
+      }
+      const vehicles = await tx.assetDriverAssignment.count({
+        where: {
+          trainerProfileId: trainer.id,
+          custodyStatus: CustodyStatus.ASSIGNED,
+        },
+      });
+      if (vehicles > 0) {
+        throw new ConflictException(
+          'Trainer still holds an assigned vehicle. Return it first.',
+        );
+      }
+      await tx.trainerProfile.update({
+        where: { id: trainer.id },
+        data: { deletedAt: new Date(), isActive: false },
+      });
+      await tx.branchMembership.updateMany({
+        where: { userId: trainer.userId, role: DsimsOperationalRole.TRAINER },
+        data: { isActive: false },
+      });
+      return { id: trainer.id, deleted: true };
+    });
+  }
+
+  /** `withRatings` only for roles that may see trainer ratings. */
+  async listTrainers(query: ListTrainersQueryDto, withRatings = false) {
     const limit = Math.min(query.limit ?? 20, 100);
     const offset = query.offset ?? 0;
 
@@ -273,7 +338,20 @@ export class TrainerService {
       this.prisma.client.trainerProfile.count({ where }),
     ]);
 
-    return { data, total, limit, offset };
+    if (!withRatings) return { data, total, limit, offset };
+    const ratings = await summarizeTrainerRatings(
+      this.prisma.client,
+      data.map((trainer) => trainer.userId),
+    );
+    return {
+      data: data.map((trainer) => ({
+        ...trainer,
+        ...(ratings.get(trainer.userId) ?? NO_RATINGS),
+      })),
+      total,
+      limit,
+      offset,
+    };
   }
 
   async getTrainerById(

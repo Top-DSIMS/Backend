@@ -10,6 +10,7 @@ import {
   MaxLength,
   ValidateNested,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 import { LicenseClass } from '../../../../../prisma/generated/client';
 import { AvailabilitySlotDto } from '../../trainers/dto/trainer-availability.dto';
 
@@ -24,7 +25,7 @@ export class SetTraineeAvailabilityDto {
 export class CreateWaitlistEntryDto {
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   traineeUserId?: string;
 
   @ApiPropertyOptional()
@@ -66,7 +67,7 @@ export class CreateWaitlistEntryDto {
 
 export class AssignWaitlistDto {
   @ApiProperty()
-  @IsUUID()
+  @IsUserId()
   trainerUserId!: string;
 
   @ApiProperty()

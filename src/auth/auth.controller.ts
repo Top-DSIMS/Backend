@@ -6,6 +6,7 @@ import {
   Req,
   Res,
   UnauthorizedException,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
@@ -24,11 +25,12 @@ import { LoginAuthDto } from './dto/login-auth.dto';
 import { RefreshAuthDto } from './dto/refresh-auth.dto';
 import { RegisterAuthDto } from './dto/register-auth.dto';
 import { RegisterTraineeAuthDto } from './dto/register-trainee-auth.dto';
-import { Throttle } from '@nestjs/throttler';
+import { SkipThrottle } from '@nestjs/throttler';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { Audit } from '../common/interceptors/audit-log.interceptor';
 import { Public } from '../common/decorators/public.decorator';
 import { ApiOkEnvelope } from '../common/swagger/api-envelope.decorator';
+import { AuthRateLimitGuard } from './auth-rate-limit.guard';
 import { AuthService } from './auth.service';
 
 function requestToHeaders(req: FastifyRequest): Headers {
@@ -55,8 +57,9 @@ function applyAuthHeadersToResponse(headers: Headers, res: FastifyReply): void {
 
 @ApiTags('Auth')
 @Public()
-/** Stricter than global throttler (100/min) — mitigates brute-force on auth endpoints. */
-@Throttle({ short: { limit: 10, ttl: 60_000 } })
+/** Limits are per account/session rather than the global per-user throttle. */
+@SkipThrottle({ short: true })
+@UseGuards(AuthRateLimitGuard)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

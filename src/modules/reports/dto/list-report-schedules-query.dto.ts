@@ -1,14 +1,8 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform, Type } from 'class-transformer';
-import {
-  IsBoolean,
-  IsEnum,
-  IsInt,
-  IsOptional,
-  Max,
-  Min,
-} from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsEnum, IsInt, IsOptional, Max, Min } from 'class-validator';
 import { ReportType } from '../../../../prisma/generated/client';
+import { QueryBoolean } from '../../../common/decorators/query-boolean.decorator';
 
 export class ListReportSchedulesQueryDto {
   @ApiPropertyOptional({ default: 20, maximum: 100 })
@@ -32,8 +26,6 @@ export class ListReportSchedulesQueryDto {
   reportType?: ReportType;
 
   @ApiPropertyOptional()
-  @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
-  @IsBoolean()
+  @QueryBoolean()
   isActive?: boolean;
 }

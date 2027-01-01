@@ -13,6 +13,7 @@ import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-resp
 import { AuthUser } from '../../common/decorators/auth-user.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
+import { Audit } from '../../common/interceptors/audit-log.interceptor';
 import { ParseUuidPipe } from '../../common/pipes/parse-uuid.pipe';
 import type { AuthSession } from '../../auth/auth.service';
 import { MaintenanceService } from './maintenance.service';
@@ -59,13 +60,22 @@ export class MaintenanceController {
   }
 
   @Patch('work-orders/:id')
-  @ApiOperation({ summary: 'Update workshop, cost or status' })
+  @Audit({
+    action: 'UPDATE',
+    resourceIdParam: 'id',
+    entityType: 'WorkOrder',
+  })
+  @ApiOperation({
+    summary:
+      'Update an open work order, or cancel it (cancelling releases the vehicle)',
+  })
   @RequirePermission({ resource: 'maintenance:records', action: 'update' })
   updateWorkOrder(
     @Param('id', ParseUuidPipe) id: string,
     @Body() dto: UpdateWorkOrderDto,
+    @AuthUser() user: AuthSession['user'],
   ) {
-    return this.maintenance.updateWorkOrder(id, dto);
+    return this.maintenance.updateWorkOrder(id, dto, user.id);
   }
 
   @Post('work-orders/:id/complete')

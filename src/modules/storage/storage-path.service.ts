@@ -1,7 +1,19 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
+
+/** One path segment: no separators and no dots, so it cannot leave the folder. */
+const SAFE_SEGMENT = /^[A-Za-z0-9_-]{1,128}$/;
 
 @Injectable()
 export class StoragePathService {
+  /** Request-supplied segments reach the file system, so reject anything else. */
+  private static assertSafeSegments(...segments: string[]): void {
+    if (!segments.every((segment) => SAFE_SEGMENT.test(segment ?? ''))) {
+      throw new BadRequestException(
+        'entityType, entityId and category may contain only letters, digits, "-" and "_"',
+      );
+    }
+  }
+
   /**
    * Organized path: {year}/documents/{entityType}/{entityId}/{category}/{filename}
    * e.g. 2025/documents/Project/abc-123/attachments/report-xyz-12kb.pdf
@@ -12,6 +24,7 @@ export class StoragePathService {
     category: string,
     filename: string,
   ): string {
+    this.assertSafeSegments(entityType, entityId, category);
     const year = new Date().getFullYear();
     return `${year}/documents/${entityType}/${entityId}/${category}/${filename}`;
   }

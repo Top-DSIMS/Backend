@@ -32,6 +32,7 @@ export const PRACTICAL_PERMISSIONS = {
   trainers: 'training:trainers',
   schedules: 'training:schedules',
   attendance: 'training:attendance',
+  ratings: 'training:ratings',
 } as const;
 
 export function isAdminRole(user: AuthSession['user'] | undefined): boolean {
@@ -98,5 +99,12 @@ export function canViewAllAttendance(
   return Boolean(
     canApproveAttendanceCorrections(user) ||
     user?.permissions?.[PRACTICAL_PERMISSIONS.attendance]?.includes('export'),
+  );
+}
+
+/** Spec §7.7: trainer ratings are visible to Management only. */
+export function canViewRatings(user: AuthSession['user'] | undefined): boolean {
+  return Boolean(
+    user?.permissions?.[PRACTICAL_PERMISSIONS.ratings]?.includes('list'),
   );
 }

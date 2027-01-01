@@ -1,18 +1,25 @@
 import { HeadBucketCommand, S3Client } from '@aws-sdk/client-s3';
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  OnModuleInit,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
 
 import storageConfig from '../../config/storage';
+import { Env } from '../../utils/env';
 
 @Injectable()
 export class StorageConfigService implements OnModuleInit {
+  private readonly logger = new Logger(StorageConfigService.name);
   private s3Client: S3Client | null = null;
   private bucket: string;
   private uploadPath: string;
 
   onModuleInit() {
-    const { aws, local } = storageConfig;
+    const { aws, local, storageType } = storageConfig;
     if (aws.accessKeyId && aws.secretAccessKey) {
       this.s3Client = new S3Client({
         region: aws.region,
@@ -27,6 +34,14 @@ export class StorageConfigService implements OnModuleInit {
     this.uploadPath = path.resolve(process.cwd(), local.uploadPath);
     if (!fs.existsSync(this.uploadPath)) {
       fs.mkdirSync(this.uploadPath, { recursive: true });
+    }
+    if (storageType === 's3') {
+      const { errors } = this.getConfigurationStatus();
+      if (errors.length) this.logger.error(errors.join('; '));
+    } else if (Env.nodeEnv === 'production') {
+      this.logger.warn(
+        `Uploads are written to ${this.uploadPath}. They survive a redeploy only if that folder is on a persistent disk; otherwise set STORAGE_TYPE=s3.`,
+      );
     }
   }
 
@@ -44,6 +59,20 @@ export class StorageConfigService implements OnModuleInit {
 
   getStorageType(): 's3' | 'local' {
     return storageConfig.storageType;
+  }
+
+  /**
+   * True when uploads go to S3. `STORAGE_TYPE=s3` without working credentials
+   * is an error, not a reason to write to a disk that a redeploy wipes.
+   */
+  usesS3(): boolean {
+    if (storageConfig.storageType !== 's3') return false;
+    if (!this.s3Client || !this.bucket) {
+      throw new ServiceUnavailableException(
+        'File storage is not configured correctly',
+      );
+    }
+    return true;
   }
 
   isS3Available(): boolean {

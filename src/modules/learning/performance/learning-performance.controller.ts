@@ -12,8 +12,8 @@ import { RequirePermission } from '../../../common/decorators/require-permission
 import { PermissionGuard } from '../../../common/guards/permission.guard';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
 import {
-  canManageExams,
-  canManageLearning,
+  canViewAllExamResults,
+  canViewAllProgress,
   LEARNING_PERMISSIONS,
 } from '../shared/learning.constants';
 import { LearningPerformanceService } from './learning-performance.service';
@@ -56,7 +56,7 @@ export class LearningPerformanceController {
     @Query('traineeProfileId') traineeProfileId?: string,
     @Query('licenseCategory') licenseCategory?: LicenseCategory,
   ) {
-    if (!canManageExams(user)) {
+    if (!canViewAllExamResults(user)) {
       return this.performance.myExamPerformance(user.id);
     }
     return this.performance.examPerformanceSummary({
@@ -82,7 +82,7 @@ export class LearningPerformanceController {
     @Query('courseId') courseId?: string,
     @Query('traineeProfileId') traineeProfileId?: string,
   ) {
-    if (!canManageLearning(user) && !canManageExams(user)) {
+    if (!canViewAllProgress(user)) {
       return {
         filters: { courseId, traineeProfileId },
         data: [],

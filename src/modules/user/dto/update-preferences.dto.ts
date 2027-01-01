@@ -1,5 +1,13 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
+import {
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  Min,
+} from 'class-validator';
 
 export class UpdatePreferencesDto {
   @ApiPropertyOptional({
@@ -7,12 +15,12 @@ export class UpdatePreferencesDto {
     description: 'UI theme: light | dark | system',
   })
   @IsOptional()
-  @IsString()
+  @IsIn(['light', 'dark', 'system'])
   theme?: string;
 
   @ApiPropertyOptional({ example: 14, description: 'Font size in pixels' })
   @IsOptional()
-  @IsNumber()
+  @IsInt()
   @Min(10)
   @Max(24)
   fontSize?: number;
@@ -23,5 +31,8 @@ export class UpdatePreferencesDto {
   })
   @IsOptional()
   @IsString()
+  @Matches(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/, {
+    message: 'language must be a language code such as en or am',
+  })
   language?: string;
 }

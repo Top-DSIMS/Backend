@@ -13,6 +13,7 @@ import {
   PERMISSION_KEY,
   type PermissionMeta,
 } from '../decorators/require-permission.decorator';
+import { SELF_SERVICE_KEY } from '../decorators/self-service.decorator';
 
 @Injectable()
 export class PermissionGuard implements CanActivate {
@@ -28,6 +29,15 @@ export class PermissionGuard implements CanActivate {
       PERMISSION_KEY,
       [context.getHandler(), context.getClass()],
     );
+
+    if (
+      !meta &&
+      this.reflector.get<boolean>(SELF_SERVICE_KEY, context.getHandler())
+    ) {
+      const { user } = context.switchToHttp().getRequest<RequestWithUser>();
+      if (!user) throw new ForbiddenException('Access denied');
+      return true;
+    }
 
     if (!meta) {
       if (Env.permissionGuardStrict) {

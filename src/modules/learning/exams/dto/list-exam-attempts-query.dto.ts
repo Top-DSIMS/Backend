@@ -34,3 +34,10 @@ export class ListExamAttemptsQueryDto {
   @Min(0)
   offset?: number;
 }
+
+export class ListAllExamAttemptsQueryDto extends ListExamAttemptsQueryDto {
+  @ApiPropertyOptional({ description: 'Filter by trainee profile UUID' })
+  @IsOptional()
+  @IsUUID()
+  traineeProfileId?: string;
+}

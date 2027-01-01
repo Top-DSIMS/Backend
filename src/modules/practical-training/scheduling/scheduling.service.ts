@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import {
   LeaveRequestStatus,
+  LicenseClass,
   NotificationEntityType,
   Prisma,
   RescheduleRequestStatus,
@@ -22,6 +23,10 @@ import {
   NotificationChannel,
   NotificationDispatcherService,
 } from '../../notification/notification-dispatcher.service';
+import {
+  requireTrainee,
+  requireTraineeEnrollment,
+} from '../../enrollment/shared/trainee-identity';
 import { FleetService } from '../../fleet/fleet.service';
 import {
   isWithinRecurringAvailability,
@@ -113,6 +118,8 @@ export class SchedulingService {
       startAt: Date;
       endAt: Date;
       excludeSessionId?: string;
+      enrollmentId?: string;
+      licenseClass?: LicenseClass;
     },
   ) {
     const {
@@ -123,6 +130,8 @@ export class SchedulingService {
       startAt,
       endAt,
       excludeSessionId,
+      enrollmentId,
+      licenseClass,
     } = params;
 
     if (Number.isNaN(startAt.getTime()) || Number.isNaN(endAt.getTime())) {
@@ -226,9 +235,13 @@ export class SchedulingService {
         'Trainer driving license and instructor permit details are required before scheduling',
       );
     }
+    if (enrollmentId) {
+      await requireTraineeEnrollment(tx, traineeProfile.id, enrollmentId);
+    }
     if (tx.enrollment?.findFirst) {
       const enrollment = await tx.enrollment.findFirst({
         where: {
+          ...(enrollmentId ? { id: enrollmentId } : {}),
           traineeProfileId: traineeProfile.id,
           deletedAt: null,
           status: { in: ['ENROLLED', 'IN_TRAINING'] },
@@ -293,6 +306,7 @@ export class SchedulingService {
     if (tx.enrollment?.findFirst) {
       const enrollment = await tx.enrollment.findFirst({
         where: {
+          ...(enrollmentId ? { id: enrollmentId } : {}),
           traineeProfileId: traineeProfile.id,
           deletedAt: null,
           status: { in: ['ENROLLED', 'IN_TRAINING'] },
@@ -301,8 +315,9 @@ export class SchedulingService {
       });
       if (
         enrollment?.licenseClass &&
-        ((trainerProfile.licenseClass &&
-          trainerProfile.licenseClass !== enrollment.licenseClass) ||
+        ((licenseClass && licenseClass !== enrollment.licenseClass) ||
+          (trainerProfile.licenseClass &&
+            trainerProfile.licenseClass !== enrollment.licenseClass) ||
           (vehicle.licenseClass &&
             vehicle.licenseClass !== enrollment.licenseClass))
       ) {
@@ -490,6 +505,8 @@ export class SchedulingService {
         yardId: dto.yardId,
         startAt,
         endAt,
+        enrollmentId: dto.enrollmentId,
+        licenseClass: dto.licenseClass,
       });
 
       const [sessionRef, attendanceRef] = await Promise.all([
@@ -1568,16 +1585,24 @@ export class SchedulingService {
     return cancelled;
   }
 
-  async joinWaitlist(actorUserId: string, dto: CreateWaitlistEntryDto) {
+  async joinWaitlist(
+    actorUserId: string,
+    dto: CreateWaitlistEntryDto,
+    canManage = false,
+  ) {
     const traineeUserId = dto.traineeUserId ?? actorUserId;
+    if (!canManage && traineeUserId !== actorUserId) {
+      throw new ForbiddenException(
+        'You may only add yourself to the practical training waitlist',
+      );
+    }
 
-    const trainee = await this.prisma.client.traineeProfile.findFirst({
-      where: { userId: traineeUserId, deletedAt: null },
-      select: { id: true },
-    });
-    if (!trainee) {
-      throw new NotFoundException(
-        `Trainee profile for user ${traineeUserId} not found`,
+    const trainee = await requireTrainee(this.prisma.client, traineeUserId);
+    if (dto.enrollmentId) {
+      await requireTraineeEnrollment(
+        this.prisma.client,
+        trainee.id,
+        dto.enrollmentId,
       );
     }
 
@@ -1635,6 +1660,11 @@ export class SchedulingService {
       entry.status !== WaitlistOfferStatus.ACCEPTED
     ) {
       throw new ConflictException(`Waitlist entry is already ${entry.status}`);
+    }
+    if (entry.assignedSessionId) {
+      throw new ConflictException(
+        'Waitlist entry has already been assigned a training session',
+      );
     }
 
     const session = await this.createSession(actorUserId, {

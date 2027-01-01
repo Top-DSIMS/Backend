@@ -19,14 +19,12 @@ function makeMockPrisma() {
   const client: any = {
     traineeProfile: { findFirst: jest.fn() },
     enrollment: {
-      findFirst: jest
-        .fn()
-        .mockResolvedValue({
-          licenseClass: 'B',
-          paymentOption: 'FULL',
-          lockedPrice: 0,
-          id: 'enr-1',
-        }),
+      findFirst: jest.fn().mockResolvedValue({
+        licenseClass: 'B',
+        paymentOption: 'FULL',
+        lockedPrice: 0,
+        id: 'enr-1',
+      }),
     },
     assetDriverAssignment: {
       findFirst: jest.fn().mockResolvedValue({ id: 'asg-1' }),
@@ -334,5 +332,48 @@ describe('SchedulingService', () => {
         startAt: '2026-12-28T09:00:00Z',
       }),
     ).rejects.toThrow(NotFoundException);
+  });
+
+  describe('student identity', () => {
+    const STUDENT = 'FYlpm4hwUeefywxwm30I7OHa3b6TOVwI';
+    const session = {
+      traineeUserId: STUDENT,
+      trainerUserId: 'trn-1',
+      vehicleId: 'veh-1',
+      yardId: 'yard-1',
+      enrollmentId: 'enr-other',
+      startAt: '2026-12-28T09:00:00.000Z',
+    };
+
+    it("rejects a session that names another student's enrollment", async () => {
+      stubValidResources();
+      prisma.client.enrollment.findFirst.mockResolvedValue(null);
+      await expect(service.createSession('reg-1', session)).rejects.toThrow(
+        /does not belong to this student/,
+      );
+      expect(prisma.client.trainingSession.create).not.toHaveBeenCalled();
+    });
+
+    it('rejects a license class that differs from the enrollment', async () => {
+      stubValidResources();
+      await expect(
+        service.createSession('reg-1', {
+          ...session,
+          licenseClass: 'A' as any,
+        }),
+      ).rejects.toThrow(/license classes must match/);
+    });
+
+    it('lets registrars waitlist a student but not students waitlist others', async () => {
+      prisma.client.traineeProfile.findFirst.mockResolvedValue({ id: 'p-1' });
+      prisma.client.waitlistEntry.create.mockResolvedValue({ id: 'w-1' });
+      await expect(
+        service.joinWaitlist('other-student', { traineeUserId: STUDENT }),
+      ).rejects.toThrow(/only add yourself/);
+      await service.joinWaitlist('reg-1', { traineeUserId: STUDENT }, true);
+      expect(
+        prisma.client.waitlistEntry.create.mock.calls[0][0].data.traineeUserId,
+      ).toBe(STUDENT);
+    });
   });
 });

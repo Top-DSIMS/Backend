@@ -23,6 +23,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { queryInt } from '../../common/utils/query-int.util';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { Audit } from '../../common/interceptors/audit-log.interceptor';
 import { AuthUser } from '../../common/decorators/auth-user.decorator';
@@ -126,8 +127,8 @@ export class AdminUserController {
           : undefined;
     return this.adminUserService.findAll({
       search,
-      limit: limit != null ? Number(limit) : undefined,
-      offset: offset != null ? Number(offset) : undefined,
+      limit: queryInt(limit, { min: 1, max: 100 }),
+      offset: queryInt(offset),
       sortBy,
       sortOrder,
       status: status && status !== 'all-status' ? status : undefined,
@@ -438,8 +439,8 @@ export class AdminUserController {
       messageContains,
       from,
       to,
-      limit: limit != null ? Number(limit) : undefined,
-      offset: offset != null ? Number(offset) : undefined,
+      limit: queryInt(limit, { min: 1, max: 100 }),
+      offset: queryInt(offset),
     });
   }
 }

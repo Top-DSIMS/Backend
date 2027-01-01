@@ -18,6 +18,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { queryInt } from '../../common/utils/query-int.util';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { Roles, UserRole } from '../../common/decorators/roles.decorator';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -91,9 +92,8 @@ export class ApprovalWorkflowController {
     @Query('limit') limit?: number,
     @Query('offset') offset?: number,
   ) {
-    const limitNum =
-      limit != null ? Math.min(Math.max(1, Number(limit)), 100) : 50;
-    const offsetNum = offset != null ? Math.max(0, Number(offset)) : 0;
+    const limitNum = queryInt(limit, { min: 1, max: 100 }) ?? 50;
+    const offsetNum = queryInt(offset) ?? 0;
     return this.approvalService.findAllWorkflows(
       { workspaceId, scopeType },
       limitNum,

@@ -1,7 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform, Type } from 'class-transformer';
+import { Type } from 'class-transformer';
 import {
-  IsBoolean,
   IsEnum,
   IsInt,
   IsOptional,
@@ -11,6 +10,7 @@ import {
   Min,
 } from 'class-validator';
 import { LicenseClass } from '../../../../../prisma/generated/client';
+import { QueryBoolean } from '../../../../common/decorators/query-boolean.decorator';
 
 export class ListTrainersQueryDto {
   @ApiPropertyOptional({ default: 20, maximum: 100 })
@@ -44,14 +44,10 @@ export class ListTrainersQueryDto {
   licenseClass?: LicenseClass;
 
   @ApiPropertyOptional()
-  @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
-  @IsBoolean()
+  @QueryBoolean()
   isActive?: boolean;
 
   @ApiPropertyOptional()
-  @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
-  @IsBoolean()
+  @QueryBoolean()
   isSafetyFlagged?: boolean;
 }

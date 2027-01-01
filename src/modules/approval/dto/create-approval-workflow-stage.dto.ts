@@ -9,6 +9,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+import { IsUserId } from '../../../common/decorators/is-user-id.decorator';
 
 export class CreateApprovalWorkflowStageDto {
   @ApiPropertyOptional({
@@ -41,7 +42,7 @@ export class CreateApprovalWorkflowStageDto {
     description: 'Or a single designated approver',
   })
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   approverUserId?: string;
 
   @ApiPropertyOptional({

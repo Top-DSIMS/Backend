@@ -15,6 +15,13 @@ enum NationalExamResultStatus {
   ABSENT
 }
 
+/// Outcome of the last attempt to email the submission to the authority.
+enum TransportAuthorityEmailStatus {
+  NOT_SENT
+  SENT
+  FAILED
+}
+
 model TransportAuthoritySubmission {
   id            String                            @id @default(uuid())
   referenceId   String                            @unique
@@ -27,6 +34,10 @@ model TransportAuthoritySubmission {
   authorityName String?                           @db.VarChar(255)
   authorityEmail String?                          @db.VarChar(255)
   notes         String?                           @db.Text
+  emailStatus   TransportAuthorityEmailStatus     @default(NOT_SENT)
+  emailedAt     DateTime?
+  emailLastAttemptAt DateTime?
+  emailError    String?                           @db.VarChar(255)
   students      TransportAuthoritySubmissionStudent[]
   createdAt     DateTime                          @default(now())
   updatedAt     DateTime                          @updatedAt

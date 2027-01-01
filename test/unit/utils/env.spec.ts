@@ -50,6 +50,40 @@ describe('Env', () => {
     });
   });
 
+  describe('deployment hardening', () => {
+    it('reduces CORS entries to origins and keeps hybrid-app schemes', () => {
+      setEnv(
+        'CORS_ORIGINS',
+        'https://a.com/, https://b.com/x, capacitor://localhost',
+      );
+      expect(Env.corsOrigins).toEqual([
+        'https://a.com',
+        'https://b.com',
+        'capacitor://localhost',
+      ]);
+    });
+
+    it('rejects a CORS wildcard because credentials are allowed', () => {
+      setEnv('CORS_ORIGINS', '*');
+      expect(() => Env.corsOrigins).toThrow(/CORS_ORIGINS/);
+    });
+
+    it.each([
+      [undefined, false],
+      ['true', true],
+      ['1', 1],
+      ['10.0.0.0/8', '10.0.0.0/8'],
+    ])('parses TRUST_PROXY=%s', (raw, expected) => {
+      setEnv('TRUST_PROXY', raw);
+      expect(Env.trustProxy).toBe(expected);
+    });
+
+    it('treats .env.example placeholders as unset credentials', () => {
+      setEnv('BREVO_SMTP_PASSWORD', '<your-brevo-smtp-password>');
+      expect(Env.brevoSmtpPassword).toBe('');
+    });
+  });
+
   describe('swaggerEnabled', () => {
     it('is false by default', () => {
       setEnv('SWAGGER_ENABLED', undefined);

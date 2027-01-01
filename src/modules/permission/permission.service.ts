@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AssignRolePermissionDto } from './dto/assign-role-permission.dto';
 import { AssignUserRoleDto } from './dto/assign-user-role.dto';
@@ -11,6 +7,7 @@ import { CreatePolicyDto } from './dto/create-permission.dto';
 import { UpdateCustomRoleDto } from './dto/update-custom-role.dto';
 import { UpdatePolicyDto } from './dto/update-permission.dto';
 import { PermissionRepository } from './permission.repository';
+import { resolveUserId } from '../../utils/resolve-user-id';
 
 @Injectable()
 export class PermissionService {
@@ -84,32 +81,13 @@ export class PermissionService {
 
   async assignUserRole(roleId: string, dto: AssignUserRoleDto) {
     await this.findCustomRoleById(roleId);
-    const userId = await this.resolveUserId(dto.userId);
+    const userId = await resolveUserId(this.prisma.client, dto.userId);
     return this.permissionRepository.assignUserRole(userId, roleId);
-  }
-
-  /** Resolves userId (UUID, referenceId, or Better Auth id) to User.id. */
-  private async resolveUserId(userIdOrRef: string): Promise<string> {
-    const uuidV4 =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    if (uuidV4.test(userIdOrRef)) return userIdOrRef;
-    const user = await this.prisma.client.user.findFirst({
-      where: {
-        OR: [{ id: userIdOrRef }, { referenceId: userIdOrRef }],
-      },
-      select: { id: true },
-    });
-    if (!user) {
-      throw new BadRequestException(
-        `User not found for id or referenceId: ${userIdOrRef}`,
-      );
-    }
-    return user.id;
   }
 
   async revokeUserRole(roleId: string, userIdOrRef: string) {
     await this.findCustomRoleById(roleId);
-    const userId = await this.resolveUserId(userIdOrRef);
+    const userId = await resolveUserId(this.prisma.client, userIdOrRef);
     return this.permissionRepository.removeUserRole(userId, roleId);
   }
 

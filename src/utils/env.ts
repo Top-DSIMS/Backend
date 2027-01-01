@@ -82,6 +82,41 @@ export class Env {
     return getConfig().permissionGuardStrict;
   }
 
+  /** Fastify `trustProxy`; needed behind a load balancer so `req.ip` is the client. */
+  static get trustProxy(): boolean | number | string {
+    return getConfig().trustProxy;
+  }
+
+  /** Requests per minute per client IP, before authentication (flood ceiling). */
+  static get globalRateLimitPerIp(): number {
+    return getConfig().globalRateLimitPerIp;
+  }
+
+  /** Authenticated API requests per minute per user. */
+  static get apiRateLimitPerUser(): number {
+    return getConfig().apiRateLimitPerUser;
+  }
+
+  /** Anonymous API requests per minute per IP. */
+  static get apiRateLimitAnonymous(): number {
+    return getConfig().apiRateLimitAnonymous;
+  }
+
+  /** Session reads / sign-outs per minute per session. */
+  static get sessionRateLimitPerMinute(): number {
+    return getConfig().sessionRateLimitPerMinute;
+  }
+
+  /** Credential attempts per minute per IP and target account. */
+  static get authRateLimitPerAccount(): number {
+    return getConfig().authRateLimitPerAccount;
+  }
+
+  /** Credential attempts per minute per IP across all accounts. */
+  static get authRateLimitPerIp(): number {
+    return getConfig().authRateLimitPerIp;
+  }
+
   /** Sentry DSN; when empty, Sentry is not initialized. */
   static get sentryDsn(): string {
     return getConfig().sentryDsn;
@@ -193,6 +228,40 @@ export class Env {
 
   static get brevoSmtpSenderName(): string {
     return getConfig().brevoSmtpSenderName;
+  }
+
+  /** Mail transport selected by `MAILER_PROVIDER` (default `brevo`). */
+  static get mailerProvider(): 'brevo' | 'sendgrid' | 'ses' {
+    return getConfig().mailerProvider;
+  }
+
+  static get mailSenderEmail(): string {
+    return getConfig().mailSenderEmail;
+  }
+
+  static get mailSenderName(): string {
+    return getConfig().mailSenderName;
+  }
+
+  static get sendgridApiKey(): string {
+    return getConfig().sendgridApiKey;
+  }
+
+  static get sesSmtpHost(): string {
+    return getConfig().sesSmtpHost;
+  }
+
+  static get sesSmtpUsername(): string {
+    return getConfig().sesSmtpUsername;
+  }
+
+  static get sesSmtpPassword(): string {
+    return getConfig().sesSmtpPassword;
+  }
+
+  /** Portal page that receives `?token=` from password reset emails. */
+  static get passwordResetUrl(): string {
+    return getConfig().passwordResetUrl;
   }
 
   // ── Firebase (FCM) ─────────────────────────────────────────────────────────

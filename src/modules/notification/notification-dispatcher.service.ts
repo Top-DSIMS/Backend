@@ -29,6 +29,27 @@ export interface DispatchPayload {
   channels: NotificationChannel[];
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/** `SENT` = stored (in-app) or accepted by the provider, never merely attempted. */
+export type DeliveryStatus = 'SENT' | 'SKIPPED' | 'FAILED';
+
+export interface ChannelResult {
+  channel: NotificationChannel;
+  status: DeliveryStatus;
+  reason?: string;
+}
+
+export interface RecipientResult {
+  recipientId: string;
+  channels: ChannelResult[];
+}
+
 @Injectable()
 export class NotificationDispatcherService {
   private readonly context = NotificationDispatcherService.name;
@@ -42,126 +63,129 @@ export class NotificationDispatcherService {
 
   /**
    * Dispatch a notification to a single recipient across the requested channels.
-   * Uses Promise.allSettled so a failure on one channel never blocks the others.
+   * A failure on one channel never blocks the others; the outcome of each is returned.
    */
-  async dispatch(payload: DispatchPayload): Promise<void> {
-    const {
-      recipientId,
-      senderId,
-      title,
-      content,
-      html,
-      entityType,
-      entityId,
-      channels,
-    } = payload;
-
-    // Fetch recipient contact info in a single query
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const db = this.prisma.client as any;
-    const user = await db.user.findUnique({
-      where: { id: recipientId },
+  async dispatch(payload: DispatchPayload): Promise<ChannelResult[]> {
+    const user = await this.prisma.client.user.findUnique({
+      where: { id: payload.recipientId },
       select: { email: true, phoneNumber: true, fcmToken: true },
     });
 
     if (!user) {
       this.logger.warn(
-        `NotificationDispatcher: recipient ${recipientId} not found — skipping`,
+        `NotificationDispatcher: recipient ${payload.recipientId} not found — skipping`,
         this.context,
       );
-      return;
+      return payload.channels.map((channel) => ({
+        channel,
+        status: 'SKIPPED',
+        reason: 'Recipient not found',
+      }));
     }
 
-    const tasks: Promise<unknown>[] = [];
+    return Promise.all(
+      payload.channels.map((channel) => this.deliver(channel, payload, user)),
+    );
+  }
 
-    for (const channel of channels) {
+  private async deliver(
+    channel: NotificationChannel,
+    payload: DispatchPayload,
+    user: {
+      email: string | null;
+      phoneNumber: string | null;
+      fcmToken: string | null;
+    },
+  ): Promise<ChannelResult> {
+    const { recipientId, title, content } = payload;
+    const skipped = (reason: string): ChannelResult => {
+      this.logger.debug(
+        `NotificationDispatcher: ${channel} skipped for ${recipientId} — ${reason}`,
+        this.context,
+      );
+      return { channel, status: 'SKIPPED', reason };
+    };
+
+    try {
+      if (channel === NotificationChannel.IN_APP) {
+        await this.notificationService.dispatch({
+          recipientId,
+          senderId: payload.senderId,
+          title,
+          content,
+          entityType: payload.entityType,
+          entityId: payload.entityId,
+        });
+        return { channel, status: 'SENT' };
+      }
+
+      if (!this.sender.isConfigured(channel)) {
+        return skipped(`${channel} provider is not configured`);
+      }
       switch (channel) {
-        case NotificationChannel.IN_APP:
-          tasks.push(
-            this.notificationService.dispatch({
-              recipientId,
-              senderId,
-              title,
-              content,
-              entityType,
-              entityId,
-            }),
+        case NotificationChannel.SMS:
+          if (!user.phoneNumber) return skipped('no phone number');
+          await this.sender.sendSms(user.phoneNumber, `${title}: ${content}`);
+          break;
+        case NotificationChannel.EMAIL:
+          if (!user.email) return skipped('no email address');
+          await this.sender.sendEmail(
+            user.email,
+            title,
+            payload.html ?? `<p>${escapeHtml(content)}</p>`,
+            content,
           );
           break;
-
-        case NotificationChannel.SMS:
-          if (user.phoneNumber) {
-            tasks.push(
-              this.sender.sendSms(user.phoneNumber, `${title}: ${content}`),
-            );
-          } else {
-            this.logger.warn(
-              `NotificationDispatcher: SMS skipped for ${recipientId} — no phone number`,
-              this.context,
-            );
-          }
-          break;
-
-        case NotificationChannel.EMAIL:
-          if (user.email) {
-            const htmlBody = html ?? `<p>${content}</p>`;
-            tasks.push(
-              this.sender.sendEmail(user.email, title, htmlBody, content),
-            );
-          } else {
-            this.logger.warn(
-              `NotificationDispatcher: email skipped for ${recipientId} — no email`,
-              this.context,
-            );
-          }
-          break;
-
         case NotificationChannel.PUSH:
-          if (user.fcmToken) {
-            tasks.push(this.sender.sendPush(user.fcmToken, title, content));
-          } else {
-            this.logger.warn(
-              `NotificationDispatcher: push skipped for ${recipientId} — no FCM token`,
-              this.context,
-            );
-          }
+          if (!user.fcmToken) return skipped('no registered device');
+          await this.sender.sendPush(user.fcmToken, title, content);
           break;
       }
+      return { channel, status: 'SENT' };
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      this.logger.error(
+        `NotificationDispatcher: ${channel} failed for ${recipientId}: ${reason}`,
+        undefined,
+        this.context,
+      );
+      return { channel, status: 'FAILED', reason: 'Delivery failed' };
     }
-
-    const results = await Promise.allSettled(tasks);
-    results.forEach((result, i) => {
-      if (result.status === 'rejected') {
-        this.logger.error(
-          `NotificationDispatcher: channel[${i}] failed for ${recipientId}: ${String(result.reason)}`,
-          undefined,
-          this.context,
-        );
-      }
-    });
   }
 
   /**
-   * Dispatch to multiple recipients in parallel.
+   * Dispatch to multiple recipients in parallel and report each outcome.
    * Individual failures are logged but do not throw.
    */
   async dispatchMany(
     recipientIds: string[],
     payload: Omit<DispatchPayload, 'recipientId'>,
-  ): Promise<void> {
-    const results = await Promise.allSettled(
-      recipientIds.map((recipientId) =>
-        this.dispatch({ ...payload, recipientId }),
-      ),
+  ): Promise<RecipientResult[]> {
+    return Promise.all(
+      recipientIds.map(async (recipientId) => {
+        try {
+          return {
+            recipientId,
+            channels: await this.dispatch({ ...payload, recipientId }),
+          };
+        } catch (err) {
+          this.logger.error(
+            `NotificationDispatcher: dispatch failed for ${recipientId}: ${String(err)}`,
+            undefined,
+            this.context,
+          );
+          return {
+            recipientId,
+            channels: payload.channels.map(
+              (channel): ChannelResult => ({
+                channel,
+                status: 'FAILED',
+                reason: 'Delivery failed',
+              }),
+            ),
+          };
+        }
+      }),
     );
-    results.forEach((result, i) => {
-      if (result.status === 'rejected') {
-        this.logger.error(
-          `NotificationDispatcher: dispatchMany failed for recipient[${i}]: ${String(result.reason)}`,
-          undefined,
-          this.context,
-        );
-      }
-    });
   }
 }

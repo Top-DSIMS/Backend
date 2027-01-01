@@ -63,7 +63,7 @@ export class StorageSaveService {
     this.storageUtilityService.validateUploadedFile(file);
     const filename = this.storageUtilityService.generateFileName(file);
     const uploadPath = StoragePathService.generateSimplePath(folder, filename);
-    return this.storageConfigService.isS3Available()
+    return this.storageConfigService.usesS3()
       ? this.saveToS3(file, uploadPath)
       : this.saveLocally(file, uploadPath);
   }
@@ -82,7 +82,7 @@ export class StorageSaveService {
       category,
       filename,
     );
-    return this.storageConfigService.isS3Available()
+    return this.storageConfigService.usesS3()
       ? this.saveToS3(file, uploadPath)
       : this.saveLocally(file, uploadPath);
   }

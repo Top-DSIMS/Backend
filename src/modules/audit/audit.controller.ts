@@ -8,6 +8,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { queryInt } from '../../common/utils/query-int.util';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
@@ -132,8 +133,8 @@ export class AuditController {
       workspaceId,
       projectId,
       ids,
-      limit: limit != null ? Number(limit) : undefined,
-      offset: offset != null ? Number(offset) : undefined,
+      limit: queryInt(limit, { min: 1, max: 100 }),
+      offset: queryInt(offset),
       sortBy,
       sortOrder,
     });

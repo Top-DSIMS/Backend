@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Header,
   Param,
   Patch,
   Post,
@@ -18,6 +19,8 @@ import { AuthUser } from '../../../common/decorators/auth-user.decorator';
 import { RequirePermission } from '../../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../../common/guards/permission.guard';
 import { Audit } from '../../../common/interceptors/audit-log.interceptor';
+import { ParseUuidPipe } from '../../../common/pipes/parse-uuid.pipe';
+import { toFileDownload } from '../../../common/utils/file-download.util';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
 import { CreateEnrollmentDocumentDto } from './dto/create-enrollment-document.dto';
 import { ReviewEnrollmentDocumentDto } from './dto/review-enrollment-document.dto';
@@ -37,11 +40,10 @@ export class EnrollmentDocumentController {
   @RequirePermission({ resource: 'enrollment:documents', action: 'read' })
   list(
     @AuthUser() user: AuthSession['user'],
-    @Param('enrollmentId') enrollmentId: string,
+    @Param('enrollmentId', ParseUuidPipe) enrollmentId: string,
   ) {
     const canManage = Boolean(
-      user.permissions['enrollment:documents']?.includes('approve') ||
-      user.permissions['enrollment:documents']?.includes('list'),
+      user.permissions['enrollment:documents']?.includes('approve'),
     );
     return this.documents.listDocuments(user.id, enrollmentId, canManage);
   }
@@ -53,13 +55,37 @@ export class EnrollmentDocumentController {
   @RequirePermission({ resource: 'enrollment:documents', action: 'create' })
   create(
     @AuthUser() user: AuthSession['user'],
-    @Param('enrollmentId') enrollmentId: string,
+    @Param('enrollmentId', ParseUuidPipe) enrollmentId: string,
     @Body() dto: CreateEnrollmentDocumentDto,
   ) {
     const canManage = Boolean(
       user.permissions['enrollment:documents']?.includes('approve'),
     );
     return this.documents.addDocument(user.id, enrollmentId, dto, canManage);
+  }
+
+  @Get(':documentId/download')
+  @Header('X-Content-Type-Options', 'nosniff')
+  @Header('Cache-Control', 'private, no-store')
+  @ApiOperation({ summary: 'Download the file behind an enrollment document' })
+  @ApiParam({ name: 'enrollmentId' })
+  @ApiParam({ name: 'documentId', description: 'Enrollment document UUID' })
+  @RequirePermission({ resource: 'enrollment:documents', action: 'read' })
+  async download(
+    @AuthUser() user: AuthSession['user'],
+    @Param('enrollmentId', ParseUuidPipe) enrollmentId: string,
+    @Param('documentId', ParseUuidPipe) documentId: string,
+  ) {
+    const canManage = Boolean(
+      user.permissions['enrollment:documents']?.includes('approve'),
+    );
+    const { file, fileName } = await this.documents.downloadDocument(
+      user.id,
+      enrollmentId,
+      documentId,
+      canManage,
+    );
+    return toFileDownload(file, fileName);
   }
 
   @Patch(':documentId/review')
@@ -70,8 +96,8 @@ export class EnrollmentDocumentController {
   @RequirePermission({ resource: 'enrollment:documents', action: 'approve' })
   review(
     @AuthUser() user: AuthSession['user'],
-    @Param('enrollmentId') enrollmentId: string,
-    @Param('documentId') documentId: string,
+    @Param('enrollmentId', ParseUuidPipe) enrollmentId: string,
+    @Param('documentId', ParseUuidPipe) documentId: string,
     @Body() dto: ReviewEnrollmentDocumentDto,
   ) {
     return this.documents.reviewDocument(

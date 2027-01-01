@@ -22,6 +22,11 @@ describe('SafetyService', () => {
 
     const prisma = {
       client: {
+        traineeProfile: {
+          findFirst: jest
+            .fn()
+            .mockResolvedValue({ id: 'tp-1', userId: 'stu-1' }),
+        },
         vehicle: {
           findFirst: jest.fn().mockResolvedValue({
             id: 'v-1',
@@ -86,5 +91,78 @@ describe('SafetyService', () => {
     expect(res.isConfirmed).toBe(true);
     expect(res.confirmedCount).toBe(3);
     expect(res.safetyFlagActive).toBe(true);
+  });
+
+  describe('accident relationships', () => {
+    const STUDENT = 'FYlpm4hwUeefywxwm30I7OHa3b6TOVwI';
+    const session = {
+      trainerUserId: 't-1',
+      traineeUserId: STUDENT,
+      vehicleId: 'v-2',
+      substitutionsFrom: [{ originalVehicleId: 'v-1' }],
+    };
+    const report = {
+      vehicleId: 'v-1',
+      trainerUserId: 't-1',
+      traineeUserId: STUDENT,
+      sessionId: 'ses-1',
+      severity: 'LEVEL_1' as const,
+      description: 'Scrape',
+      photoUrls: ['https://files.local/acc.jpg'],
+    };
+
+    function setup(sessionRow: unknown, trainee: unknown = { id: 'tp-1' }) {
+      const create = jest.fn().mockResolvedValue({
+        id: 'acc-1',
+        status: 'SUBMITTED',
+      });
+      const prisma = {
+        client: {
+          traineeProfile: { findFirst: jest.fn().mockResolvedValue(trainee) },
+          trainingSession: {
+            findUnique: jest.fn().mockResolvedValue(sessionRow),
+          },
+          vehicle: {
+            findFirst: jest.fn().mockResolvedValue({ id: 'v-1', plateNo: 'A' }),
+          },
+          $transaction: jest.fn((fn: (tx: unknown) => unknown) =>
+            fn({ accidentReport: { create } }),
+          ),
+        },
+      };
+      const notify = {
+        registrarAndManagementIds: jest.fn().mockResolvedValue([]),
+        notifyMany: jest.fn(),
+        notifyVehicleUnavailable: jest.fn(),
+      };
+      return {
+        create,
+        service: new SafetyService(prisma as any, notify as any),
+      };
+    }
+
+    it('accepts a Better Auth student id and the vehicle replaced mid-session', async () => {
+      const { service, create } = setup(session);
+      await service.reportAccident(report);
+      expect(create.mock.calls[0][0].data.traineeUserId).toBe(STUDENT);
+    });
+
+    it('rejects a user without a trainee profile', async () => {
+      const { service, create } = setup(session, null);
+      await expect(service.reportAccident(report)).rejects.toThrow(
+        /Trainee profile/,
+      );
+      expect(create).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['trainer', { ...session, trainerUserId: 't-9' }],
+      ['student', { ...session, traineeUserId: 'someone-else' }],
+      ['vehicle', { ...session, substitutionsFrom: [] }],
+    ])('rejects a session with a different %s', async (_what, row) => {
+      const { service, create } = setup(row);
+      await expect(service.reportAccident(report)).rejects.toThrow(/session/);
+      expect(create).not.toHaveBeenCalled();
+    });
   });
 });

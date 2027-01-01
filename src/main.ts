@@ -47,7 +47,7 @@ async function bootstrap() {
 
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ logger: false }),
+    new FastifyAdapter({ logger: false, trustProxy: Env.trustProxy }),
   );
 
   app.enableShutdownHooks();
@@ -90,12 +90,13 @@ async function bootstrap() {
     },
   );
 
-  // Outer HTTP rate limit — see README "Rate limiting (layered)" (Nest + Better Auth add stricter caps).
+  // Per-IP flood ceiling only: portal users share their proxy's IP, so fair-use limits
+  // live in UserThrottlerGuard / BetterAuthRateLimitService (README "Rate limiting").
   await app.register(
     // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
     require('@fastify/rate-limit'),
     {
-      max: 300,
+      max: Env.globalRateLimitPerIp,
       timeWindow: '1 minute',
       allowList: (_req: unknown, key: string) => key === '127.0.0.1',
     },
@@ -180,14 +181,14 @@ async function bootstrap() {
   const auth = app.get(AUTH_INSTANCE);
   const betterAuthRateLimit = app.get(BetterAuthRateLimitService);
   fastify.all(`${BETTER_AUTH_MOUNT_PATH}/*`, async (req, reply) => {
-    const ip =
-      (req.ip as string | undefined) ??
-      (req.headers['x-forwarded-for'] as string | undefined)
-        ?.split(',')[0]
-        ?.trim() ??
-      'unknown';
-    if (await betterAuthRateLimit.isRateLimited(ip)) {
-      void reply.status(429).send({
+    const limited = await betterAuthRateLimit.isRateLimited({
+      ip: req.ip,
+      url: req.url,
+      headers: req.headers,
+      body: req.body,
+    });
+    if (limited) {
+      void reply.status(429).header('Retry-After', '60').send({
         success: false,
         statusCode: 429,
         message: 'Too many authentication requests',

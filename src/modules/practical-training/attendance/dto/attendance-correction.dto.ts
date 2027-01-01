@@ -8,12 +8,12 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-  IsUUID,
   Max,
   MaxLength,
   Min,
   MinLength,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 import { PracticalAttendanceStatus } from '../../../../../prisma/generated/client';
 
 export class TrainerVerifyAttendanceDto {
@@ -146,12 +146,12 @@ export class ListAttendanceQueryDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   traineeUserId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   trainerUserId?: string;
 
   @ApiPropertyOptional({ enum: PracticalAttendanceStatus })

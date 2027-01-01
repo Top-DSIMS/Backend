@@ -29,6 +29,7 @@ import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-r
 import {
   canManageTrainers,
   canViewAllTrainers,
+  canViewRatings,
   PRACTICAL_PERMISSIONS,
 } from '../shared/practical-training.constants';
 import { CreateTrainerDto } from './dto/create-trainer.dto';
@@ -45,7 +46,12 @@ import {
   AssignTrainerVehicleDto,
   TrainerPerformanceQueryDto,
 } from './dto/trainer-vehicle.dto';
+import {
+  RateTrainerDto,
+  TrainerRatingsQueryDto,
+} from './dto/trainer-rating.dto';
 import { UpdateTrainerDto } from './dto/update-trainer.dto';
+import { TrainerRatingService } from './trainer-rating.service';
 import { TrainerService } from './trainer.service';
 
 @ApiTags('Practical Training — Trainers')
@@ -54,7 +60,10 @@ import { TrainerService } from './trainer.service';
 @UseGuards(PermissionGuard)
 @Controller('practical-training/trainers')
 export class TrainerController {
-  constructor(private readonly trainers: TrainerService) {}
+  constructor(
+    private readonly trainers: TrainerService,
+    private readonly ratings: TrainerRatingService,
+  ) {}
 
   @Post()
   @Audit('CREATE')
@@ -75,8 +84,11 @@ export class TrainerController {
     resource: PRACTICAL_PERMISSIONS.trainers,
     action: 'list',
   })
-  list(@Query() query: ListTrainersQueryDto) {
-    return this.trainers.listTrainers(query);
+  list(
+    @Query() query: ListTrainersQueryDto,
+    @AuthUser() user: AuthSession['user'],
+  ) {
+    return this.trainers.listTrainers(query, canViewRatings(user));
   }
 
   @Get('me/profile')
@@ -129,6 +141,32 @@ export class TrainerController {
     return this.trainers.getPerformanceReport(query);
   }
 
+  @Post('ratings')
+  @Audit('CREATE')
+  @ApiOperation({
+    summary:
+      'Trainee rates the trainer of a completed session (every fifth session and at course end)',
+  })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.ratings,
+    action: 'create',
+  })
+  rate(@AuthUser() user: AuthSession['user'], @Body() dto: RateTrainerDto) {
+    return this.ratings.rate(user.id, dto);
+  }
+
+  @Get('ratings/summary')
+  @ApiOperation({
+    summary: 'School-wide trainer rating average (Management only)',
+  })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.ratings,
+    action: 'list',
+  })
+  ratingsSummary() {
+    return this.ratings.overall();
+  }
+
   @Get(':id')
   @ApiOperation({ summary: 'Get a trainer profile by ID' })
   @ApiParam({ name: 'id' })
@@ -160,6 +198,38 @@ export class TrainerController {
       canViewAllTrainers(user),
     );
     return profile.assignedStudents;
+  }
+
+  @Get(':id/ratings')
+  @ApiOperation({
+    summary:
+      'Ratings of a trainer, without trainee names; hidden below five responses',
+  })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.ratings,
+    action: 'read',
+  })
+  trainerRatings(
+    @Param('id', ParseUuidPipe) id: string,
+    @Query() query: TrainerRatingsQueryDto,
+  ) {
+    return this.ratings.forTrainer(id, query);
+  }
+
+  @Delete(':id')
+  @Audit({ action: 'DELETE', resourceIdParam: 'id', entityType: 'Trainer' })
+  @ApiOperation({
+    summary:
+      'Remove a trainer from the roster (409 while sessions or vehicles are assigned)',
+  })
+  @ApiParam({ name: 'id' })
+  @RequirePermission({
+    resource: PRACTICAL_PERMISSIONS.trainers,
+    action: 'delete',
+  })
+  remove(@Param('id', ParseUuidPipe) id: string) {
+    return this.trainers.removeTrainer(id);
   }
 
   @Patch(':id')
