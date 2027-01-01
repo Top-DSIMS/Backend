@@ -114,7 +114,8 @@ export class AdminUserService {
     return this.userRepository.softDelete(id);
   }
 
-  async restoreUser(id: string) {
+  async restoreUser(id: string, actor: AuthSession['user']) {
+    assertAdmin(actor, 'restore accounts');
     const user = await this.userRepository.findById(id);
     if (!user) throw new NotFoundException(`User ${id} not found`);
     if (!user.deletedAt) {
@@ -123,20 +124,31 @@ export class AdminUserService {
     return this.adminRepository.restoreUser(id);
   }
 
-  async verifyUserEmail(userId: string) {
+  async verifyUserEmail(userId: string, actor: AuthSession['user']) {
+    assertAdmin(actor, 'verify email addresses');
     const user = await this.adminRepository.findUserById(userId);
     if (!user) throw new NotFoundException(`User ${userId} not found`);
     return this.adminRepository.verifyUserEmail(userId);
   }
 
-  async updateStatus(id: string, dto: UpdateStatusDto) {
+  async updateStatus(
+    id: string,
+    dto: UpdateStatusDto,
+    actor: AuthSession['user'],
+  ) {
+    assertAdmin(actor, 'change account status');
     await this.findById(id);
     return this.userRepository.updateStatus(id, dto as Record<string, unknown>);
   }
 
+  /**
+   * The permission layer lets everyone update their own user record, so role
+   * and status changes check for an admin here as well.
+   */
   async updateRole(id: string, role: SystemRole, actor: AuthSession['user']) {
+    assertAdmin(actor, 'change roles');
     await this.findById(id);
-    const actorRole = (actor as unknown as { role?: string }).role ?? 'USER';
+    const actorRole = actor.role;
     if (
       role === SystemRole.SUPER_ADMIN &&
       actorRole !== SystemRole.SUPER_ADMIN
@@ -165,7 +177,12 @@ export class AdminUserService {
     return this.auditReadService.findAll({ ...filters, actorUserId: id });
   }
 
-  async bulkAssignRoles(userId: string, customRoleIds: string[]) {
+  async bulkAssignRoles(
+    userId: string,
+    customRoleIds: string[],
+    actor: AuthSession['user'],
+  ) {
+    assertAdmin(actor, 'assign roles');
     await this.findById(userId);
     const results = await Promise.all(
       customRoleIds.map((roleId) =>

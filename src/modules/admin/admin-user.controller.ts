@@ -258,8 +258,11 @@ export class AdminUserController {
   @ApiParam({ name: 'id', description: 'User ID (UUID or Better Auth ID)' })
   @ApiOkResponse({ description: 'User restored' })
   @ApiNotFoundResponse({ description: 'User not found' })
-  restoreUser(@Param('id', ParseUserIdPipe) id: string) {
-    return this.adminUserService.restoreUser(id);
+  restoreUser(
+    @Param('id', ParseUserIdPipe) id: string,
+    @AuthUser() actor: AuthSession['user'],
+  ) {
+    return this.adminUserService.restoreUser(id, actor);
   }
 
   // ── Verify email ──────────────────────────────────────────────────────────
@@ -295,8 +298,11 @@ export class AdminUserController {
     },
   })
   @ApiNotFoundResponse({ description: 'User not found' })
-  verifyUserEmail(@Param('id', ParseUserIdPipe) id: string) {
-    return this.adminUserService.verifyUserEmail(id);
+  verifyUserEmail(
+    @Param('id', ParseUserIdPipe) id: string,
+    @AuthUser() actor: AuthSession['user'],
+  ) {
+    return this.adminUserService.verifyUserEmail(id, actor);
   }
 
   // ── Status ────────────────────────────────────────────────────────────────
@@ -320,8 +326,9 @@ export class AdminUserController {
   updateStatus(
     @Param('id', ParseUserIdPipe) id: string,
     @Body() dto: UpdateStatusDto,
+    @AuthUser() actor: AuthSession['user'],
   ) {
-    return this.adminUserService.updateStatus(id, dto);
+    return this.adminUserService.updateStatus(id, dto, actor);
   }
 
   // ── Role ──────────────────────────────────────────────────────────────────
@@ -397,8 +404,9 @@ export class AdminUserController {
   bulkAssignRoles(
     @Param('id', ParseUserIdPipe) id: string,
     @Body() dto: AdminAssignRolesDto,
+    @AuthUser() actor: AuthSession['user'],
   ) {
-    return this.adminUserService.bulkAssignRoles(id, dto.customRoleIds);
+    return this.adminUserService.bulkAssignRoles(id, dto.customRoleIds, actor);
   }
 
   // ── Audit logs ────────────────────────────────────────────────────────────
