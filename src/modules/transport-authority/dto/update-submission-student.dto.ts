@@ -1,4 +1,10 @@
-import { IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
+import {
+  IsDateString,
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { NationalExamResultStatus } from '../../../../prisma/generated/client';
 
@@ -15,6 +21,7 @@ export class UpdateSubmissionStudentDto {
 
   @ApiPropertyOptional()
   @IsOptional()
+  @IsDateString()
   examDate?: string;
 
   @ApiPropertyOptional()

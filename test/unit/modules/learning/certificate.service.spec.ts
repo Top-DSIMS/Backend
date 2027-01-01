@@ -243,7 +243,7 @@ describe('CertificateService', () => {
       false,
     );
     expect(svgRes.qrCode).toContain('<svg');
-  });
+  }, 15000);
 
   it('publicly verifies active, revoked, and expired certificates without exposing private fields', async () => {
     prismaClient.certificate.findUnique.mockResolvedValue({

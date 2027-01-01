@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { BetterAuthGuard } from './auth/better-auth.guard';
 import { AuthModule } from './auth/auth.module';
+import {
+  UserThrottlerGuard,
+  userThrottlerOptions,
+} from './common/guards/user-throttler.guard';
 import { HealthModule } from './health/health.module';
 import { LoggerModule } from './logger/logger.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -16,6 +20,7 @@ import { DocumentModule } from './modules/document/document.module';
 import { GroupModule } from './modules/group/group.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { NotificationModule } from './modules/notification/notification.module';
+import { OrganizationModule } from './modules/organization/organization.module';
 import { PermissionModule } from './modules/permission/permission.module';
 import { SystemSettingsModule } from './modules/system-settings/system-settings.module';
 import { FinancialModule } from './modules/financial/financial.module';
@@ -45,7 +50,7 @@ import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor
     MailerModule,
     FeatureFlagModule,
     // Global Nest cap (100/min). Auth uses stricter `@Throttle` + Better Auth mount limiter — README "Rate limiting (layered)".
-    ThrottlerModule.forRoot([{ name: 'short', ttl: 60_000, limit: 100 }]),
+    ThrottlerModule.forRoot(userThrottlerOptions),
     PrismaModule,
     LoggerModule,
     HealthModule,
@@ -59,6 +64,7 @@ import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor
     AnnouncementModule,
     NotificationModule,
     AuditModule,
+    OrganizationModule,
     PermissionModule,
     AdminModule,
     GroupModule,
@@ -82,7 +88,7 @@ import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor
     },
     {
       provide: APP_GUARD,
-      useClass: ThrottlerGuard,
+      useClass: UserThrottlerGuard,
     },
     {
       provide: APP_INTERCEPTOR,

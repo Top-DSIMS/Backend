@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common';
+import { Env } from '../../utils/env';
 import { MailerService, MAILER_PROVIDER } from './mailer.service';
 import { BrevoSmtpProvider } from './providers/brevo-smtp.provider';
 import { SendgridProvider } from './providers/sendgrid.provider';
@@ -18,10 +19,7 @@ import { SesProvider } from './providers/ses.provider';
         ses: SesProvider,
         sendgrid: SendgridProvider,
       ) => {
-        const provider = (process.env.MAILER_PROVIDER ?? 'brevo').toLowerCase();
-        if (provider === 'ses') return ses;
-        if (provider === 'sendgrid') return sendgrid;
-        return brevo;
+        return { brevo, ses, sendgrid }[Env.mailerProvider];
       },
     },
     MailerService,

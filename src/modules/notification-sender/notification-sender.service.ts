@@ -1,18 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { AfroSmsService } from './sms/afro-sms.service';
-import {
-  BrevoEmailService,
-  SendEmailOptions,
-} from './email/brevo-email.service';
+import { EmailService, SendEmailOptions } from './email/email.service';
 import { FcmPushService } from './push/fcm-push.service';
 
 @Injectable()
 export class NotificationSenderService {
   constructor(
     private readonly afroSms: AfroSmsService,
-    private readonly brevoEmail: BrevoEmailService,
+    private readonly email: EmailService,
     private readonly fcmPush: FcmPushService,
   ) {}
+
+  /** Channels whose credentials are present; the others cannot deliver. */
+  isConfigured(channel: 'SMS' | 'EMAIL' | 'PUSH'): boolean {
+    if (channel === 'SMS') return this.afroSms.isConfigured();
+    if (channel === 'EMAIL') return this.email.isConfigured();
+    return this.fcmPush.isConfigured();
+  }
 
   /**
    * Send an SMS to one recipient via AfroSMS.
@@ -24,7 +28,7 @@ export class NotificationSenderService {
   }
 
   /**
-   * Send a transactional email via Brevo SMTP.
+   * Send a transactional email via the configured mail provider.
    * @param to      Single address or array of addresses
    * @param subject Email subject line
    * @param html    HTML body
@@ -37,7 +41,7 @@ export class NotificationSenderService {
     text?: string,
   ): Promise<void> {
     const options: SendEmailOptions = { to, subject, html, text };
-    return this.brevoEmail.send(options);
+    return this.email.send(options);
   }
 
   /**

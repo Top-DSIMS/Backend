@@ -7,15 +7,16 @@ import {
   IsUUID,
   MaxLength,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 import { LicenseClass } from '../../../../../prisma/generated/client';
 
 export class CreateTrainingSessionDto {
   @ApiProperty()
-  @IsUUID()
+  @IsUserId()
   traineeUserId!: string;
 
   @ApiProperty()
-  @IsUUID()
+  @IsUserId()
   trainerUserId!: string;
 
   @ApiProperty()
@@ -62,7 +63,7 @@ export class CreateTrainingSessionDto {
 export class UpdateTrainingSessionDto {
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   trainerUserId?: string;
 
   @ApiPropertyOptional()

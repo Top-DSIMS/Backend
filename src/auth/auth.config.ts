@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
+import { APIError } from 'better-auth/api';
 import { bearer, jwt } from 'better-auth/plugins';
 import { PrismaClient } from '../../prisma/generated/client';
 import { prisma } from '../prisma/prisma.client';
@@ -21,7 +22,38 @@ function splitName(name: string): { firstName: string; lastName: string } {
   return { firstName, lastName };
 }
 
-export function createAuth(prismaInstance: PrismaClient) {
+/**
+ * Link placed in the email: the portal page when `PASSWORD_RESET_URL` is set,
+ * otherwise Better Auth's own callback (which redirects to the `redirectTo` the
+ * client supplied, limited to trusted origins).
+ */
+function passwordResetLink(defaultUrl: string, token: string): string {
+  if (!Env.passwordResetUrl) return defaultUrl;
+  const link = new URL(Env.passwordResetUrl);
+  link.searchParams.set('token', token);
+  return link.toString();
+}
+
+/** Sends the reset link. Absent when no mail provider is configured. */
+export type SendPasswordResetEmail = (params: {
+  email: string;
+  name: string;
+  url: string;
+}) => void;
+
+const PASSWORD_RESET_TTL_SECONDS = 30 * 60;
+
+const LOCAL_ORIGINS = [
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:3002',
+  'http://localhost:3003',
+];
+
+export function createAuth(
+  prismaInstance: PrismaClient,
+  sendPasswordResetEmail?: SendPasswordResetEmail,
+) {
   return betterAuth({
     database: prismaAdapter(prismaInstance, { provider: 'postgresql' }),
     secret: Env.authSecret,
@@ -29,13 +61,30 @@ export function createAuth(prismaInstance: PrismaClient) {
     basePath: '/api/v1/auth/better-auth',
     trustedOrigins: [
       Env.authBaseUrl,
-      'http://localhost:3000',
-      'http://localhost:3001',
-      'http://localhost:3002',
-      'http://localhost:3003',
+      ...(isProduction ? [] : LOCAL_ORIGINS),
       ...Env.corsOrigins,
     ],
-    emailAndPassword: { enabled: true },
+    // Limits are enforced in BetterAuthRateLimitService. The built-in limiter keys on
+    // IP alone (3 sign-ins per 10s), which locks out everyone behind the portal proxy.
+    rateLimit: { enabled: false },
+    emailAndPassword: {
+      enabled: true,
+      resetPasswordTokenExpiresIn: PASSWORD_RESET_TTL_SECONDS,
+      revokeSessionsOnPasswordReset: true,
+      // Left undefined without a mail provider, so the endpoint answers
+      // "Reset password isn't enabled" instead of promising an email.
+      ...(sendPasswordResetEmail && {
+        sendResetPassword: async ({ user, url, token }) => {
+          // Not awaited: response time and status must not reveal whether the
+          // address has an account.
+          sendPasswordResetEmail({
+            email: user.email,
+            name: user.name,
+            url: passwordResetLink(url, token),
+          });
+        },
+      }),
+    },
     plugins: [
       bearer(),
       jwt({
@@ -74,7 +123,7 @@ export function createAuth(prismaInstance: PrismaClient) {
         },
         authorityBundleId: {
           type: 'string',
-          required: false, // populated in databaseHooks before create (default: staff bundle)
+          required: false, // populated in databaseHooks before create (always the trainee bundle)
           input: false,
         },
       },
@@ -82,7 +131,24 @@ export function createAuth(prismaInstance: PrismaClient) {
     databaseHooks: {
       user: {
         create: {
-          before: async (userData) => {
+          /**
+           * Every new account starts as a student, whichever route created it.
+           * Staff access is only ever granted afterwards, by an admin
+           * (`AdminUserService.createUser`) or a seed script.
+           */
+          before: async (userData, context) => {
+            // Set for calls over HTTP, absent for server-side `auth.api` calls.
+            const isPublicRequest = Boolean(context?.request);
+            if (isPublicRequest) {
+              const settings = await prismaInstance.systemSettings.findFirst({
+                select: { allowRegistration: true },
+              });
+              if (settings?.allowRegistration === false) {
+                throw new APIError('FORBIDDEN', {
+                  message: 'Public registration is currently disabled',
+                });
+              }
+            }
             const { firstName, lastName } = splitName(
               (userData as { name?: string }).name ?? '',
             );
@@ -91,19 +157,40 @@ export function createAuth(prismaInstance: PrismaClient) {
               'user',
               'USR',
             );
-            const staffBundle = await prismaInstance.authorityBundle.findFirst({
-              where: { slug: 'staff' },
-              select: { id: true },
-            });
+            const traineeBundle =
+              await prismaInstance.authorityBundle.findFirst({
+                where: { slug: 'trainee' },
+                select: { id: true },
+              });
+            if (isPublicRequest && !traineeBundle) {
+              // Without a bundle the seed would later map the account to STAFF.
+              throw new APIError('SERVICE_UNAVAILABLE', {
+                message: 'Registration is not available',
+              });
+            }
             return {
               data: {
                 ...userData,
                 referenceId,
                 firstName,
                 lastName,
-                ...(staffBundle && { authorityBundleId: staffBundle.id }),
+                ...(traineeBundle && { authorityBundleId: traineeBundle.id }),
               },
             };
+          },
+          /** Server-side callers create the profile themselves when they need one. */
+          after: async (user, context) => {
+            if (!context?.request) return;
+            await prismaInstance.traineeProfile.create({
+              data: {
+                userId: user.id,
+                referenceId: await generateReferenceId(
+                  prismaInstance,
+                  'traineeProfile',
+                  'TRN',
+                ),
+              },
+            });
           },
         },
       },

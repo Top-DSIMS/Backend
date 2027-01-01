@@ -4,10 +4,23 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import type { Prisma } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { generateReferenceId } from '../../../utils/reference-id';
 import { CreateGuardianLinkDto } from './dto/create-guardian-link.dto';
+import { ListStudentsQueryDto, UpdateStudentDto } from './dto/student.dto';
 import { UpdateTraineeProfileDto } from './dto/update-trainee-profile.dto';
+
+const STUDENT_USER_SELECT = {
+  id: true,
+  referenceId: true,
+  name: true,
+  firstName: true,
+  lastName: true,
+  email: true,
+  phoneNumber: true,
+  status: true,
+} satisfies Prisma.UserSelect;
 
 @Injectable()
 export class TraineeProfileService {
@@ -54,7 +67,11 @@ export class TraineeProfileService {
     return profile;
   }
 
-  async updateProfile(userId: string, dto: UpdateTraineeProfileDto) {
+  async updateProfile(
+    userId: string,
+    dto: UpdateTraineeProfileDto &
+      Pick<UpdateStudentDto, 'firstName' | 'lastName'>,
+  ) {
     const profile = await this.getOrCreateProfile(userId);
 
     if (dto.nationalId) {
@@ -151,6 +168,23 @@ export class TraineeProfileService {
         });
       }
 
+      if (dto.firstName || dto.lastName) {
+        const current = await tx.user.findUniqueOrThrow({
+          where: { id: userId },
+          select: { firstName: true, lastName: true },
+        });
+        const firstName = dto.firstName?.trim() || current.firstName;
+        const lastName = dto.lastName?.trim() || current.lastName;
+        await tx.user.update({
+          where: { id: userId },
+          data: {
+            firstName,
+            lastName,
+            name: [firstName, lastName].filter(Boolean).join(' '),
+          },
+        });
+      }
+
       if (dto.street && dto.country) {
         await tx.address.upsert({
           where: { userId },
@@ -211,6 +245,75 @@ export class TraineeProfileService {
     });
 
     return updated;
+  }
+
+  async listStudents(query: ListStudentsQueryDto) {
+    const limit = Math.min(query.limit ?? 20, 100);
+    const offset = query.offset ?? 0;
+    const search = query.search?.trim();
+    const contains = { contains: search, mode: 'insensitive' as const };
+    const where: Prisma.TraineeProfileWhereInput = {
+      deletedAt: null,
+      user: { deletedAt: null },
+      ...(search
+        ? {
+            OR: [
+              { referenceId: contains },
+              { user: { name: contains } },
+              { user: { email: contains } },
+              { user: { phoneNumber: contains } },
+            ],
+          }
+        : {}),
+    };
+    const [data, total] = await Promise.all([
+      this.prisma.client.traineeProfile.findMany({
+        where,
+        select: {
+          id: true,
+          referenceId: true,
+          userId: true,
+          createdAt: true,
+          user: { select: STUDENT_USER_SELECT },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: limit,
+        skip: offset,
+      }),
+      this.prisma.client.traineeProfile.count({ where }),
+    ]);
+    return { data, total, limit, offset };
+  }
+
+  async getStudent(traineeProfileId: string) {
+    const student = await this.prisma.client.traineeProfile.findFirst({
+      where: { id: traineeProfileId, deletedAt: null },
+      include: {
+        user: { select: { ...STUDENT_USER_SELECT, addresses: true } },
+        enrollments: {
+          where: { deletedAt: null },
+          select: {
+            id: true,
+            referenceId: true,
+            status: true,
+            licenseCategory: true,
+            licenseClass: true,
+            createdAt: true,
+          },
+          orderBy: { createdAt: 'desc' },
+        },
+      },
+    });
+    if (!student) {
+      throw new NotFoundException(`Student ${traineeProfileId} not found`);
+    }
+    return student;
+  }
+
+  async updateStudent(traineeProfileId: string, dto: UpdateStudentDto) {
+    const { userId } = await this.getStudent(traineeProfileId);
+    await this.updateProfile(userId, dto);
+    return this.getStudent(traineeProfileId);
   }
 
   async linkGuardian(traineeUserId: string, dto: CreateGuardianLinkDto) {

@@ -12,12 +12,28 @@ import {
 } from '../../../prisma/generated/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { generateReferenceId } from '../../utils/reference-id';
+import { requireTrainee } from '../enrollment/shared/trainee-identity';
 import { OpsNotifyService } from '../operations/ops-notify.service';
+import {
+  applyVehicleState,
+  findVehicleBlocker,
+  OPEN_ACCIDENT_STATUSES,
+} from '../operations/vehicle-availability.util';
 import {
   ClearAccidentVehicleDto,
   CreateAccidentReportDto,
   UpdateAccidentReportDto,
 } from './dto/safety.dto';
+
+const PARTY_SELECT = {
+  id: true,
+  referenceId: true,
+  firstName: true,
+  lastName: true,
+  name: true,
+  email: true,
+  phoneNumber: true,
+} as const;
 
 const MD_STATUS: Record<string, string> = {
   SUBMITTED: 'Open',
@@ -49,6 +65,10 @@ export class SafetyService {
     }
     if (!input.traineeUserId) {
       throw new ConflictException('The involved student is required');
+    }
+    await requireTrainee(this.prisma.client, input.traineeUserId);
+    if (input.sessionId) {
+      await this.assertSessionMatchesReport(input.sessionId, input);
     }
 
     const referenceId = await generateReferenceId(
@@ -141,6 +161,45 @@ export class SafetyService {
     };
   }
 
+  /**
+   * A report that names a session must describe that session: same trainer, same
+   * student, and the session vehicle (or the one it replaced mid-session).
+   */
+  private async assertSessionMatchesReport(
+    sessionId: string,
+    report: { trainerUserId: string; traineeUserId: string; vehicleId: string },
+  ) {
+    const session = await this.prisma.client.trainingSession.findUnique({
+      where: { id: sessionId },
+      select: {
+        trainerUserId: true,
+        traineeUserId: true,
+        vehicleId: true,
+        substitutionsFrom: { select: { originalVehicleId: true } },
+      },
+    });
+    if (!session) throw new NotFoundException('Training session not found');
+    if (session.trainerUserId !== report.trainerUserId) {
+      throw new BadRequestException(
+        'The training session belongs to a different trainer',
+      );
+    }
+    if (session.traineeUserId !== report.traineeUserId) {
+      throw new BadRequestException(
+        'The student does not match the training session',
+      );
+    }
+    const vehicleIds = [
+      session.vehicleId,
+      ...session.substitutionsFrom.map((s) => s.originalVehicleId),
+    ];
+    if (!vehicleIds.includes(report.vehicleId)) {
+      throw new BadRequestException(
+        'The vehicle does not match the training session',
+      );
+    }
+  }
+
   async listAccidents(vehicleId?: string) {
     const rows = await this.prisma.client.accidentReport.findMany({
       where: vehicleId ? { vehicleId } : undefined,
@@ -158,7 +217,12 @@ export class SafetyService {
   async getAccident(id: string) {
     const row = await this.prisma.client.accidentReport.findUnique({
       where: { id },
-      include: { photos: true, vehicle: true, trainer: true, trainee: true },
+      include: {
+        photos: true,
+        vehicle: true,
+        trainer: { select: PARTY_SELECT },
+        trainee: { select: PARTY_SELECT },
+      },
     });
     if (!row) throw new NotFoundException('Accident report not found');
     return { ...row, mdStatus: MD_STATUS[row.status] };
@@ -277,51 +341,44 @@ export class SafetyService {
         'Accident investigation must be resolved before the vehicle is cleared',
       );
     }
-    await this.prisma.client.accidentReport.update({
-      where: { id },
-      data: {
-        inspectionNotes: dto.inspectionNotes.trim(),
-        inspectedAt: new Date(),
-        inspectedById: actorUserId,
-      },
-    });
 
-    const openOthers = await this.prisma.client.accidentReport.count({
-      where: {
-        vehicleId: report.vehicleId,
-        id: { not: id },
-        status: {
-          in: [
-            AccidentReportStatus.SUBMITTED,
-            AccidentReportStatus.UNDER_REVIEW,
-            AccidentReportStatus.CONFIRMED,
-          ],
+    await this.prisma.client.$transaction(async (tx) => {
+      const openOthers = await tx.accidentReport.count({
+        where: {
+          vehicleId: report.vehicleId,
+          id: { not: id },
+          status: { in: OPEN_ACCIDENT_STATUSES },
         },
-      },
-    });
-    if (openOthers > 0) {
-      throw new ConflictException(
-        'Vehicle still has other open accident reports',
-      );
-    }
-
-    await this.prisma.client.vehicle.update({
-      where: { id: report.vehicleId },
-      data: {
-        status: VehicleStatus.ACTIVE,
-        statusSubstate: VehicleSubstatus.AVAILABLE,
-      },
-    });
-    await this.prisma.client.vehicleStatusHistory.create({
-      data: {
-        vehicleId: report.vehicleId,
-        fromStatus: VehicleStatus.OUT_OF_SERVICE,
-        toStatus: VehicleStatus.ACTIVE,
-        fromSubstate: VehicleSubstatus.ACCIDENT_HOLD,
-        toSubstate: VehicleSubstatus.AVAILABLE,
-        reason: `Vehicle cleared after accident ${report.referenceId}`,
+      });
+      if (openOthers > 0) {
+        throw new ConflictException(
+          'Vehicle still has other open accident reports',
+        );
+      }
+      await tx.accidentReport.update({
+        where: { id },
+        data: {
+          inspectionNotes: dto.inspectionNotes.trim(),
+          inspectedAt: new Date(),
+          inspectedById: actorUserId,
+        },
+      });
+      // Repairs may still be under way: the workshop then keeps the vehicle.
+      const blocker = await findVehicleBlocker(tx, report.vehicleId, {
+        accidentId: id,
+      });
+      await applyVehicleState(
+        tx,
+        report.vehicleId,
+        blocker
+          ? { status: VehicleStatus.OUT_OF_SERVICE, statusSubstate: blocker }
+          : {
+              status: VehicleStatus.ACTIVE,
+              statusSubstate: VehicleSubstatus.AVAILABLE,
+            },
+        `Vehicle cleared after accident ${report.referenceId}`,
         actorUserId,
-      },
+      );
     });
     return this.getAccident(id);
   }

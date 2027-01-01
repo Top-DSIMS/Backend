@@ -14,7 +14,10 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
-import { enforceIdempotency } from './common/middleware/idempotency.middleware';
+import {
+  enforceIdempotency,
+  releaseIdempotencyOnFailure,
+} from './common/middleware/idempotency.middleware';
 import { correlationIdMiddleware } from './logger/correlation-id.middleware';
 import { LoggerService } from './logger/logger.service';
 import { localUploadRequestAllowed } from './modules/storage/local-upload-url.util';
@@ -47,7 +50,7 @@ async function bootstrap() {
 
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ logger: false }),
+    new FastifyAdapter({ logger: false, trustProxy: Env.trustProxy }),
   );
 
   app.enableShutdownHooks();
@@ -90,12 +93,13 @@ async function bootstrap() {
     },
   );
 
-  // Outer HTTP rate limit — see README "Rate limiting (layered)" (Nest + Better Auth add stricter caps).
+  // Per-IP flood ceiling only: portal users share their proxy's IP, so fair-use limits
+  // live in UserThrottlerGuard / BetterAuthRateLimitService (README "Rate limiting").
   await app.register(
     // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
     require('@fastify/rate-limit'),
     {
-      max: 300,
+      max: Env.globalRateLimitPerIp,
       timeWindow: '1 minute',
       allowList: (_req: unknown, key: string) => key === '127.0.0.1',
     },
@@ -141,7 +145,7 @@ async function bootstrap() {
     require('@fastify/static'),
     {
       // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
-      root: require('path').resolve(process.cwd(), 'uploads'),
+      root: require('path').resolve(process.cwd(), Env.localUploadPath),
       prefix: '/uploads/',
       decorateReply: false,
     },
@@ -176,18 +180,21 @@ async function bootstrap() {
     const allowed = await enforceIdempotency(req as any, reply as any);
     if (!allowed) return reply;
   });
+  fastify.addHook('onResponse', async (req, reply) => {
+    await releaseIdempotencyOnFailure(req as any, reply.statusCode);
+  });
 
   const auth = app.get(AUTH_INSTANCE);
   const betterAuthRateLimit = app.get(BetterAuthRateLimitService);
   fastify.all(`${BETTER_AUTH_MOUNT_PATH}/*`, async (req, reply) => {
-    const ip =
-      (req.ip as string | undefined) ??
-      (req.headers['x-forwarded-for'] as string | undefined)
-        ?.split(',')[0]
-        ?.trim() ??
-      'unknown';
-    if (await betterAuthRateLimit.isRateLimited(ip)) {
-      void reply.status(429).send({
+    const limited = await betterAuthRateLimit.isRateLimited({
+      ip: req.ip,
+      url: req.url,
+      headers: req.headers,
+      body: req.body,
+    });
+    if (limited) {
+      void reply.status(429).header('Retry-After', '60').send({
         success: false,
         statusCode: 429,
         message: 'Too many authentication requests',

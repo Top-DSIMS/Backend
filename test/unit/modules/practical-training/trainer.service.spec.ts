@@ -87,15 +87,18 @@ describe('TrainerService', () => {
       userId: 'user-1',
     });
 
-    const res = await service.registerTrainer({
-      email: 'trainer@example.com',
-      firstName: 'Abebe',
-      lastName: 'Kebede',
-      licenseNumber: 'LIC-123',
-      licenseExpiresAt: '2028-01-01',
-      instructorPermitNo: 'PER-123',
-      permitExpiresAt: '2028-01-01',
-    });
+    const res = await service.registerTrainer(
+      {
+        email: 'trainer@example.com',
+        firstName: 'Abebe',
+        lastName: 'Kebede',
+        licenseNumber: 'LIC-123',
+        licenseExpiresAt: '2028-01-01',
+        instructorPermitNo: 'PER-123',
+        permitExpiresAt: '2028-01-01',
+      },
+      { role: 'ADMIN' },
+    );
 
     expect(res.id).toBe('tp-1');
     expect(prisma.client.user.create).toHaveBeenCalled();
@@ -109,13 +112,16 @@ describe('TrainerService', () => {
     });
 
     await expect(
-      service.registerTrainer({
-        userId: 'user-1',
-        licenseNumber: 'LIC-123',
-        licenseExpiresAt: '2028-01-01',
-        instructorPermitNo: 'PER-123',
-        permitExpiresAt: '2028-01-01',
-      }),
+      service.registerTrainer(
+        {
+          userId: 'user-1',
+          licenseNumber: 'LIC-123',
+          licenseExpiresAt: '2028-01-01',
+          instructorPermitNo: 'PER-123',
+          permitExpiresAt: '2028-01-01',
+        },
+        { role: 'ADMIN' },
+      ),
     ).rejects.toThrow(ConflictException);
   });
 

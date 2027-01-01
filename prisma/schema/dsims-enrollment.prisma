@@ -312,7 +312,7 @@ model FeedbackRating {
   course         Course?          @relation(fields: [courseId], references: [id], onDelete: SetNull)
   session        TrainingSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
 
-  @@index([traineeProfileId])
+  @@unique([traineeProfileId, sessionId])
   @@index([trainerUserId])
   @@map("feedback_ratings")
 }

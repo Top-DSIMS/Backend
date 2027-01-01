@@ -9,6 +9,8 @@ import {
   EnrollmentDocumentType,
 } from '../../../../prisma/generated/client';
 import { generateReferenceId } from '../../../utils/reference-id';
+import { DocumentService } from '../../document/document.service';
+import { StorageReadService } from '../../storage/storage-read.service';
 import { EnrollmentActivationService } from '../shared/enrollment-activation.service';
 import { EnrollmentRepository } from '../shared/enrollment.repository';
 import {
@@ -24,6 +26,8 @@ export class EnrollmentDocumentService {
   constructor(
     private readonly enrollments: EnrollmentRepository,
     private readonly activation: EnrollmentActivationService,
+    private readonly documents: DocumentService,
+    private readonly storage: StorageReadService,
     private readonly notify?: OpsNotifyService,
   ) {}
 
@@ -40,6 +44,13 @@ export class EnrollmentDocumentService {
     }
     if (!dto.documentId && !dto.fileUrl) {
       throw new BadRequestException('documentId or fileUrl is required');
+    }
+    // Both calls also check that the uploader may open the file.
+    if (dto.documentId) {
+      await this.documents.findById(dto.documentId, actorUserId);
+    }
+    if (dto.fileUrl) {
+      await this.documents.assertMayReferenceFile(dto.fileUrl, actorUserId);
     }
 
     try {
@@ -196,5 +207,29 @@ export class EnrollmentDocumentService {
       throw new ForbiddenException('Not allowed to view these documents');
     }
     return enrollment.documents;
+  }
+
+  async downloadDocument(
+    actorUserId: string,
+    enrollmentId: string,
+    documentId: string,
+    canManage: boolean,
+  ) {
+    const documents = await this.listDocuments(
+      actorUserId,
+      enrollmentId,
+      canManage,
+    );
+    const document = documents.find((d) => d.id === documentId);
+    if (!document) throw new NotFoundException('Document not found');
+    if (document.documentId) {
+      return this.documents.download(document.documentId, actorUserId);
+    }
+    if (!document.fileUrl) throw new NotFoundException('No file is attached');
+    await this.documents.assertMayReferenceFile(document.fileUrl, actorUserId);
+    return {
+      file: await this.storage.open(document.fileUrl),
+      fileName: `${document.documentType}-${document.referenceId}`,
+    };
   }
 }

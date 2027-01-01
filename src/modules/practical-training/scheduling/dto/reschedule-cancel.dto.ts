@@ -8,6 +8,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 
 export enum RescheduleDecision {
   APPROVED = 'APPROVED',
@@ -26,7 +27,7 @@ export class CreateRescheduleRequestDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   requestedTrainerUserId?: string;
 
   @ApiPropertyOptional()

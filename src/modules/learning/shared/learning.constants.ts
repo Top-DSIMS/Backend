@@ -112,3 +112,32 @@ export function isGlobalCertificateAdmin(
 ): boolean {
   return user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN';
 }
+
+/**
+ * True when the actor may see every trainee's exam results. Staff bundles that
+ * only monitor (Management) hold list access without being able to sit an exam,
+ * while trainees always hold `create`.
+ */
+export function canViewAllExamResults(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  const attempts = user?.permissions?.[LEARNING_PERMISSIONS.examAttempts] ?? [];
+  return (
+    canManageExams(user) ||
+    (attempts.includes('list') && !attempts.includes('create'))
+  );
+}
+
+/** Same rule for lesson progress: trainees update their own, staff only read. */
+export function canViewAllProgress(
+  user: AuthSession['user'] | undefined,
+): boolean {
+  const progress = user?.permissions?.[LEARNING_PERMISSIONS.progress] ?? [];
+  return (
+    canManageLearning(user) ||
+    canManageExams(user) ||
+    (progress.includes('list') &&
+      !progress.includes('create') &&
+      !progress.includes('update'))
+  );
+}

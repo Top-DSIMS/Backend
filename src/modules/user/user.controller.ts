@@ -24,6 +24,7 @@ import {
 } from '@nestjs/swagger';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
+import { SelfService } from '../../common/decorators/self-service.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
 import { Audit } from '../../common/interceptors/audit-log.interceptor';
 import { PaginationDto } from '../../common/dto/pagination.dto';
@@ -95,6 +96,7 @@ export class UserController {
   }
 
   @Get('me')
+  @SelfService()
   @ApiOperation({
     summary:
       'Get the authenticated user profile with preferences and custom roles',
@@ -108,6 +110,7 @@ export class UserController {
   }
 
   @Get('me/permissions')
+  @SelfService()
   @ApiOperation({
     summary: "Get the authenticated user's effective permissions",
     description:
@@ -145,6 +148,7 @@ export class UserController {
   }
 
   @Patch('me/fcm-token')
+  @SelfService()
   @Audit({ action: 'UPDATE', entityType: 'User' })
   @ApiOperation({
     summary:
@@ -158,6 +162,32 @@ export class UserController {
     @Body() dto: UpdateFcmTokenDto,
   ) {
     return this.userService.updateFcmToken(user.id, dto.fcmToken);
+  }
+
+  @Get('me/preferences')
+  @SelfService()
+  @ApiOperation({
+    summary: "Get the authenticated user's display preferences",
+  })
+  @ApiOkResponse({
+    description: '{ theme, fontSize, language }; defaults when never saved',
+  })
+  getMyPreferences(@AuthUser() user: AuthSession['user']) {
+    return this.userService.getMyPreferences(user.id);
+  }
+
+  @Patch('me/preferences')
+  @SelfService()
+  @Audit({ action: 'UPDATE', entityType: 'UserPreferences' })
+  @ApiOperation({
+    summary: "Update the authenticated user's display preferences",
+  })
+  @ApiOkResponse({ description: 'Saved preferences' })
+  updateMyPreferences(
+    @AuthUser() user: AuthSession['user'],
+    @Body() dto: UpdatePreferencesDto,
+  ) {
+    return this.userService.upsertPreferences(user.id, dto);
   }
 
   @Get(':id')

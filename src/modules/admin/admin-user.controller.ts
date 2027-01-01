@@ -23,6 +23,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { queryInt } from '../../common/utils/query-int.util';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { Audit } from '../../common/interceptors/audit-log.interceptor';
 import { AuthUser } from '../../common/decorators/auth-user.decorator';
@@ -126,8 +127,8 @@ export class AdminUserController {
           : undefined;
     return this.adminUserService.findAll({
       search,
-      limit: limit != null ? Number(limit) : undefined,
-      offset: offset != null ? Number(offset) : undefined,
+      limit: queryInt(limit, { min: 1, max: 100 }),
+      offset: queryInt(offset),
       sortBy,
       sortOrder,
       status: status && status !== 'all-status' ? status : undefined,
@@ -164,10 +165,10 @@ export class AdminUserController {
   @UseGuards(PermissionGuard)
   @RequirePermission({ resource: 'system:users', action: 'create' })
   @ApiOperation({
-    summary: 'Create a new user',
+    summary: 'Create a staff account (ADMIN or SUPER_ADMIN only)',
     description:
       'Creates a user via Better Auth (auto-generates referenceId, splits name). ' +
-      'Optionally assigns a role and/or immediately verifies the email.',
+      '`staffRole` chooses what the person may do (registrar, management, trainer, ...). Optionally assigns a system role and/or immediately verifies the email.',
   })
   @ApiCreatedResponse({
     description: 'User created successfully',
@@ -438,8 +439,8 @@ export class AdminUserController {
       messageContains,
       from,
       to,
-      limit: limit != null ? Number(limit) : undefined,
-      offset: offset != null ? Number(offset) : undefined,
+      limit: queryInt(limit, { min: 1, max: 100 }),
+      offset: queryInt(offset),
     });
   }
 }

@@ -842,3 +842,203 @@ None.
 
 - **Frontend:** Trainers request fuel in the app; payment is handled by the company. Attendance and accident screens can omit GPS for now.
 - **DevOps/data:** Apply `20261230190000_skip_gps_required`.
+
+---
+
+## 2027-01-01 — Fix pre-commit lint-staged failures
+
+- **Team/module:** Backend — practical-training / tooling
+- **Developer:** Antigravity (agent)
+- **Jira:** N/A
+- **Agent/task:** Fix ESLint parse error and Prettier SIGKILL blocking `git commit` pre-commit hook.
+
+### Summary of changes
+
+- Removed the stray `},` in `src/modules/practical-training/trainers/trainer.service.ts` around the `Prisma.TrainerProfileInclude` object literal.
+- Added `.prettierignore` to exclude `prisma/generated/`, `dist/`, `coverage/`, `node_modules/`, and `uploads/` so `lint-staged` Prettier runs do not process generated Prisma client files and get `SIGKILL`ed.
+
+### Files created or modified
+
+- `src/modules/practical-training/trainers/trainer.service.ts`
+- `.prettierignore` (created)
+- `docs/agent-work-log.md`
+
+### API / interface changes
+
+- None.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `NODE_OPTIONS=--max-old-space-size=4096 pnpm type:check` — passed (default 2GB heap OOMed).
+- `pnpm format:check` — passed.
+- `pnpm test -- test/unit/modules/practical-training/trainer.service.spec.ts` — passed (1 suite, 8 tests).
+- `pnpm lint-staged` — passed (227 staged files, Prettier + ESLint).
+- `pnpm lint:check` across the entire repo OOMed at the default 2GB heap limit; `npx eslint src/modules/practical-training/trainers/trainer.service.ts` passed.
+
+### Outstanding issues / blockers
+
+- Full-repo `pnpm type:check` and `pnpm lint:check` require `NODE_OPTIONS=--max-old-space-size=4096` due to the size of the codebase and generated Prisma types.
+
+### Integration notes for other teams
+
+- **Frontend:** None.
+- **DevOps/data:** None.
+
+---
+
+## 2027-01-01 — Fix pre-push OOM and unit test failures
+
+- **Team/module:** Backend — tooling, approval, storage
+- **Developer:** Antigravity (agent)
+- **Jira:** N/A
+- **Agent/task:** Resolve `husky` pre-push failures (`eslint .` / `nest build` heap OOM and 2 failing unit test suites).
+
+### Summary of changes
+
+- Updated `package.json` scripts (`build`, `lint`, `lint:check`, `lint:fix`, `type:check`) to pass `NODE_OPTIONS=--max-old-space-size=4096` so TypeScript, ESLint, and `nest build` do not exhaust the default 2 GB Node heap.
+- Updated `src/modules/approval/approval.service.ts` (`create`) to validate the mutually exclusive `approverId` / `approvalWorkflowId` constraint before calling `resolveUserId`.
+- Updated `test/unit/modules/storage/storage-save.service.spec.ts` to mock `usesS3` instead of the removed `isS3Available` method on `StorageConfigService`.
+
+### Files created or modified
+
+- `package.json`
+- `src/modules/approval/approval.service.ts`
+- `test/unit/modules/storage/storage-save.service.spec.ts`
+- `docs/agent-work-log.md`
+
+### API / interface changes
+
+- None.
+
+### Database changes
+
+- None.
+
+### Tests executed and results
+
+- `pnpm run lint:check` (with 4 GB heap) — passed (0 errors, 104 warnings).
+- `pnpm run test` — passed (49 suites, 311 tests).
+- `pnpm run build` (with 4 GB heap) — passed.
+
+### Outstanding issues / blockers
+
+- None.
+
+### Integration notes for other teams
+
+- **Frontend:** None.
+- **DevOps/data:** None.
+
+---
+
+## 2027-01-01 — Production fixes for the Registrar and Management portals
+
+- **Team/module:** Backend — auth, enrollment, financial, practical training, operations, learning, documents, notifications
+- **Developer:** Claude Code (agent)
+- **Jira:** N/A
+- **Agent/task:** Fix the backend problems found while integrating the Registrar and Management portals.
+
+### Summary of changes
+
+- **Student identity:** `User.id` (a Better Auth id, not a UUID) is accepted everywhere a user is referenced, and the student profile and enrollment are checked in the database for scheduling, waitlist, accidents and attendance.
+- **Rate limits:** per user, per session and per account instead of one shared limit per IP.
+- **Payments:** registrars see payment status and what still blocks activation, and record money received. Concurrent payments and refunds can no longer exceed the balance. Refunds count earlier refunds. A part payment no longer marks an installment as paid. An account without invoices reads `Unpaid`, not `Paid`.
+- **Documents:** students see only their own, about-them or shared documents (before, any student could read all). Uploads can no longer write outside the upload folder.
+- **Operations:** cancelling a work order releases the vehicle only when nothing else holds it. Transport authority submissions become `SUBMITTED` only after the mail provider accepted the email.
+- **Notifications:** every channel reports `SENT`, `SKIPPED` or `FAILED`. Mail provider is configurable. Password reset works when one is configured.
+- **Hardening:** `/health` returns 503 only for the database or storage and no longer shows driver messages; idempotency keys are per caller and freed after a failed request; audit records no longer keep new passwords or device and access tokens; temporary passwords use a secure generator; `isActive=false` list filters work.
+
+### Files created or modified
+
+- `src/auth`, `src/common`, `src/config`, `src/health`, `src/main.ts`, `src/app.module.ts`, `src/utils`
+- `src/modules/`: `document`, `enrollment`, `financial/school-finance`, `financial/common`, `learning`, `mailer`, `maintenance`, `notification*`, `operations`, `organization` (new), `permission`, `practical-training`, `safety`, `storage`, `transport-authority`, `user`
+- `prisma/schema`, `prisma/seed`, `prisma/generated`, `test/unit`, `test/e2e`, `test/integration` (new), `scripts`, `README.md`, `.env.example`, `docs/postman`
+
+### API / interface changes
+
+- New: `GET /enrollments/:id/payment-status`, `POST /enrollments/:id/payments`, `GET /financial/enrollments/payment-status`, `GET /students`, `GET|PATCH /students/:traineeProfileId`, `GET /branches`, `GET /branches/:id`, `GET /yards`, `GET /learning/exam-attempts`, `GET /documents/:id/download`, `GET /enrollments/:enrollmentId/documents/:documentId/download`, `DELETE /practical-training/trainers/:id`, `POST /practical-training/trainers/ratings`, `GET /practical-training/trainers/ratings/summary`, `GET /practical-training/trainers/:id/ratings`, `GET|PATCH /users/me/preferences`.
+- Changed: `/health` status code (above). `PATCH /maintenance/work-orders/:id` refuses `COMPLETED` and `CLEARED`; use the `complete` and `clear` routes. Emailing a submission answers 503 without a mail provider and 502 when it refuses the message. `POST /notifications/bulk` returns per-channel results.
+
+### Database changes
+
+- Migration `20270101090000_production_backend_fixes`: email delivery columns on transport authority submissions, one rating per student and session, new permissions and grants. The unique rating index fails if duplicates already exist; check before deploying.
+- Permission and bundle seeds updated to match.
+
+### Tests executed and results
+
+- `pnpm type:check`, `pnpm build`, `pnpm format:check`, `pnpm check:permission-metadata`, `prisma validate` — passed. `pnpm lint:check` — 0 errors, 105 warnings.
+- `pnpm test` — passed (54 suites, 335 tests). `pnpm test:scripts` — passed (9 tests).
+- `pnpm test:integration` (new; built server, isolated PostgreSQL 16, migrations and seed applied from scratch) — passed (15 tests).
+- `pnpm test:e2e` — 9 of 10 suites and 37 of 38 tests passed. `financial.e2e-spec.ts` fails because Jest cannot load the ESM build of `better-auth`; it failed before this work too. Its endpoint is covered by the integration suite.
+- One e2e assertion changed: `not-a-uuid` is no longer an invalid user id, so the test now sends a malformed id.
+
+### Outstanding issues / blockers
+
+- Better Auth's public sign-up route gives new accounts the `STAFF` bundle and ignores the registration setting. `POST /auth/register` always answers 400 (was so before this work). Both wait for a decision on who may register staff.
+- Service-ready hours are not reported: no working-hours rule is defined.
+- Only platform and super admins can remove trainers. Two-factor sign-in is not implemented.
+- Real email, SMS, push, S3 and payment gateways were not exercised.
+
+### Integration notes for other teams
+
+- **Frontend:** use the endpoints above. Students need availability on file before a session can be booked. The forgot-password form calls an older route and there is no reset page yet.
+- **DevOps/data:** set `CORS_ORIGINS` and `TRUST_PROXY`; run `npx prisma migrate deploy`; keep `LOCAL_UPLOAD_PATH` on a persistent volume or use S3. See `README.md` and `.env.example`.
+
+---
+
+## 2027-01-01 — Only admins create staff accounts
+
+- **Team/module:** Backend — auth, admin, practical training
+- **Developer:** Claude Code (agent)
+- **Jira:** N/A
+- **Agent/task:** Close public staff sign-up and restrict staff account creation to admins.
+
+### Summary of changes
+
+- Every new account starts with the `TRAINEE` bundle. Before, the account creation hook gave everyone `STAFF`.
+- Public sign-up through Better Auth also creates the student profile and respects `allowRegistration`.
+- `POST /auth/register` works again and creates students. It always failed because Better Auth rejects DTO class instances; it now gets a plain object.
+- Creating staff, promoting admins and creating a new trainer account need the `ADMIN` or `SUPER_ADMIN` role in addition to the permission. Registrars held `system:users create` and could create admins.
+- Admins choose the staff role when creating an account (`staffRole`).
+- New admins get the matching bundle immediately instead of at the next seed.
+- The seed never turns an account with a student profile into staff.
+
+### Files created or modified
+
+- `src/auth/auth.config.ts`, `auth.service.ts`, `auth.controller.ts`; `src/modules/admin/*`; `src/common/utils/assert-admin.util.ts` (new); `src/modules/practical-training/trainers/trainer.{controller,service}.ts`; `src/modules/document/document.service.ts` (comment)
+- `prisma/seed/authority-bundle.seed.ts`, `demo-users.seed.ts`; migration below
+- `test/unit/modules/admin/staff-account-creation.spec.ts` (new), `test/unit/modules/practical-training/trainer.service.spec.ts`, `test/integration/portals.integration.mjs`
+- `README.md`, `docs/postman`, `scripts/generate-postman-collection.mjs`
+
+### API / interface changes
+
+- `POST /auth/register`: creates a student; 403 when registration is disabled.
+- `POST /admins/users`: new optional `staffRole` (`staff`, `registrar`, `management`, `trainer`, `theory_teacher`, `approval_officer`); 400 together with an admin `role`.
+- `POST /admins/users`, `POST /admins`, `PATCH /admins/:id`: 403 unless the caller is an admin. Only a super admin sets `isSuperAdmin`.
+- `POST /practical-training/trainers` without `userId`: 403 unless the caller is an admin. With `userId` registrars can still use it.
+
+### Database changes
+
+- Migration `20270101120000_staff_accounts_admin_only` removes `system:users create` from the `REGISTRAR` bundle. Existing users are not changed.
+
+### Tests executed and results
+
+- `pnpm type:check`, `pnpm build`, `pnpm format:check`, `pnpm check:permission-metadata`, `prisma validate` — passed. `pnpm lint:check` — 0 errors, 105 warnings.
+- `pnpm test` — passed (55 suites, 351 tests). `pnpm test:scripts` — passed (9 tests).
+- `pnpm test:integration` — passed (18 tests, 3 of them new for this policy). Migration applied to an existing and a fresh isolated database; seed run twice.
+- `pnpm test:e2e` — 37 of 38 tests passed; `financial.e2e-spec.ts` still cannot load the ESM build of `better-auth` (known, unrelated).
+
+### Outstanding issues / blockers
+
+- Accounts that signed up publicly earlier may still hold `STAFF` and need a manual review.
+- No endpoint changes the staff role of an existing account.
+- Disabling `allowRegistration` also blocks registrar walk-ins that need a new account (unchanged behaviour).
+
+### Integration notes for other teams
+
+- **Frontend:** the portal sign-up page now creates student accounts. The trainer form fails with 403 for registrars when it creates a new account.
+- **DevOps/data:** run `npx prisma migrate deploy`.

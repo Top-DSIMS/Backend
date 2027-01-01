@@ -13,18 +13,18 @@ import { AuditService } from '../../modules/audit/audit.service';
 export const AUDIT_ACTION_KEY = 'auditAction';
 export const AUDIT_META_KEY = 'auditMeta';
 
-/** Keys to exclude when capturing request body for requestSummary */
+/** Lower-cased keys to exclude when capturing request body for requestSummary */
 const SENSITIVE_KEYS = new Set([
   'password',
-  'passwordConfirm',
-  'currentPassword',
-  'newPassword',
+  'passwordconfirm',
+  'currentpassword',
+  'newpassword',
   'token',
-  'accessToken',
-  'refreshToken',
-  'fcmToken',
+  'accesstoken',
+  'refreshtoken',
+  'fcmtoken',
   'secret',
-  'twoFactorSecret',
+  'twofactorsecret',
   'code',
   'otp',
 ]);

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { UserStatus } from '../../prisma/generated/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { AuthSession, SessionPermissionsMap } from './auth.service';
 
@@ -17,6 +18,8 @@ export class AuthUserLoaderService {
         avatar: true,
         referenceId: true,
         role: true,
+        status: true,
+        deletedAt: true,
         onboardingCompleted: true,
         createdAt: true,
         updatedAt: true,
@@ -27,7 +30,10 @@ export class AuthUserLoaderService {
         traineeProfile: { select: { id: true } },
       },
     });
-    if (!user) return null;
+    // Deactivated accounts keep their session rows; treat them as signed out.
+    if (!user || user.deletedAt || user.status !== UserStatus.ACTIVE) {
+      return null;
+    }
 
     const permissions = await this.buildPermissionsMap(
       user.authorityBundleId,

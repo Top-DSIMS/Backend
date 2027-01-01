@@ -1,7 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform, Type } from 'class-transformer';
+import { Type } from 'class-transformer';
 import {
-  IsBoolean,
   IsEnum,
   IsInt,
   IsOptional,
@@ -11,17 +10,11 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { QueryBoolean } from '../../../../common/decorators/query-boolean.decorator';
 import {
   LicenseClass,
   QuestionDifficulty,
 } from '../../../../../prisma/generated/client';
-
-function parseOptionalBoolean({ value }: { value: unknown }) {
-  if (value === undefined || value === null || value === '') return undefined;
-  if (value === true || value === 'true') return true;
-  if (value === false || value === 'false') return false;
-  return value;
-}
 
 export class ListQuestionsQueryDto {
   @ApiPropertyOptional({ description: 'Filter by topic' })
@@ -65,9 +58,7 @@ export class ListQuestionsQueryDto {
     description:
       'Staff only. Trainees always receive active questions regardless of this value.',
   })
-  @IsOptional()
-  @Transform(parseOptionalBoolean)
-  @IsBoolean()
+  @QueryBoolean()
   isActive?: boolean;
 
   @ApiPropertyOptional({

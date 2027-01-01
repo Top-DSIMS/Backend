@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { buildOrderBy, type SortOrder } from '../../common/dto/pagination.dto';
-import { isUuid } from '../../common/utils/uuid.util';
 import { UserAvailabilityStatus as PrismaUserAvailabilityStatus } from '../../../prisma/generated/client';
 import { PrismaService } from '../../prisma/prisma.service';
+
+/** Never returned by user endpoints: credential hash and device push token. */
+const SENSITIVE_USER_FIELDS = { password: true, fcmToken: true } as const;
 
 const USER_SORT_FIELDS = ['name', 'email', 'createdAt', 'updatedAt'] as const;
 
@@ -48,6 +50,7 @@ export class UserRepository {
         take: limit,
         skip: offset,
         orderBy,
+        omit: SENSITIVE_USER_FIELDS,
         include: {
           customRoles: {
             include: { customRole: true },
@@ -62,6 +65,7 @@ export class UserRepository {
   findById(id: string) {
     return this.prisma.client.user.findUnique({
       where: { id },
+      omit: SENSITIVE_USER_FIELDS,
       include: {
         customRoles: {
           include: { customRole: true },
@@ -71,9 +75,11 @@ export class UserRepository {
   }
 
   findByIdOrReferenceId(idOrRef: string) {
-    const where = isUuid(idOrRef) ? { id: idOrRef } : { referenceId: idOrRef };
-    return this.prisma.client.user.findUnique({
-      where,
+    // User ids are either Better Auth ids or UUIDs, so the shape of the value
+    // cannot tell an id apart from a referenceId — let the database decide.
+    return this.prisma.client.user.findFirst({
+      where: { OR: [{ id: idOrRef }, { referenceId: idOrRef }] },
+      omit: SENSITIVE_USER_FIELDS,
       include: {
         customRoles: {
           include: { customRole: true },
@@ -85,6 +91,7 @@ export class UserRepository {
   findMeById(id: string) {
     return this.prisma.client.user.findUnique({
       where: { id },
+      omit: SENSITIVE_USER_FIELDS,
       include: {
         preferences: true,
         customRoles: {
@@ -124,6 +131,7 @@ export class UserRepository {
     return this.prisma.client.user.update({
       where: { id },
       data,
+      omit: SENSITIVE_USER_FIELDS,
     });
   }
 
@@ -131,6 +139,7 @@ export class UserRepository {
     return this.prisma.client.user.update({
       where: { id },
       data: { deletedAt: new Date() },
+      omit: SENSITIVE_USER_FIELDS,
     });
   }
 
@@ -177,6 +186,7 @@ export class UserRepository {
       data: updateData as Parameters<
         typeof this.prisma.client.user.update
       >[0]['data'],
+      omit: SENSITIVE_USER_FIELDS,
     });
   }
 

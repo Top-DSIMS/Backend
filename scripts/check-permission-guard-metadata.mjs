@@ -1,6 +1,6 @@
 /**
  * Static check: any route using PermissionGuard must declare @RequirePermission,
- * unless the handler is marked @Public().
+ * unless the handler is marked @Public() or @SelfService().
  * Run: node scripts/check-permission-guard-metadata.mjs
  */
 import { readdirSync, readFileSync, statSync } from 'fs';
@@ -14,8 +14,8 @@ const USE_GUARDS_PERMISSION_RE =
   /@UseGuards\(\s*[^)]*\bPermissionGuard\b[^)]*\)/;
 const REQUIRE_PERMISSION_RE = /@RequirePermission\s*\(/;
 const PUBLIC_RE = /@Public\s*\(/;
-/** Handlers that only use @AuthUser() rely on session identity (no bundle check today). */
-const AUTH_USER_HANDLER_RE = /@AuthUser\s*\(/;
+/** Handlers limited to the caller's own account (session required, no bundle check). */
+const SELF_SERVICE_RE = /@SelfService\s*\(/;
 
 function walkTsFiles(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -103,9 +103,7 @@ for (const file of files) {
     const methodUsesPermissionGuard =
       USE_GUARDS_PERMISSION_RE.test(block) || classLevelPermission;
     if (!methodUsesPermissionGuard) continue;
-    if (AUTH_USER_HANDLER_RE.test(block) && !REQUIRE_PERMISSION_RE.test(block)) {
-      continue;
-    }
+    if (SELF_SERVICE_RE.test(block)) continue;
     if (!REQUIRE_PERMISSION_RE.test(block)) {
       failures.push(
         `${relative(join(__dirname, '..'), file).replace(/\\/g, '/')} block #${bi + 1}: PermissionGuard without @RequirePermission`,

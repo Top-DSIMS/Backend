@@ -30,6 +30,9 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'enrollment:students', actions: ['read', 'list', 'update'] },
+      { resource: 'organization:branches', actions: ['read', 'list'] },
+      { resource: 'training:ratings', actions: ['read', 'list'] },
       {
         resource: 'system:users',
         actions: ['create', 'read', 'update', 'delete', 'list'],
@@ -56,7 +59,10 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
         resource: 'document:folders',
         actions: ['create', 'read', 'update', 'delete', 'list'],
       },
-      { resource: 'notification:inbox', actions: ['read', 'list', 'create'] },
+      {
+        resource: 'notification:inbox',
+        actions: ['read', 'list', 'create', 'update'],
+      },
       { resource: 'page:admin', actions: ['read'] },
       {
         resource: 'report:dashboard',
@@ -345,6 +351,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'training:ratings', actions: ['create'] },
       {
         resource: 'enrollment:profile',
         actions: ['read', 'update', 'create'],
@@ -566,6 +573,8 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'enrollment:students', actions: ['read', 'list', 'update'] },
+      { resource: 'organization:branches', actions: ['read', 'list'] },
       {
         resource: 'enrollment:walk-in',
         actions: ['create', 'read', 'list'],
@@ -628,11 +637,11 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'notification:inbox',
-        actions: ['read', 'list', 'create'],
+        actions: ['read', 'list', 'create', 'update'],
       },
       {
         resource: 'system:users',
-        actions: ['create', 'read', 'list'],
+        actions: ['read', 'list'],
       },
       {
         resource: 'training:trainers',
@@ -722,6 +731,9 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
     scopeType: AuthorityBundleScope.GLOBAL,
     isSystem: true,
     permissions: [
+      { resource: 'enrollment:students', actions: ['read', 'list', 'update'] },
+      { resource: 'organization:branches', actions: ['read', 'list'] },
+      { resource: 'training:ratings', actions: ['read', 'list'] },
       {
         resource: 'notification:inbox',
         actions: ['read', 'list', 'update'],
@@ -863,8 +875,24 @@ export async function mapUsersToAuthorityBundles(
     where: { role: Role.ADMIN },
     data: { authorityBundleId: platformAdminBundleId },
   });
+  // Someone with a student profile must never become staff by default.
+  const traineeBundleId = bundleIdByName.get('TRAINEE');
+  if (traineeBundleId) {
+    await prisma.user.updateMany({
+      where: {
+        role: Role.USER,
+        authorityBundleId: null,
+        traineeProfile: { isNot: null },
+      },
+      data: { authorityBundleId: traineeBundleId },
+    });
+  }
   const users = await prisma.user.updateMany({
-    where: { role: Role.USER, authorityBundleId: null },
+    where: {
+      role: Role.USER,
+      authorityBundleId: null,
+      traineeProfile: { is: null },
+    },
     data: { authorityBundleId: staffBundleId },
   });
 

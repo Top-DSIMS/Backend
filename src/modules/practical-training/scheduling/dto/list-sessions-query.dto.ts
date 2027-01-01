@@ -9,6 +9,7 @@ import {
   Max,
   Min,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 import {
   LicenseClass,
   SessionStatus,
@@ -37,12 +38,12 @@ export class ListSessionsQueryDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   trainerUserId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   traineeUserId?: string;
 
   @ApiPropertyOptional()
@@ -79,7 +80,7 @@ export class AutoMatchQueryDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   traineeUserId?: string;
 
   @ApiPropertyOptional({ enum: LicenseClass })

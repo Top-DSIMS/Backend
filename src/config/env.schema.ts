@@ -50,6 +50,20 @@ export const envSchema = z.object({
   SWAGGER_ENABLED: z.string().optional(),
   PERMISSION_GUARD_STRICT: z.string().optional(),
 
+  TRUST_PROXY: z.string().optional(),
+  GLOBAL_RATE_LIMIT_PER_IP: z.string().optional(),
+  API_RATE_LIMIT_PER_USER: z.string().optional(),
+  API_RATE_LIMIT_ANONYMOUS: z.string().optional(),
+  SESSION_RATE_LIMIT_PER_MINUTE: z.string().optional(),
+  AUTH_RATE_LIMIT_PER_ACCOUNT: z.string().optional(),
+  AUTH_RATE_LIMIT_PER_IP: z.string().optional(),
+  MAILER_PROVIDER: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(z.enum(['brevo', 'sendgrid', 'ses']))
+    .default('brevo'),
+
   SENTRY_DSN: z.string().optional(),
   SENTRY_ENVIRONMENT: z.string().optional(),
   SENTRY_TRACES_SAMPLE_RATE: z.string().optional(),
@@ -83,6 +97,14 @@ export const envSchema = z.object({
   BREVO_SMTP_SENDER_EMAIL: z.string().optional(),
   BREVO_SMTP_SENDER_NAME: z.string().optional(),
 
+  MAIL_SENDER_EMAIL: z.string().optional(),
+  MAIL_SENDER_NAME: z.string().optional(),
+  SENDGRID_API_KEY: z.string().optional(),
+  SES_SMTP_HOST: z.string().optional(),
+  SES_SMTP_USERNAME: z.string().optional(),
+  SES_SMTP_PASSWORD: z.string().optional(),
+  PASSWORD_RESET_URL: z.string().optional(),
+
   FIREBASE_SERVICE_ACCOUNT_JSON: z.string().optional(),
 
   CHAPA_SECRET_KEY: z.string().optional(),
@@ -111,6 +133,13 @@ export type EnvConfig = {
   corsOrigins: string[];
   swaggerEnabled: boolean;
   permissionGuardStrict: boolean;
+  trustProxy: boolean | number | string;
+  globalRateLimitPerIp: number;
+  apiRateLimitPerUser: number;
+  apiRateLimitAnonymous: number;
+  sessionRateLimitPerMinute: number;
+  authRateLimitPerAccount: number;
+  authRateLimitPerIp: number;
   sentryDsn: string;
   sentryEnvironment: string;
   sentryTracesSampleRate: number;
@@ -136,6 +165,14 @@ export type EnvConfig = {
   brevoSmtpPort: number;
   brevoSmtpSenderEmail: string;
   brevoSmtpSenderName: string;
+  mailerProvider: 'brevo' | 'sendgrid' | 'ses';
+  mailSenderEmail: string;
+  mailSenderName: string;
+  sendgridApiKey: string;
+  sesSmtpHost: string;
+  sesSmtpUsername: string;
+  sesSmtpPassword: string;
+  passwordResetUrl: string;
   firebaseServiceAccountJson: string;
   chapaSecretKey: string;
   chapaWebhookSecret: string;
@@ -147,6 +184,49 @@ export type EnvConfig = {
   otelServiceName: string;
   sentryRelease: string;
 };
+
+/** Treats `.env.example` placeholders such as `<your-api-key>` as unset. */
+function credential(raw: string | undefined): string {
+  const value = raw?.trim() ?? '';
+  return /^<.*>$/.test(value) ? '' : value;
+}
+
+/**
+ * Browsers send `Origin` without a path or trailing slash, so entries are reduced
+ * to their origin. Wildcards are refused because credentials are allowed.
+ */
+function parseCorsOrigins(raw: string | undefined): string[] {
+  const entries = (raw ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return entries.map((entry) => {
+    // Hybrid apps use custom schemes (capacitor://localhost); keep those verbatim.
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(entry) && !/^https?:/i.test(entry)) {
+      return entry.replace(/\/$/, '');
+    }
+    let url: URL;
+    try {
+      url = new URL(entry);
+    } catch {
+      throw new Error(
+        `CORS_ORIGINS entry "${entry}" is not an absolute URL such as https://app.example.com`,
+      );
+    }
+    return url.origin;
+  });
+}
+
+/**
+ * Fastify `trustProxy`: a hop count (`1`), `true`, or a comma-separated list of
+ * proxy addresses/CIDRs. Unset means `X-Forwarded-For` is ignored.
+ */
+function parseTrustProxy(raw: string | undefined): boolean | number | string {
+  const value = raw?.trim() ?? '';
+  if (!value || value.toLowerCase() === 'false') return false;
+  if (value.toLowerCase() === 'true') return true;
+  return /^\d+$/.test(value) ? Number(value) : value;
+}
 
 function normalizeEnvInput(input: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   const normalized: NodeJS.ProcessEnv = { ...input };
@@ -186,14 +266,24 @@ export function parseEnv(input: NodeJS.ProcessEnv): EnvConfig {
     logDir: parsed.LOG_DIR ?? './logs',
     lokiHost: parsed.LOKI_HOST?.trim() ?? '',
     lokiLabels: parsed.LOKI_LABELS ?? `app=${appName}`,
-    corsOrigins: (parsed.CORS_ORIGINS ?? '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    corsOrigins: parseCorsOrigins(parsed.CORS_ORIGINS),
     swaggerEnabled: optionalBool.parse(parsed.SWAGGER_ENABLED),
     permissionGuardStrict:
       optionalBool.parse(parsed.PERMISSION_GUARD_STRICT) ||
       nodeEnv !== 'development',
+    trustProxy: parseTrustProxy(parsed.TRUST_PROXY),
+    globalRateLimitPerIp: toInt(3_000, 1).parse(
+      parsed.GLOBAL_RATE_LIMIT_PER_IP,
+    ),
+    apiRateLimitPerUser: toInt(300, 1).parse(parsed.API_RATE_LIMIT_PER_USER),
+    apiRateLimitAnonymous: toInt(100, 1).parse(parsed.API_RATE_LIMIT_ANONYMOUS),
+    sessionRateLimitPerMinute: toInt(300, 1).parse(
+      parsed.SESSION_RATE_LIMIT_PER_MINUTE,
+    ),
+    authRateLimitPerAccount: toInt(10, 1).parse(
+      parsed.AUTH_RATE_LIMIT_PER_ACCOUNT,
+    ),
+    authRateLimitPerIp: toInt(60, 1).parse(parsed.AUTH_RATE_LIMIT_PER_IP),
     sentryDsn: parsed.SENTRY_DSN?.trim() ?? '',
     sentryEnvironment: parsed.SENTRY_ENVIRONMENT?.trim() ?? nodeEnv,
     sentryTracesSampleRate: toFloat01(0).parse(
@@ -219,17 +309,31 @@ export function parseEnv(input: NodeJS.ProcessEnv): EnvConfig {
     localUploadUrlTtlSeconds: toInt(604_800, 1).parse(
       parsed.LOCAL_UPLOAD_URL_TTL_SECONDS,
     ),
-    afroSmsToken: parsed.AFRO_SMS_TOKEN?.trim() ?? '',
-    afroSmsIdentifier: parsed.AFRO_SMS_IDENTIFIER?.trim() ?? '',
+    afroSmsToken: credential(parsed.AFRO_SMS_TOKEN),
+    afroSmsIdentifier: credential(parsed.AFRO_SMS_IDENTIFIER),
     afroSmsSenderName: parsed.AFRO_SMS_SENDER_NAME?.trim() ?? 'TOP-DS-IMS',
-    brevoSmtpUsername: parsed.BREVO_SMTP_USERNAME?.trim() ?? '',
-    brevoSmtpPassword: parsed.BREVO_SMTP_PASSWORD?.trim() ?? '',
+    brevoSmtpUsername: credential(parsed.BREVO_SMTP_USERNAME),
+    brevoSmtpPassword: credential(parsed.BREVO_SMTP_PASSWORD),
     brevoSmtpHost: parsed.BREVO_SMTP_HOST?.trim() ?? 'smtp-relay.brevo.com',
     brevoSmtpPort: toInt(587, 1).parse(parsed.BREVO_SMTP_PORT),
     brevoSmtpSenderEmail: parsed.BREVO_SMTP_SENDER_EMAIL?.trim() ?? '',
     brevoSmtpSenderName: parsed.BREVO_SMTP_SENDER_NAME?.trim() ?? 'TOP-DS-IMS',
-    firebaseServiceAccountJson:
-      parsed.FIREBASE_SERVICE_ACCOUNT_JSON?.trim() ?? '',
+    mailerProvider: parsed.MAILER_PROVIDER,
+    mailSenderEmail:
+      credential(parsed.MAIL_SENDER_EMAIL) ||
+      credential(parsed.BREVO_SMTP_SENDER_EMAIL),
+    mailSenderName:
+      parsed.MAIL_SENDER_NAME?.trim() ||
+      parsed.BREVO_SMTP_SENDER_NAME?.trim() ||
+      'TOP-DS-IMS',
+    sendgridApiKey: credential(parsed.SENDGRID_API_KEY),
+    sesSmtpHost: credential(parsed.SES_SMTP_HOST),
+    sesSmtpUsername: credential(parsed.SES_SMTP_USERNAME),
+    sesSmtpPassword: credential(parsed.SES_SMTP_PASSWORD),
+    passwordResetUrl: parsed.PASSWORD_RESET_URL?.trim() ?? '',
+    firebaseServiceAccountJson: credential(
+      parsed.FIREBASE_SERVICE_ACCOUNT_JSON,
+    ),
     chapaSecretKey: parsed.CHAPA_SECRET_KEY?.trim() ?? '',
     chapaWebhookSecret: parsed.CHAPA_WEBHOOK_SECRET?.trim() ?? '',
     stripeSecretKey: parsed.STRIPE_SECRET_KEY?.trim() ?? '',
@@ -246,5 +350,5 @@ export function parseEnv(input: NodeJS.ProcessEnv): EnvConfig {
 }
 
 export function validateEnv(input: NodeJS.ProcessEnv): void {
-  envSchema.parse(normalizeEnvInput(input));
+  parseEnv(input);
 }

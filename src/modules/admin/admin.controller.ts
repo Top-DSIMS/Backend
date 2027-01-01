@@ -20,6 +20,9 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
+import type { AuthSession } from '../../auth/auth.service';
+import { AuthUser } from '../../common/decorators/auth-user.decorator';
+import { Audit } from '../../common/interceptors/audit-log.interceptor';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
@@ -69,12 +72,13 @@ export class AdminController {
   }
 
   @Post()
+  @Audit({ action: 'CREATE', entityType: 'Admin' })
   @UseGuards(PermissionGuard)
   @RequirePermission({ resource: 'system:users', action: 'create' })
   @ApiOperation({ summary: 'Promote a user to admin' })
   @ApiOkResponse({ description: 'Newly created admin record' })
-  create(@Body() dto: CreateAdminDto) {
-    return this.adminService.create(dto.userId, dto.isSuperAdmin);
+  create(@Body() dto: CreateAdminDto, @AuthUser() actor: AuthSession['user']) {
+    return this.adminService.create(dto.userId, dto.isSuperAdmin, actor);
   }
 
   @Patch(':id')
@@ -88,8 +92,12 @@ export class AdminController {
   @ApiParam({ name: 'id', description: 'Admin record UUID' })
   @ApiOkResponse({ description: 'Updated admin record' })
   @ApiNotFoundResponse({ description: 'Admin not found' })
-  update(@Param('id') id: string, @Body() dto: UpdateAdminDto) {
-    return this.adminService.update(id, dto);
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateAdminDto,
+    @AuthUser() actor: AuthSession['user'],
+  ) {
+    return this.adminService.update(id, dto, actor);
   }
 
   @Delete(':id')

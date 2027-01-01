@@ -23,6 +23,7 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
+import { queryInt } from '../../common/utils/query-int.util';
 import { ApiStandardAuthResponses } from '../../common/swagger/standard-api-responses.decorator';
 import { AuthUser } from '../../common/decorators/auth-user.decorator';
 import { RequirePermission } from '../../common/decorators/require-permission.decorator';
@@ -32,7 +33,10 @@ import type { AuthSession } from '../../auth/auth.service';
 import { PrismaService } from '../../prisma/prisma.service';
 import { resolveUserId } from '../../utils/resolve-user-id';
 import { BulkNotificationDto } from './dto/bulk-notification.dto';
-import { NotificationDispatcherService } from './notification-dispatcher.service';
+import {
+  type DeliveryStatus,
+  NotificationDispatcherService,
+} from './notification-dispatcher.service';
 import { NotificationService } from './notification.service';
 
 @ApiTags('Notifications')
@@ -82,9 +86,8 @@ export class NotificationController {
     @Query('sortOrder') sortOrder?: 'asc' | 'desc',
     @Query('read') read?: string,
   ) {
-    const limitNum =
-      limit != null ? Math.min(Math.max(1, Number(limit)), 100) : 20;
-    const offsetNum = offset != null ? Math.max(0, Number(offset)) : 0;
+    const limitNum = queryInt(limit, { min: 1, max: 100 }) ?? 20;
+    const offsetNum = queryInt(offset) ?? 0;
     const readFilter =
       read === 'true' ? true : read === 'false' ? false : undefined;
     return this.notificationService.findByRecipientId(
@@ -177,12 +180,15 @@ export class NotificationController {
     description:
       'Admin-only. Dispatches in-app, SMS, email, and/or push notifications to all specified recipients in parallel.',
   })
-  @ApiCreatedResponse({ description: 'Bulk notification dispatched' })
+  @ApiCreatedResponse({
+    description:
+      '{ dispatched, recipients, channels: { EMAIL: { SENT, SKIPPED, FAILED } }, results } — SENT means the provider accepted the message',
+  })
   async sendBulk(@Body() dto: BulkNotificationDto) {
     const resolvedIds = await Promise.all(
       dto.recipientIds.map((id) => resolveUserId(this.prisma.client, id)),
     );
-    await this.dispatcher.dispatchMany(resolvedIds, {
+    const results = await this.dispatcher.dispatchMany(resolvedIds, {
       title: dto.title,
       content: dto.content,
       html: dto.html,
@@ -190,6 +196,19 @@ export class NotificationController {
       entityId: dto.entityId,
       channels: dto.channels,
     });
-    return { dispatched: resolvedIds.length };
+    const channels: Record<string, Record<DeliveryStatus, number>> = {};
+    for (const { channel, status } of results.flatMap((r) => r.channels)) {
+      channels[channel] ??= { SENT: 0, SKIPPED: 0, FAILED: 0 };
+      channels[channel][status] += 1;
+    }
+    return {
+      /** Recipients reached on at least one channel. */
+      dispatched: results.filter((r) =>
+        r.channels.some((c) => c.status === 'SENT'),
+      ).length,
+      recipients: resolvedIds.length,
+      channels,
+      results,
+    };
   }
 }

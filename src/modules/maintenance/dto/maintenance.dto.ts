@@ -40,6 +40,7 @@ export class CreateWorkOrderDto {
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
+  @Min(0)
   estimate?: number;
 }
 
@@ -68,6 +69,7 @@ export class UpdateWorkOrderDto {
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
+  @Min(0)
   actualCost?: number;
 }
 

@@ -47,13 +47,14 @@ export class HealthController {
   /**
    * Full readiness / dependency check.
    * Probes database, SMTP, SMS gateway, FCM, and storage.
-   * Returns 200 when all checks pass, 503 when any check is degraded or down.
+   * Returns 503 only when the database or file storage is down; optional providers
+   * (email, SMS, push) are reported in the body.
    */
   @Get()
   @ApiOperation({
     summary: 'Full dependency health check',
     description:
-      'Returns raw JSON (not the global `{ success, data }` envelope) so the HTTP status can be 503 when dependencies fail. Use `/health/live` if you only need the standard wrapped liveness payload.',
+      'Returns raw JSON (not the global `{ success, data }` envelope) so the HTTP status can be 503 when the database or file storage is down. Missing optional providers (email, SMS, push) are reported as `degraded` with HTTP 200. Use `/health/live` if you only need the standard wrapped liveness payload.',
   })
   @ApiOkResponse({
     description: 'All systems healthy',
@@ -76,12 +77,17 @@ export class HealthController {
     },
   })
   @ApiServiceUnavailableResponse({
-    description: 'One or more dependencies are degraded or down',
+    description: 'The database or file storage is down',
   })
   async check(@Res({ passthrough: false }) reply: FastifyReply): Promise<void> {
     const health = await this.healthService.getHealth();
-    const statusCode =
-      health.status === 'ok' ? HttpStatus.OK : HttpStatus.SERVICE_UNAVAILABLE;
+    // Only what the API cannot run without may take it out of rotation. A
+    // missing SMS gateway shows as `degraded` in the body, with HTTP 200.
+    const { database, storage } = health.checks;
+    const unavailable = database.status === 'down' || storage.status === 'down';
+    const statusCode = unavailable
+      ? HttpStatus.SERVICE_UNAVAILABLE
+      : HttpStatus.OK;
     void reply.status(statusCode).send(health);
   }
 }

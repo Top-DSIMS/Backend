@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -12,6 +13,7 @@ import {
   InvoiceStatus,
 } from '../../../../prisma/generated/client';
 import { PrismaService } from '../../../prisma/prisma.service';
+import { claimInvoiceForPayment } from '../common/claim-invoice.util';
 import { makeReferenceId } from '../common/reference-id.util';
 import { money } from '../common/money.util';
 import { InvoiceService } from '../invoice/invoice.service';
@@ -21,6 +23,11 @@ import {
   CreateRefundDto,
   RecordManualPaymentDto,
 } from './dto/school-finance.dto';
+
+const REFUNDABLE: FinancialTransactionStatus[] = [
+  FinancialTransactionStatus.SUCCESS,
+  FinancialTransactionStatus.PARTIALLY_REFUNDED,
+];
 
 @Injectable()
 export class SchoolFinanceService {
@@ -37,8 +44,8 @@ export class SchoolFinanceService {
     });
     if (!invoice) throw new NotFoundException('Invoice not found');
     if (
-      invoice.status === InvoiceStatus.VOID ||
-      invoice.status === InvoiceStatus.PAID
+      invoice.status !== InvoiceStatus.OPEN &&
+      invoice.status !== InvoiceStatus.PARTIALLY_PAID
     ) {
       throw new BadRequestException(`Invoice is ${invoice.status}`);
     }
@@ -53,6 +60,7 @@ export class SchoolFinanceService {
     };
 
     const tx = await this.prisma.client.$transaction(async (db) => {
+      await claimInvoiceForPayment(db, invoice.id, dto.amount);
       const created = await db.financialTransaction.create({
         data: {
           referenceId: makeReferenceId('TXN'),
@@ -72,15 +80,18 @@ export class SchoolFinanceService {
           metadata: { recordedBy: actorUserId, method: dto.method },
         },
       });
-      await this.invoices.markPaidFromPayment(
+      const settled = await this.invoices.markPaidFromPayment(
         db,
         invoice.id,
         dto.amount.toFixed(4),
       );
-      await db.installmentDue.updateMany({
-        where: { invoiceId: invoice.id },
-        data: { status: 'PAID', paidAt: new Date() },
-      });
+      // A part payment leaves the installment due.
+      if (settled.status === InvoiceStatus.PAID) {
+        await db.installmentDue.updateMany({
+          where: { invoiceId: invoice.id },
+          data: { status: 'PAID', paidAt: new Date() },
+        });
+      }
       return created;
     });
 
@@ -137,7 +148,7 @@ export class SchoolFinanceService {
       0,
     );
     const paymentStatus =
-      invoices.length === 0 || (amountDue <= 0 && amountPaid > 0)
+      amountDue <= 0 && amountPaid > 0
         ? 'Paid'
         : amountPaid > 0
           ? 'Partially Paid'
@@ -221,7 +232,7 @@ export class SchoolFinanceService {
         ? await this.prisma.client.financialTransaction.findFirst({
             where: {
               invoice: { referenceId: dto.invoiceReferenceId },
-              status: FinancialTransactionStatus.SUCCESS,
+              status: { in: REFUNDABLE },
             },
             orderBy: { createdAt: 'desc' },
           })
@@ -229,11 +240,29 @@ export class SchoolFinanceService {
     if (!transaction) {
       throw new NotFoundException('Paid transaction not found');
     }
-    if (money(dto.amount).gt(transaction.amount)) {
-      throw new BadRequestException('Refund exceeds transaction amount');
+    if (!REFUNDABLE.includes(transaction.status)) {
+      throw new BadRequestException(
+        `A ${transaction.status} transaction cannot be refunded`,
+      );
     }
 
     const refund = await this.prisma.client.$transaction(async (db) => {
+      // Lock the payment so concurrent refunds see each other's amounts.
+      const { count } = await db.financialTransaction.updateMany({
+        where: { id: transaction.id, status: { in: REFUNDABLE } },
+        data: { updatedAt: new Date() },
+      });
+      if (count === 0) {
+        throw new ConflictException('The transaction was already refunded');
+      }
+      const earlier = await db.refundRecord.aggregate({
+        where: { transactionId: transaction.id, status: 'COMPLETED' },
+        _sum: { amount: true },
+      });
+      const refundedTotal = money(dto.amount).add(earlier._sum.amount ?? 0);
+      if (refundedTotal.gt(transaction.amount)) {
+        throw new BadRequestException('Refund exceeds transaction amount');
+      }
       const record = await db.refundRecord.create({
         data: {
           referenceId: makeReferenceId('RFD'),
@@ -247,7 +276,7 @@ export class SchoolFinanceService {
         },
       });
 
-      const fullyRefunded = money(dto.amount).gte(transaction.amount);
+      const fullyRefunded = refundedTotal.gte(transaction.amount);
       await db.financialTransaction.update({
         where: { id: transaction.id },
         data: {

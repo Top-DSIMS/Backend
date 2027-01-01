@@ -40,16 +40,20 @@ TOP Driving School Information Management System API: **users**, **permissions (
 
 Limits are **intentionally stacked**; the strictest applicable layer wins for a given request path.
 
-| Layer                                                | Scope               | Default limit                                          | Notes                                                                                                                                                                             |
-| ---------------------------------------------------- | ------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Fastify** `@fastify/rate-limit`                    | All HTTP routes     | **300** requests / **1 minute** / client key           | First line of defense at the adapter; localhost IP allowlisted. Configured in [`src/main.ts`](src/main.ts).                                                                       |
-| **Nest** `ThrottlerModule` + `ThrottlerGuard`        | Nest-handled routes | **100** requests / **60s** per named limiter (`short`) | Global cap in [`src/app.module.ts`](src/app.module.ts). [`@SkipThrottle()`](src/health/health.controller.ts) on health.                                                           |
-| **Nest** `@Throttle` on `AuthController`             | Login/register/etc. | **10** requests / **60s**                              | Stricter than the global Nest limit; see [`src/auth/auth.controller.ts`](src/auth/auth.controller.ts).                                                                            |
-| **Better Auth** mount (`/api/v1/auth/better-auth/*`) | Raw Fastify handler | **10** requests / **60s** / IP                         | Uses the same storage backend as Nest throttling where possible; see [`BetterAuthRateLimitService`](src/auth/better-auth-rate-limit.service.ts) and [`src/main.ts`](src/main.ts). |
+| Layer                                        | Scope                         | Default limit (per minute) | Setting                         |
+| -------------------------------------------- | ----------------------------- | -------------------------- | ------------------------------- |
+| **Fastify** `@fastify/rate-limit`            | Everything from one client IP | 3000                       | `GLOBAL_RATE_LIMIT_PER_IP`      |
+| **Nest** `UserThrottlerGuard`                | One signed-in user            | 300                        | `API_RATE_LIMIT_PER_USER`       |
+| **Nest** `UserThrottlerGuard`                | One IP without a session      | 100                        | `API_RATE_LIMIT_ANONYMOUS`      |
+| **Auth** session reads                       | One session                   | 300                        | `SESSION_RATE_LIMIT_PER_MINUTE` |
+| **Auth** sign-in and other credential routes | One account from one IP       | 10                         | `AUTH_RATE_LIMIT_PER_ACCOUNT`   |
+| **Auth** sign-in and other credential routes | One IP, all accounts          | 60                         | `AUTH_RATE_LIMIT_PER_IP`        |
+
+A whole office usually shares one IP, so the per-user limits are the ones that matter day to day. Behind a proxy or load balancer set `TRUST_PROXY`; otherwise every visitor appears to have the proxy's IP. Counters are kept in memory, so each running instance counts separately.
 
 Financial **wallet** flows can apply additional limits from DB settings (`WalletRateLimitService`) — separate from HTTP throttling above.
 
-When changing limits, update this table and keep Fastify ≥ Nest global ≥ auth-specific expectations, or document why not.
+When changing limits, update this table and keep the IP-wide limit well above the per-user limit, or document why not.
 
 ---
 
@@ -116,6 +120,18 @@ pnpm prisma:seed
 pnpm prisma:push
 ```
 
+### Deploying a new version
+
+1. Back up the database.
+2. Set the environment variables (see `.env.example`). Staging and production need `CORS_ORIGINS` (exact origins, no `*`) and, behind a proxy, `TRUST_PROXY`.
+3. Apply migrations with `npx prisma migrate deploy`. Never use `prisma:migrate`, `prisma:push` or `db:reset` on a shared database.
+4. `pnpm build`, then `pnpm start:prod`.
+5. Check `GET /api/v1/health`.
+
+Migration `20270101090000_production_backend_fixes` adds the email delivery columns, the one-rating-per-student-and-session rule and the new permissions. It grants those permissions itself; re-running the seed is not required.
+
+**Uploads:** with `STORAGE_TYPE=local`, mount a persistent volume at `LOCAL_UPLOAD_PATH` or files disappear on redeploy. Use `STORAGE_TYPE=s3` when running more than one instance.
+
 ### Run
 
 ```bash
@@ -135,16 +151,31 @@ API: `http://localhost:3001/api/v1`
 
 ---
 
+## Who can create accounts
+
+| Route                                                                                        | Caller                                  | Result                                                           |
+| -------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| `POST /auth/register`, `POST /auth/register/trainee`, `POST /auth/better-auth/sign-up/email` | Anyone, while `allowRegistration` is on | Student account (`TRAINEE` bundle and student profile)           |
+| `POST /enrollments/walk-in`                                                                  | Registrar                               | Student account                                                  |
+| `POST /admins/users`                                                                         | `ADMIN` or `SUPER_ADMIN` role           | Staff or admin account; only a super admin creates a super admin |
+| `POST /practical-training/trainers` without `userId`                                         | `ADMIN` or `SUPER_ADMIN` role           | New trainer account                                              |
+
+`POST /admins/users` takes an optional `staffRole`: `staff` (default), `registrar`, `management`, `trainer`, `theory_teacher` or `approval_officer`. It cannot be combined with an admin `role`. A trainer also needs a trainer profile: register it with the new `userId`.
+
+Every new account starts as a student; staff access is granted afterwards by the admin route. The system role is checked as well as the permission, so a bundle or custom role cannot grant this.
+
+---
+
 ## API response shape
 
 Controllers typically use interceptors that wrap success payloads. Errors include `correlationId` when middleware is active.
 
 ### Health endpoints (response shape)
 
-| Route                     | Purpose                                             | Response shape                                                                                                                                                                                                                                                                      |
-| ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/v1/health/live` | Liveness (no I/O)                                   | Standard success envelope from `TransformInterceptor`: `{ success, data, statusCode, timestamp }` where `data` contains `status`, `timestamp`, `service`.                                                                                                                           |
-| `GET /api/v1/health`      | Full dependency check (DB, SMTP, SMS, FCM, storage) | **Raw JSON** on the wire: the handler uses `@Res({ passthrough: false })` and `reply.send(health)` so it can return **503** when degraded. This route **does not** go through the global success wrapper. See [`src/health/health.controller.ts`](src/health/health.controller.ts). |
+| Route                     | Purpose                                             | Response shape                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v1/health/live` | Liveness (no I/O)                                   | Standard success envelope from `TransformInterceptor`: `{ success, data, statusCode, timestamp }` where `data` contains `status`, `timestamp`, `service`.                                                                                                                                                                                                                                      |
+| `GET /api/v1/health`      | Full dependency check (DB, SMTP, SMS, FCM, storage) | **Raw JSON** on the wire: the handler uses `@Res({ passthrough: false })` and `reply.send(health)` so it can return **503** when the database or file storage is down. Missing optional providers (email, SMS, push) show as `degraded` with **200**. This route **does not** go through the global success wrapper. See [`src/health/health.controller.ts`](src/health/health.controller.ts). |
 
 Swagger notes the full check response in `@ApiOkResponse` / `@ApiServiceUnavailableResponse`; clients and SDKs should treat `/health` as a special case.
 
@@ -156,9 +187,25 @@ Swagger notes the full check response in `@ApiOkResponse` / `@ApiServiceUnavaila
 pnpm test          # unit (test/unit/**/*.spec.ts)
 pnpm test:e2e      # e2e (test/e2e/**/*.e2e-spec.ts; mocks or env as per each spec)
 pnpm run type:check
+
+# Registrar and Management workflows against the built server and a real database
+pnpm build
+TEST_DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/topds_test pnpm test:integration
 ```
 
+The integration suite writes to its database. Use a separate, migrated and seeded one; the suite refuses any database whose name does not contain `test`.
+
 **Source control:** Keep **e2e specs** in `test/e2e/` committed with the repo. Do **not** commit files under `uploads/` (runtime uploads); only [`uploads/.gitkeep`](uploads/.gitkeep) is tracked — see `.gitignore`.
+
+---
+
+## Known limitations
+
+- An admin chooses the staff role when creating an account. No endpoint changes it afterwards.
+- Accounts that signed up publicly before migration `20270101120000_staff_accounts_admin_only` may still hold `STAFF`; review them.
+- Email, SMS and push are only sent when their provider is configured; responses then say `SKIPPED`, and password reset answers that it is unavailable.
+- Service-ready hours are not reported: no working-hours rule is defined for vehicles.
+- Two-factor sign-in is not implemented.
 
 ---
 

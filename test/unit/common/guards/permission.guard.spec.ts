@@ -3,6 +3,7 @@ import { Reflector } from '@nestjs/core';
 import type { AuthSession } from '@/auth/auth.service';
 import { PermissionResolverService } from '@/modules/permission/permission-resolver.service';
 import { PermissionGuard } from '@/common/guards/permission.guard';
+import { SelfService } from '@/common/decorators/self-service.decorator';
 import { Env } from '@/utils/env';
 
 function mkExecutionContext(opts: {
@@ -200,5 +201,26 @@ describe('PermissionGuard', () => {
         projectId: 'proj-uuid-1',
       }),
     );
+  });
+
+  describe('self-service routes', () => {
+    const selfServiceContext = (user: AuthSession['user'] | null) => {
+      const ctx = mkExecutionContext({ user });
+      SelfService()(ctx.getHandler());
+      return ctx;
+    };
+
+    it('needs a session but no bundle permission', async () => {
+      await expect(
+        guard.canActivate(selfServiceContext(baseUser)),
+      ).resolves.toBe(true);
+      expect(resolver.checkAccess).not.toHaveBeenCalled();
+    });
+
+    it('is refused without a session', async () => {
+      await expect(
+        guard.canActivate(selfServiceContext(null)),
+      ).rejects.toThrow();
+    });
   });
 });

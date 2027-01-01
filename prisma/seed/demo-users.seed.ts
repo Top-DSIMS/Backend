@@ -126,17 +126,18 @@ export async function seedDemoUsers(prisma: PrismaClient): Promise<void> {
       }
     }
 
-    if (def.authorityBundleName) {
-      const bundle = await prisma.authorityBundle.findUnique({
-        where: { name: def.authorityBundleName },
-      });
-      if (bundle) {
-        await prisma.user.update({
-          where: { id: userId },
-          data: { authorityBundleId: bundle.id },
-        });
-      }
-    }
+    // New accounts start as students, so every demo user needs its bundle set.
+    const bundle = await prisma.authorityBundle.findUniqueOrThrow({
+      where: {
+        name:
+          def.authorityBundleName ?? (def.isAdmin ? 'PLATFORM_ADMIN' : 'STAFF'),
+      },
+      select: { id: true },
+    });
+    await prisma.user.update({
+      where: { id: userId },
+      data: { authorityBundleId: bundle.id },
+    });
 
     console.log(
       `  ✔ Demo user created: ${def.email} [${def.role}${def.customRoleSlug ? ` / ${def.customRoleSlug}` : ''}${def.authorityBundleName ? ` / ${def.authorityBundleName}` : ''}]`,

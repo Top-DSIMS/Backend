@@ -4,14 +4,14 @@ import {
   IsEnum,
   IsOptional,
   IsString,
-  IsUUID,
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 
 export class CreateWalletSharingDto {
   @ApiProperty({ description: 'User id (UUID) to invite' })
-  @IsUUID()
+  @IsUserId()
   sharedWithUserId!: string;
 
   @ApiProperty({ description: 'Wallet referenceId (WAL-…)' })

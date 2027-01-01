@@ -1,8 +1,10 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import type { Prisma } from '../../../prisma/generated/client';
 import storageConfig from '../../config/storage';
 import { paginatedResponse } from '../../utils/paginate';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -13,6 +15,7 @@ import {
 import { resolveUserId } from '../../utils/resolve-user-id';
 import { NotificationService } from '../notification/notification.service';
 import { PermissionResolverService } from '../permission/permission-resolver.service';
+import { StorageReadService } from '../storage/storage-read.service';
 import { StorageSaveService } from '../storage/storage-save.service';
 import { ParsedFile } from '../storage/storage-utility.service';
 import { DocumentRepository } from './document.repository';
@@ -48,11 +51,18 @@ interface EntityContext {
   workspaceId?: string;
 }
 
+/**
+ * Bundles without an operational role. `staff` stays listed because public
+ * sign-up used to grant it, so existing holders are not necessarily employees.
+ */
+const SELF_REGISTERED_BUNDLES = ['trainee', 'staff'];
+
 @Injectable()
 export class DocumentService {
   constructor(
     private readonly documentRepository: DocumentRepository,
     private readonly storageSaveService: StorageSaveService,
+    private readonly storageReadService: StorageReadService,
     private readonly notificationService: NotificationService,
     private readonly permissionResolver: PermissionResolverService,
     private readonly prisma: PrismaService,
@@ -122,6 +132,61 @@ export class DocumentService {
     return this.documentRepository.findShareForUser(documentId, userId);
   }
 
+  /**
+   * Document filter for accounts that people can register themselves, or null
+   * for everyone else. Those bundles hold the same `document:files` actions as
+   * the school's staff, so the permission alone would let any of them read every
+   * student's identity papers.
+   */
+  private async ownDocumentsFilter(
+    userId: string,
+  ): Promise<Prisma.DocumentWhereInput | null> {
+    const user = await this.prisma.client.user.findUnique({
+      where: { id: userId },
+      select: {
+        authorityBundle: { select: { slug: true } },
+        traineeProfile: {
+          select: { id: true, enrollments: { select: { id: true } } },
+        },
+      },
+    });
+    const slug = user?.authorityBundle?.slug;
+    if (slug && !SELF_REGISTERED_BUNDLES.includes(slug)) return null;
+
+    const profile = user?.traineeProfile;
+    return {
+      OR: [
+        { ownerEntityId: userId },
+        {
+          entityId: {
+            in: [
+              userId,
+              ...(profile
+                ? [profile.id, ...profile.enrollments.map((e) => e.id)]
+                : []),
+            ],
+          },
+        },
+      ],
+    };
+  }
+
+  /** Self-registered users may open only documents they own or are about them. */
+  private async assertOwnDocument(
+    userId: string,
+    documentId: string,
+  ): Promise<void> {
+    const visibleTo = await this.ownDocumentsFilter(userId);
+    if (!visibleTo) return;
+    const visible = await this.prisma.client.document.findFirst({
+      where: { id: documentId, AND: [visibleTo] },
+      select: { id: true },
+    });
+    if (!visible) {
+      throw new ForbiddenException('You can only access your own documents');
+    }
+  }
+
   private async assertDocumentAccess(
     userId: string,
     action: 'read' | 'create' | 'update' | 'delete' | 'list',
@@ -145,6 +210,7 @@ export class DocumentService {
           return;
         // delete: never allow via share (fall through to permission check; owner check is in remove())
       }
+      await this.assertOwnDocument(userId, documentId);
     }
     const allowed = await this.permissionResolver.checkAccess(
       userId,
@@ -186,7 +252,11 @@ export class DocumentService {
       const context = await this.resolveEntityIdToContext(opts.entityId);
       await this.assertDocumentAccess(userId, 'list', context);
     }
-    const { data, total } = await this.documentRepository.findAll(opts);
+    const visibleTo = (await this.ownDocumentsFilter(userId)) ?? undefined;
+    const { data, total } = await this.documentRepository.findAll({
+      ...opts,
+      visibleTo,
+    });
     const limit = opts.limit ?? 20;
     const offset = opts.offset ?? 0;
     return paginatedResponse(
@@ -227,6 +297,7 @@ export class DocumentService {
     const docs = await this.documentRepository.findByEntity(
       entityType,
       entityId,
+      (await this.ownDocumentsFilter(userId)) ?? undefined,
     );
     return docs.map((d) => this.resolveDocumentUrls(d));
   }
@@ -283,6 +354,7 @@ export class DocumentService {
       dto.entityType,
       dto.entityId,
     );
+    await this.assertMayReferenceFile(dto.fileUrl, userId);
     const doc = await this.createDocumentWithFreshReference({
       name: dto.name,
       description: dto.description,
@@ -297,6 +369,43 @@ export class DocumentService {
     return doc ? this.resolveDocumentUrls(doc) : doc;
   }
 
+  /**
+   * A file already in our storage may be registered again only by a user who
+   * can open it; otherwise a copied URL would grant access to the file.
+   */
+  async assertMayReferenceFile(fileUrl: string, userId: string) {
+    const key = this.storageReadService.keyFromUrl(fileUrl);
+    if (!key) return;
+    const visibleTo = await this.ownDocumentsFilter(userId);
+    if (!visibleTo) return;
+    const known = await this.prisma.client.documentVersion.findFirst({
+      where: {
+        fileURL: { endsWith: `/${key}` },
+        document: { deletedAt: null, AND: [visibleTo] },
+      },
+      select: { id: true },
+    });
+    if (!known) {
+      throw new ForbiddenException('You can only use files you uploaded');
+    }
+  }
+
+  /** Opens the latest (or the named) version for download. */
+  async download(idOrRef: string, userId: string, versionId?: string) {
+    const doc = await this.findById(idOrRef, userId);
+    const versions = await this.documentRepository.getVersions(doc.id);
+    const version = versionId
+      ? versions.find((v) => v.id === versionId)
+      : versions.reduce<(typeof versions)[number] | undefined>(
+          (latest, v) =>
+            !latest || v.versionNumber > latest.versionNumber ? v : latest,
+          undefined,
+        );
+    if (!version) throw new NotFoundException('Document version not found');
+    const file = await this.storageReadService.open(version.fileURL);
+    return { file, fileName: doc.name || doc.referenceId };
+  }
+
   async upload(files: ParsedFile[], dto: UploadDocumentDto, userId: string) {
     const context = await this.resolveEntityContext(
       dto.entityType,
@@ -309,7 +418,8 @@ export class DocumentService {
       dto.entityType,
       dto.entityId,
     );
-    const category = dto.category ?? 'general';
+    if (!files?.length) throw new BadRequestException('No file was uploaded');
+    const category = dto.category || 'general';
     const results = [];
 
     for (const file of files) {
@@ -616,7 +726,7 @@ export class DocumentService {
         `Version ${versionId} not found on document ${documentId}`,
       );
     }
-    return version;
+    return { ...version, fileURL: resolveFileUrl(version.fileURL) };
   }
 
   async deleteDocumentVersion(

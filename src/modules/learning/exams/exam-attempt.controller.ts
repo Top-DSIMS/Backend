@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   Param,
   Post,
@@ -24,9 +25,13 @@ import { ParseUuidPipe } from '../../../common/pipes/parse-uuid.pipe';
 import { ApiStandardAuthResponses } from '../../../common/swagger/standard-api-responses.decorator';
 import {
   canManageExams,
+  canViewAllExamResults,
   LEARNING_PERMISSIONS,
 } from '../shared/learning.constants';
-import { ListExamAttemptsQueryDto } from './dto/list-exam-attempts-query.dto';
+import {
+  ListAllExamAttemptsQueryDto,
+  ListExamAttemptsQueryDto,
+} from './dto/list-exam-attempts-query.dto';
 import { SubmitExamAttemptDto } from './dto/submit-exam-attempt.dto';
 import { ExamAttemptService } from './exam-attempt.service';
 
@@ -72,6 +77,25 @@ export class ExamAttemptController {
     @Param('examId', ParseUuidPipe) examId: string,
   ) {
     return this.attempts.getActiveAttempt(user.id, examId);
+  }
+
+  @Get('exam-attempts')
+  @ApiOperation({
+    summary: 'Staff list of recent exam attempts across trainees, newest first',
+  })
+  @ApiOkResponse({ description: 'Paginated exam attempts' })
+  @RequirePermission({
+    resource: LEARNING_PERMISSIONS.examAttempts,
+    action: 'list',
+  })
+  listAll(
+    @AuthUser() user: AuthSession['user'],
+    @Query() query: ListAllExamAttemptsQueryDto,
+  ) {
+    if (!canViewAllExamResults(user)) {
+      throw new ForbiddenException('You can only list your own exam attempts');
+    }
+    return this.attempts.listAll(query);
   }
 
   @Get('exam-attempts/me')
@@ -166,7 +190,7 @@ export class ExamAttemptController {
     return this.attempts.getTraineeHistory(
       user.id,
       traineeProfileId,
-      canManageExams(user),
+      canViewAllExamResults(user),
       query,
     );
   }

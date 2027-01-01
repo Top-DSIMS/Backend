@@ -177,7 +177,7 @@ export class SchedulingController {
     @AuthUser() user: AuthSession['user'],
     @Body() dto: CreateWaitlistEntryDto,
   ) {
-    return this.scheduling.joinWaitlist(user.id, dto);
+    return this.scheduling.joinWaitlist(user.id, dto, canManageSchedules(user));
   }
 
   @Get('waitlist')

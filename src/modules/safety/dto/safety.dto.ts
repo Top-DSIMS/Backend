@@ -13,6 +13,7 @@ import {
   Max,
   Min,
 } from 'class-validator';
+import { IsUserId } from '../../../common/decorators/is-user-id.decorator';
 import {
   AccidentReportStatus,
   AccidentSeverity,
@@ -25,7 +26,7 @@ export class CreateAccidentReportDto {
   vehicleId: string;
 
   @ApiProperty()
-  @IsUUID()
+  @IsUserId()
   traineeUserId: string;
 
   @ApiPropertyOptional()

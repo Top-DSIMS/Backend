@@ -1,4 +1,10 @@
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+import {
+  IsEmail,
+  IsEnum,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { TransportAuthoritySubmissionStatus } from '../../../../prisma/generated/client';
 
@@ -11,11 +17,13 @@ export class UpdateTransportAuthoritySubmissionDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  @MaxLength(255)
   authorityName?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsString()
+  @IsEmail()
+  @MaxLength(255)
   authorityEmail?: string;
 
   @ApiPropertyOptional()

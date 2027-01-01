@@ -10,6 +10,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 import {
   LicenseCategory,
   LicenseClass,
@@ -21,7 +22,7 @@ export class CreateTrainerDto {
       'Existing User ID to promote/register as a driving trainer. If omitted, email, firstName, lastName are required.',
   })
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   userId?: string;
 
   @ApiPropertyOptional()

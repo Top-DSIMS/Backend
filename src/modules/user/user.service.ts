@@ -78,6 +78,18 @@ export class UserService {
     return this.userRepository.getPreferences(user.id);
   }
 
+  /** Own preferences; the schema defaults when the user never saved any. */
+  async getMyPreferences(userId: string) {
+    return (
+      (await this.userRepository.getPreferences(userId)) ?? {
+        userId,
+        theme: 'light',
+        fontSize: 14,
+        language: 'en',
+      }
+    );
+  }
+
   async upsertPreferences(idOrRef: string, dto: UpdatePreferencesDto) {
     const user = await this.findById(idOrRef);
     return this.userRepository.upsertPreferences(user.id, dto);

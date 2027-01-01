@@ -1,13 +1,16 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { MailPayload, MailerProvider } from '../mailer.types';
+import { Injectable } from '@nestjs/common';
+import { Env } from '../../../utils/env';
+import { SmtpProvider, SmtpSettings } from './smtp.provider';
 
+/** SendGrid's SMTP relay: the user name is literally `apikey`. */
 @Injectable()
-export class SendgridProvider implements MailerProvider {
-  private readonly logger = new Logger(SendgridProvider.name);
-
-  async send(payload: MailPayload): Promise<void> {
-    this.logger.warn(
-      `SendGrid provider is not configured yet. Dropping email to ${payload.to}`,
-    );
+export class SendgridProvider extends SmtpProvider {
+  settings(): SmtpSettings {
+    return {
+      host: 'smtp.sendgrid.net',
+      port: 587,
+      user: 'apikey',
+      pass: Env.sendgridApiKey,
+    };
   }
 }

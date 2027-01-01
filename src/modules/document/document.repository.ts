@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { buildOrderBy, type SortOrder } from '../../common/dto/pagination.dto';
 import { isUuid } from '../../common/utils/uuid.util';
+import type { Prisma } from '../../../prisma/generated/client';
 import { PrismaService } from '../../prisma/prisma.service';
 
 const DOCUMENT_SORT_FIELDS = ['createdAt', 'name', 'updatedAt'] as const;
@@ -47,8 +48,11 @@ export class DocumentRepository {
     securityLevel?: string;
     sortBy?: string;
     sortOrder?: SortOrder;
+    /** Limits the list to what this trainee may see. */
+    visibleTo?: Prisma.DocumentWhereInput;
   }) {
     const where: any = { deletedAt: null };
+    if (opts?.visibleTo) where.AND = [opts.visibleTo];
     if (opts?.entityId) where.entityId = opts.entityId;
     if (opts?.securityLevel) where.securityLevel = opts.securityLevel;
     if (opts?.search?.trim()) {
@@ -104,8 +108,8 @@ export class DocumentRepository {
 
   findByIdOrReferenceId(idOrRef: string) {
     return isUuid(idOrRef)
-      ? this.prisma.client.document.findUnique({
-          where: { id: idOrRef },
+      ? this.prisma.client.document.findFirst({
+          where: { id: idOrRef, deletedAt: null },
           select: documentWithVersionsSelect,
         })
       : this.prisma.client.document.findFirst({
@@ -114,9 +118,18 @@ export class DocumentRepository {
         });
   }
 
-  findByEntity(entityType: string, entityId: string) {
+  findByEntity(
+    entityType: string,
+    entityId: string,
+    visibleTo?: Prisma.DocumentWhereInput,
+  ) {
     return this.prisma.client.document.findMany({
-      where: { entityType, entityId, deletedAt: null },
+      where: {
+        entityType,
+        entityId,
+        deletedAt: null,
+        ...(visibleTo ? { AND: [visibleTo] } : {}),
+      },
       select: documentWithVersionsSelect,
       orderBy: { createdAt: 'desc' },
     });

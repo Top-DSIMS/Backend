@@ -10,7 +10,12 @@ export class AfroSmsService {
 
   constructor(private readonly logger: LoggerService) {}
 
+  isConfigured(): boolean {
+    return Boolean(Env.afroSmsToken);
+  }
+
   async send(to: string, message: string): Promise<void> {
+    if (!this.isConfigured()) throw new Error('SMS is not configured');
     const params = new URLSearchParams({
       to,
       message,
@@ -32,6 +37,7 @@ export class AfroSmsService {
           Authorization: `Bearer ${Env.afroSmsToken}`,
           Accept: 'application/json',
         },
+        signal: AbortSignal.timeout(15_000),
       });
     } catch (err) {
       const message_ =
@@ -44,13 +50,8 @@ export class AfroSmsService {
       throw new Error(`AfroSMS send failed: ${message_}`);
     }
 
+    const body = await response.text().catch(() => '');
     if (!response.ok) {
-      let body = '';
-      try {
-        body = await response.text();
-      } catch {
-        // ignore body parse errors
-      }
       this.logger.error(
         `AfroSMS returned ${response.status}: ${body}`,
         undefined,
@@ -59,8 +60,25 @@ export class AfroSmsService {
       throw new Error(`AfroSMS send failed with status ${response.status}`);
     }
 
+    // AfroMessage answers HTTP 200 for rejected messages too; only
+    // `acknowledge: "success"` means the message was accepted.
+    let acknowledge: unknown;
+    try {
+      acknowledge = (JSON.parse(body) as { acknowledge?: unknown }).acknowledge;
+    } catch {
+      // Not JSON — treated as not acknowledged below.
+    }
+    if (acknowledge !== 'success') {
+      this.logger.error(
+        'AfroSMS did not acknowledge the message',
+        undefined,
+        this.context,
+      );
+      throw new Error('AfroSMS rejected the message');
+    }
+
     this.logger.log(
-      `SMS sent to ${to} via AfroSMS (status ${response.status})`,
+      `SMS accepted for ...${to.slice(-4)} via AfroSMS (status ${response.status})`,
       this.context,
     );
   }

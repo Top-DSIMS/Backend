@@ -4,18 +4,18 @@ import {
   IsEmail,
   IsOptional,
   IsString,
-  IsUUID,
   MaxLength,
   MinLength,
   ValidateIf,
 } from 'class-validator';
+import { IsUserId } from '../../../../common/decorators/is-user-id.decorator';
 
 export class CreateGuardianLinkDto {
   @ApiPropertyOptional({
     description: 'Existing guardian user id (if already registered)',
   })
   @IsOptional()
-  @IsUUID()
+  @IsUserId()
   guardianUserId?: string;
 
   @ApiPropertyOptional({
