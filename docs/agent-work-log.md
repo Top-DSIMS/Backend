@@ -987,3 +987,58 @@ None.
 
 - **Frontend:** use the endpoints above. Students need availability on file before a session can be booked. The forgot-password form calls an older route and there is no reset page yet.
 - **DevOps/data:** set `CORS_ORIGINS` and `TRUST_PROXY`; run `npx prisma migrate deploy`; keep `LOCAL_UPLOAD_PATH` on a persistent volume or use S3. See `README.md` and `.env.example`.
+
+---
+
+## 2027-01-01 — Only admins create staff accounts
+
+- **Team/module:** Backend — auth, admin, practical training
+- **Developer:** Claude Code (agent)
+- **Jira:** N/A
+- **Agent/task:** Close public staff sign-up and restrict staff account creation to admins.
+
+### Summary of changes
+
+- Every new account starts with the `TRAINEE` bundle. Before, the account creation hook gave everyone `STAFF`.
+- Public sign-up through Better Auth also creates the student profile and respects `allowRegistration`.
+- `POST /auth/register` works again and creates students. It always failed because Better Auth rejects DTO class instances; it now gets a plain object.
+- Creating staff, promoting admins and creating a new trainer account need the `ADMIN` or `SUPER_ADMIN` role in addition to the permission. Registrars held `system:users create` and could create admins.
+- Admins choose the staff role when creating an account (`staffRole`).
+- New admins get the matching bundle immediately instead of at the next seed.
+- The seed never turns an account with a student profile into staff.
+
+### Files created or modified
+
+- `src/auth/auth.config.ts`, `auth.service.ts`, `auth.controller.ts`; `src/modules/admin/*`; `src/common/utils/assert-admin.util.ts` (new); `src/modules/practical-training/trainers/trainer.{controller,service}.ts`; `src/modules/document/document.service.ts` (comment)
+- `prisma/seed/authority-bundle.seed.ts`, `demo-users.seed.ts`; migration below
+- `test/unit/modules/admin/staff-account-creation.spec.ts` (new), `test/unit/modules/practical-training/trainer.service.spec.ts`, `test/integration/portals.integration.mjs`
+- `README.md`, `docs/postman`, `scripts/generate-postman-collection.mjs`
+
+### API / interface changes
+
+- `POST /auth/register`: creates a student; 403 when registration is disabled.
+- `POST /admins/users`: new optional `staffRole` (`staff`, `registrar`, `management`, `trainer`, `theory_teacher`, `approval_officer`); 400 together with an admin `role`.
+- `POST /admins/users`, `POST /admins`, `PATCH /admins/:id`: 403 unless the caller is an admin. Only a super admin sets `isSuperAdmin`.
+- `POST /practical-training/trainers` without `userId`: 403 unless the caller is an admin. With `userId` registrars can still use it.
+
+### Database changes
+
+- Migration `20270101120000_staff_accounts_admin_only` removes `system:users create` from the `REGISTRAR` bundle. Existing users are not changed.
+
+### Tests executed and results
+
+- `pnpm type:check`, `pnpm build`, `pnpm format:check`, `pnpm check:permission-metadata`, `prisma validate` — passed. `pnpm lint:check` — 0 errors, 105 warnings.
+- `pnpm test` — passed (55 suites, 351 tests). `pnpm test:scripts` — passed (9 tests).
+- `pnpm test:integration` — passed (18 tests, 3 of them new for this policy). Migration applied to an existing and a fresh isolated database; seed run twice.
+- `pnpm test:e2e` — 37 of 38 tests passed; `financial.e2e-spec.ts` still cannot load the ESM build of `better-auth` (known, unrelated).
+
+### Outstanding issues / blockers
+
+- Accounts that signed up publicly earlier may still hold `STAFF` and need a manual review.
+- No endpoint changes the staff role of an existing account.
+- Disabling `allowRegistration` also blocks registrar walk-ins that need a new account (unchanged behaviour).
+
+### Integration notes for other teams
+
+- **Frontend:** the portal sign-up page now creates student accounts. The trainer form fails with 403 for registrars when it creates a new account.
+- **DevOps/data:** run `npx prisma migrate deploy`.

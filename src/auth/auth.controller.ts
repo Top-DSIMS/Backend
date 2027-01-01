@@ -66,10 +66,15 @@ export class AuthController {
 
   @Post('register')
   @Audit('REGISTER')
-  @ApiOperation({ summary: 'Register a new user account' })
+  @ApiOperation({
+    summary: 'Register a student account',
+    description:
+      'Public. Always creates a student; same as `/auth/register/trainee` without the optional fields. Staff accounts are created by an admin with `POST /admins/users`.',
+  })
   @ApiBody({ type: RegisterAuthDto })
   @ApiBadRequestResponse({
-    description: 'Validation failed or email already registered',
+    description:
+      'Validation failed, registration disabled, or email already registered',
   })
   @ApiOkEnvelope(
     AuthRegisterLoginResponseDto,
@@ -79,7 +84,7 @@ export class AuthController {
     @Body() body: RegisterAuthDto,
     @Res({ passthrough: true }) res: FastifyReply,
   ) {
-    const { data, headers } = await this.authService.signUpEmail(body);
+    const { data, headers } = await this.authService.signUpTrainee(body);
     applyAuthHeadersToResponse(headers, res);
     return data;
   }

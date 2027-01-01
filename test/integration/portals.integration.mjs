@@ -80,24 +80,51 @@ async function signIn(name, email) {
   users[name] = res.data.user.id;
 }
 
-async function staff(name, bundle) {
-  const res = await call(
+const publicSignUp = (email, extra = {}) =>
+  call(
     null,
     'POST',
     '/auth/better-auth/sign-up/email',
-    {
-      email: mail(name),
-      password: PASSWORD,
-      name: `${name} Tester`,
-    },
+    { email, password: PASSWORD, name: 'Public Person', ...extra },
     { origin: ORIGIN },
   );
-  assert.ok(res.status < 300, `register ${name}: ${res.text.slice(0, 300)}`);
+
+const access = async (email) =>
+  (
+    await db.query(
+      `select u.id, u.role, b.name as bundle, t.id as "traineeProfileId"
+       from "user" u
+       left join "AuthorityBundle" b on b.id = u."authorityBundleId"
+       left join trainee_profiles t on t."userId" = u.id
+      where u.email = $1`,
+      [email],
+    )
+  ).rows[0];
+
+/** The first admin normally comes from the seed; here one is promoted in the database. */
+async function firstAdmin() {
+  const res = await publicSignUp(mail('admin'));
+  assert.equal(res.status, 200, res.text);
+  const { id } = await access(mail('admin'));
+  await db.query('delete from trainee_profiles where "userId" = $1', [id]);
   await db.query(
-    `update "user" set "authorityBundleId" =
-       (select id from "AuthorityBundle" where name = $1) where email = $2`,
-    [bundle, mail(name)],
+    `update "user" set role = 'ADMIN', "authorityBundleId" =
+       (select id from "AuthorityBundle" where name = 'PLATFORM_ADMIN') where id = $1`,
+    [id],
   );
+  await signIn('admin', mail('admin'));
+}
+
+async function staff(name, staffRole) {
+  await expectStatus(201, 'admin', 'POST', '/admins/users', {
+    email: mail(name),
+    password: PASSWORD,
+    name: `${name} Tester`,
+    staffRole,
+  });
+  const created = await access(mail(name));
+  assert.equal(created.bundle, staffRole.toUpperCase());
+  assert.equal(created.role, 'USER');
   await signIn(name, mail(name));
 }
 
@@ -190,10 +217,10 @@ before(async () => {
   ctx.yardId = (
     await db.query(`select id from yards where "referenceId" = 'SYN-YRD-00001'`)
   ).rows[0].id;
-  await staff('registrar', 'REGISTRAR');
-  await staff('management', 'MANAGEMENT');
-  await staff('admin', 'PLATFORM_ADMIN');
-  await staff('trainer', 'TRAINER');
+  await firstAdmin();
+  await staff('registrar', 'registrar');
+  await staff('management', 'management');
+  await staff('trainer', 'trainer');
   ctx.enrollment = await walkIn('student');
   ctx.otherEnrollment = await walkIn('other');
 });
@@ -208,6 +235,219 @@ test('health answers 200 when only optional providers are missing', async () => 
   assert.equal(res.status, 200);
   assert.equal(res.data.checks.database.status, 'ok');
   assert.equal(res.data.checks.smtp.status, 'degraded');
+});
+
+test('public registration only ever creates students', async () => {
+  const attempts = {
+    library: () => publicSignUp(mail('pub1')),
+    libraryInjected: () =>
+      publicSignUp(mail('pub2'), {
+        role: 'ADMIN',
+        isSuperAdmin: true,
+        authorityBundle: 'STAFF',
+      }),
+    register: () =>
+      call(null, 'POST', '/auth/register', {
+        email: mail('pub3'),
+        password: PASSWORD,
+        name: 'Public Person',
+      }),
+    trainee: () =>
+      call(null, 'POST', '/auth/register/trainee', {
+        email: mail('pub4'),
+        password: PASSWORD,
+        name: 'Public Person',
+      }),
+  };
+  let n = 0;
+  for (const [route, attempt] of Object.entries(attempts)) {
+    const res = await attempt();
+    assert.ok(res.status < 300, `${route}: ${res.text.slice(0, 300)}`);
+    const created = await access(mail(`pub${++n}`));
+    assert.equal(created.role, 'USER', route);
+    assert.equal(created.bundle, 'TRAINEE', route);
+    assert.ok(created.traineeProfileId, `${route} creates the student profile`);
+  }
+
+  const staffBundle = (
+    await db.query(`select id from "AuthorityBundle" where name = 'STAFF'`)
+  ).rows[0].id;
+  const rejected = [
+    await publicSignUp(mail('pub5'), { authorityBundleId: staffBundle }),
+    await call(null, 'POST', '/auth/register', {
+      email: mail('pub5'),
+      password: PASSWORD,
+      name: 'X',
+      role: 'ADMIN',
+    }),
+    await call(null, 'POST', '/auth/register/trainee', {
+      email: mail('pub5'),
+      password: PASSWORD,
+      name: 'X',
+      authorityBundleId: staffBundle,
+    }),
+  ];
+  for (const res of rejected) assert.equal(res.status, 400, res.text);
+  assert.equal(await access(mail('pub5')), undefined);
+
+  // Nor can a signed-in student raise their own access later.
+  await signIn('pub1', mail('pub1'));
+  for (const body of [
+    { role: 'ADMIN' },
+    { authorityBundleId: staffBundle },
+    { name: 'Renamed', role: 'ADMIN' },
+  ]) {
+    await call('pub1', 'POST', '/auth/better-auth/update-user', body, {
+      origin: ORIGIN,
+    });
+  }
+  const after = await access(mail('pub1'));
+  assert.equal(after.role, 'USER');
+  assert.equal(after.bundle, 'TRAINEE');
+});
+
+test('disabling registration closes every public route', async () => {
+  const set = (value) =>
+    db.query('update "SystemSettings" set "allowRegistration" = $1', [value]);
+  await set(false);
+  try {
+    const body = { email: mail('closed'), password: PASSWORD, name: 'Closed' };
+    assert.equal((await publicSignUp(mail('closed'))).status, 403);
+    await expectStatus(403, null, 'POST', '/auth/register', body);
+    await expectStatus(403, null, 'POST', '/auth/register/trainee', body);
+    assert.equal(await access(mail('closed')), undefined);
+  } finally {
+    await set(true);
+  }
+});
+
+test('only an admin creates staff accounts', async () => {
+  const body = (who, extra = {}) => ({
+    email: mail(who),
+    password: PASSWORD,
+    name: 'Staff Person',
+    ...extra,
+  });
+  const trainer = {
+    email: mail('newtrainer'),
+    firstName: 'New',
+    lastName: 'Trainer',
+    licenseNumber: `N-${run}`,
+    licenseExpiresAt: day(400),
+    instructorPermitNo: `NP-${run}`,
+    permitExpiresAt: day(400),
+  };
+  await expectStatus(401, null, 'POST', '/admins/users', body('sneaky'));
+  for (const who of ['student', 'trainer', 'registrar', 'management']) {
+    await expectStatus(403, who, 'POST', '/admins/users', body('sneaky'));
+    await expectStatus(
+      403,
+      who,
+      'POST',
+      '/admins/users',
+      body('sneaky', { role: 'ADMIN' }),
+    );
+    await expectStatus(403, who, 'POST', '/admins', { userId: users[who] });
+    await expectStatus(
+      403,
+      who,
+      'POST',
+      '/practical-training/trainers',
+      trainer,
+    );
+  }
+  assert.equal(await access(mail('sneaky')), undefined);
+  assert.equal(await access(mail('newtrainer')), undefined);
+
+  // A permission grant alone is not enough: the system role decides.
+  const grant = (
+    await db.query(
+      `insert into "AuthorityPermission" ("id", "authorityBundleId", "resourceSlug", "actionSlug")
+     select gen_random_uuid()::text, id, 'system:users', 'create' from "AuthorityBundle" where name = 'REGISTRAR'
+     returning id`,
+    )
+  ).rows[0].id;
+  try {
+    await expectStatus(
+      403,
+      'registrar',
+      'POST',
+      '/admins/users',
+      body('sneaky'),
+    );
+    await expectStatus(403, 'registrar', 'POST', '/admins', {
+      userId: users.registrar,
+    });
+  } finally {
+    await db.query('delete from "AuthorityPermission" where id = $1', [grant]);
+  }
+
+  await expectStatus(201, 'admin', 'POST', '/admins/users', body('clerk'));
+  assert.deepEqual(
+    (({ role, bundle, traineeProfileId }) => ({
+      role,
+      bundle,
+      traineeProfileId,
+    }))(await access(mail('clerk'))),
+    { role: 'USER', bundle: 'STAFF', traineeProfileId: null },
+  );
+  await expectStatus(
+    201,
+    'admin',
+    'POST',
+    '/admins/users',
+    body('admin2', { role: 'ADMIN' }),
+  );
+  assert.equal((await access(mail('admin2'))).bundle, 'PLATFORM_ADMIN');
+  await signIn('admin2', mail('admin2'));
+  for (const staffRole of [
+    'super_admin',
+    'platform_admin',
+    'trainee',
+    'REGISTRAR',
+  ]) {
+    await expectStatus(
+      400,
+      'admin',
+      'POST',
+      '/admins/users',
+      body('sneaky', { staffRole }),
+    );
+  }
+  await expectStatus(
+    400,
+    'admin',
+    'POST',
+    '/admins/users',
+    body('sneaky', { role: 'ADMIN', staffRole: 'registrar' }),
+  );
+  await expectStatus(
+    403,
+    'registrar',
+    'POST',
+    '/admins/users',
+    body('sneaky', { staffRole: 'registrar' }),
+  );
+  assert.equal(await access(mail('sneaky')), undefined);
+  await expectStatus(
+    403,
+    'admin2',
+    'POST',
+    '/admins/users',
+    body('super', { role: 'SUPER_ADMIN' }),
+  );
+  await expectStatus(403, 'admin2', 'POST', '/admins', {
+    userId: users.admin2,
+    isSuperAdmin: true,
+  });
+  await expectStatus(
+    201,
+    'admin',
+    'POST',
+    '/practical-training/trainers',
+    trainer,
+  );
+  assert.equal((await access(mail('newtrainer'))).bundle, 'TRAINER');
 });
 
 test('public currency list is readable without a session', async () => {

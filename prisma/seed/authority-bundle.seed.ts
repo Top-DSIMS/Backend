@@ -641,7 +641,7 @@ const AUTHORITY_BUNDLES: BundleDef[] = [
       },
       {
         resource: 'system:users',
-        actions: ['create', 'read', 'list'],
+        actions: ['read', 'list'],
       },
       {
         resource: 'training:trainers',
@@ -875,8 +875,24 @@ export async function mapUsersToAuthorityBundles(
     where: { role: Role.ADMIN },
     data: { authorityBundleId: platformAdminBundleId },
   });
+  // Someone with a student profile must never become staff by default.
+  const traineeBundleId = bundleIdByName.get('TRAINEE');
+  if (traineeBundleId) {
+    await prisma.user.updateMany({
+      where: {
+        role: Role.USER,
+        authorityBundleId: null,
+        traineeProfile: { isNot: null },
+      },
+      data: { authorityBundleId: traineeBundleId },
+    });
+  }
   const users = await prisma.user.updateMany({
-    where: { role: Role.USER, authorityBundleId: null },
+    where: {
+      role: Role.USER,
+      authorityBundleId: null,
+      traineeProfile: { is: null },
+    },
     data: { authorityBundleId: staffBundleId },
   });
 

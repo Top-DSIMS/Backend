@@ -151,6 +151,21 @@ API: `http://localhost:3001/api/v1`
 
 ---
 
+## Who can create accounts
+
+| Route                                                                                        | Caller                                  | Result                                                           |
+| -------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| `POST /auth/register`, `POST /auth/register/trainee`, `POST /auth/better-auth/sign-up/email` | Anyone, while `allowRegistration` is on | Student account (`TRAINEE` bundle and student profile)           |
+| `POST /enrollments/walk-in`                                                                  | Registrar                               | Student account                                                  |
+| `POST /admins/users`                                                                         | `ADMIN` or `SUPER_ADMIN` role           | Staff or admin account; only a super admin creates a super admin |
+| `POST /practical-training/trainers` without `userId`                                         | `ADMIN` or `SUPER_ADMIN` role           | New trainer account                                              |
+
+`POST /admins/users` takes an optional `staffRole`: `staff` (default), `registrar`, `management`, `trainer`, `theory_teacher` or `approval_officer`. It cannot be combined with an admin `role`. A trainer also needs a trainer profile: register it with the new `userId`.
+
+Every new account starts as a student; staff access is granted afterwards by the admin route. The system role is checked as well as the permission, so a bundle or custom role cannot grant this.
+
+---
+
 ## API response shape
 
 Controllers typically use interceptors that wrap success payloads. Errors include `correlationId` when middleware is active.
@@ -186,8 +201,8 @@ The integration suite writes to its database. Use a separate, migrated and seede
 
 ## Known limitations
 
-- Better Auth's public sign-up route (`POST /auth/better-auth/sign-up/email`) gives new accounts the `STAFF` bundle and ignores the registration setting. Restrict it before opening the API to the internet.
-- `POST /auth/register` always answers 400. Decide who may register staff before repairing it.
+- An admin chooses the staff role when creating an account. No endpoint changes it afterwards.
+- Accounts that signed up publicly before migration `20270101120000_staff_accounts_admin_only` may still hold `STAFF`; review them.
 - Email, SMS and push are only sent when their provider is configured; responses then say `SKIPPED`, and password reset answers that it is unavailable.
 - Service-ready hours are not reported: no working-hours rule is defined for vehicles.
 - Two-factor sign-in is not implemented.
